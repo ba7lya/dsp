@@ -164,11 +164,15 @@ class filter {
 public:
     filter() {}
 
-    //! Filter a single sample.
+    // Filter a single sample.
     virtual T3 operator()(const T1 sample) { return filter(sample); }
 
-    //! Filter a vector.
-    virtual Vec<T3> operator()(const Vec<T1>& v);
+    // Filter a vector.
+    virtual Vec<T3> operator()(const Vec<T1>& v) {
+        Vec<T3> y(x.length());
+        for (int i = 0; i < x.length(); i++) { y[i] = filter(x[i]); }
+        return y;
+    }
 
     virtual ~filter() {}
 
@@ -180,13 +184,6 @@ protected:
     ///
     virtual T3 filter(const T1 sample) = 0;
 };
-
-template<class T1, class T2, class T3>
-Vec<T3> filter<T1, T2, T3>::operator()(const Vec<T1>& x) {
-    Vec<T3> y(x.length());
-    for (int i = 0; i < x.length(); i++) { y[i] = filter(x[i]); }
-    return y;
-}
 
 ///
 /// @brief 滤波器接口

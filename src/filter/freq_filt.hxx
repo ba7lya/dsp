@@ -13,72 +13,69 @@
 #include <itpp/base/math/min_max.h>
 #include <itpp/base/specmat.h>
 #include <itpp/signal/transforms.h>
-
-#include "vector.hxx"
+#include <vector>
 
 namespace ba7lya::dsp {
 
-//
-//   \brief Freq_Filt Frequency domain filtering using the overlap-add technique
-//   \ingroup filters
-
-// The Freq_Filt class implements an FFT based filter using the overlap-add technique.
-// The data is filtered by first transforming the input sequence into the frequency domain with an
-// efficient FFT implementation (i.e. FFTW) and then multiplied with a Fourier transformed version
-// of the impulse response. The resulting data is then inversed Fourier transformed to return a
-// filtered time domain signal.
-
-// Freq_Filt is a templated class. The template paramter \c Num_T defines the data type for the
-// impulse response \c b, input data \c x and output data \c y.
-
-// The class constructor chooses an optimal FFT length and data block size that minimizes execution
-// time.
-
-// For example,
-// \code
-// vec b = "1 2 3 4";
-// Freq_Filt<double> FF(b,8000);
-// \endcode
-
-// where 8000 corresponds to the expected vector length of the data to be filtered.
-// The actual number of elements does not have to be exact, but it should be close.
-
-// Here is a complete example:
-// \code
-// vec b = "1 2 3 4";
-// vec x(20);
-// x(0) = 1;
-
-// // Define a filter object for doubles
-// Freq_Filt<double> FF(b,x.length());
-
-// // Filter the data
-// vec y = FF.filter(x);
-
-// // Check the FFT and block sizes that were used
-// int fftsize = FF.getFFTSize();
-// int blk = FF.getBlkSize();
-// \endcode
-
-// To facilitate large data sets the Freq_Filt class has a streaming option.
-// In this mode of operation data history is internally stored.
-// This allows the class to be used for large data sets that are read from disk or streamed in
-// real-time.
-
-// \code
-// bool stream = true;
-// vec b = "1 2 3 4";
-// Freq_Filt<double> FF(b,1000);
-
-// vec x,y;
-// while(!EOF) {
-// x = "read buffer of data";
-// y = FF.filter(x,stream);
-// cout << << endl;
-// }
-// \endcode
-//
-
+///
+/// @brief Frequency domain filtering using the overlap-add technique.
+///
+/// @details The Freq_Filt class implements an FFT based filter using the overlap-add technique.
+/// The data is filtered by first transforming the input sequence into the frequency domain with an
+/// efficient FFT implementation (i.e. FFTW) and then multiplied with a Fourier transformed version
+/// of the impulse response. The resulting data is then inversed Fourier transformed to return a
+/// filtered time domain signal.
+///
+/// Freq_Filt is a templated class. The template paramter Num_T defines the data type for the
+/// impulse response b, input data x and output data y.
+///
+/// The class constructor chooses an optimal FFT length and data block size that minimizes execution
+/// time.
+///
+/// For example,
+/// \code
+/// vec b = "1 2 3 4";
+/// Freq_Filt<double> FF(b,8000);
+/// \endcode
+///
+/// where 8000 corresponds to the expected vector length of the data to be filtered.
+/// The actual number of elements does not have to be exact, but it should be close.
+///
+/// Here is a complete example:
+/// \code
+/// vec b = "1 2 3 4";
+/// vec x(20);
+/// x(0) = 1;
+///
+/// // Define a filter object for doubles
+/// Freq_Filt<double> FF(b,x.length());
+///
+/// // Filter the data
+/// vec y = FF.filter(x);
+///
+/// // Check the FFT and block sizes that were used
+/// int fftsize = FF.getFFTSize();
+/// int blk = FF.getBlkSize();
+/// \endcode
+///
+/// To facilitate large data sets the Freq_Filt class has a streaming option.
+/// In this mode of operation data history is internally stored.
+/// This allows the class to be used for large data sets that are read from disk or streamed in
+/// real-time.
+///
+/// \code
+/// bool stream = true;
+/// vec b = "1 2 3 4";
+/// Freq_Filt<double> FF(b,1000);
+///
+/// vec x,y;
+/// while(!EOF) {
+/// x = "read buffer of data";
+/// y = FF.filter(x,stream);
+/// cout << << endl;
+/// }
+/// \endcode
+///
 template<class Num_T>
 class Freq_Filt {
 public:
@@ -86,30 +83,29 @@ public:
     /// Freq_Filt class
     Freq_Filt() {}
 
-    // \brief Constructor with initialization of the impulse response \b b.
-    // Create a filter object with impulse response \b b. The FFT size and data block size are also
-    // initialized.
-    // \code
-    // vec b = "1 2 3 4";
-    // vec x(20);
-    // Freq_Filt FF(b,x.length());
-    // \endcode
+    /// @brief Constructor with initialization of the impulse response b.
+    /// Create a filter object with impulse response b. The FFT size and data block size are also
+    /// initialized.
+    /// \code
+    /// vec b = "1 2 3 4";
+    /// vec x(20);
+    /// Freq_Filt FF(b,x.length());
+    /// \endcode
     Freq_Filt(const Vec<Num_T>& b, const int xlength) { init(b, xlength); }
 
-    // \brief Filter data in the input vector \b x Filters data in batch mode or streaming mode
-    // \code
-    // FF.filter(x);   // Filters data in batch mode
-    // FF.filter(x,1); // Filters data in streaming mode
-    // \endcode
+    /// @brief Filter data in the input vector x Filters data in batch mode or streaming mode
+    /// \code
+    /// FF.filter(x);   // Filters data in batch mode
+    /// FF.filter(x,1); // Filters data in streaming mode
+    /// \endcode
     Vec<Num_T> filter(const Vec<Num_T>& x, const int strm = 0);
 
-    //! Return FFT size
+    // Return FFT size
     int get_fft_size() { return fftsize; }
 
-    //! Return the data block size
+    // Return the data block size
     int get_blk_size() { return blksize; }
 
-    //! Destructor
     ~Freq_Filt() {}
 
 private:
@@ -185,8 +181,8 @@ Vec<Num_T> Freq_Filt<Num_T>::filter(const Vec<Num_T>& input, const int strm) {
     Vec<Num_T> output;
 
     // If we are not in streaming mode we want to process all of the data.
-    // However, if we are in streaming mode we want to process the data in
-    // blocks that are commensurate with the designed 'blksize' parameter.
+    // However, if we are in streaming mode we want to process the data in blocks that are
+    // commensurate with the designed 'blksize' parameter.
     // So, we do a little book keeping to divide the iinput vector into the correct size.
     if (!strm) {
         x = input;
@@ -268,10 +264,6 @@ cvec Freq_Filt<Num_T>::overlap_add(const cvec& x) {
     overlap_add(x, y);
     return y;
 }
-
-// ----------------------------------------------------------------------
-// Instantiations
-// ----------------------------------------------------------------------
 
 template class Freq_Filt<double>;
 template class Freq_Filt<std::complex<double>>;

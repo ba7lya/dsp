@@ -15,15 +15,15 @@ namespace ba7lya::dsp {
 /// Filter design functions
 ///
 
-////////////////////////////////////////////////////////////////////////////////////////////
-/// \brief Fractional delay function.
+///
+/// @brief Fractional delay function.
 /// Fractional delay filter design using windowed sinc method.
 /// Actual delay is M/2+fd samples for even nr of taps and (M-1)/2+fd for odd nr of taps
 /// Best performance if -1 < fd < 1
 /// @param M Filter length
 /// @param fd Fractional delay
-////////////////////////////////////////////////////////////////////////////////////////////
-arma_inline arma::vec fd_filter(const arma::uword M, double fd) {
+///
+inline arma::vec fd_filter(const arma::uword M, double fd) {
     arma::vec h(M);
     arma::vec w = blackmanharris(M);
     if (M % 2 == 1) {
@@ -35,14 +35,14 @@ arma_inline arma::vec fd_filter(const arma::uword M, double fd) {
     return h;
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////
-/// \brief Frequency response function.
+///
+/// @brief Frequency response function.
 /// Calculates the frequency response
 /// @param b FIR/MA filter coefficients
 /// @param a IIR/AR filter coefficients
 /// @param K Number of evaluation points, Default 512
-////////////////////////////////////////////////////////////////////////////////////////////
-arma_inline arma::cx_vec freq(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
+///
+inline arma::cx_vec freq(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
     arma::cx_vec h(K);
     arma::uword M = b.size();
     arma::uword N = a.size();
@@ -61,26 +61,26 @@ arma_inline arma::cx_vec freq(const arma::vec b, const arma::vec a, const arma::
     return h;
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////
-/// \brief Frequency magnitude response function.
+///
+/// @brief Frequency magnitude response function.
 /// Calculates the frequency magnitude response
 /// @param b FIR/MA filter coefficients
 /// @param a IIR/AR filter coefficients
 /// @param K Number of evaluation points, Default 512
-////////////////////////////////////////////////////////////////////////////////////////////
-arma_inline arma::vec freqz(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
+///
+inline arma::vec freqz(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
     arma::cx_vec f = freq(b, a, K);
     return abs(f);
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////
-/// \brief Frequency phase response function.
+///
+/// @brief Frequency phase response function.
 /// Calculates the frequency phase response
 /// @param b FIR/MA filter coefficients
 /// @param a IIR/AR filter coefficients
 /// @param K Number of evaluation points, Default 512
-////////////////////////////////////////////////////////////////////////////////////////////
-arma_inline arma::vec phasez(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
+///
+inline arma::vec phasez(const arma::vec b, const arma::vec a, const arma::uword K = 512) {
     arma::cx_vec f = freq(b, a, K);
     return angle(f);
 }

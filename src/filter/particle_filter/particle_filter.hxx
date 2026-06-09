@@ -11,7 +11,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include <Eigen/Dense> // 可选，用于矩阵运算
+#include <Eigen/Dense>
 #include <functional>
 #include <iostream>
 #include <memory>
@@ -21,22 +21,6 @@
 #include <vector>
 
 namespace ba7lya::dsp {
-
-///
-/// @brief 粒子滤波器
-///
-class particle_filter {
-public:
-    particle_filter(/* args */);
-    ~particle_filter();
-
-private:
-    /* data */
-};
-
-particle_filter::particle_filter(/* args */) {}
-
-particle_filter::~particle_filter() {}
 
 ///
 /// @brief 粒子结构体模板

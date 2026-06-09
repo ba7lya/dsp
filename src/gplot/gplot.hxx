@@ -17,73 +17,20 @@
 namespace ba7lya::dsp {
 
 ///
-/// \brief Gnuplot class.
+/// @brief Gnuplot class.
 ///
 /// Implements a class for streaming data to Gnuplot using a pipe.
 /// Inspiration from https://code.google.com/p/gnuplot-cpp/
 ///
 /// Requires Gnuplot version > 5.0
-/// \note In Windows only one class is allowed. Using multiple figures are
+/// @note In Windows only one class is allowed. Using multiple figures are
 /// controlled by a figure number. In Linux we may use one instance per figure.
 ///
 class gplot {
-private:
-    FILE* gnucmd; ///< File handle to pipe
-    std::string term;
-    int fig_ix;
-    int plot_ix;
-
-    struct plot_data_s {
-        std::string label;
-        std::string linespec;
-    };
-
-    std::vector<plot_data_s> plotlist;
-
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot y vs. x.
-    /// @param x x vector
-    /// @param y y vector
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    template<typename T1, typename T2>
-    void plot_str2(const T1& x, const T2& y) {
-        std::ostringstream tmp_s;
-        std::string s;
-        tmp_s << "$Dxy" << plot_ix << " << EOD \n";
-        arma::uword Nelem = x.n_elem;
-        for (arma::uword n = 0; n < Nelem; n++) {
-            tmp_s << x(n) << " " << y(n);
-            s = tmp_s.str();
-            send2gp(s.c_str());
-            tmp_s.str(""); // Clear buffer
-        }
-        send2gp("EOD");
-    }
-
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Get type
-    /// @param x     x input type
-    /// @returns     Type name
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    template<typename T>
-    std::string get_type(T x) {
-        if (typeid(x) == typeid(int8_t)) { return "int8"; }
-        if (typeid(x) == typeid(uint8_t)) { return "uint8"; }
-        if (typeid(x) == typeid(int16_t)) { return "int16"; }
-        if (typeid(x) == typeid(uint16_t)) { return "uint16"; }
-        if (typeid(x) == typeid(int32_t)) { return "int32"; }
-        if (typeid(x) == typeid(uint32_t)) { return "uint32"; }
-        if (typeid(x) == typeid(int64_t)) { return "int64"; }
-        if (typeid(x) == typeid(arma::sword)) { return "int64"; }
-        if (typeid(x) == typeid(uint64_t)) { return "uint64"; }
-        if (typeid(x) == typeid(arma::uword)) { return "uint64"; }
-        if (typeid(x) == typeid(float)) { return "float32"; }
-        if (typeid(x) == typeid(double)) { return "float64"; }
-        err_handler("Unknown type");
-    }
-
 public:
+    ///
     /// @brief Opens a pipe to gnuplot program. Make sure it is found/accessable by the system.
+    ///
     gplot() {
 #if defined(_MSC_VER)
         gnucmd = _popen("gnuplot -persist 2> NUL", "wb");
@@ -111,10 +58,10 @@ public:
 #endif
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Send command to Gnuplot pipe.
-    /// @param cmdstr  Command string
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Send command to Gnuplot pipe.
+    /// @param cmdstr Command string
+    ///
     void send2gp(const char* cmdstr) {
         std::string s_in(cmdstr);
         std::string tmp = s_in + "\n";
@@ -122,38 +69,38 @@ public:
         // std::cout << tmp.c_str() << std::endl;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Flush command buffer to Gnuplot pipe.
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Flush command buffer to Gnuplot pipe.
+    ///
     void flush_cmd_buf(void) { std::fflush(gnucmd); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Updates gnuplot instantly. (Flushes the command buffer)
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Updates gnuplot instantly. (Flushes the command buffer)
+    ///
     void draw_now(void) { std::fflush(gnucmd); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Sets the active figure.
+    ///
+    /// @brief Sets the active figure.
     /// @param fig  Figure number
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void figure(const int fig) {
         fig_ix = fig;
-        std::ostringstream tmp_s;
-        tmp_s << "set term " << term << " " << fig;
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set term " << term << " " << fig;
+        std::string s = oss.str();
         send2gp(s.c_str());
         send2gp("reset");
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Configure the figure used Windows environment.
+    ///
+    /// @brief Configure the figure used Windows environment.
     /// @param fig     Figure number
     /// @param name    Window name
     /// @param x       x position of upper left corner
     /// @param y       y position of upper left corner
     /// @param width   width of window
     /// @param height  height of window
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void window(
         const int fig,
         const char* name,
@@ -163,125 +110,125 @@ public:
         const int height
     ) {
         fig_ix = fig;
-        std::ostringstream tmp_s;
-        tmp_s << "set term " << term << " " << fig << " title \"" << name << "\" position " << x
-              << "," << y << " size " << width << "," << height;
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set term " << term << " " << fig << " title \"" << name << "\" position " << x
+            << "," << y << " size " << width << "," << height;
+        std::string s = oss.str();
         send2gp(s.c_str());
         send2gp("reset");
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Configure the figure/window - used in Linux environment where no
-    /// figure numbers are needed.
+    ///
+    /// @brief Configure the figure/window - used in Linux environment where no figure numbers are
+    /// needed.
     /// @param name    Window name
     /// @param x       x position of upper left corner
     /// @param y       y position of upper left corner
     /// @param width   width of window
     /// @param height  height of window
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void window(const char* name, const int x, const int y, const int width, const int height) {
         window(0, name, x, y, width, height);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Close window
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Close window
+    ///
     void close_window(void) {
-        std::ostringstream tmp_s;
-        tmp_s << "set term " << term << " close";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set term " << term << " close";
+        std::string s = oss.str();
         send2gp(s.c_str());
         send2gp("reset");
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set grid
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Set grid
+    ///
     void grid_on(void) { send2gp("set grid"); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set grid
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Set grid
+    ///
     void grid_off(void) { send2gp("unset grid"); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set label for X-axis.
+    ///
+    /// @brief Set label for X-axis.
     /// @param label label string
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void xlabel(const char* label) {
-        std::ostringstream tmp_s;
-        tmp_s << "set xlabel \"" << label << "\" ";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set xlabel \"" << label << "\" ";
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set label for X-axis.
+    ///
+    /// @brief Set label for X-axis.
     /// @param label label string
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void ylabel(const char* label) {
-        std::ostringstream tmp_s;
-        tmp_s << "set ylabel \"" << label << "\" ";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set ylabel \"" << label << "\" ";
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set label at position x,y.
+    ///
+    /// @brief Set label at position x,y.
     /// @param x x value
     /// @param y y value
     /// @param label label string
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void label(const double& x, const double& y, const char* label) {
-        std::ostringstream tmp_s;
-        tmp_s << "set label \"" << label << "\" at " << x << "," << y;
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set label \"" << label << "\" at " << x << "," << y;
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set windowtitle.
+    ///
+    /// @brief Set windowtitle.
     /// @param name title string
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void title(const char* name) {
-        std::ostringstream tmp_s;
-        tmp_s << "set title \"" << name << " \" ";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set title \"" << name << " \" ";
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set X-axis range.
+    ///
+    /// @brief Set X-axis range.
     /// @param xmin xmin
     /// @param xmax xmax
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void xlim(const double xmin, const double xmax) {
-        std::ostringstream tmp_s;
-        tmp_s << "set xrange [" << xmin << ":" << xmax << "]";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set xrange [" << xmin << ":" << xmax << "]";
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set Y-axis range.
+    ///
+    /// @brief Set Y-axis range.
     /// @param ymin ymin
     /// @param ymax ymax
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void ylim(const double ymin, const double ymax) {
-        std::ostringstream tmp_s;
-        tmp_s << "set yrange [" << ymin << ":" << ymax << "]";
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set yrange [" << ymin << ":" << ymax << "]";
+        std::string s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Push plot y vs. x with label and linespec
+    ///
+    /// @brief Push plot y vs. x with label and linespec
     /// @param x      x vector
     /// @param y      y vector
     /// @param lb     label
     /// @param ls     line spec
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T1, typename T2>
     void plot_add(const T1& x, const T2& y, const std::string lb, const std::string ls = "lines") {
         plot_data_s pd;
@@ -294,12 +241,12 @@ public:
         plot_ix++;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Push plot y vs. x with label and linespec
+    ///
+    /// @brief Push plot y vs. x with label and linespec
     /// @param y      y vector
     /// @param lb     label
     /// @param ls     line spec
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T1>
     void plot_add(const T1& y, const std::string lb, const std::string ls = "lines") {
         arma::vec x = arma::regspace(0, double(y.n_elem - 1));
@@ -313,10 +260,10 @@ public:
         plot_ix++;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Push multiple plot, each row gives a plot without label
+    ///
+    /// @brief Push multiple plot, each row gives a plot without label
     /// @param y      y matrix
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void plot_add_mat(const arma::mat& y) {
         arma::vec x = arma::regspace(0, double(y.n_cols - 1));
         plot_data_s pd;
@@ -330,20 +277,20 @@ public:
         }
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Push multiple plot, each row gives a plot with prefix label
+    ///
+    /// @brief Push multiple plot, each row gives a plot with prefix label
     /// @param y      y matrix
     /// @param p_lb   Label prefix
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void plot_add_mat(const arma::mat& y, const std::string p_lb) {
         arma::vec x = arma::regspace(0, double(y.n_cols - 1));
         plot_data_s pd;
         pd.linespec = "lines";
 
         for (arma::uword r = 0; r < y.n_rows; r++) {
-            std::ostringstream tmp_s;
-            tmp_s << p_lb << r;
-            std::string s = tmp_s.str();
+            std::ostringstream oss;
+            oss << p_lb << r;
+            std::string s = oss.str();
             pd.label = s;
             plotlist.push_back(pd);
             plot_str2(x, y.row(r));
@@ -351,35 +298,35 @@ public:
         }
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Show plots
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Show plots
+    ///
     void plot_show(void) {
-        std::ostringstream tmp_s;
+        std::ostringstream oss;
 
-        tmp_s << "plot $Dxy0 title \"" << plotlist[0].label << "\" with " << plotlist[0].linespec;
+        oss << "plot $Dxy0 title \"" << plotlist[0].label << "\" with " << plotlist[0].linespec;
         for (int r = 1; r < plot_ix; r++) {
-            tmp_s << " ,$Dxy" << r << " title \"" << plotlist[r].label << "\" with "
-                  << plotlist[r].linespec;
+            oss << " ,$Dxy" << r << " title \"" << plotlist[r].label << "\" with "
+                << plotlist[r].linespec;
         }
-        std::string s = tmp_s.str();
+        std::string s = oss.str();
         send2gp(s.c_str());
         plotlist.clear();
         plot_ix = 0;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Clear plots
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Clear plots
+    ///
     void plot_clear(void) {
         plotlist.clear();
         plot_ix = 0;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot vector, fast version
+    ///
+    /// @brief Plot vector, fast version
     /// @param x     x vector
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void fast_plot(const arma::Col<T>& x, const std::string fmt_args = "with lines") {
         std::string fmt = get_type(x.at(0));
@@ -393,13 +340,12 @@ public:
         flush_cmd_buf();
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot vector, fast version
     ///
-    /// x and y needs to have the same type
+    /// @brief Plot vector, fast version
+    /// @note x and y needs to have the same type
     /// @param x     x vector
     /// @param y     y vector
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void fast_plot(
         const arma::Col<T>& x,
@@ -423,10 +369,10 @@ public:
         flush_cmd_buf();
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot mat as image
+    ///
+    /// @brief Plot mat as image
     /// @param x     x matrix
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void image(const arma::Mat<T>& x) {
         xlim(-0.5, x.n_cols - 0.5);
@@ -442,10 +388,10 @@ public:
         flush_cmd_buf();
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot cube as image
+    ///
+    /// @brief Plot cube as image
     /// @param x     x matrix (R,G,B)
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void image(const arma::Cube<T>& x) {
         xlim(-0.5, x.n_cols - 0.5);
@@ -472,10 +418,10 @@ public:
         flush_cmd_buf();
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot mat as mesh
+    ///
+    /// @brief Plot mat as mesh
     /// @param x     x matrix
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void mesh(const arma::Mat<T>& x) {
         send2gp("unset key");
@@ -488,20 +434,20 @@ public:
         flush_cmd_buf();
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Plot mat as surf
+    ///
+    /// @brief Plot mat as surf
     /// @param x     x matrix
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     template<typename T>
     void surf(const arma::Mat<T>& x) {
         send2gp("set pm3d");
         mesh(x);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set linetype to Matlab 'parula' NB! doesn't work with X11 -terminal
+    ///
+    /// @brief Set linetype to Matlab 'parula' NB! doesn't work with X11 -terminal
     /// Data from https://github.com/Gnuplotting/gnuplot-palettes
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_parula_line(void) {
         send2gp("set linetype 1 lc rgb '#0072bd' "); // blue
         send2gp("set linetype 2 lc rgb '#d95319' "); // orange
@@ -512,10 +458,10 @@ public:
         send2gp("set linetype 7 lc rgb '#a2142f' "); // red
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set linetype to Matlab 'jet' NB! doesn't work with X11 -terminal
+    ///
+    /// @brief Set linetype to Matlab 'jet' NB! doesn't work with X11 -terminal
     /// Data from https://github.com/Gnuplotting/gnuplot-palettes
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_jet_line(void) {
         send2gp("set linetype 1 lc rgb '#0000ff' "); // blue
         send2gp("set linetype 2 lc rgb '#007f00' "); // green
@@ -526,10 +472,10 @@ public:
         send2gp("set linetype 7 lc rgb '#3f3f3f' "); // black
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set linetype to Matlab 'parula' NB! doesn't work with X11 -terminal
+    ///
+    /// @brief Set linetype to Matlab 'parula' NB! doesn't work with X11 -terminal
     /// Data from https://github.com/Gnuplotting/gnuplot-palettes
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_set1_line(void) {
         send2gp("set linetype 1 lc rgb '#E41A1C' "); // red
         send2gp("set linetype 2 lc rgb '#377EB8' "); // blue
@@ -554,10 +500,10 @@ public:
         send2gp(str);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set palette to Matlab 'jet'
+    ///
+    /// @brief Set palette to Matlab 'jet'
     /// Data from https://github.com/Gnuplotting/gnuplot-palettes
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_jet_palette(void) {
         char str[]
             = "set palette defined ( \
@@ -573,10 +519,10 @@ public:
         send2gp(str);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set palette to Matlab 'parula'
+    ///
+    /// @brief Set palette to Matlab 'parula'
     /// Data from https://github.com/Gnuplotting/gnuplot-palettes
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_parula_palette(void) {
         char str[]
             = "set palette defined (\
@@ -592,10 +538,10 @@ public:
         send2gp(str);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set palette to 'cool-warm'
+    ///
+    /// @brief Set palette to 'cool-warm'
     // See http://www.kennethmoreland.com/color-advice/
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_coolwarm_palette(void) {
         char str[]
             = "set palette defined (\
@@ -610,10 +556,10 @@ public:
         send2gp(str);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set palette to 'black body'
+    ///
+    /// @brief Set palette to 'black body'
     // See http://www.kennethmoreland.com/color-advice/
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_blackbody_palette(void) {
         char str[]
             = "set palette defined (\
@@ -628,11 +574,10 @@ public:
         send2gp(str);
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Save plot to file.
-    /// @param name filename
     ///
-    /// Extensions that are supported:
+    /// @brief Save plot to file.
+    /// @param name filename
+    /// @details Extensions that are supported:
     /// - png
     /// - ps
     /// - eps
@@ -642,54 +587,107 @@ public:
     /// - emf
     /// - gif
     ///
-    /// \note When 'latex' output is used the '\' must be escaped by '\\\\' e.g
+    /// @note When 'latex' output is used the '\' must be escaped by '\\\\' e.g
     /// set_xlabel("Frequency $\\\\omega = 2 \\\\pi f$")
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
     void set_output(const char* name) {
         std::string name_s(name);
         size_t found = name_s.find_last_of(".");
         std::string ext;
         ext = name_s.substr(found + 1);
-        std::ostringstream tmp_s;
+        std::ostringstream oss;
 
-        if (ext.compare("png") == 0) {
-            tmp_s << "set terminal pngcairo enhanced font 'Verdana,10'";
-        }
-        else if (ext.compare("ps") == 0) { tmp_s << "set terminal postscript enhanced color"; }
-        else if (ext.compare("eps") == 0) { tmp_s << "set terminal postscript eps enhanced color"; }
-        else if (ext.compare("tex") == 0) { tmp_s << "set terminal cairolatex eps color"; }
-        else if (ext.compare("pdf") == 0) { tmp_s << "set terminal pdfcairo color enhanced"; }
-        else if (ext.compare("svg") == 0) { tmp_s << "set terminal svg enhanced"; }
-        else if (ext.compare("emf") == 0) { tmp_s << "set terminal emf color enhanced"; }
-        else if (ext.compare("gif") == 0) { tmp_s << "set terminal gif enhanced"; }
+        if (ext.compare("png") == 0) { oss << "set terminal pngcairo enhanced font 'Verdana,10'"; }
+        else if (ext.compare("ps") == 0) { oss << "set terminal postscript enhanced color"; }
+        else if (ext.compare("eps") == 0) { oss << "set terminal postscript eps enhanced color"; }
+        else if (ext.compare("tex") == 0) { oss << "set terminal cairolatex eps color"; }
+        else if (ext.compare("pdf") == 0) { oss << "set terminal pdfcairo color enhanced"; }
+        else if (ext.compare("svg") == 0) { oss << "set terminal svg enhanced"; }
+        else if (ext.compare("emf") == 0) { oss << "set terminal emf color enhanced"; }
+        else if (ext.compare("gif") == 0) { oss << "set terminal gif enhanced"; }
         // else if (ext.compare("jpg") == 0)
         //{
-        //	tmp_s << "set terminal jpeg ";
+        //	oss << "set terminal jpeg ";
         //}
-        else { tmp_s << "set terminal " << term; }
-        std::string s = tmp_s.str();
+        else { oss << "set terminal " << term; }
+        std::string s = oss.str();
         send2gp(s.c_str());
-        tmp_s.str(""); // Clear buffer
-        tmp_s << "set output '" << name_s << "'";
-        s = tmp_s.str();
+        oss.str(""); // Clear buffer
+        oss << "set output '" << name_s << "'";
+        s = oss.str();
         send2gp(s.c_str());
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Reset output terminal.
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Reset output terminal.
+    ///
     void reset_term(void) { send2gp("reset session"); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    /// \brief Set output terminal.
-    ////////////////////////////////////////////////////////////////////////////////////////////
+    ///
+    /// @brief Set output terminal.
+    ///
     void set_term(const char* ttype) {
-        std::ostringstream tmp_s;
-        tmp_s << "set terminal " << ttype;
-        std::string s = tmp_s.str();
+        std::ostringstream oss;
+        oss << "set terminal " << ttype;
+        std::string s = oss.str();
         term = s;
         send2gp(s.c_str());
     }
+
+private:
+    ///
+    /// @brief Plot y vs. x.
+    /// @param x x vector
+    /// @param y y vector
+    ///
+    template<typename T1, typename T2>
+    void plot_str2(const T1& x, const T2& y) {
+        std::ostringstream oss;
+        std::string s;
+        oss << "$Dxy" << plot_ix << " << EOD \n";
+        arma::uword Nelem = x.n_elem;
+        for (arma::uword n = 0; n < Nelem; n++) {
+            oss << x(n) << " " << y(n);
+            s = oss.str();
+            send2gp(s.c_str());
+            oss.str(""); // Clear buffer
+        }
+        send2gp("EOD");
+    }
+
+    ///
+    /// @brief Get type
+    /// @param x     x input type
+    /// @returns     Type name
+    ///
+    template<typename T>
+    std::string get_type(T x) {
+        if (typeid(x) == typeid(int8_t)) { return "int8"; }
+        if (typeid(x) == typeid(uint8_t)) { return "uint8"; }
+        if (typeid(x) == typeid(int16_t)) { return "int16"; }
+        if (typeid(x) == typeid(uint16_t)) { return "uint16"; }
+        if (typeid(x) == typeid(int32_t)) { return "int32"; }
+        if (typeid(x) == typeid(uint32_t)) { return "uint32"; }
+        if (typeid(x) == typeid(int64_t)) { return "int64"; }
+        if (typeid(x) == typeid(arma::sword)) { return "int64"; }
+        if (typeid(x) == typeid(uint64_t)) { return "uint64"; }
+        if (typeid(x) == typeid(arma::uword)) { return "uint64"; }
+        if (typeid(x) == typeid(float)) { return "float32"; }
+        if (typeid(x) == typeid(double)) { return "float64"; }
+        err_handler("Unknown type");
+    }
+
+    struct plot_data_s {
+        std::string label;
+        std::string linespec;
+    };
+
+    std::vector<plot_data_s> plotlist;
+
+    FILE* gnucmd; // File handle to pipe
+    std::string term;
+    int fig_ix;
+    int plot_ix;
 };
 
 } // namespace ba7lya::dsp

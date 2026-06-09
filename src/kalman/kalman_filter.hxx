@@ -54,10 +54,6 @@ private:
     double gain_;       // 卡尔曼增益
 };
 
-*/
-
-/*
-
 ///
 /// @brief 卡尔曼滤波器模板类
 /// @tparam StatDim

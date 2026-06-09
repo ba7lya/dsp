@@ -20,26 +20,6 @@
 
 namespace ba7lya::dsp {
 
-void polystab(const vec& a, vec& out) {
-    cvec r;
-    roots(a, r);
-
-    for (int i = 0; i < r.size(); i++) {
-        if (abs(r(i)) > 1) { r(i) = std::complex<double>(1.0) / conj(r(i)); }
-    }
-    out = real(std::complex<double>(a(0)) * poly(r));
-}
-
-void polystab(const cvec& a, cvec& out) {
-    cvec r;
-    roots(a, r);
-
-    for (int i = 0; i < r.size(); i++) {
-        if (abs(r(i)) > 1) { r(i) = std::complex<double>(1.0) / conj(r(i)); }
-    }
-    out = a(0) * poly(r);
-}
-
 void freqz(const cvec& b, const cvec& a, const int N, cvec& h, vec& w) {
     w = pi * linspace(0, N - 1, N) / double(N);
 
@@ -145,7 +125,8 @@ void filter_design_autocorrelation(const int N, const vec& f, const vec& m, vec&
         jstart = jstop + 1;
     }
 
-    vec S = sqr(concat(m_interp, reverse(m_interp(2, N_fft)))
+    vec S = sqr(
+        concat(m_interp, reverse(m_interp(2, N_fft)))
     ); // create a complete frequency response with also negative frequencies
 
     R = ifft_real(to_cvec(S)); // calculate correlation
@@ -225,7 +206,8 @@ void arma_estimator(const int m, const int n, const vec& R, vec& b, vec& a) {
 
     cvec h = ifft(exp(fft(q))); // convert back to frequency domain, from cepstrum and do inverse
                                 // transform to calculate impulse response
-    b = real(backslash(to_cmat(H_inv_a), h(0, N - 1))
+    b = real(
+        backslash(to_cmat(H_inv_a), h(0, N - 1))
     ); // use Shank's method to calculate b coefficients
 }
 

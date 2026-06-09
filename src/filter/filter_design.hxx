@@ -9,20 +9,25 @@
 
 #pragma once
 
+#include <complex>
 #include <itpp/base/vec.h>
 #include <itpp/itexports.h>
 
 namespace ba7lya::dsp {
 
 ///
-/// \brief Polynomial Stabilization
-/// \ingroup filters
-/// \author Tony Ottosson
+/// @brief Polynomial Stabilization.
+/// @details Stabilizes the polynomial transfer function by replacing all roots outside the unit
+/// cirlce with their reflection inside the unit circle.
 ///
-/// Stabilizes the polynomial transfer function by replacing all roots outside
-/// the unit cirlce with their reflection inside the unit circle.
-///
-void polystab(const vec& a, vec& out);
+void polystab(const vec& a, vec& out) {
+    cvec r;
+    roots(a, r);
+    for (int i = 0; i < r.size(); i++) {
+        if (abs(r(i)) > 1) { r(i) = std::complex<double>(1.0) / conj(r(i)); }
+    }
+    out = real(std::complex<double>(a(0)) * poly(r));
+}
 
 inline vec polystab(const vec& a) {
     vec temp;
@@ -30,7 +35,14 @@ inline vec polystab(const vec& a) {
     return temp;
 }
 
-void polystab(const cvec& a, cvec& out);
+void polystab(const cvec& a, cvec& out) {
+    cvec r;
+    roots(a, r);
+    for (int i = 0; i < r.size(); i++) {
+        if (abs(r(i)) > 1) { r(i) = std::complex<double>(1.0) / conj(r(i)); }
+    }
+    out = a(0) * poly(r);
+}
 
 inline cvec polystab(const cvec& a) {
     cvec temp;
@@ -39,15 +51,13 @@ inline cvec polystab(const cvec& a) {
 }
 
 ///
-/// \brief Frequency response of filter
-/// \ingroup filters
-/// \author Tony Ottosson
+/// @brief Frequency response of filter.
 ///
-/// Calculates the N-point frequency response of the supplied digital filter over the frequencies w.
-/// If w is not given the response is evaluated over the range 0 to \f$\pi\f$ with N values.
-/// The default value of N is 512.
+/// @details Calculates the N-point frequency response of the supplied digital filter over the
+/// frequencies w. If w is not given the response is evaluated over the range 0 to \f$\pi\f$ with N
+/// values. The default value of N is 512.
 ///
-/// If \c w is supplied polyval() is used. Otherwise the calculation is based on the fft.
+/// If w is supplied polyval() is used. Otherwise the calculation is based on the fft.
 ///
 void freqz(const cvec& b, const cvec& a, const int N, cvec& h, vec& w);
 cvec freqz(const cvec& b, const cvec& a, const int N = 512);
@@ -58,15 +68,13 @@ cvec freqz(const vec& b, const vec& a, const int N = 512);
 cvec freqz(const vec& b, const vec& a, const vec& w);
 
 ///
-/// \brief Calculate autocorrelation from the specified frequency-response (suitable for filter
+/// @brief Calculate autocorrelation from the specified frequency-response (suitable for filter
 /// design)
-/// \ingroup filters
-/// \author Tony Ottosson
 ///
-/// Calculates the autocorrelation function of size \c N corresponding to the specified frequency
-/// response. Useful as a first step in designing filters.
+/// @details Calculates the autocorrelation function of size N corresponding to the specified
+/// frequency response. Useful as a first step in designing filters.
 ///
-/// The vectors \c f and \c m is the frequency response. The frequencies should be between 0 and 1.0
+/// The vectors f and m is the frequency response. The frequencies should be between 0 and 1.0
 /// (equal to half the sample rate) in increasing order. Both 0.0 and 1.0 must be included. The
 /// frequency response is upsampled to 512 points and the autocorrelation is ifft of the power
 /// magnitude response of the upsampled frequency response.
@@ -74,19 +82,17 @@ cvec freqz(const vec& b, const vec& a, const vec& w);
 void filter_design_autocorrelation(const int N, const vec& f, const vec& m, vec& R);
 
 ///
-/// \brief Estimation of AR-part in an ARMA model given the autocorrelation
-/// \ingroup filters
-/// \author Tony Ottosson
+/// @brief Estimation of AR-part in an ARMA model given the autocorrelation.
 ///
-/// Estimates the AR-part of an ARMA model from the given autocorrelation. The AR part is of order
-/// \c n. The overdetermined modified Yule-Walker equations are used.
+/// @details Estimates the AR-part of an ARMA model from the given autocorrelation. The AR part is
+/// of order n. The overdetermined modified Yule-Walker equations are used.
 ///
 /// If \f$N>n\f$ then the system is overdetermined and a least squares solution is used.
 /// As a rule of thumb use \f$N = 4 n\f$
 ///
-/// The parameter \c m is the order of the MA-part such that \f$R(k) = 0, \forall \|k\| > m\f$.
+/// The parameter m is the order of the MA-part such that \f$R(k) = 0, \forall \|k\| > m\f$.
 ///
-/// The supplied autocorrelation should at least be of size \c N.
+/// The supplied autocorrelation should at least be of size N.
 ///
 /// References:
 /// Stoica and Moses, Introduction to spectral analysis, Prentice Hall, 1997.
@@ -94,12 +100,10 @@ void filter_design_autocorrelation(const int N, const vec& f, const vec& m, vec&
 void modified_yule_walker(const int m, const int n, const int N, const vec& R, vec& a);
 
 ///
-/// \brief Estimation of ARMA model given the autocorrelation
-/// \ingroup filters
-/// \author Tony Ottosson
+/// @brief Estimation of ARMA model given the autocorrelation
 ///
-/// Estimates an ARMA model from the given autocorrelation. The AR part is of order \c n and the MA
-/// part is of order \c m.
+/// @details Estimates an ARMA model from the given autocorrelation.
+/// The AR part is of order n and the MA part is of order m.
 ///
 /// The AR part (the denominator) is calcuated using the modified Yule-Walker equations. The
 /// the MA part (the nominator) is calculated by calculating the inverse magnitude spectrum using
@@ -117,13 +121,11 @@ void modified_yule_walker(const int m, const int n, const int N, const vec& R, v
 void arma_estimator(const int m, const int n, const vec& R, vec& b, vec& a);
 
 ///
-/// \brief ARMA filter design using a least-squares fit to the specified frequency-response
-/// \ingroup filters
-/// \author Tony Ottosson
+/// @brief ARMA filter design using a least-squares fit to the specified frequency-response.
 ///
-/// The arma_estimator() function is used to calculate the a and b coefficients.
+/// @details The arma_estimator() function is used to calculate the a and b coefficients.
 ///
-/// The vectors \c f and \c m is the frequency response. The frequencies should be between 0 and 1.0
+/// The vectors f and m is the frequency response. The frequencies should be between 0 and 1.0
 /// (equal to half the sample rate) in increasing order. Both 0.0 and 1.0 must be included. The
 /// filter_design_autocorrelation() fucnction is used to interpolate the frequency response and
 /// calculate the corresponding autocorrelation.
