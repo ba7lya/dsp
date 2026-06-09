@@ -1,0 +1,297 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" compressed="false" version="29.5.2" pages="5">
+  <diagram id="rJ3ZTJ3kpawdj_28-Msx" name="数据处理">
+    <mxGraphModel dx="1281" dy="668" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="urnUpp6JoHNWuKy8ukjt-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="数据清洗" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="urnUpp6JoHNWuKy8ukjt-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="分帧" vertex="1">
+          <mxGeometry height="80" width="120" x="400" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="urnUpp6JoHNWuKy8ukjt-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="时间对齐" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="OU8YUtMrvbnmEho3FGD1" name="特征提取">
+    <mxGraphModel dx="2562" dy="1336" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="XcNQJ1zozT9JvzC1kAGj-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#b85450;spacingLeft=12;arcSize=3;spacingTop=6;" value="角域/阶次域（变速设备专用）" vertex="1">
+          <mxGeometry height="520" width="360" x="1240" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#d79b00;spacingLeft=12;arcSize=4;spacingTop=6;" value="角度域图形" vertex="1">
+          <mxGeometry height="160" width="360" x="1240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#d79b00;spacingLeft=12;arcSize=4;spacingTop=6;" value="时频域图形" vertex="1">
+          <mxGeometry height="160" width="360" x="840" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#d79b00;spacingLeft=12;arcSize=4;spacingTop=6;" value="频域图形" vertex="1">
+          <mxGeometry height="160" width="360" x="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#6c8ebf;spacingLeft=12;arcSize=3;spacingTop=6;" value="时域（最基础、最早发现异常）" vertex="1">
+          <mxGeometry height="1000" width="360" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="mean&lt;div&gt;均值&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="standard deviation&lt;div&gt;标准差&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="variance&lt;div&gt;方差&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="skewness&lt;div&gt;偏度&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="maximum value&lt;div&gt;最大值&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="kurtosis&lt;div&gt;峰度&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="decibel&lt;div&gt;分贝值&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="crest factor&lt;div&gt;峰值因子&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="beta distribution parameters&lt;div&gt;贝塔分布参数&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="u9BdccNxP4tWfe4UyXSF-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="root mean square&lt;div&gt;均方根值&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#b85450;spacingLeft=12;arcSize=3;spacingTop=6;" value="频域（故障定位核心）" vertex="1">
+          <mxGeometry height="640" width="360" x="440" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#9673a6;spacingLeft=12;arcSize=3;spacingTop=6;" value="时频域（非平稳、冲击类故障专用）" vertex="1">
+          <mxGeometry height="640" width="360" x="840" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="FFT&lt;div&gt;傅里叶变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="WT&lt;div&gt;小波变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="PSD&lt;div&gt;功率谱密度&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="DFT&lt;div&gt;离散傅里叶变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="频带能量" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="频谱质心" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="频谱带宽" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="频谱平坦度/峰度" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="STFT&lt;div&gt;短时傅里叶变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="CWT&lt;div&gt;连续小波变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="EMD&lt;div&gt;经验模态分解&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="HHT&lt;div&gt;希尔伯特-黄变换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="WVD&lt;div&gt;维格纳-维尔分布&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="SPWVD&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;平滑伪维格纳-维尔分布&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="MFCC&lt;div&gt;梅尔频率倒谱系数&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="小波变换" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阶次谱" vertex="1">
+          <mxGeometry height="80" width="120" x="1280" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="相位谱" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="包络谱" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="yI6b9uWujPR8B31KHxxP-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="VWD" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="XcNQJ1zozT9JvzC1kAGj-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阶次分析" vertex="1">
+          <mxGeometry height="80" width="120" x="1280" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="wsDeHV28SofGda4497Et-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="重采样" vertex="1">
+          <mxGeometry height="80" width="120" x="1440" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="wsDeHV28SofGda4497Et-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="抗混叠滤波" vertex="1">
+          <mxGeometry height="80" width="120" x="1440" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#d79b00;spacingLeft=12;arcSize=4;spacingTop=6;" value="时域图形" vertex="1">
+          <mxGeometry height="160" width="360" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="频谱图" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="时频图" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阶次谱" vertex="1">
+          <mxGeometry height="80" width="120" x="1280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="包络阶次谱" vertex="1">
+          <mxGeometry height="80" width="120" x="1440" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="FLwO9SD9X4WoZpCoiA4R-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="波形图" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#b85450;spacingLeft=12;arcSize=4;spacingTop=6;" value="特征趋势域（RUL专用）" vertex="1">
+          <mxGeometry height="280" width="360" x="1640" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;dashed=1;verticalAlign=top;align=left;spacingRight=6;strokeColor=#d79b00;spacingLeft=12;arcSize=4;spacingTop=6;" value="角度域图形" vertex="1">
+          <mxGeometry height="160" width="360" x="1640" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="衰退模型" vertex="1">
+          <mxGeometry height="80" width="120" x="1680" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="特征长期趋势" vertex="1">
+          <mxGeometry height="80" width="120" x="1680" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="健康指标HI" vertex="1">
+          <mxGeometry height="80" width="120" x="1840" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阈值、报警、预测" vertex="1">
+          <mxGeometry height="80" width="120" x="1840" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="峰峰值" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="峰值" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="裕度因子" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="峭度" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="波形指标" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="幅值谱" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="等角度采样" vertex="1">
+          <mxGeometry height="80" width="120" x="1440" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阶次跟踪" vertex="1">
+          <mxGeometry height="80" width="120" x="1280" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="阶次滤波" vertex="1">
+          <mxGeometry height="80" width="120" x="1440" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="4gOkv2eaXZBXJP5hA6t--18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="包络谱" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dnhpkU69rmbPkqjjmqKh" name="特征选择">
+    <mxGraphModel dx="1281" dy="668" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="WThlufhH4cFKD9HAHDiQ" name="变转速">
+    <mxGraphModel dx="1281" dy="668" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="HLLrprPRU92w4T1FkiUd-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingRight=6;strokeColor=#6c8ebf;arcSize=6;spacingTop=6;" value="&lt;span style=&quot;text-align: center;&quot;&gt;动态低通滤波&lt;/span&gt;" vertex="1">
+          <mxGeometry height="160" width="200" x="800" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingRight=6;strokeColor=#6c8ebf;arcSize=6;spacingTop=6;" value="重采样" vertex="1">
+          <mxGeometry height="160" width="520" x="240" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-3" edge="1" parent="1" source="HLLrprPRU92w4T1FkiUd-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="HLLrprPRU92w4T1FkiUd-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-7" edge="1" parent="1" source="HLLrprPRU92w4T1FkiUd-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="tj0Lo_H5DriQ7yswLwHT-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="动态低通滤波器" vertex="1">
+          <mxGeometry height="80" width="120" x="840" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-5" edge="1" parent="1" source="tj0Lo_H5DriQ7yswLwHT-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="HLLrprPRU92w4T1FkiUd-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="等时间采样信号" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="等角度采样信号" vertex="1">
+          <mxGeometry height="80" width="120" x="1040" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="线性插值" vertex="1">
+          <mxGeometry height="80" width="120" x="600" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="三次样条插值" vertex="1">
+          <mxGeometry height="80" width="120" x="600" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="抗混叠滤波" vertex="1">
+          <mxGeometry height="80" width="120" x="840" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-2" edge="1" parent="1" source="tj0Lo_H5DriQ7yswLwHT-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="tj0Lo_H5DriQ7yswLwHT-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="构建时间-角度映射表" vertex="1">
+          <mxGeometry height="80" width="120" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-3" edge="1" parent="1" source="tj0Lo_H5DriQ7yswLwHT-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="tj0Lo_H5DriQ7yswLwHT-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="定义等角度网络" vertex="1">
+          <mxGeometry height="80" width="120" x="440" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tj0Lo_H5DriQ7yswLwHT-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="执行重采样（插值）" vertex="1">
+          <mxGeometry height="80" width="120" x="600" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="奈奎斯特阶次" vertex="1">
+          <mxGeometry height="80" width="120" x="840" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="滤波器截止频率" vertex="1">
+          <mxGeometry height="80" width="120" x="840" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingRight=6;strokeColor=#6c8ebf;arcSize=6;spacingTop=6;" value="&lt;span style=&quot;text-align: center;&quot;&gt;转速&lt;/span&gt;" vertex="1">
+          <mxGeometry height="160" width="200" x="240" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="HLLrprPRU92w4T1FkiUd-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="瞬时转速" vertex="1">
+          <mxGeometry height="80" width="120" x="280" y="320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="XdIimWLzkhUXdCAfBNdZ" name="阶次分析">
+    <mxGraphModel dx="1281" dy="668" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
