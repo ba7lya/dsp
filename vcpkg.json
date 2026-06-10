@@ -1,5 +1,5 @@
 {
-  "builtin-baseline": "f787b11768c36bba4ea3be80fbbdeb2af6895bb6",
+  "builtin-baseline": "32305df7d0b9a308e6ac454dd98ebfe550342c09",
   "dependencies": [
     "benchmark",
     "gtest",
