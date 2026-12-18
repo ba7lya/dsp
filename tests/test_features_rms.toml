@@ -1,0 +1,26 @@
+feature = "rms"
+
+[[tests]]
+name = "empty input"
+input.timedata = []
+result = nan
+
+[[tests]]
+name = "zeros"
+input.timedata = [0, 0, 0]
+result = 0.0
+
+[[tests]]
+name = "ones"
+input.timedata = [1, 1]
+result = 1.0
+
+[[tests]]
+name = "mixed signs"
+input.timedata = [2, -2]
+result = 2.0
+
+[[tests]]
+name = "ramp"
+input.timedata = [-3, -2, -1, 0, 1, 2, 3]
+result = 2.0
