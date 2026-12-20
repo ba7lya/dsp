@@ -20,7 +20,7 @@ installed.
 
 Legacy modules (FIR/IIR filters, window functions, resampling, spectrum/spectrogram, Kalman,
 and others) are under `src/` and archived examples are under `examples/legacy/`. They are
-tracked for later cleanup; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+tracked for later cleanup; see [Third-party notices and legacy material](#third-party-notices-and-legacy-material).
 
 ## Requirements
 
@@ -121,11 +121,29 @@ reports failures as an issue; the full preset matrix runs in `ci.yml`. See
 
 - [Design notes](doc/README.md)
 - [Architecture diagram](uml/README.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Third-party notices and legacy material](#third-party-notices-and-legacy-material)
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). Legacy third-party/derived files keep their own
-upstream terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The active feature
-code was historically configured under the OpenAE name and is licensed with this project
-under the MIT License.
+MIT. See [`LICENSE`](LICENSE). The active feature code was historically configured under
+the OpenAE name and is licensed with this project under the MIT License.
+
+## Third-party notices and legacy material
+
+The following material is retained in the tree as unbuilt legacy code. It keeps its own
+upstream terms; it is not part of the installed `dsp` target and is not relicensed by the
+project license. The legacy cleanup tracked separately must restore complete upstream
+notices and license files before any of it is reused or distributed. Legacy C++ class and
+function identifiers were renamed to snake_case for repository consistency; this changes
+identifiers only, not upstream copyright or license terms. Legacy comments and prose may
+still use the old identifiers.
+
+| Material | Location | Upstream terms |
+| --- | --- | --- |
+| IT++-derived code | `src/comm`, `src/protocol`, `src/srccode`, `src/modulator`, `src/signal`, `src/mog`, `src/parser`, and related modules | IT++ is distributed under GPLv3. Several files currently carry rewritten headers and must regain their upstream notices during cleanup. |
+| Aquila DSP library | `src/aquila` | MIT/X11; some headers retain the Aquila notice, and `src/aquila/README.md` links the upstream project. |
+| iir1 | `src/filter/iir` | MIT; upstream project <https://github.com/berndporr/iir1>. The bundled README links upstream; headers require notice restoration during cleanup. |
+| SimpleDSP | `doc/simple_dsp`, `tests/filter` | Upstream project terms are not bundled locally; licensing must be confirmed before reuse. |
+
+No legacy material listed above is built by the current CMake target, tests, benchmarks or
+CI matrix.
