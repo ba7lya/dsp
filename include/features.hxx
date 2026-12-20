@@ -9,8 +9,7 @@
 /// @copyright Copyright (c) 2026
 ///
 
-#ifndef BA7LYA_DSP_FEATURES_HXX
-#define BA7LYA_DSP_FEATURES_HXX
+#pragma once
 
 #include <complex>
 #include <cstdint>
@@ -98,5 +97,3 @@ DSP_EXPORT float spectral_entropy(const environment& env, feature_input input);
 DSP_EXPORT float spectral_flatness(const environment& env, feature_input input);
 
 } // namespace ba7lya::dsp
-
-#endif // BA7LYA_DSP_FEATURES_HXX

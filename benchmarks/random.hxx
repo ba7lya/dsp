@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-#ifndef BA7LYA_DSP_BENCHMARK_RANDOM_HXX
-#define BA7LYA_DSP_BENCHMARK_RANDOM_HXX
+#pragma once
 
 #include <complex>
 #include <random>
@@ -62,5 +61,3 @@ static std::vector<T> make_random_vector(size_t size, T min, T max) {
     std::generate(result.begin(), result.end(), [&] { return dist(engine); });
     return result;
 }
-
-#endif // BA7LYA_DSP_BENCHMARK_RANDOM_HXX

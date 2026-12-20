@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-#ifndef BA7LYA_DSP_HASH_HXX
-#define BA7LYA_DSP_HASH_HXX
+#pragma once
 
 #include <cstddef>
 #include <cstdint>
@@ -58,5 +57,3 @@ inline void hash_combine(std::size_t& seed, const T& value, Rest... rest) {
 }
 
 } // namespace ba7lya::dsp
-
-#endif // BA7LYA_DSP_HASH_HXX

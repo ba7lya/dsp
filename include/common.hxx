@@ -9,8 +9,7 @@
 /// @copyright Copyright (c) 2026
 ///
 
-#ifndef BA7LYA_DSP_COMMON_HXX
-#define BA7LYA_DSP_COMMON_HXX
+#pragma once
 
 #include <cstdint>
 #include <functional>
@@ -59,5 +58,3 @@ DSP_EXPORT void log(
 );
 
 } // namespace ba7lya::dsp
-
-#endif // BA7LYA_DSP_COMMON_HXX

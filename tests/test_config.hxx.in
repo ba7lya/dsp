@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-#ifndef BA7LYA_DSP_TEST_CONFIG_HXX
-#define BA7LYA_DSP_TEST_CONFIG_HXX
+#pragma once
 
 #include <string_view>
 
@@ -15,5 +14,3 @@ inline constexpr int version_minor = @PROJECT_VERSION_MINOR@;
 inline constexpr int version_patch = @PROJECT_VERSION_PATCH@;
 
 } // namespace ba7lya::dsp::test
-
-#endif // BA7LYA_DSP_TEST_CONFIG_HXX

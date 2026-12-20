@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-#ifndef BA7LYA_DSP_CACHE_HXX
-#define BA7LYA_DSP_CACHE_HXX
+#pragma once
 
 #include <array>
 #include <cstddef>
@@ -104,5 +103,3 @@ auto cached(cache* cache_ptr, Func func, Args&&... args) {
 }
 
 } // namespace ba7lya::dsp
-
-#endif // BA7LYA_DSP_CACHE_HXX
