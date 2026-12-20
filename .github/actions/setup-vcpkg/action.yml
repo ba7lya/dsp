@@ -48,6 +48,18 @@ runs:
           echo "Using pinned vcpkg commit $commit"
         fi
         echo "commit=$commit" >> "$GITHUB_OUTPUT"
+    - name: Remove uninitialized vcpkg submodule directory
+      shell: bash
+      run: |
+        set -euo pipefail
+        # checkout with submodules:false leaves an empty submodule directory.
+        # run-vcpkg treats an existing directory as an initialized checkout and
+        # skips cloning, so remove it only when no bootstrap script is present.
+        if [ -d thirdparty/vcpkg ] \
+          && [ ! -f thirdparty/vcpkg/bootstrap-vcpkg.sh ] \
+          && [ ! -f thirdparty/vcpkg/bootstrap-vcpkg.bat ]; then
+          rm -rf thirdparty/vcpkg
+        fi
     - name: Clone and bootstrap vcpkg
       uses: lukka/run-vcpkg@c44e6faf1a63061f4191a7cca2814d3873963165 # v11
       with:
