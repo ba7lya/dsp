@@ -1,9 +1,22 @@
 {
   "builtin-baseline": "32305df7d0b9a308e6ac454dd98ebfe550342c09",
   "dependencies": [
-    "benchmark",
-    "gtest",
-    "spdlog"
+    "xxhash"
   ],
+  "features": {
+    "benchmark": {
+      "description": "Build benchmarks",
+      "dependencies": [
+        "benchmark"
+      ]
+    },
+    "test": {
+      "description": "Build tests",
+      "dependencies": [
+        "gtest",
+        "tomlplusplus"
+      ]
+    }
+  },
   "overrides": []
 }

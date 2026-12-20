@@ -2,9 +2,13 @@
 
 #include <string_view>
 
-namespace openae::test {
+namespace ba7lya::dsp::test {
 
-inline constexpr std::string_view test_dir = "@CMAKE_CURRENT_SOURCE_DIR@";
+inline constexpr std::string_view test_dir = "@CMAKE_CURRENT_SOURCE_DIR@/integration/data";
 
-} // namespace openae::test
+inline constexpr std::string_view version = "@PROJECT_VERSION@";
+inline constexpr int version_major = @PROJECT_VERSION_MAJOR@;
+inline constexpr int version_minor = @PROJECT_VERSION_MINOR@;
+inline constexpr int version_patch = @PROJECT_VERSION_PATCH@;
 
+} // namespace ba7lya::dsp::test

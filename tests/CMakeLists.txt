@@ -1,39 +1,69 @@
-include(FetchContent)
-
-FetchContent_Declare(
-    tomlplusplus
-    GIT_REPOSITORY    https://github.com/marzer/tomlplusplus.git
-    GIT_TAG           v3.4.0
-    EXCLUDE_FROM_ALL
-    SYSTEM
-    FIND_PACKAGE_ARGS 3.4.0
-)
-FetchContent_MakeAvailable(tomlplusplus)
+find_package(GTest CONFIG REQUIRED)
+find_package(tomlplusplus CONFIG REQUIRED)
+include(GoogleTest)
 
 configure_file(test_config.hxx.in test_config.hxx @ONLY)
 
-add_executable(openae_test_common test_common.cxx)
+add_executable(dsp_test_common ut/test_common.cxx)
 target_link_libraries(
-    openae_test_common
+    dsp_test_common
     PRIVATE
-        openae_project_options
-        openae::openae
-        Catch2::Catch2WithMain
+        dsp_project_options
+        ba7lya::dsp
+        GTest::gtest_main
+        xxHash::xxhash
 )
-target_include_directories(openae_test_common PRIVATE ../src)
+target_include_directories(dsp_test_common PRIVATE ../src)
 
-add_executable(openae_test_features test_features.cxx)
+add_executable(dsp_test_features integration/test_features.cxx)
 target_link_libraries(
-    openae_test_features
+    dsp_test_features
     PRIVATE
-        openae_project_options
-        openae::openae
-        Catch2::Catch2WithMain
+        dsp_project_options
+        ba7lya::dsp
+        GTest::gtest_main
         tomlplusplus::tomlplusplus
 )
-target_include_directories(openae_test_features PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(dsp_test_features PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+
+add_executable(dsp_test_config ut/test_config.cxx)
+target_link_libraries(
+    dsp_test_config
+    PRIVATE
+        dsp_project_options
+        ba7lya::dsp
+        GTest::gtest_main
+)
+target_include_directories(dsp_test_config PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+
+# gtest_discover_tests runs the test executable during the build. On Windows,
+# place shared gtest/dsp runtime DLLs next to the executable so discovery and
+# CTest runs can load them without an external PATH setup.
+function(dsp_copy_runtime_dlls target)
+    if(NOT WIN32)
+        return()
+    endif()
+    foreach(dependency IN ITEMS dsp GTest::gtest GTest::gtest_main)
+        if(TARGET ${dependency})
+            get_target_property(dependency_type ${dependency} TYPE)
+            if(dependency_type STREQUAL "SHARED_LIBRARY")
+                add_custom_command(
+                    TARGET ${target}
+                    POST_BUILD
+                    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                        "$<TARGET_FILE:${dependency}>"
+                        "$<TARGET_FILE_DIR:${target}>"
+                )
+            endif()
+        endif()
+    endforeach()
+endfunction()
+
+dsp_copy_runtime_dlls(dsp_test_common)
+dsp_copy_runtime_dlls(dsp_test_features)
+dsp_copy_runtime_dlls(dsp_test_config)
 
 include(CTest)
-include(Catch)
-catch_discover_tests(openae_test_common)
-catch_discover_tests(openae_test_features)
+gtest_discover_tests(dsp_test_common)
+gtest_discover_tests(dsp_test_features)
+gtest_discover_tests(dsp_test_config)

@@ -15,9 +15,9 @@
 #include <memory_resource>
 #include <source_location>
 
-// #include "config.hxx"
+#include "config.hxx"
 
-namespace dsp {
+namespace ba7lya::dsp {
 
 enum class LogLevel : std::uint8_t {
     Trace = 0,
@@ -39,7 +39,7 @@ using MemoryResource = std::pmr::memory_resource;
 struct Cache;
 
 /// Create cache.
-OPENAE_EXPORT std::unique_ptr<Cache, void (*)(Cache*)> make_cache();
+DSP_EXPORT std::unique_ptr<Cache, void (*)(Cache*)> make_cache();
 
 /// The Env structure serves as a (shared) execution context.
 struct Env {
@@ -48,11 +48,11 @@ struct Env {
     Cache* cache = nullptr;
 };
 
-OPENAE_EXPORT void log(
+DSP_EXPORT void log(
     Env& env,
     LogLevel level,
     const char* msg,
     std::source_location location = std::source_location::current()
 );
 
-} // namespace dsp
+} // namespace ba7lya::dsp

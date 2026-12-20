@@ -1,70 +1,99 @@
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+if(NOT PROJECT_VERSION)
+    message(FATAL_ERROR "config.hxx generation requires project(dsp VERSION ...)")
+endif()
+
+set(DSP_GENERATED_INCLUDE_DIR "${PROJECT_BINARY_DIR}/include")
+file(MAKE_DIRECTORY "${DSP_GENERATED_INCLUDE_DIR}")
+
 configure_file(
-    "${PROJECT_SOURCE_DIR}/include/openae/config.hxx.in"
-    "${PROJECT_BINARY_DIR}/include/openae/config.hxx"
+    "${PROJECT_SOURCE_DIR}/include/config.hxx.in"
+    "${DSP_GENERATED_INCLUDE_DIR}/config.hxx"
     @ONLY
 )
 
-add_library(openae)
-add_library(openae::openae ALIAS openae)
+add_library(dsp)
+add_library(ba7lya::dsp ALIAS dsp)
+target_compile_features(dsp PUBLIC cxx_std_23)
+
 target_sources(
-    openae
+    dsp
     PUBLIC
-        FILE_SET openae_headers
+        FILE_SET dsp_headers
             TYPE HEADERS
             BASE_DIRS
-                "${PROJECT_BINARY_DIR}/include"
                 "${PROJECT_SOURCE_DIR}/include"
+                "${DSP_GENERATED_INCLUDE_DIR}"
             FILES
-                "${PROJECT_BINARY_DIR}/include/openae/config.hxx"
-                "${PROJECT_SOURCE_DIR}/include/openae/common.hxx"
-                "${PROJECT_SOURCE_DIR}/include/openae/features.hxx"
+                "${PROJECT_SOURCE_DIR}/include/common.hxx"
+                "${PROJECT_SOURCE_DIR}/include/features.hxx"
+                "${DSP_GENERATED_INCLUDE_DIR}/config.hxx"
     PRIVATE
         common.cxx
         features.cxx
 )
-target_link_libraries(
-    openae
-    PRIVATE
-        $<BUILD_INTERFACE:openae_project_options>
+
+target_include_directories(
+    dsp
     PUBLIC
-        # TODO: xxhash.h not found if PRIVATE
-        $<BUILD_INTERFACE:xxHash::xxhash>  # effectively header-only with XXH_INLINE_ALL
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${DSP_GENERATED_INCLUDE_DIR}>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
+
+target_link_libraries(
+    dsp
+    PRIVATE
+        $<BUILD_INTERFACE:dsp_project_options>
+        $<BUILD_INTERFACE:xxHash::xxhash>
+)
+
+target_compile_definitions(dsp PRIVATE DSP_BUILDING_LIBRARY)
+get_target_property(dsp_type dsp TYPE)
+if(dsp_type STREQUAL "STATIC_LIBRARY")
+    target_compile_definitions(dsp PUBLIC DSP_STATIC_DEFINE)
+endif()
+
 set_target_properties(
-    openae
+    dsp
     PROPERTIES
         CXX_VISIBILITY_PRESET hidden
         POSITION_INDEPENDENT_CODE ON
         VERIFY_INTERFACE_HEADER_SETS ON
 )
 
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
 install(
-    TARGETS openae
-    EXPORT openaeTargets
-    FILE_SET openae_headers
+    TARGETS dsp
+    EXPORT dspTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+    FILE_SET dsp_headers DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/ba7lya/dsp"
 )
+
 install(
-    EXPORT openaeTargets
-    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/openae"
-    NAMESPACE openae::
+    EXPORT dspTargets
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/dsp"
+    NAMESPACE ba7lya::
 )
+
 configure_package_config_file(
-    "${PROJECT_SOURCE_DIR}/cmake/openaeConfig.cmake.in"
-    "${PROJECT_BINARY_DIR}/cmake/openaeConfig.cmake"
-    INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/openae"
-    PATH_VARS PROJECT_NAME PROJECT_VERSION
+    "${PROJECT_SOURCE_DIR}/cmake/dspConfig.cmake.in"
+    "${PROJECT_BINARY_DIR}/cmake/dspConfig.cmake"
+    INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/dsp"
 )
+
 write_basic_package_version_file(
-    "${PROJECT_BINARY_DIR}/cmake/openaeConfigVersion.cmake"
+    "${PROJECT_BINARY_DIR}/cmake/dspConfigVersion.cmake"
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMinorVersion
 )
+
 install(
     FILES
-        "${PROJECT_BINARY_DIR}/cmake/openaeConfig.cmake"
-        "${PROJECT_BINARY_DIR}/cmake/openaeConfigVersion.cmake"
-    DESTINATION
-        "${CMAKE_INSTALL_LIBDIR}/cmake/openae"
+        "${PROJECT_BINARY_DIR}/cmake/dspConfig.cmake"
+        "${PROJECT_BINARY_DIR}/cmake/dspConfigVersion.cmake"
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/dsp"
 )

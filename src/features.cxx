@@ -124,7 +124,7 @@ constexpr auto sqrt(const Range& range) {
 
 } // namespace
 
-namespace dsp::features {
+namespace ba7lya::dsp::features {
 
 using Timedata = decltype(Input::timedata);
 using Spectrum = decltype(Input::spectrum);
@@ -324,4 +324,4 @@ float spectral_flatness([[maybe_unused]] Env& env, Input input) {
     return geometric_mean<float>(power_spectrum) / mean<float>(power_spectrum);
 }
 
-} // namespace dsp::features
+} // namespace ba7lya::dsp::features
