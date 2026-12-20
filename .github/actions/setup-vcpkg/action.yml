@@ -48,6 +48,17 @@ runs:
           echo "Using pinned vcpkg commit $commit"
         fi
         echo "commit=$commit" >> "$GITHUB_OUTPUT"
+    - name: Ensure vcpkg binary cache directory exists
+      shell: bash
+      env:
+        VCPKG_DEFAULT_BINARY_CACHE: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+      run: |
+        set -euo pipefail
+        # vcpkg validates that the cache path is an existing directory before
+        # configuring; on a cache miss actions/cache leaves it absent.
+        if [ -n "${VCPKG_DEFAULT_BINARY_CACHE:-}" ]; then
+          cmake -E make_directory "$VCPKG_DEFAULT_BINARY_CACHE"
+        fi
     - name: Clone vcpkg at the resolved commit
       shell: bash
       env:
