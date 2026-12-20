@@ -204,11 +204,14 @@ jobs:
 
           - name: Install and run consumer (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
               arch_args=()
               if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
                 arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
@@ -216,17 +219,20 @@ jobs:
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
               cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
-              "./build/consumer/dsp_consumer$EXE"
+              "${run_cmd[@]}" "./build/consumer/dsp_consumer$EXE"
 
           - name: Smoke-run example and benchmark (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
-              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
-              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
 
   linux-gcc:
     name: ${{ matrix.preset }}
@@ -612,11 +618,14 @@ jobs:
 
           - name: Install and run consumer (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
               arch_args=()
               if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
                 arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
@@ -624,17 +633,20 @@ jobs:
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
               cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
-              "./build/consumer/dsp_consumer$EXE"
+              "${run_cmd[@]}" "./build/consumer/dsp_consumer$EXE"
 
           - name: Smoke-run example and benchmark (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
-              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
-              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
 
   linux-clang:
     name: ${{ matrix.preset }}
@@ -1016,11 +1028,14 @@ jobs:
 
           - name: Install and run consumer (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
               arch_args=()
               if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
                 arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
@@ -1028,17 +1043,20 @@ jobs:
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
               cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
-              "./build/consumer/dsp_consumer$EXE"
+              "${run_cmd[@]}" "./build/consumer/dsp_consumer$EXE"
 
           - name: Smoke-run example and benchmark (uninstrumented)
             if: matrix.san == ''
+            timeout-minutes: 10
             shell: bash
             run: |
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
-              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
-              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+              run_cmd=()
+              if [ "${{ runner.os }}" = "Linux" ]; then run_cmd=(timeout 120); fi
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "${run_cmd[@]}" "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
 
   clang-format:
     permissions:
