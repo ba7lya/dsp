@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include "aquila/source/generator/TriangleGenerator.h"
 #include "aquila/tools/TextPlot.h"
 

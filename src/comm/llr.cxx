@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*!
  * \file
  * \brief Class for numerically efficient log-likelihood algebra

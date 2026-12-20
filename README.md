@@ -125,18 +125,20 @@ reports failures as an issue; the full preset matrix runs in `ci.yml`. See
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). The active feature code was historically configured under
+MIT. See [`LICENSE`](LICENSE). All source files carry an SPDX MIT header and a
+`Copyright (c) 2026 BA7LYA` line. The active feature code was historically configured under
 the OpenAE name and is licensed with this project under the MIT License.
 
 ## Third-party notices and legacy material
 
-The following material is retained in the tree as unbuilt legacy code. It keeps its own
-upstream terms; it is not part of the installed `dsp` target and is not relicensed by the
-project license. The legacy cleanup tracked separately must restore complete upstream
-notices and license files before any of it is reused or distributed. Legacy C++ class and
-function identifiers were renamed to snake_case for repository consistency; this changes
-identifiers only, not upstream copyright or license terms. Legacy comments and prose may
-still use the old identifiers.
+The following material is retained in the tree as unbuilt legacy code. All source files
+carry the project MIT SPDX header and copyright line; this material also retains its
+upstream notices where they are present, and those terms continue to apply. It is not part
+of the installed `dsp` target. The legacy cleanup tracked separately must reconcile any
+conflicting headers and restore complete upstream notices and license files before any of
+it is reused or distributed. Legacy C++ class and function identifiers were renamed to
+snake_case for repository consistency; this changes identifiers only, not upstream
+copyright or license terms. Legacy comments and prose may still use the old identifiers.
 
 | Material | Location | Upstream terms |
 | --- | --- | --- |

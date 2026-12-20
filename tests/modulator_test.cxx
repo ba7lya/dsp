@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*!
  * \file
  * \brief 1D and 2D modulators test program

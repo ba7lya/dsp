@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include "aquila/functions.h"
 #include "aquila/global.h"
 #include <cstdlib>

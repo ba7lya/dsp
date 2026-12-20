@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*!
  * \file
  * \brief Definitions of PNM graphics format I/O function

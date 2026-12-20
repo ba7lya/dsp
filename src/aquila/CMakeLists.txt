@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 cmake_minimum_required(VERSION 2.8.11)
 project(Aquila CXX)
 

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 
 add_executable(sfml_imperial_march EXCLUDE_FROM_ALL sfml_imperial_march.cpp)
 add_dependencies(examples sfml_imperial_march)

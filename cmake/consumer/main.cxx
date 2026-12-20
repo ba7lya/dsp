@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
 
 #include <ba7lya/dsp/features.hxx>
 #include <complex>

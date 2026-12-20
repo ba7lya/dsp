@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include "aquila/source/window/BarlettWindow.h"
 #include "aquila/source/window/BlackmanWindow.h"
 #include "aquila/source/window/FlattopWindow.h"

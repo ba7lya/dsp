@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 ///
 /// Here we use an example with a nonlinear measurement function.
 /// The x and y values are  measured by a distance and an elevation, giving a nonlinear measure

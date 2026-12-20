@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*!
  * \file
  * \brief Definitions of Bit Error Rate Counter (BERC) and

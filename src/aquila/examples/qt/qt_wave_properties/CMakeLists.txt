@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 set(qt_wave_properties_SOURCES
     WavePropertiesWidget.cpp
     MainWindow.cpp

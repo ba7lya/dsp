@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*!
  * \file
  * \brief Convolutional encoder/decoder class test program

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
 
 #include <algorithm>
 #include <benchmark/benchmark.h>

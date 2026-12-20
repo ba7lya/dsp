@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 ///
 /// @file mex.hxx
 /// @author BA7LYA (1042140025@qq.com)

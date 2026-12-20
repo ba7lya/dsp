@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 import numpy as np
 import matplotlib.pyplot as plt
 from FIR_filter.fir_filter import FIR_filter

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include "aquila/synth/KarplusStrongSynthesizer.h"
 #include "UnitTest++/UnitTest++.h"
 

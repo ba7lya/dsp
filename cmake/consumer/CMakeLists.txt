@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
 
 cmake_minimum_required(VERSION 3.27)
 project(dsp_consumer LANGUAGES CXX)

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 set(qwt_wave_plot_SOURCES
     qwt_wave_plot.cpp
 )

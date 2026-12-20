@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
 
 # --- cmake version ---
 cmake_minimum_required(VERSION 3.27)

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 import scipy.signal as signal
 import numpy as np
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 // Usage Examples
 //
 // This updates the filter parameters while the

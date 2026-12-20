@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include <iostream>
 #include <itpp/base/circular_buffer.h>
 #include <itpp/base/random.h>

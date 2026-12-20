@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 set(qwt_spectrogram_SOURCES
     qwt_spectrogram.cpp
 )

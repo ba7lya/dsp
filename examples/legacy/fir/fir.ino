@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 /*This is a signal sum of 800 hz and 3.2 khz sine waves
 which sampled in 10khz and 32 of this samples are
 create a data array.(input signal)

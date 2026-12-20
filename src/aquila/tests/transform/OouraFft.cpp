@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #include "Fft.h"
 #include "aquila/global.h"
 #include "aquila/transform/OouraFft.h"

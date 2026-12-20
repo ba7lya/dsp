@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
 
 #include <cmath>
 #include <gtest/gtest.h>

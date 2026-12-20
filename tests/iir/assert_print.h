@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 BA7LYA
+
 #ifndef __ASSERT_PRINT_H
 #define __ASSERT_PRINT_H
 

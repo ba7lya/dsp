@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 BA7LYA
+
 
 add_executable(sfml_karplus_strong EXCLUDE_FROM_ALL sfml_karplus_strong.cpp)
 add_dependencies(examples sfml_karplus_strong)
