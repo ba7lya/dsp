@@ -13,8 +13,10 @@
 namespace {
 
 std::vector<float> make_random_values(size_t size) {
-    std::random_device device;
-    std::mt19937 engine { device() };
+    // A fixed seed keeps benchmark inputs reproducible and avoids std::random_device
+    // blocking on low-entropy CI runners; predictable inputs are intentional here.
+    // NOLINTNEXTLINE(bugprone-random-generator-seed,cert-msc32-c,cert-msc51-cpp)
+    std::mt19937 engine { 0x5EEDU };
     std::uniform_real_distribution<float> distribution(-1.0F, 1.0F);
     std::vector<float> values(size);
     std::ranges::generate(values, [&] { return distribution(engine); });
