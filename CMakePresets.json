@@ -251,7 +251,7 @@
       "inherits": "linux-gcc-x64",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-14",
-        "CMAKE_CXX_COMPILER": "gcc++-14"
+        "CMAKE_CXX_COMPILER": "g++-14"
       }
     },
     {
@@ -280,7 +280,7 @@
       "inherits": "linux-gcc-x86",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-14",
-        "CMAKE_CXX_COMPILER": "gcc++-14"
+        "CMAKE_CXX_COMPILER": "g++-14"
       }
     },
     {
@@ -302,7 +302,7 @@
       "inherits": "linux-gcc-x64",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-15",
-        "CMAKE_CXX_COMPILER": "gcc++-15"
+        "CMAKE_CXX_COMPILER": "g++-15"
       }
     },
     {
@@ -331,7 +331,7 @@
       "inherits": "linux-gcc-x86",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-15",
-        "CMAKE_CXX_COMPILER": "gcc++-15"
+        "CMAKE_CXX_COMPILER": "g++-15"
       }
     },
     {
@@ -353,7 +353,7 @@
       "inherits": "linux-gcc-x64",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-16",
-        "CMAKE_CXX_COMPILER": "gcc++-16"
+        "CMAKE_CXX_COMPILER": "g++-16"
       }
     },
     {
@@ -382,7 +382,7 @@
       "inherits": "linux-gcc-x86",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-16",
-        "CMAKE_CXX_COMPILER": "gcc++-16"
+        "CMAKE_CXX_COMPILER": "g++-16"
       }
     },
     {
