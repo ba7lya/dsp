@@ -186,13 +186,13 @@ jobs:
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+              ctest --preset "${{ matrix.test }}" -C Debug --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
 
           - name: Test Release
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+              ctest --preset "${{ matrix.test }}" -C Release --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
 
           - name: Upload CTest reports
             if: always()
@@ -594,13 +594,13 @@ jobs:
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+              ctest --preset "${{ matrix.test }}" -C Debug --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
 
           - name: Test Release
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+              ctest --preset "${{ matrix.test }}" -C Release --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
 
           - name: Upload CTest reports
             if: always()
@@ -998,13 +998,13 @@ jobs:
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+              ctest --preset "${{ matrix.test }}" -C Debug --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
 
           - name: Test Release
             shell: bash
             run: |
               set -euo pipefail
-              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+              ctest --preset "${{ matrix.test }}" -C Release --timeout 120 --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
 
           - name: Upload CTest reports
             if: always()
