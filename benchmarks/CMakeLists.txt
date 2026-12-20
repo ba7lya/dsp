@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 find_package(benchmark CONFIG REQUIRED)
 
 file(GLOB sources "benchmark_*.cxx")

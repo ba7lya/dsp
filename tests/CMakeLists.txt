@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 find_package(GTest CONFIG REQUIRED)
 find_package(tomlplusplus CONFIG REQUIRED)
 include(GoogleTest)
@@ -36,6 +38,26 @@ target_link_libraries(
 )
 target_include_directories(dsp_test_config PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
+add_executable(dsp_test_hash ut/test_hash.cxx)
+target_link_libraries(
+    dsp_test_hash
+    PRIVATE
+        dsp_project_options
+        ba7lya::dsp
+        GTest::gtest_main
+        xxHash::xxhash
+)
+target_include_directories(dsp_test_hash PRIVATE ../src)
+
+add_executable(dsp_test_feature_edges ut/test_feature_edges.cxx)
+target_link_libraries(
+    dsp_test_feature_edges
+    PRIVATE
+        dsp_project_options
+        ba7lya::dsp
+        GTest::gtest_main
+)
+
 # gtest_discover_tests runs the test executable during the build. On Windows,
 # place shared gtest/dsp runtime DLLs next to the executable so discovery and
 # CTest runs can load them without an external PATH setup.
@@ -62,8 +84,12 @@ endfunction()
 dsp_copy_runtime_dlls(dsp_test_common)
 dsp_copy_runtime_dlls(dsp_test_features)
 dsp_copy_runtime_dlls(dsp_test_config)
+dsp_copy_runtime_dlls(dsp_test_hash)
+dsp_copy_runtime_dlls(dsp_test_feature_edges)
 
 include(CTest)
 gtest_discover_tests(dsp_test_common)
 gtest_discover_tests(dsp_test_features)
 gtest_discover_tests(dsp_test_config)
+gtest_discover_tests(dsp_test_hash)
+gtest_discover_tests(dsp_test_feature_edges)

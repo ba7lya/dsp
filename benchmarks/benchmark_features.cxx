@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include <array>
 #include <benchmark/benchmark.h>
 #include <memory_resource>
@@ -40,12 +42,12 @@ struct owning_input {
     std::vector<float> timedata_;
     std::vector<std::complex<float>> spectrum_;
 
-    operator ba7lya::dsp::features::Input() const { // NOLINT(*explicit-conversions)
+    operator ba7lya::dsp::feature_input() const { // NOLINT(*explicit-conversions)
         return {
-            .samplerate = samplerate_,
-            .timedata = timedata_,
-            .spectrum = spectrum_,
-            .fingerprint = {},
+            .samplerate_ = samplerate_,
+            .timedata_ = timedata_,
+            .spectrum_ = spectrum_,
+            .fingerprint_ = {},
         };
     }
 };
@@ -61,8 +63,8 @@ static owning_input make_random_input(float samplerate, size_t size) {
 template<typename Func, typename... Args>
 static void run_default(benchmark::State& state, Func func, Args... args) {
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
-    ba7lya::dsp::Env env {};
-    env.mem_resource = &new_delete_resource;
+    ba7lya::dsp::environment env {};
+    env.mem_resource_ = &new_delete_resource;
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
@@ -78,9 +80,9 @@ template<typename Func, typename... Args>
 static void run_cached(benchmark::State& state, Func func, Args... args) {
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
     auto cache = ba7lya::dsp::make_cache();
-    ba7lya::dsp::Env env {};
-    env.mem_resource = &new_delete_resource;
-    env.cache = cache.get();
+    ba7lya::dsp::environment env {};
+    env.mem_resource_ = &new_delete_resource;
+    env.cache_ = cache.get();
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
@@ -99,8 +101,8 @@ static void run_monotonic(benchmark::State& state, Func func, Args... args) {
     std::pmr::monotonic_buffer_resource buffer_resource { buffer.data(),
                                                           buffer.size(),
                                                           &new_delete_resource };
-    ba7lya::dsp::Env env {};
-    env.mem_resource = &buffer_resource;
+    ba7lya::dsp::environment env {};
+    env.mem_resource_ = &buffer_resource;
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
@@ -122,8 +124,8 @@ static void run_pool(benchmark::State& state, Func func, Args... args) {
     std::pmr::pool_options pool_options {};
     pool_options.largest_required_pool_block = buffer_size;
     std::pmr::unsynchronized_pool_resource pool_resource { pool_options, &new_delete_resource };
-    ba7lya::dsp::Env env {};
-    env.mem_resource = &pool_resource;
+    ba7lya::dsp::environment env {};
+    env.mem_resource_ = &pool_resource;
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
@@ -137,46 +139,31 @@ static void run_pool(benchmark::State& state, Func func, Args... args) {
 
 constexpr size_t vec_size = 65536;
 
-BENCHMARK_CAPTURE(run_default, peak_amplitude, ba7lya::dsp::features::peak_amplitude)
+BENCHMARK_CAPTURE(run_default, peak_amplitude, ba7lya::dsp::peak_amplitude)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, energy, ba7lya::dsp::energy)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, rms, ba7lya::dsp::rms)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, crest_factor, ba7lya::dsp::crest_factor)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, impulse_factor, ba7lya::dsp::impulse_factor)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, clearance_factor, ba7lya::dsp::clearance_factor)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, shape_factor, ba7lya::dsp::shape_factor)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, skewness, ba7lya::dsp::skewness)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, kurtosis, ba7lya::dsp::kurtosis)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, zero_crossing_rate, ba7lya::dsp::zero_crossing_rate)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, partial_power, ba7lya::dsp::partial_power, 0.1F, 0.2F)
     ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, energy, ba7lya::dsp::features::energy)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, rms, ba7lya::dsp::features::rms)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, crest_factor, ba7lya::dsp::features::crest_factor)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, impulse_factor, ba7lya::dsp::features::impulse_factor)
+BENCHMARK_CAPTURE(run_default, spectral_peak_frequency, ba7lya::dsp::spectral_peak_frequency)
     ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, clearance_factor, ba7lya::dsp::features::clearance_factor)
+BENCHMARK_CAPTURE(run_default, spectral_centroid, ba7lya::dsp::spectral_centroid)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_variance, ba7lya::dsp::spectral_variance)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_skewness, ba7lya::dsp::spectral_skewness)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_kurtosis, ba7lya::dsp::spectral_kurtosis)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_rolloff, ba7lya::dsp::spectral_rolloff, 0.9F)
     ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, shape_factor, ba7lya::dsp::features::shape_factor)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, skewness, ba7lya::dsp::features::skewness)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, kurtosis, ba7lya::dsp::features::kurtosis)->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, zero_crossing_rate, ba7lya::dsp::features::zero_crossing_rate)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, partial_power, ba7lya::dsp::features::partial_power, 0.1F, 0.2F)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(
-    run_default,
-    spectral_peak_frequency,
-    ba7lya::dsp::features::spectral_peak_frequency
-)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_centroid, ba7lya::dsp::features::spectral_centroid)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_variance, ba7lya::dsp::features::spectral_variance)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_skewness, ba7lya::dsp::features::spectral_skewness)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_kurtosis, ba7lya::dsp::features::spectral_kurtosis)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_rolloff, ba7lya::dsp::features::spectral_rolloff, 0.9F)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_entropy, ba7lya::dsp::features::spectral_entropy)
-    ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_default, spectral_flatness, ba7lya::dsp::features::spectral_flatness)
-    ->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_entropy, ba7lya::dsp::spectral_entropy)->Arg(vec_size);
+BENCHMARK_CAPTURE(run_default, spectral_flatness, ba7lya::dsp::spectral_flatness)->Arg(vec_size);
 
-BENCHMARK_CAPTURE(run_monotonic, spectral_rolloff, ba7lya::dsp::features::spectral_rolloff, 0.9F)
+BENCHMARK_CAPTURE(run_monotonic, spectral_rolloff, ba7lya::dsp::spectral_rolloff, 0.9F)
     ->Arg(vec_size);
-BENCHMARK_CAPTURE(run_pool, spectral_rolloff, ba7lya::dsp::features::spectral_rolloff, 0.9F)
-    ->Arg(vec_size);
+BENCHMARK_CAPTURE(run_pool, spectral_rolloff, ba7lya::dsp::spectral_rolloff, 0.9F)->Arg(vec_size);
 
 BENCHMARK_MAIN();

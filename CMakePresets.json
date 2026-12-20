@@ -35,6 +35,50 @@
       }
     },
     {
+      "name": "linux-clang-x64",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "VCPKG_HOST_TRIPLET": "x64-linux",
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "hidden": true
+    },
+    {
+      "name": "linux-clang-x86",
+      "inherits": "linux-clang-x64",
+      "cacheVariables": {
+        "CMAKE_C_FLAGS": "-m32",
+        "CMAKE_CXX_FLAGS": "-m32",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/thirdparty/vcpkg/triplets/community",
+        "VCPKG_TARGET_TRIPLET": "x86-linux"
+      },
+      "hidden": true
+    },
+    {
+      "name": "linux-gcc-x64",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "VCPKG_HOST_TRIPLET": "x64-linux",
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "hidden": true
+    },
+    {
+      "name": "linux-gcc-x86",
+      "inherits": "linux-gcc-x64",
+      "cacheVariables": {
+        "CMAKE_C_FLAGS": "-m32",
+        "CMAKE_CXX_FLAGS": "-m32",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/thirdparty/vcpkg/triplets/community",
+        "VCPKG_TARGET_TRIPLET": "x86-linux"
+      },
+      "hidden": true
+    },
+    {
       "name": "win-msvc-x64",
       "hidden": true,
       "inherits": "base",
@@ -50,111 +94,307 @@
       }
     },
     {
-      "name": "linux-clang-x64",
-      "inherits": "base",
+      "name": "linux-clang-21-x64",
+      "inherits": "linux-clang-x64",
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
-        "VCPKG_HOST_TRIPLET": "x64-linux",
-        "VCPKG_TARGET_TRIPLET": "x64-linux"
+        "CMAKE_C_COMPILER": "clang-21",
+        "CMAKE_CXX_COMPILER": "clang++-21"
       }
     },
     {
-      "name": "linux-clang-x64-asan",
-      "inherits": "linux-clang-x64",
+      "name": "linux-clang-21-x64-asan",
+      "inherits": "linux-clang-21-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "address"
       }
     },
     {
-      "name": "linux-clang-x64-tsan",
-      "inherits": "linux-clang-x64",
+      "name": "linux-clang-21-x64-tsan",
+      "inherits": "linux-clang-21-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "thread"
       }
     },
     {
-      "name": "linux-clang-x64-ubsan",
-      "inherits": "linux-clang-x64",
+      "name": "linux-clang-21-x64-ubsan",
+      "inherits": "linux-clang-21-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "undefined"
       }
     },
     {
-      "name": "linux-clang-x86",
-      "inherits": "linux-clang-x64",
+      "name": "linux-clang-21-x86",
+      "inherits": "linux-clang-x86",
       "cacheVariables": {
-        "CMAKE_C_FLAGS": "-m32",
-        "CMAKE_CXX_FLAGS": "-m32",
-        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/thirdparty/vcpkg/triplets/community",
-        "VCPKG_TARGET_TRIPLET": "x86-linux"
+        "CMAKE_C_COMPILER": "clang-21",
+        "CMAKE_CXX_COMPILER": "clang++-21"
       }
     },
     {
-      "name": "linux-clang-x86-asan",
-      "inherits": "linux-clang-x86",
+      "name": "linux-clang-21-x86-asan",
+      "inherits": "linux-clang-21-x86",
       "cacheVariables": {
         "dsp_SANITIZER": "address"
       }
     },
     {
-      "name": "linux-clang-x86-ubsan",
-      "inherits": "linux-clang-x86",
+      "name": "linux-clang-21-x86-ubsan",
+      "inherits": "linux-clang-21-x86",
       "cacheVariables": {
         "dsp_SANITIZER": "undefined"
       }
     },
     {
-      "name": "linux-gcc-x64",
-      "inherits": "base",
+      "name": "linux-clang-22-x64",
+      "inherits": "linux-clang-x64",
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "gcc",
-        "CMAKE_CXX_COMPILER": "g++",
-        "VCPKG_HOST_TRIPLET": "x64-linux",
-        "VCPKG_TARGET_TRIPLET": "x64-linux"
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22"
       }
     },
     {
-      "name": "linux-gcc-x64-asan",
-      "inherits": "linux-gcc-x64",
+      "name": "linux-clang-22-x64-asan",
+      "inherits": "linux-clang-22-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "address"
       }
     },
     {
-      "name": "linux-gcc-x64-tsan",
-      "inherits": "linux-gcc-x64",
+      "name": "linux-clang-22-x64-tsan",
+      "inherits": "linux-clang-22-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "thread"
       }
     },
     {
-      "name": "linux-gcc-x64-ubsan",
-      "inherits": "linux-gcc-x64",
+      "name": "linux-clang-22-x64-ubsan",
+      "inherits": "linux-clang-22-x64",
       "cacheVariables": {
         "dsp_SANITIZER": "undefined"
       }
     },
     {
-      "name": "linux-gcc-x86",
-      "inherits": "linux-gcc-x64",
+      "name": "linux-clang-22-x86",
+      "inherits": "linux-clang-x86",
       "cacheVariables": {
-        "CMAKE_C_FLAGS": "-m32",
-        "CMAKE_CXX_FLAGS": "-m32",
-        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/thirdparty/vcpkg/triplets/community",
-        "VCPKG_TARGET_TRIPLET": "x86-linux"
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22"
       }
     },
     {
-      "name": "linux-gcc-x86-asan",
-      "inherits": "linux-gcc-x86",
+      "name": "linux-clang-22-x86-asan",
+      "inherits": "linux-clang-22-x86",
       "cacheVariables": {
         "dsp_SANITIZER": "address"
       }
     },
     {
-      "name": "linux-gcc-x86-ubsan",
+      "name": "linux-clang-22-x86-ubsan",
+      "inherits": "linux-clang-22-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-clang-23-x64",
+      "inherits": "linux-clang-x64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-23",
+        "CMAKE_CXX_COMPILER": "clang++-23"
+      }
+    },
+    {
+      "name": "linux-clang-23-x64-asan",
+      "inherits": "linux-clang-23-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-clang-23-x64-tsan",
+      "inherits": "linux-clang-23-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "thread"
+      }
+    },
+    {
+      "name": "linux-clang-23-x64-ubsan",
+      "inherits": "linux-clang-23-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-clang-23-x86",
+      "inherits": "linux-clang-x86",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-23",
+        "CMAKE_CXX_COMPILER": "clang++-23"
+      }
+    },
+    {
+      "name": "linux-clang-23-x86-asan",
+      "inherits": "linux-clang-23-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-clang-23-x86-ubsan",
+      "inherits": "linux-clang-23-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x64",
+      "inherits": "linux-gcc-x64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "gcc++-14"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x64-asan",
+      "inherits": "linux-gcc-14-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x64-tsan",
+      "inherits": "linux-gcc-14-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "thread"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x64-ubsan",
+      "inherits": "linux-gcc-14-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x86",
       "inherits": "linux-gcc-x86",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "gcc++-14"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x86-asan",
+      "inherits": "linux-gcc-14-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-14-x86-ubsan",
+      "inherits": "linux-gcc-14-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x64",
+      "inherits": "linux-gcc-x64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "gcc++-15"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x64-asan",
+      "inherits": "linux-gcc-15-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x64-tsan",
+      "inherits": "linux-gcc-15-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "thread"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x64-ubsan",
+      "inherits": "linux-gcc-15-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x86",
+      "inherits": "linux-gcc-x86",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "gcc++-15"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x86-asan",
+      "inherits": "linux-gcc-15-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-15-x86-ubsan",
+      "inherits": "linux-gcc-15-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x64",
+      "inherits": "linux-gcc-x64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-16",
+        "CMAKE_CXX_COMPILER": "gcc++-16"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x64-asan",
+      "inherits": "linux-gcc-16-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x64-tsan",
+      "inherits": "linux-gcc-16-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "thread"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x64-ubsan",
+      "inherits": "linux-gcc-16-x64",
+      "cacheVariables": {
+        "dsp_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x86",
+      "inherits": "linux-gcc-x86",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-16",
+        "CMAKE_CXX_COMPILER": "gcc++-16"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x86-asan",
+      "inherits": "linux-gcc-16-x86",
+      "cacheVariables": {
+        "dsp_SANITIZER": "address"
+      }
+    },
+    {
+      "name": "linux-gcc-16-x86-ubsan",
+      "inherits": "linux-gcc-16-x86",
       "cacheVariables": {
         "dsp_SANITIZER": "undefined"
       }
@@ -266,144 +506,424 @@
       "jobs": 12
     },
     {
-      "name": "linux-clang-x64-dbg",
+      "name": "linux-clang-21-x64-dbg",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x64"
+      "configurePreset": "linux-clang-21-x64"
     },
     {
-      "name": "linux-clang-x64-dbg-asan",
+      "name": "linux-clang-21-x64-dbg-asan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x64-asan"
+      "configurePreset": "linux-clang-21-x64-asan"
     },
     {
-      "name": "linux-clang-x64-dbg-tsan",
+      "name": "linux-clang-21-x64-dbg-tsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x64-tsan"
+      "configurePreset": "linux-clang-21-x64-tsan"
     },
     {
-      "name": "linux-clang-x64-dbg-ubsan",
+      "name": "linux-clang-21-x64-dbg-ubsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x64-ubsan"
+      "configurePreset": "linux-clang-21-x64-ubsan"
     },
     {
-      "name": "linux-clang-x64-rel",
+      "name": "linux-clang-21-x64-rel",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x64"
+      "configurePreset": "linux-clang-21-x64"
     },
     {
-      "name": "linux-clang-x64-rel-asan",
+      "name": "linux-clang-21-x64-rel-asan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x64-asan"
+      "configurePreset": "linux-clang-21-x64-asan"
     },
     {
-      "name": "linux-clang-x64-rel-tsan",
+      "name": "linux-clang-21-x64-rel-tsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x64-tsan"
+      "configurePreset": "linux-clang-21-x64-tsan"
     },
     {
-      "name": "linux-clang-x64-rel-ubsan",
+      "name": "linux-clang-21-x64-rel-ubsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x64-ubsan"
+      "configurePreset": "linux-clang-21-x64-ubsan"
     },
     {
-      "name": "linux-clang-x86-dbg",
+      "name": "linux-clang-21-x86-dbg",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x86"
+      "configurePreset": "linux-clang-21-x86"
     },
     {
-      "name": "linux-clang-x86-dbg-asan",
+      "name": "linux-clang-21-x86-dbg-asan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x86-asan"
+      "configurePreset": "linux-clang-21-x86-asan"
     },
     {
-      "name": "linux-clang-x86-dbg-ubsan",
+      "name": "linux-clang-21-x86-dbg-ubsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-clang-x86-ubsan"
+      "configurePreset": "linux-clang-21-x86-ubsan"
     },
     {
-      "name": "linux-clang-x86-rel",
+      "name": "linux-clang-21-x86-rel",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x86"
+      "configurePreset": "linux-clang-21-x86"
     },
     {
-      "name": "linux-clang-x86-rel-asan",
+      "name": "linux-clang-21-x86-rel-asan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x86-asan"
+      "configurePreset": "linux-clang-21-x86-asan"
     },
     {
-      "name": "linux-clang-x86-rel-ubsan",
+      "name": "linux-clang-21-x86-rel-ubsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-clang-x86-ubsan"
+      "configurePreset": "linux-clang-21-x86-ubsan"
     },
     {
-      "name": "linux-gcc-x64-dbg",
+      "name": "linux-clang-22-x64-dbg",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x64"
+      "configurePreset": "linux-clang-22-x64"
     },
     {
-      "name": "linux-gcc-x64-dbg-asan",
+      "name": "linux-clang-22-x64-dbg-asan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x64-asan"
+      "configurePreset": "linux-clang-22-x64-asan"
     },
     {
-      "name": "linux-gcc-x64-dbg-tsan",
+      "name": "linux-clang-22-x64-dbg-tsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x64-tsan"
+      "configurePreset": "linux-clang-22-x64-tsan"
     },
     {
-      "name": "linux-gcc-x64-dbg-ubsan",
+      "name": "linux-clang-22-x64-dbg-ubsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x64-ubsan"
+      "configurePreset": "linux-clang-22-x64-ubsan"
     },
     {
-      "name": "linux-gcc-x64-rel",
+      "name": "linux-clang-22-x64-rel",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x64"
+      "configurePreset": "linux-clang-22-x64"
     },
     {
-      "name": "linux-gcc-x64-rel-asan",
+      "name": "linux-clang-22-x64-rel-asan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x64-asan"
+      "configurePreset": "linux-clang-22-x64-asan"
     },
     {
-      "name": "linux-gcc-x64-rel-tsan",
+      "name": "linux-clang-22-x64-rel-tsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x64-tsan"
+      "configurePreset": "linux-clang-22-x64-tsan"
     },
     {
-      "name": "linux-gcc-x64-rel-ubsan",
+      "name": "linux-clang-22-x64-rel-ubsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x64-ubsan"
+      "configurePreset": "linux-clang-22-x64-ubsan"
     },
     {
-      "name": "linux-gcc-x86-dbg",
+      "name": "linux-clang-22-x86-dbg",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x86"
+      "configurePreset": "linux-clang-22-x86"
     },
     {
-      "name": "linux-gcc-x86-dbg-asan",
+      "name": "linux-clang-22-x86-dbg-asan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x86-asan"
+      "configurePreset": "linux-clang-22-x86-asan"
     },
     {
-      "name": "linux-gcc-x86-dbg-ubsan",
+      "name": "linux-clang-22-x86-dbg-ubsan",
       "inherits": "build-linux-dbg",
-      "configurePreset": "linux-gcc-x86-ubsan"
+      "configurePreset": "linux-clang-22-x86-ubsan"
     },
     {
-      "name": "linux-gcc-x86-rel",
+      "name": "linux-clang-22-x86-rel",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x86"
+      "configurePreset": "linux-clang-22-x86"
     },
     {
-      "name": "linux-gcc-x86-rel-asan",
+      "name": "linux-clang-22-x86-rel-asan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x86-asan"
+      "configurePreset": "linux-clang-22-x86-asan"
     },
     {
-      "name": "linux-gcc-x86-rel-ubsan",
+      "name": "linux-clang-22-x86-rel-ubsan",
       "inherits": "build-linux-rel",
-      "configurePreset": "linux-gcc-x86-ubsan"
+      "configurePreset": "linux-clang-22-x86-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x64-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x64"
+    },
+    {
+      "name": "linux-clang-23-x64-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x64-asan"
+    },
+    {
+      "name": "linux-clang-23-x64-dbg-tsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x64-tsan"
+    },
+    {
+      "name": "linux-clang-23-x64-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x64-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x64-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x64"
+    },
+    {
+      "name": "linux-clang-23-x64-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x64-asan"
+    },
+    {
+      "name": "linux-clang-23-x64-rel-tsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x64-tsan"
+    },
+    {
+      "name": "linux-clang-23-x64-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x64-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x86-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x86"
+    },
+    {
+      "name": "linux-clang-23-x86-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x86-asan"
+    },
+    {
+      "name": "linux-clang-23-x86-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-clang-23-x86-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x86-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x86"
+    },
+    {
+      "name": "linux-clang-23-x86-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x86-asan"
+    },
+    {
+      "name": "linux-clang-23-x86-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-clang-23-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x64"
+    },
+    {
+      "name": "linux-gcc-14-x64-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x64-asan"
+    },
+    {
+      "name": "linux-gcc-14-x64-dbg-tsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x64"
+    },
+    {
+      "name": "linux-gcc-14-x64-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x64-asan"
+    },
+    {
+      "name": "linux-gcc-14-x64-rel-tsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x86-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x86"
+    },
+    {
+      "name": "linux-gcc-14-x86-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x86-asan"
+    },
+    {
+      "name": "linux-gcc-14-x86-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-14-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x86-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x86"
+    },
+    {
+      "name": "linux-gcc-14-x86-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x86-asan"
+    },
+    {
+      "name": "linux-gcc-14-x86-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-14-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x64"
+    },
+    {
+      "name": "linux-gcc-15-x64-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x64-asan"
+    },
+    {
+      "name": "linux-gcc-15-x64-dbg-tsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x64"
+    },
+    {
+      "name": "linux-gcc-15-x64-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x64-asan"
+    },
+    {
+      "name": "linux-gcc-15-x64-rel-tsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x86-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x86"
+    },
+    {
+      "name": "linux-gcc-15-x86-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x86-asan"
+    },
+    {
+      "name": "linux-gcc-15-x86-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-15-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x86-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x86"
+    },
+    {
+      "name": "linux-gcc-15-x86-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x86-asan"
+    },
+    {
+      "name": "linux-gcc-15-x86-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-15-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x64"
+    },
+    {
+      "name": "linux-gcc-16-x64-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x64-asan"
+    },
+    {
+      "name": "linux-gcc-16-x64-dbg-tsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x64"
+    },
+    {
+      "name": "linux-gcc-16-x64-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x64-asan"
+    },
+    {
+      "name": "linux-gcc-16-x64-rel-tsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x86-dbg",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x86"
+    },
+    {
+      "name": "linux-gcc-16-x86-dbg-asan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x86-asan"
+    },
+    {
+      "name": "linux-gcc-16-x86-dbg-ubsan",
+      "inherits": "build-linux-dbg",
+      "configurePreset": "linux-gcc-16-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x86-rel",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x86"
+    },
+    {
+      "name": "linux-gcc-16-x86-rel-asan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x86-asan"
+    },
+    {
+      "name": "linux-gcc-16-x86-rel-ubsan",
+      "inherits": "build-linux-rel",
+      "configurePreset": "linux-gcc-16-x86-ubsan"
     },
     {
       "name": "win-msvc-2022-x64-dbg",
@@ -488,60 +1008,172 @@
   ],
   "testPresets": [
     {
-      "name": "linux-clang-x64-asan-test",
-      "configurePreset": "linux-clang-x64-asan"
+      "name": "linux-clang-21-x64-asan-test",
+      "configurePreset": "linux-clang-21-x64-asan"
     },
     {
-      "name": "linux-clang-x64-test",
-      "configurePreset": "linux-clang-x64"
+      "name": "linux-clang-21-x64-test",
+      "configurePreset": "linux-clang-21-x64"
     },
     {
-      "name": "linux-clang-x64-tsan-test",
-      "configurePreset": "linux-clang-x64-tsan"
+      "name": "linux-clang-21-x64-tsan-test",
+      "configurePreset": "linux-clang-21-x64-tsan"
     },
     {
-      "name": "linux-clang-x64-ubsan-test",
-      "configurePreset": "linux-clang-x64-ubsan"
+      "name": "linux-clang-21-x64-ubsan-test",
+      "configurePreset": "linux-clang-21-x64-ubsan"
     },
     {
-      "name": "linux-clang-x86-asan-test",
-      "configurePreset": "linux-clang-x86-asan"
+      "name": "linux-clang-21-x86-asan-test",
+      "configurePreset": "linux-clang-21-x86-asan"
     },
     {
-      "name": "linux-clang-x86-test",
-      "configurePreset": "linux-clang-x86"
+      "name": "linux-clang-21-x86-test",
+      "configurePreset": "linux-clang-21-x86"
     },
     {
-      "name": "linux-clang-x86-ubsan-test",
-      "configurePreset": "linux-clang-x86-ubsan"
+      "name": "linux-clang-21-x86-ubsan-test",
+      "configurePreset": "linux-clang-21-x86-ubsan"
     },
     {
-      "name": "linux-gcc-x64-asan-test",
-      "configurePreset": "linux-gcc-x64-asan"
+      "name": "linux-clang-22-x64-asan-test",
+      "configurePreset": "linux-clang-22-x64-asan"
     },
     {
-      "name": "linux-gcc-x64-test",
-      "configurePreset": "linux-gcc-x64"
+      "name": "linux-clang-22-x64-test",
+      "configurePreset": "linux-clang-22-x64"
     },
     {
-      "name": "linux-gcc-x64-tsan-test",
-      "configurePreset": "linux-gcc-x64-tsan"
+      "name": "linux-clang-22-x64-tsan-test",
+      "configurePreset": "linux-clang-22-x64-tsan"
     },
     {
-      "name": "linux-gcc-x64-ubsan-test",
-      "configurePreset": "linux-gcc-x64-ubsan"
+      "name": "linux-clang-22-x64-ubsan-test",
+      "configurePreset": "linux-clang-22-x64-ubsan"
     },
     {
-      "name": "linux-gcc-x86-asan-test",
-      "configurePreset": "linux-gcc-x86-asan"
+      "name": "linux-clang-22-x86-asan-test",
+      "configurePreset": "linux-clang-22-x86-asan"
     },
     {
-      "name": "linux-gcc-x86-test",
-      "configurePreset": "linux-gcc-x86"
+      "name": "linux-clang-22-x86-test",
+      "configurePreset": "linux-clang-22-x86"
     },
     {
-      "name": "linux-gcc-x86-ubsan-test",
-      "configurePreset": "linux-gcc-x86-ubsan"
+      "name": "linux-clang-22-x86-ubsan-test",
+      "configurePreset": "linux-clang-22-x86-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x64-asan-test",
+      "configurePreset": "linux-clang-23-x64-asan"
+    },
+    {
+      "name": "linux-clang-23-x64-test",
+      "configurePreset": "linux-clang-23-x64"
+    },
+    {
+      "name": "linux-clang-23-x64-tsan-test",
+      "configurePreset": "linux-clang-23-x64-tsan"
+    },
+    {
+      "name": "linux-clang-23-x64-ubsan-test",
+      "configurePreset": "linux-clang-23-x64-ubsan"
+    },
+    {
+      "name": "linux-clang-23-x86-asan-test",
+      "configurePreset": "linux-clang-23-x86-asan"
+    },
+    {
+      "name": "linux-clang-23-x86-test",
+      "configurePreset": "linux-clang-23-x86"
+    },
+    {
+      "name": "linux-clang-23-x86-ubsan-test",
+      "configurePreset": "linux-clang-23-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-asan-test",
+      "configurePreset": "linux-gcc-14-x64-asan"
+    },
+    {
+      "name": "linux-gcc-14-x64-test",
+      "configurePreset": "linux-gcc-14-x64"
+    },
+    {
+      "name": "linux-gcc-14-x64-tsan-test",
+      "configurePreset": "linux-gcc-14-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-14-x64-ubsan-test",
+      "configurePreset": "linux-gcc-14-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-14-x86-asan-test",
+      "configurePreset": "linux-gcc-14-x86-asan"
+    },
+    {
+      "name": "linux-gcc-14-x86-test",
+      "configurePreset": "linux-gcc-14-x86"
+    },
+    {
+      "name": "linux-gcc-14-x86-ubsan-test",
+      "configurePreset": "linux-gcc-14-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-asan-test",
+      "configurePreset": "linux-gcc-15-x64-asan"
+    },
+    {
+      "name": "linux-gcc-15-x64-test",
+      "configurePreset": "linux-gcc-15-x64"
+    },
+    {
+      "name": "linux-gcc-15-x64-tsan-test",
+      "configurePreset": "linux-gcc-15-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-15-x64-ubsan-test",
+      "configurePreset": "linux-gcc-15-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-15-x86-asan-test",
+      "configurePreset": "linux-gcc-15-x86-asan"
+    },
+    {
+      "name": "linux-gcc-15-x86-test",
+      "configurePreset": "linux-gcc-15-x86"
+    },
+    {
+      "name": "linux-gcc-15-x86-ubsan-test",
+      "configurePreset": "linux-gcc-15-x86-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-asan-test",
+      "configurePreset": "linux-gcc-16-x64-asan"
+    },
+    {
+      "name": "linux-gcc-16-x64-test",
+      "configurePreset": "linux-gcc-16-x64"
+    },
+    {
+      "name": "linux-gcc-16-x64-tsan-test",
+      "configurePreset": "linux-gcc-16-x64-tsan"
+    },
+    {
+      "name": "linux-gcc-16-x64-ubsan-test",
+      "configurePreset": "linux-gcc-16-x64-ubsan"
+    },
+    {
+      "name": "linux-gcc-16-x86-asan-test",
+      "configurePreset": "linux-gcc-16-x86-asan"
+    },
+    {
+      "name": "linux-gcc-16-x86-test",
+      "configurePreset": "linux-gcc-16-x86"
+    },
+    {
+      "name": "linux-gcc-16-x86-ubsan-test",
+      "configurePreset": "linux-gcc-16-x86-ubsan"
     },
     {
       "name": "win-msvc-2022-x64-asan-test",

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 ///
 /// @file common.hxx
 /// @author BA7LYA (1042140025@qq.com)
@@ -19,38 +21,38 @@
 
 namespace ba7lya::dsp {
 
-enum class LogLevel : std::uint8_t {
-    Trace = 0,
-    Debug,
-    Info,
-    Warning,
-    Error,
-    Fatal,
+enum class log_level : std::uint8_t {
+    TRACE = 0,
+    DEBUG,
+    INFO,
+    WARNING,
+    ERROR,
+    FATAL,
 };
 
 /// Log function.
-using Logger
-    = std::function<void(LogLevel level, const char* message, std::source_location location)>;
+using logger
+    = std::function<void(log_level level, const char* message, std::source_location location)>;
 
 /// Memory resource.
-using MemoryResource = std::pmr::memory_resource;
+using memory_resource = std::pmr::memory_resource;
 
 /// Cache (opaque type).
-struct Cache;
+struct cache;
 
 /// Create cache.
-DSP_EXPORT std::unique_ptr<Cache, void (*)(Cache*)> make_cache();
+DSP_EXPORT std::unique_ptr<cache, void (*)(cache*)> make_cache();
 
-/// The Env structure serves as a (shared) execution context.
-struct Env {
-    Logger logger = nullptr;
-    MemoryResource* mem_resource = nullptr;
-    Cache* cache = nullptr;
+/// The environment structure serves as a (shared) execution context.
+struct environment {
+    logger logger_ = nullptr;
+    memory_resource* mem_resource_ = nullptr;
+    cache* cache_ = nullptr;
 };
 
 DSP_EXPORT void log(
-    Env& env,
-    LogLevel level,
+    environment& env,
+    log_level level,
     const char* msg,
     std::source_location location = std::source_location::current()
 );

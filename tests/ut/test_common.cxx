@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include <gtest/gtest.h>
 
 #include "cache.hxx"
@@ -12,13 +14,13 @@ int increment(int x) { return x + 1; }
 } // namespace
 
 TEST(ring_buffer_storage, starts_empty) {
-    ba7lya::dsp::RingBufferStorage<int, float, 3> storage;
+    ba7lya::dsp::ring_buffer_storage<int, float, 3> storage;
     EXPECT_EQ(storage.size(), 0U);
     EXPECT_EQ(storage.find(1), nullptr);
 }
 
 TEST(ring_buffer_storage, inserts_new_key) {
-    ba7lya::dsp::RingBufferStorage<int, float, 3> storage;
+    ba7lya::dsp::ring_buffer_storage<int, float, 3> storage;
     EXPECT_EQ(storage.insert(1, 1.1F), 1.1F);
     EXPECT_EQ(storage.size(), 1U);
     EXPECT_NE(storage.find(1), nullptr);
@@ -26,7 +28,7 @@ TEST(ring_buffer_storage, inserts_new_key) {
 }
 
 TEST(ring_buffer_storage, updates_existing_key) {
-    ba7lya::dsp::RingBufferStorage<int, float, 3> storage;
+    ba7lya::dsp::ring_buffer_storage<int, float, 3> storage;
     EXPECT_EQ(storage.insert(1, 1.1F), 1.1F);
     EXPECT_EQ(storage.insert(1, 2.2F), 2.2F);
     EXPECT_EQ(storage.size(), 1U);
@@ -34,7 +36,7 @@ TEST(ring_buffer_storage, updates_existing_key) {
 }
 
 TEST(ring_buffer_storage, keeps_distinct_keys) {
-    ba7lya::dsp::RingBufferStorage<int, float, 3> storage;
+    ba7lya::dsp::ring_buffer_storage<int, float, 3> storage;
     EXPECT_EQ(storage.insert(1, 1.1F), 1.1F);
     EXPECT_EQ(storage.insert(2, 2.2F), 2.2F);
     EXPECT_EQ(storage.size(), 2U);
@@ -43,7 +45,7 @@ TEST(ring_buffer_storage, keeps_distinct_keys) {
 }
 
 TEST(ring_buffer_storage, overflow_evicts_oldest) {
-    ba7lya::dsp::RingBufferStorage<int, float, 3> storage;
+    ba7lya::dsp::ring_buffer_storage<int, float, 3> storage;
     storage.insert(1, {});
     storage.insert(2, {});
     storage.insert(3, {});

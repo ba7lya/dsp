@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #pragma once
 
 #include <cstddef>
@@ -24,8 +26,10 @@ inline void hash_combine(std::size_t& seed, const T& v, Rest... rest) {
 namespace std {
 
 template<>
-struct hash<ba7lya::dsp::Env> {
-    size_t operator()([[maybe_unused]] const ba7lya::dsp::Env& env) const noexcept { return 0; }
+struct hash<ba7lya::dsp::environment> {
+    size_t operator()([[maybe_unused]] const ba7lya::dsp::environment& env) const noexcept {
+        return 0;
+    }
 };
 
 template<typename T>
@@ -40,15 +44,15 @@ struct hash<std::span<T>> {
 };
 
 template<>
-struct hash<ba7lya::dsp::features::Input> {
-    size_t operator()(const ba7lya::dsp::features::Input& input) const noexcept {
+struct hash<ba7lya::dsp::feature_input> {
+    size_t operator()(const ba7lya::dsp::feature_input& input) const noexcept {
         // use user-defined fingerprint/hash if provided
-        if (input.fingerprint.has_value()) { return input.fingerprint.value(); }
+        if (input.fingerprint_.has_value()) { return input.fingerprint_.value(); }
         size_t seed {};
-        ba7lya::dsp::hash_combine(seed, input.samplerate);
-        ba7lya::dsp::hash_combine(seed, input.timedata);
-        ba7lya::dsp::hash_combine(seed, input.timedata.size());
-        // ba7lya::dsp::hash_combine(seed, input.spectrum);
+        ba7lya::dsp::hash_combine(seed, input.samplerate_);
+        ba7lya::dsp::hash_combine(seed, input.timedata_);
+        ba7lya::dsp::hash_combine(seed, input.timedata_.size());
+        // ba7lya::dsp::hash_combine(seed, input.spectrum_);
         return seed;
     }
 };

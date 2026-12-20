@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 ///
 /// @file config.hxx
 /// @brief Build configuration and ABI macros for ba7lya.dsp.

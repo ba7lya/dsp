@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #pragma once
 
 #include <array>
@@ -13,7 +15,7 @@ namespace ba7lya::dsp {
 
 /// Fixed-capacity FIFO storage with linear-scan lookup.
 template<typename Key, typename T, std::size_t N = 16>
-class RingBufferStorage {
+class ring_buffer_storage {
 public:
     std::size_t size() const noexcept { return size_; }
 
@@ -51,45 +53,45 @@ private:
 };
 
 /// Cache key: hashed function identity + hashed arguments.
-struct CacheKey {
-    std::size_t hash_func;
-    std::size_t hash_args;
-    auto operator<=>(const CacheKey&) const = default;
+struct cache_key {
+    std::size_t hash_func_;
+    std::size_t hash_args_;
+    auto operator<=>(const cache_key&) const = default;
 };
 
-struct Cache {
+struct cache {
     template<typename T>
-    using Storage = RingBufferStorage<CacheKey, T>;
+    using storage = ring_buffer_storage<cache_key, T>;
 
-    std::tuple<Storage<int>, Storage<float>> storages;
+    std::tuple<storage<int>, storage<float>> storages_;
 
     template<typename T>
-    const T* find(CacheKey key) const noexcept {
-        return std::get<Storage<T>>(storages).find(key);
+    const T* find(cache_key key) const noexcept {
+        return std::get<storage<T>>(storages_).find(key);
     }
 
     template<typename T>
-    T& insert(CacheKey key, T value) {
-        return std::get<Storage<T>>(storages).insert(key, std::move(value));
+    T& insert(cache_key key, T value) {
+        return std::get<storage<T>>(storages_).insert(key, std::move(value));
     }
 };
 
 template<typename Func, typename... Args>
-auto cached(Cache* cache, Func func, Args&&... args) {
+auto cached(cache* cache_ptr, Func func, Args&&... args) {
     static_assert(std::is_invocable_v<Func, Args...>);
-    using ResultType = std::remove_cvref_t<std::invoke_result_t<Func, Args...>>;
+    using result_type = std::remove_cvref_t<std::invoke_result_t<Func, Args...>>;
 
     const auto invoke = [&] { return std::invoke(func, std::forward<Args>(args)...); };
-    if (cache == nullptr) { return invoke(); }
+    if (cache_ptr == nullptr) { return invoke(); }
 
-    CacheKey key {
-        .hash_func = std::hash<Func> {}(func),
-        .hash_args = {},
+    cache_key key {
+        .hash_func_ = std::hash<Func> {}(func),
+        .hash_args_ = {},
     };
-    hash_combine(key.hash_args, args...);
+    hash_combine(key.hash_args_, args...);
 
-    if (const auto* value_ptr = cache->template find<ResultType>(key)) { return *value_ptr; }
-    return cache->insert(key, invoke());
+    if (const auto* value_ptr = cache_ptr->template find<result_type>(key)) { return *value_ptr; }
+    return cache_ptr->insert(key, invoke());
 }
 
 } // namespace ba7lya::dsp

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -22,12 +24,12 @@ struct owning_input {
     std::vector<float> timedata_;
     std::vector<std::complex<float>> spectrum_;
 
-    operator ba7lya::dsp::features::Input() const { // NOLINT(*explicit-conversions)
+    operator ba7lya::dsp::feature_input() const { // NOLINT(*explicit-conversions)
         return {
-            .samplerate = samplerate_,
-            .timedata = timedata_,
-            .spectrum = spectrum_,
-            .fingerprint = {},
+            .samplerate_ = samplerate_,
+            .timedata_ = timedata_,
+            .spectrum_ = spectrum_,
+            .fingerprint_ = {},
         };
     }
 };
@@ -130,12 +132,12 @@ constexpr void for_each(Tuple&& tuple, F&& f) {
 
 template<typename R, typename... Args>
 R compute_feature(
-    R (*func)(ba7lya::dsp::Env&, ba7lya::dsp::features::Input, Args...),
-    ba7lya::dsp::features::Input input,
+    R (*func)(ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
+    ba7lya::dsp::feature_input input,
     const std::array<std::string, sizeof...(Args)>& param_names,
     const parameter_map& param_values
 ) {
-    ba7lya::dsp::Env env {};
+    ba7lya::dsp::environment env {};
     std::tuple<Args...> args; // NOLINT(*const-correctness), false positive
     for_each(args, [&, index = size_t { 0 }]<typename Arg>(Arg& arg) mutable {
         const auto& param_name = param_names.at(index++);
@@ -161,7 +163,7 @@ constexpr T cast_error(T value) {
 template<typename R, typename... Args>
 void run_tests(
     std::string_view test_config_filename,
-    R (*func)(ba7lya::dsp::Env&, ba7lya::dsp::features::Input, Args...),
+    R (*func)(ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
     const std::array<std::string, sizeof...(Args)>& param_names
 ) {
     const auto test_config = parse_test_config(
@@ -195,37 +197,41 @@ void run_tests(
         run_tests("test_features_" config_name ".toml", func, { __VA_ARGS__ }); \
     }
 
-TEST_FEATURE(clearance_factor, "clearance-factor", ba7lya::dsp::features::clearance_factor)
-TEST_FEATURE(crest_factor, "crest-factor", ba7lya::dsp::features::crest_factor)
-TEST_FEATURE(energy, "energy", ba7lya::dsp::features::energy)
-TEST_FEATURE(impulse_factor, "impulse-factor", ba7lya::dsp::features::impulse_factor)
-TEST_FEATURE(kurtosis, "kurtosis", ba7lya::dsp::features::kurtosis)
-TEST_FEATURE_ARGS(
-    partial_power,
-    "partial-power",
-    ba7lya::dsp::features::partial_power,
-    "fmin",
-    "fmax"
-)
-TEST_FEATURE(peak_amplitude, "peak-amplitude", ba7lya::dsp::features::peak_amplitude)
-TEST_FEATURE(rms, "rms", ba7lya::dsp::features::rms)
-TEST_FEATURE(shape_factor, "shape-factor", ba7lya::dsp::features::shape_factor)
-TEST_FEATURE(skewness, "skewness", ba7lya::dsp::features::skewness)
-TEST_FEATURE(spectral_centroid, "spectral-centroid", ba7lya::dsp::features::spectral_centroid)
-TEST_FEATURE(spectral_entropy, "spectral-entropy", ba7lya::dsp::features::spectral_entropy)
-TEST_FEATURE(spectral_flatness, "spectral-flatness", ba7lya::dsp::features::spectral_flatness)
-TEST_FEATURE(spectral_kurtosis, "spectral-kurtosis", ba7lya::dsp::features::spectral_kurtosis)
+TEST_FEATURE(clearance_factor, "clearance-factor", ba7lya::dsp::clearance_factor)
+TEST_FEATURE(crest_factor, "crest-factor", ba7lya::dsp::crest_factor)
+TEST_FEATURE(energy, "energy", ba7lya::dsp::energy)
+TEST_FEATURE(impulse_factor, "impulse-factor", ba7lya::dsp::impulse_factor)
+TEST_FEATURE(kurtosis, "kurtosis", ba7lya::dsp::kurtosis)
+TEST_FEATURE_ARGS(partial_power, "partial-power", ba7lya::dsp::partial_power, "fmin", "fmax")
+TEST_FEATURE(peak_amplitude, "peak-amplitude", ba7lya::dsp::peak_amplitude)
+TEST_FEATURE(rms, "rms", ba7lya::dsp::rms)
+TEST_FEATURE(shape_factor, "shape-factor", ba7lya::dsp::shape_factor)
+TEST_FEATURE(skewness, "skewness", ba7lya::dsp::skewness)
+TEST_FEATURE(spectral_centroid, "spectral-centroid", ba7lya::dsp::spectral_centroid)
+TEST_FEATURE(spectral_entropy, "spectral-entropy", ba7lya::dsp::spectral_entropy)
+TEST_FEATURE(spectral_flatness, "spectral-flatness", ba7lya::dsp::spectral_flatness)
+TEST_FEATURE(spectral_kurtosis, "spectral-kurtosis", ba7lya::dsp::spectral_kurtosis)
 TEST_FEATURE(
     spectral_peak_frequency,
     "spectral-peak-frequency",
-    ba7lya::dsp::features::spectral_peak_frequency
+    ba7lya::dsp::spectral_peak_frequency
 )
-TEST_FEATURE_ARGS(
-    spectral_rolloff,
-    "spectral-rolloff",
-    ba7lya::dsp::features::spectral_rolloff,
-    "rolloff"
-)
-TEST_FEATURE(spectral_skewness, "spectral-skewness", ba7lya::dsp::features::spectral_skewness)
-TEST_FEATURE(spectral_variance, "spectral-variance", ba7lya::dsp::features::spectral_variance)
-TEST_FEATURE(zero_crossing_rate, "zero-crossing-rate", ba7lya::dsp::features::zero_crossing_rate)
+TEST_FEATURE_ARGS(spectral_rolloff, "spectral-rolloff", ba7lya::dsp::spectral_rolloff, "rolloff")
+TEST_FEATURE(spectral_skewness, "spectral-skewness", ba7lya::dsp::spectral_skewness)
+TEST_FEATURE(spectral_variance, "spectral-variance", ba7lya::dsp::spectral_variance)
+TEST_FEATURE(zero_crossing_rate, "zero-crossing-rate", ba7lya::dsp::zero_crossing_rate)
+
+TEST(features, rejects_non_table_input) {
+    const toml::table tbl = toml::parse("input = [1, 2]\n");
+    EXPECT_THROW(parse_input(tbl.at("input")), parse_error);
+}
+
+TEST(features, rejects_non_table_parameters) {
+    const toml::table tbl = toml::parse("params = [1, 2]\n");
+    EXPECT_THROW(parse_parameters(tbl.at("params")), parse_error);
+}
+
+TEST(features, rejects_non_array_sample_series) {
+    const toml::table tbl = toml::parse("input = { timedata = 1 }\n");
+    EXPECT_THROW(parse_input(tbl.at("input")), parse_error);
+}

@@ -1,4 +1,5 @@
 {
+  "license": "GPL-3.0-or-later",
   "builtin-baseline": "9818f30a97c7d9a6e00fc86708cd065773d16ec8",
   "dependencies": [
     "xxhash"

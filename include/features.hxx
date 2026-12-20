@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 ///
 /// @file features.hxx
 /// @author BA7LYA (1042140025@qq.com)
@@ -18,80 +20,80 @@
 #include "common.hxx"
 #include "config.hxx"
 
-namespace ba7lya::dsp::features {
+namespace ba7lya::dsp {
 
 ///
 /// @brief Represents the input data for feature extraction functions.
-/// @details The Input structure holds both the original signal (`timedata`) and its precomputed
-/// `spectrum`. The `spectrum` is typically computed via the discrete Fourier transform (DFT) of the
-/// signal, which may be windowed or zero-padded before transformation.
+/// @details The feature_input structure holds both the original signal (`timedata_`) and its
+/// precomputed `spectrum_`. The `spectrum_` is typically computed via the discrete Fourier
+/// transform (DFT) of the signal, which may be windowed or zero-padded before transformation.
 ///
-struct Input {
+struct feature_input {
     /// Sampling rate in Hz.
-    float samplerate;
+    float samplerate_;
     /// Time-domain signal (typically in volts).
-    std::span<const float> timedata;
-    /// One-sided spectrum of `timedata`.
-    std::span<const std::complex<float>> spectrum;
+    std::span<const float> timedata_;
+    /// One-sided spectrum of `timedata_`.
+    std::span<const std::complex<float>> spectrum_;
     /// Optional fingerprint for caching.
-    std::optional<std::size_t> fingerprint;
+    std::optional<std::size_t> fingerprint_;
 };
 
 /// Compute the feature *peak-amplitude*.
-DSP_EXPORT float peak_amplitude(Env& env, Input input);
+DSP_EXPORT float peak_amplitude(environment& env, feature_input input);
 
 /// Compute the feature *energy*.
-DSP_EXPORT float energy(Env& env, Input input);
+DSP_EXPORT float energy(environment& env, feature_input input);
 
 /// Compute the feature *rms*.
-DSP_EXPORT float rms(Env& env, Input input);
+DSP_EXPORT float rms(environment& env, feature_input input);
 
 /// Compute the feature *crest-factor*.
-DSP_EXPORT float crest_factor(Env& env, Input input);
+DSP_EXPORT float crest_factor(environment& env, feature_input input);
 
 /// Compute the feature *impulse-factor*.
-DSP_EXPORT float impulse_factor(Env& env, Input input);
+DSP_EXPORT float impulse_factor(environment& env, feature_input input);
 
 /// Compute the feature *clearance-factor*.
-DSP_EXPORT float clearance_factor(Env& env, Input input);
+DSP_EXPORT float clearance_factor(environment& env, feature_input input);
 
 /// Compute the feature *shape-factor*.
-DSP_EXPORT float shape_factor(Env& env, Input input);
+DSP_EXPORT float shape_factor(environment& env, feature_input input);
 
 /// Compute the feature *skewness*.
-DSP_EXPORT float skewness(Env& env, Input input);
+DSP_EXPORT float skewness(environment& env, feature_input input);
 
 /// Compute the feature *kurtosis*.
-DSP_EXPORT float kurtosis(Env& env, Input input);
+DSP_EXPORT float kurtosis(environment& env, feature_input input);
 
 /// Compute the feature *zero-crossing-rate*.
-DSP_EXPORT float zero_crossing_rate(Env& env, Input input);
+DSP_EXPORT float zero_crossing_rate(environment& env, feature_input input);
 
 /// Compute the feature *partial-power*.
-DSP_EXPORT float partial_power(Env& env, Input input, float fmin, float fmax);
+DSP_EXPORT float partial_power(environment& env, feature_input input, float fmin, float fmax);
 
 /// Compute the feature *spectral-peak-frequency*.
-DSP_EXPORT float spectral_peak_frequency(Env& env, Input input);
+DSP_EXPORT float spectral_peak_frequency(environment& env, feature_input input);
 
 /// Compute the feature *spectral-centroid*.
-DSP_EXPORT float spectral_centroid(Env& env, Input input);
+DSP_EXPORT float spectral_centroid(environment& env, feature_input input);
 
 /// Compute the feature *spectral-variance*.
-DSP_EXPORT float spectral_variance(Env& env, Input input);
+DSP_EXPORT float spectral_variance(environment& env, feature_input input);
 
 /// Compute the feature *spectral-skewness*.
-DSP_EXPORT float spectral_skewness(Env& env, Input input);
+DSP_EXPORT float spectral_skewness(environment& env, feature_input input);
 
 /// Compute the feature *spectral-kurtosis*.
-DSP_EXPORT float spectral_kurtosis(Env& env, Input input);
+DSP_EXPORT float spectral_kurtosis(environment& env, feature_input input);
 
 /// Compute the feature *spectral-rolloff*.
-DSP_EXPORT float spectral_rolloff(Env& env, Input input, float rolloff);
+DSP_EXPORT float spectral_rolloff(environment& env, feature_input input, float rolloff);
 
 /// Compute the feature *spectral-entropy*.
-DSP_EXPORT float spectral_entropy(Env& env, Input input);
+DSP_EXPORT float spectral_entropy(environment& env, feature_input input);
 
 /// Compute the feature *spectral-flatness*.
-DSP_EXPORT float spectral_flatness(Env& env, Input input);
+DSP_EXPORT float spectral_flatness(environment& env, feature_input input);
 
-} // namespace ba7lya::dsp::features
+} // namespace ba7lya::dsp

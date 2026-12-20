@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # --- cmake version ---
 cmake_minimum_required(VERSION 3.27)
 
@@ -69,7 +71,7 @@ add_subdirectory(src)
 
 # --- benchmark ---
 if(${PROJECT_NAME}_BUILD_BENCHMARK)
-    add_subdirectory(benchmark)
+    add_subdirectory(benchmarks)
 endif()
 
 # --- examples ---

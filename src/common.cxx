@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include "common.hxx"
 
 #include <memory>
@@ -12,10 +14,10 @@ static void delete_func(T* ptr) {
     delete ptr; // NOLINT(cppcoreguidelines-owning-memory)
 }
 
-std::unique_ptr<Cache, void (*)(Cache*)> make_cache() { return { new Cache, &delete_func<Cache> }; }
+std::unique_ptr<cache, void (*)(cache*)> make_cache() { return { new cache, &delete_func<cache> }; }
 
-void log(Env& env, LogLevel level, const char* msg, std::source_location location) {
-    if (env.logger != nullptr) { env.logger(level, msg, location); }
+void log(environment& env, log_level level, const char* msg, std::source_location location) {
+    if (env.logger_ != nullptr) { env.logger_(level, msg, location); }
 }
 
 } // namespace ba7lya::dsp

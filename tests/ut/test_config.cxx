@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include "test_config.hxx"
 
 #include <gtest/gtest.h>
