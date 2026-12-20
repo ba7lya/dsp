@@ -102,7 +102,7 @@ jobs:
             cxx: 'cl.exe'
             setup: ''
             vsversion: '2026'
-            toolset: '14.51'
+            toolset: '14.52'
           - preset: win-msvc-2026-x64-asan
             build_dbg: 'win-msvc-2026-x64-dbg-asan'
             build_rel: 'win-msvc-2026-x64-rel-asan'
@@ -116,7 +116,7 @@ jobs:
             cxx: 'cl.exe'
             setup: ''
             vsversion: '2026'
-            toolset: '14.51'
+            toolset: '14.52'
           - preset: win-msvc-2026-x86
             build_dbg: 'win-msvc-2026-x86-dbg'
             build_rel: 'win-msvc-2026-x86-rel'
@@ -130,7 +130,7 @@ jobs:
             cxx: 'cl.exe'
             setup: ''
             vsversion: '2026'
-            toolset: '14.51'
+            toolset: '14.52'
           - preset: win-msvc-2026-x86-asan
             build_dbg: 'win-msvc-2026-x86-dbg-asan'
             build_rel: 'win-msvc-2026-x86-rel-asan'
@@ -144,7 +144,7 @@ jobs:
             cxx: 'cl.exe'
             setup: ''
             vsversion: '2026'
-            toolset: '14.51'
+            toolset: '14.52'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:

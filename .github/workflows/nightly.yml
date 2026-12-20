@@ -64,7 +64,7 @@ jobs:
             cxx: 'cl.exe'
             setup: ''
             vsversion: '2026'
-            toolset: '14.51'
+            toolset: '14.52'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
