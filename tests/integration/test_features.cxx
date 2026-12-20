@@ -19,12 +19,14 @@
 #include "features.hxx"
 #include "test_config.hxx"
 
+namespace {
+
 struct owning_input {
     float samplerate_;
     std::vector<float> timedata_;
     std::vector<std::complex<float>> spectrum_;
 
-    operator ba7lya::dsp::feature_input() const { // NOLINT(*explicit-conversions)
+    explicit operator ba7lya::dsp::feature_input() const {
         return {
             .samplerate_ = samplerate_,
             .timedata_ = timedata_,
@@ -36,6 +38,7 @@ struct owning_input {
 
 using parameter_map = std::map<std::string, double>;
 
+// NOLINTNEXTLINE(bugprone-exception-escape) - fixture aggregate stores std::string.
 struct test_case {
     std::string name_;
     owning_input input_;
@@ -123,7 +126,7 @@ feature_test_config parse_test_config(const std::filesystem::path& path) {
 // NOLINTEND(bugprone-unchecked-optional-access)
 
 template<typename Tuple, typename F>
-constexpr void for_each(Tuple&& tuple, F&& f) {
+constexpr void for_each(Tuple&& tuple, F f) {
     std::apply(
         [&f](auto&&... args) { (std::invoke(f, std::forward<decltype(args)>(args)), ...); },
         std::forward<Tuple>(tuple)
@@ -132,12 +135,12 @@ constexpr void for_each(Tuple&& tuple, F&& f) {
 
 template<typename R, typename... Args>
 R compute_feature(
-    R (*func)(ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
+    R (*func)(const ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
     ba7lya::dsp::feature_input input,
     const std::array<std::string, sizeof...(Args)>& param_names,
     const parameter_map& param_values
 ) {
-    ba7lya::dsp::environment env {};
+    const ba7lya::dsp::environment env {};
     std::tuple<Args...> args; // NOLINT(*const-correctness), false positive
     for_each(args, [&, index = size_t { 0 }]<typename Arg>(Arg& arg) mutable {
         const auto& param_name = param_names.at(index++);
@@ -161,9 +164,10 @@ constexpr T cast_error(T value) {
 }
 
 template<typename R, typename... Args>
+// NOLINTNEXTLINE(readability-function-cognitive-complexity) - NaN/Inf branches.
 void run_tests(
     std::string_view test_config_filename,
-    R (*func)(ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
+    R (*func)(const ba7lya::dsp::environment&, ba7lya::dsp::feature_input, Args...),
     const std::array<std::string, sizeof...(Args)>& param_names
 ) {
     const auto test_config = parse_test_config(
@@ -174,7 +178,12 @@ void run_tests(
 
         ASSERT_EQ(test.parameters_.size(), param_names.size());
 
-        const auto result = compute_feature(func, test.input_, param_names, test.parameters_);
+        const auto result = compute_feature(
+            func,
+            static_cast<ba7lya::dsp::feature_input>(test.input_),
+            param_names,
+            test.parameters_
+        );
 
         if (std::isnan(test.result_)) { EXPECT_TRUE(std::isnan(result)); }
         else if (std::isinf(test.result_)) { EXPECT_TRUE(std::isinf(result)); }
@@ -186,6 +195,8 @@ void run_tests(
         }
     }
 }
+
+} // namespace
 
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #define TEST_FEATURE(test_name, config_name, func) \

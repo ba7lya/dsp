@@ -58,14 +58,14 @@ TEST(ring_buffer_storage, overflow_evicts_oldest) {
 }
 
 TEST(cache, caches_repeated_function_calls) {
-    auto cache = ba7lya::dsp::make_cache();
+    const auto cache = ba7lya::dsp::make_cache();
     EXPECT_EQ(square(2), 4);
     EXPECT_EQ(ba7lya::dsp::cached(cache.get(), square, 2), 4);
     EXPECT_EQ(ba7lya::dsp::cached(cache.get(), square, 2), 4);
 }
 
 TEST(cache, distinguishes_functions_with_same_return_type) {
-    auto cache = ba7lya::dsp::make_cache();
+    const auto cache = ba7lya::dsp::make_cache();
     EXPECT_EQ(ba7lya::dsp::cached(cache.get(), square, 2), 4);
     EXPECT_EQ(ba7lya::dsp::cached(cache.get(), increment, 2), 3);
 }

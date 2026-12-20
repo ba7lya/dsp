@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-#include <complex>
-#include <cstddef>
 #include <gtest/gtest.h>
 #include <span>
 #include <vector>
@@ -12,7 +10,7 @@
 
 TEST(hash, environment_hash_is_zero) {
     const ba7lya::dsp::environment env {};
-    EXPECT_EQ(std::hash<ba7lya::dsp::environment> {}(env), 0U);
+    EXPECT_EQ(ba7lya::dsp::hash_value(env), 0U);
 }
 
 TEST(hash, span_hash_depends_on_content) {
@@ -20,10 +18,12 @@ TEST(hash, span_hash_depends_on_content) {
     const std::vector<float> second { 1.0F, 2.0F, 4.0F };
     const std::span<const float> first_span { first };
     const std::span<const float> second_span { second };
-    const std::hash<std::span<const float>> hash {};
 
-    EXPECT_EQ(hash(first_span), hash(std::span<const float> { first }));
-    EXPECT_NE(hash(first_span), hash(second_span));
+    EXPECT_EQ(
+        ba7lya::dsp::hash_value(first_span),
+        ba7lya::dsp::hash_value(std::span<const float> { first })
+    );
+    EXPECT_NE(ba7lya::dsp::hash_value(first_span), ba7lya::dsp::hash_value(second_span));
 }
 
 TEST(hash, feature_input_uses_fingerprint_when_present) {
@@ -35,7 +35,7 @@ TEST(hash, feature_input_uses_fingerprint_when_present) {
         .fingerprint_ = 42U,
     };
 
-    EXPECT_EQ(std::hash<ba7lya::dsp::feature_input> {}(input), 42U);
+    EXPECT_EQ(ba7lya::dsp::hash_value(input), 42U);
 }
 
 TEST(hash, feature_input_equal_data_has_equal_hash) {
@@ -52,7 +52,6 @@ TEST(hash, feature_input_equal_data_has_equal_hash) {
         .spectrum_ = {},
         .fingerprint_ = {},
     };
-    const std::hash<ba7lya::dsp::feature_input> hash {};
 
-    EXPECT_EQ(hash(first), hash(second));
+    EXPECT_EQ(ba7lya::dsp::hash_value(first), ba7lya::dsp::hash_value(second));
 }

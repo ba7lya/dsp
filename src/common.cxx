@@ -7,16 +7,20 @@
 
 #include "cache.hxx"
 
-namespace ba7lya::dsp {
+namespace {
 
 template<typename T>
-static void delete_func(T* ptr) {
+void delete_func(T* ptr) {
     delete ptr; // NOLINT(cppcoreguidelines-owning-memory)
 }
 
+} // namespace
+
+namespace ba7lya::dsp {
+
 std::unique_ptr<cache, void (*)(cache*)> make_cache() { return { new cache, &delete_func<cache> }; }
 
-void log(environment& env, log_level level, const char* msg, std::source_location location) {
+void log(const environment& env, log_level level, const char* msg, std::source_location location) {
     if (env.logger_ != nullptr) { env.logger_(level, msg, location); }
 }
 

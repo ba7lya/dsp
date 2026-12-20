@@ -9,16 +9,21 @@
 #include "features.hxx"
 #include "random.hxx"
 
-static constexpr size_t buffer_size = 10000000;
+namespace {
+
+constexpr size_t buffer_size = 10000000;
 
 class allocation_counter : public std::pmr::memory_resource {
 public:
     explicit allocation_counter(std::pmr::memory_resource* upstream) noexcept
         : upstream_(upstream) {}
 
-    size_t allocated_bytes() const noexcept { return allocated_bytes_; }
+    [[nodiscard]]
+    size_t allocated_bytes() const noexcept {
+        return allocated_bytes_;
+    }
 
-protected:
+private:
     void* do_allocate(size_t bytes, size_t alignment) override {
         allocated_bytes_ += bytes;
         return upstream_->allocate(bytes, alignment);
@@ -28,11 +33,11 @@ protected:
         upstream_->deallocate(p, bytes, alignment);
     }
 
+    [[nodiscard]]
     bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override {
         return upstream_->is_equal(other);
     }
 
-private:
     std::pmr::memory_resource* upstream_;
     size_t allocated_bytes_ { 0 };
 };
@@ -42,7 +47,7 @@ struct owning_input {
     std::vector<float> timedata_;
     std::vector<std::complex<float>> spectrum_;
 
-    operator ba7lya::dsp::feature_input() const { // NOLINT(*explicit-conversions)
+    explicit operator ba7lya::dsp::feature_input() const {
         return {
             .samplerate_ = samplerate_,
             .timedata_ = timedata_,
@@ -52,7 +57,7 @@ struct owning_input {
     }
 };
 
-static owning_input make_random_input(float samplerate, size_t size) {
+owning_input make_random_input(float samplerate, size_t size) {
     return owning_input {
         .samplerate_ = samplerate,
         .timedata_ = make_random_vector<float>(size, -1.0, 1.0),
@@ -61,15 +66,15 @@ static owning_input make_random_input(float samplerate, size_t size) {
 }
 
 template<typename Func, typename... Args>
-static void run_default(benchmark::State& state, Func func, Args... args) {
+void run_default(benchmark::State& state, Func func, Args... args) {
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
     ba7lya::dsp::environment env {};
     env.mem_resource_ = &new_delete_resource;
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
-         auto _ : state) {
-        auto result = func(env, input, args...);
+         const auto _ : state) {
+        auto result = func(env, static_cast<ba7lya::dsp::feature_input>(input), args...);
         benchmark::DoNotOptimize(result);
     }
     state.SetItemsProcessed(state.iterations() * state.range(0));
@@ -77,17 +82,17 @@ static void run_default(benchmark::State& state, Func func, Args... args) {
 }
 
 template<typename Func, typename... Args>
-static void run_cached(benchmark::State& state, Func func, Args... args) {
+void run_cached(benchmark::State& state, Func func, Args... args) {
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
-    auto cache = ba7lya::dsp::make_cache();
+    const auto cache = ba7lya::dsp::make_cache();
     ba7lya::dsp::environment env {};
     env.mem_resource_ = &new_delete_resource;
     env.cache_ = cache.get();
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
-         auto _ : state) {
-        auto result = func(env, input, args...);
+         const auto _ : state) {
+        auto result = func(env, static_cast<ba7lya::dsp::feature_input>(input), args...);
         benchmark::DoNotOptimize(result);
     }
     state.SetItemsProcessed(state.iterations() * state.range(0));
@@ -95,7 +100,7 @@ static void run_cached(benchmark::State& state, Func func, Args... args) {
 }
 
 template<typename Func, typename... Args>
-static void run_monotonic(benchmark::State& state, Func func, Args... args) {
+void run_monotonic(benchmark::State& state, Func func, Args... args) {
     std::vector<std::byte> buffer(buffer_size);
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
     std::pmr::monotonic_buffer_resource buffer_resource { buffer.data(),
@@ -106,12 +111,12 @@ static void run_monotonic(benchmark::State& state, Func func, Args... args) {
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
-         auto _ : state) {
+         const auto _ : state) {
         state.PauseTiming();
         buffer_resource.release();
         state.ResumeTiming();
 
-        auto result = func(env, input, args...);
+        auto result = func(env, static_cast<ba7lya::dsp::feature_input>(input), args...);
         benchmark::DoNotOptimize(result);
     }
     state.SetItemsProcessed(state.iterations() * state.range(0));
@@ -119,7 +124,7 @@ static void run_monotonic(benchmark::State& state, Func func, Args... args) {
 }
 
 template<typename Func, typename... Args>
-static void run_pool(benchmark::State& state, Func func, Args... args) {
+void run_pool(benchmark::State& state, Func func, Args... args) {
     allocation_counter new_delete_resource { std::pmr::new_delete_resource() };
     std::pmr::pool_options pool_options {};
     pool_options.largest_required_pool_block = buffer_size;
@@ -129,13 +134,15 @@ static void run_pool(benchmark::State& state, Func func, Args... args) {
 
     const auto input = make_random_input(1, state.range(0));
     for ([[maybe_unused]]
-         auto _ : state) {
-        auto result = func(env, input, args...);
+         const auto _ : state) {
+        auto result = func(env, static_cast<ba7lya::dsp::feature_input>(input), args...);
         benchmark::DoNotOptimize(result);
     }
     state.SetItemsProcessed(state.iterations() * state.range(0));
     state.counters["allocated_bytes"] = static_cast<double>(new_delete_resource.allocated_bytes());
 }
+
+} // namespace
 
 constexpr size_t vec_size = 65536;
 

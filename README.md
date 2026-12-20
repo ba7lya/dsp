@@ -96,7 +96,7 @@ installed-consumer smoke test used by CI.
   examples are archived under [`examples/legacy`](examples/legacy).
 
 CI (`ci.yml`) runs the versioned compiler/architecture/sanitizer matrix, formatting and
-clang-tidy report jobs, the installed-consumer test, and example/benchmark smoke runs.
+clang-tidy checks, the installed-consumer test, and example/benchmark smoke runs.
 The lint jobs cover the active module; legacy trees are excluded until their cleanup.
 A nightly canary builds the latest compiler per family against vcpkg's default branch and
 reports failures as an issue; the full preset matrix runs in `ci.yml`. See

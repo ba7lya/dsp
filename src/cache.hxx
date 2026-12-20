@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
-#pragma once
+#ifndef BA7LYA_DSP_CACHE_HXX
+#define BA7LYA_DSP_CACHE_HXX
 
 #include <array>
 #include <cstddef>
@@ -17,7 +18,10 @@ namespace ba7lya::dsp {
 template<typename Key, typename T, std::size_t N = 16>
 class ring_buffer_storage {
 public:
-    std::size_t size() const noexcept { return size_; }
+    [[nodiscard]]
+    std::size_t size() const noexcept {
+        return size_;
+    }
 
     T& insert(Key key, T value) {
         if (auto* existing = find(key)) {
@@ -35,6 +39,7 @@ public:
         return entry.second;
     }
 
+    [[nodiscard]]
     const T* find(Key key) const noexcept {
         for (std::size_t i = 0; i < size_; ++i) {
             const auto idx = (read_ + i) % N;
@@ -43,7 +48,10 @@ public:
         return nullptr;
     }
 
-    T* find(Key key) noexcept { return const_cast<T*>(std::as_const(*this).find(key)); }
+    [[nodiscard]]
+    T* find(Key key) noexcept {
+        return const_cast<T*>(std::as_const(*this).find(key));
+    }
 
 private:
     std::array<std::pair<Key, T>, N> buffer_ {};
@@ -66,6 +74,7 @@ struct cache {
     std::tuple<storage<int>, storage<float>> storages_;
 
     template<typename T>
+    [[nodiscard]]
     const T* find(cache_key key) const noexcept {
         return std::get<storage<T>>(storages_).find(key);
     }
@@ -95,3 +104,5 @@ auto cached(cache* cache_ptr, Func func, Args&&... args) {
 }
 
 } // namespace ba7lya::dsp
+
+#endif // BA7LYA_DSP_CACHE_HXX

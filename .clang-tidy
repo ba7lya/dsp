@@ -1,5 +1,17 @@
-# Baseline configuration: findings are reported, not gated. Identifier naming
-# findings are expected until the API and naming refactor lands.
+# Configuration for clang-tidy; the CI clang-tidy job fails on any finding.
+# Disabled checks and reasons:
+# - modernize-use-trailing-return-type: the project uses leading return types.
+# - readability-identifier-length: short identifiers are intentional in DSP math,
+#   benchmarks and test fixtures.
+# - misc-non-private-member-variables-in-classes: public option structs and test
+#   fixtures are aggregates with intentionally public members.
+# - misc-include-cleaner: Google Benchmark macros and project headers rely on
+#   their own transitive includes; IWYU-style pruning is too noisy here.
+# - cppcoreguidelines-avoid-magic-numbers / readability-magic-numbers: literal
+#   numeric inputs are the point of DSP tests and benchmarks.
+# - cppcoreguidelines-pro-bounds-avoid-unchecked-container-access and
+#   cppcoreguidelines-pro-bounds-constant-array-index: fixed-capacity structures
+#   enforce bounds by construction; checked access would add hot-path overhead.
 ---
 Checks: >
   bugprone-*,
@@ -11,10 +23,19 @@ Checks: >
   modernize-*,
   performance-*,
   portability-*,
-  readability-*
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
+  -cppcoreguidelines-pro-bounds-constant-array-index
 WarningsAsErrors: ''
 # Match only this repository's active headers, not vcpkg or compiler headers.
-HeaderFilterRegex: '(^|/)dsp/(include|src|tests|benchmarks|examples)/'
+# Accept both Windows and POSIX path separators.
+HeaderFilterRegex: '(^|[\\/])dsp[\\/](include|src|tests|benchmarks|examples)[\\/]'
 FormatStyle: file
 CheckOptions:
   - key: readability-identifier-naming.NamespaceCase

@@ -1092,7 +1092,7 @@ jobs:
           cmake --preset linux-clang-23-x64 ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
           test -s build/linux-clang-23-x64/compile_commands.json
 
-      - name: Run clang-tidy (baseline report)
+      - name: Run clang-tidy
         shell: bash
         run: |
           set -euo pipefail
@@ -1104,8 +1104,8 @@ jobs:
           set +e
           clang-tidy -p build/linux-clang-23-x64 --quiet "${files[@]}" 2>&1 | tee build/clang-tidy-report.txt
           set -e
-          if grep -q 'error:' build/clang-tidy-report.txt; then
-            echo "clang-tidy reported a compiler error" >&2
+          if grep -qE 'warning:|error:' build/clang-tidy-report.txt; then
+            echo "clang-tidy reported findings" >&2
             exit 1
           fi
 

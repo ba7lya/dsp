@@ -9,7 +9,8 @@
 /// @copyright Copyright (c) 2026
 ///
 
-#pragma once
+#ifndef BA7LYA_DSP_COMMON_HXX
+#define BA7LYA_DSP_COMMON_HXX
 
 #include <cstdint>
 #include <functional>
@@ -35,7 +36,7 @@ using logger
     = std::function<void(log_level level, const char* message, std::source_location location)>;
 
 /// Memory resource.
-using memory_resource = std::pmr::memory_resource;
+using std::pmr::memory_resource;
 
 /// Cache (opaque type).
 struct cache;
@@ -51,10 +52,12 @@ struct environment {
 };
 
 DSP_EXPORT void log(
-    environment& env,
+    const environment& env,
     log_level level,
     const char* msg,
     std::source_location location = std::source_location::current()
 );
 
 } // namespace ba7lya::dsp
+
+#endif // BA7LYA_DSP_COMMON_HXX
