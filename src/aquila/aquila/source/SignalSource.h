@@ -41,13 +41,13 @@ namespace Aquila
      * C++ standard library algorithms, so feel free to use them instead of
      * manually looping and calling SignalSource::sample().
      */
-    class AQUILA_EXPORT SignalSource
+    class AQUILA_EXPORT signal_source
     {
     public:
         /**
          * The default constructor sets sample frequency to 0.
          */
-        SignalSource():
+        signal_source():
             m_data(), m_sampleFrequency(0)
         {
         }
@@ -57,7 +57,7 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency in Hz
          */
-        SignalSource(FrequencyType sampleFrequency):
+        signal_source(FrequencyType sampleFrequency):
             m_data(), m_sampleFrequency(sampleFrequency)
         {
         }
@@ -70,7 +70,7 @@ namespace Aquila
          * @param sampleFrequency sample frequency in Hz
          */
         template <typename Numeric>
-        SignalSource(Numeric* data, std::size_t dataLength,
+        signal_source(Numeric* data, std::size_t dataLength,
                      FrequencyType sampleFrequency = 0):
             m_data(data, data + dataLength), m_sampleFrequency(sampleFrequency)
         {
@@ -82,7 +82,7 @@ namespace Aquila
          * @param data vector of samples
          * @param sampleFrequency sample frequency in Hz
          */
-        SignalSource(const std::vector<SampleType>& data,
+        signal_source(const std::vector<SampleType>& data,
                      FrequencyType sampleFrequency = 0):
             m_data(data), m_sampleFrequency(sampleFrequency)
         {
@@ -94,7 +94,7 @@ namespace Aquila
          * @param data vector of samples
          * @param sampleFrequency sample frequency in Hz
          */
-        SignalSource(std::vector<SampleType>&& data,
+        signal_source(std::vector<SampleType>&& data,
                      FrequencyType sampleFrequency = 0):
             m_data(std::move(data)), m_sampleFrequency(sampleFrequency)
         {
@@ -103,14 +103,14 @@ namespace Aquila
         /**
          * The destructor does nothing, but must be defined as virtual.
          */
-        virtual ~SignalSource() {}
+        virtual ~signal_source() {}
 
         /**
          * Returns sample frequency of the signal.
          *
          * @return sample frequency in Hz
          */
-        virtual FrequencyType getSampleFrequency() const
+        virtual FrequencyType get_sample_frequency() const
         {
             return m_sampleFrequency;
         }
@@ -120,7 +120,7 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency in Hz
          */
-        virtual void setSampleFrequency(FrequencyType sampleFrequency)
+        virtual void set_sample_frequency(FrequencyType sampleFrequency)
         {
             m_sampleFrequency = sampleFrequency;
         }
@@ -130,7 +130,7 @@ namespace Aquila
          *
          * @return sample size in bits
          */
-        virtual unsigned short getBitsPerSample() const
+        virtual unsigned short get_bits_per_sample() const
         {
             return 8 * sizeof(SampleType);
         }
@@ -140,7 +140,7 @@ namespace Aquila
          *
          * @return samples count
          */
-        virtual std::size_t getSamplesCount() const
+        virtual std::size_t get_samples_count() const
         {
             return m_data.size();
         }
@@ -165,7 +165,7 @@ namespace Aquila
          *
          * @return C-style array containing sample data
          */
-        virtual const SampleType* toArray() const
+        virtual const SampleType* to_array() const
         {
             return &m_data[0];
         }
@@ -180,7 +180,7 @@ namespace Aquila
          */
         std::size_t length() const
         {
-            return getSamplesCount();
+            return get_samples_count();
         }
 
         class iterator;
@@ -202,7 +202,7 @@ namespace Aquila
          */
         iterator end() const
         {
-            return iterator(this, getSamplesCount());
+            return iterator(this, get_samples_count());
         }
 
         /**
@@ -221,7 +221,7 @@ namespace Aquila
              * @param source pointer to a source on which the iterator will work
              * @param i index of the sample in the source
              */
-            explicit iterator(const SignalSource* source = nullptr, unsigned int i = 0):
+            explicit iterator(const signal_source* source = nullptr, unsigned int i = 0):
                 m_source(source), idx(i)
             {
             }
@@ -304,7 +304,7 @@ namespace Aquila
              *
              * @return number of samples between beginning and current position
              */
-            std::size_t getPosition() const
+            std::size_t get_position() const
             {
                 return idx;
             }
@@ -313,7 +313,7 @@ namespace Aquila
             /**
              * Signal source - as a pointer - the iterators must be copyable.
              */
-            const SignalSource* m_source;
+            const signal_source* m_source;
 
             /**
              * Iterator's position in the source.
@@ -321,10 +321,10 @@ namespace Aquila
             std::size_t idx;
         };
 
-        SignalSource& operator+=(SampleType x);
-        SignalSource& operator+=(const SignalSource& rhs);
-        SignalSource& operator*=(SampleType x);
-        SignalSource& operator*=(const SignalSource& rhs);
+        signal_source& operator+=(SampleType x);
+        signal_source& operator+=(const signal_source& rhs);
+        signal_source& operator*=(SampleType x);
+        signal_source& operator*=(const signal_source& rhs);
 
     protected:
         /**
@@ -338,21 +338,21 @@ namespace Aquila
         FrequencyType m_sampleFrequency;
     };
 
-    SignalSource operator+(const SignalSource& lhs, SampleType x);
-    SignalSource operator+(SignalSource&& lhs, SampleType x);
-    SignalSource operator+(SampleType x, const SignalSource& rhs);
-    SignalSource operator+(SampleType x, SignalSource&& rhs);
-    SignalSource operator+(const SignalSource& lhs, const SignalSource& rhs);
-    SignalSource operator+(SignalSource&& lhs, const SignalSource& rhs);
-    SignalSource operator+(const SignalSource& lhs, SignalSource&& rhs);
+    signal_source operator+(const signal_source& lhs, SampleType x);
+    signal_source operator+(signal_source&& lhs, SampleType x);
+    signal_source operator+(SampleType x, const signal_source& rhs);
+    signal_source operator+(SampleType x, signal_source&& rhs);
+    signal_source operator+(const signal_source& lhs, const signal_source& rhs);
+    signal_source operator+(signal_source&& lhs, const signal_source& rhs);
+    signal_source operator+(const signal_source& lhs, signal_source&& rhs);
 
-    SignalSource operator*(const SignalSource& lhs, SampleType x);
-    SignalSource operator*(SignalSource&& lhs, SampleType x);
-    SignalSource operator*(SampleType x, const SignalSource& rhs);
-    SignalSource operator*(SampleType x, SignalSource&& rhs);
-    SignalSource operator*(const SignalSource& lhs, const SignalSource& rhs);
-    SignalSource operator*(SignalSource&& lhs, const SignalSource& rhs);
-    SignalSource operator*(const SignalSource& lhs, SignalSource&& rhs);
+    signal_source operator*(const signal_source& lhs, SampleType x);
+    signal_source operator*(signal_source&& lhs, SampleType x);
+    signal_source operator*(SampleType x, const signal_source& rhs);
+    signal_source operator*(SampleType x, signal_source&& rhs);
+    signal_source operator*(const signal_source& lhs, const signal_source& rhs);
+    signal_source operator*(signal_source&& lhs, const signal_source& rhs);
+    signal_source operator*(const signal_source& lhs, signal_source&& rhs);
 
     /***************************************************************************
      *
@@ -360,15 +360,15 @@ namespace Aquila
      *
      **************************************************************************/
 
-    double mean(const SignalSource& source);
+    double mean(const signal_source& source);
 
-    double energy(const SignalSource& source);
+    double energy(const signal_source& source);
 
-    double power(const SignalSource& source);
+    double power(const signal_source& source);
 
-    double norm(const SignalSource& source);
+    double norm(const signal_source& source);
 
-    double rms(const SignalSource& source);
+    double rms(const signal_source& source);
 }
 
 #endif // SIGNALSOURCE_H

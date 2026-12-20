@@ -30,12 +30,12 @@ namespace Aquila
     /**
      * Which channel to use when reading stereo recordings.
      */
-    enum StereoChannel { LEFT, RIGHT };
+    enum stereo_channel { LEFT, RIGHT };
 
     /**
      * .wav file header structure.
      */
-    struct WaveHeader
+    struct wave_header
     {
         char   RIFF[4];
         std::uint32_t DataLength;
@@ -70,7 +70,7 @@ namespace Aquila
      *
      * There are no requirements for sample frequency of the data.
      */
-    class AQUILA_EXPORT WaveFile : public SignalSource
+    class AQUILA_EXPORT wave_file : public signal_source
     {
     public:
         /**
@@ -78,19 +78,19 @@ namespace Aquila
          */
         typedef decltype(m_data) ChannelType;
 
-        explicit WaveFile(const std::string& filename,
-                          StereoChannel channel = LEFT);
-        ~WaveFile();
+        explicit wave_file(const std::string& filename,
+                          stereo_channel channel = LEFT);
+        ~wave_file();
 
-        void load(const std::string& filename, StereoChannel channel);
-        static void save(const SignalSource& source, const std::string& file);
+        void load(const std::string& filename, stereo_channel channel);
+        static void save(const signal_source& source, const std::string& file);
 
         /**
          * Returns the filename.
          *
          * @return full path to currently loaded file
          */
-        std::string getFilename() const
+        std::string get_filename() const
         {
             return m_filename;
         }
@@ -100,7 +100,7 @@ namespace Aquila
          *
          * @return 1 for mono, 2 for stereo, other types are not recognized
          */
-        unsigned short getChannelsNum() const
+        unsigned short get_channels_num() const
         {
             return m_header.Channels;
         }
@@ -110,9 +110,9 @@ namespace Aquila
          *
          * @return true if there is only one channel
          */
-        bool isMono() const
+        bool is_mono() const
         {
-            return 1 == getChannelsNum();
+            return 1 == get_channels_num();
         }
 
         /**
@@ -120,9 +120,9 @@ namespace Aquila
          *
          * @return true if there are two channels
          */
-        bool isStereo() const
+        bool is_stereo() const
         {
-            return 2 == getChannelsNum();
+            return 2 == get_channels_num();
         }
 
         /**
@@ -130,7 +130,7 @@ namespace Aquila
          *
          * @return product of sample frequency and bytes per sample
          */
-        unsigned int getBytesPerSec() const
+        unsigned int get_bytes_per_sec() const
         {
             return m_header.BytesPerSec;
         }
@@ -140,7 +140,7 @@ namespace Aquila
          *
          * @return 1 for 8b-mono, 2 for 8b-stereo or 16b-mono, 4 for 16b-stereo
          */
-        unsigned int getBytesPerSample() const
+        unsigned int get_bytes_per_sample() const
         {
             return m_header.BytesPerSamp;
         }
@@ -150,7 +150,7 @@ namespace Aquila
          *
          * @return 8 or 16
          */
-        virtual unsigned short getBitsPerSample() const
+        virtual unsigned short get_bits_per_sample() const
         {
             return m_header.BitsPerSamp;
         }
@@ -163,12 +163,12 @@ namespace Aquila
          *
          * @return byte count
          */
-        unsigned int getWaveSize() const
+        unsigned int get_wave_size() const
         {
             return m_header.WaveSize;
         }
 
-        unsigned int getAudioLength() const;
+        unsigned int get_audio_length() const;
 
     private:
         /**
@@ -179,7 +179,7 @@ namespace Aquila
         /**
          * Header structure.
          */
-        WaveHeader m_header;
+        wave_header m_header;
     };
 }
 

@@ -309,7 +309,7 @@ int input[255] =
         -613.161,
         -1618.03};
 
-FIR fir1;
+fir fir1;
 
 int main()
 {

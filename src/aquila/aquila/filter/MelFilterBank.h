@@ -28,28 +28,28 @@ namespace Aquila
     /**
      * A wrapper class for a vector of triangular filters.
      */
-    class AQUILA_EXPORT MelFilterBank
+    class AQUILA_EXPORT mel_filter_bank
     {
     public:
-        MelFilterBank(FrequencyType sampleFrequency, std::size_t length,
+        mel_filter_bank(FrequencyType sampleFrequency, std::size_t length,
                       FrequencyType melFilterWidth = 200.0,
                       std::size_t bankSize = 24);
 
-        std::vector<double> applyAll(const SpectrumType &frameSpectrum) const;
+        std::vector<double> apply_all(const spectrum_type &frameSpectrum) const;
 
         /**
          * Returns sample frequency of all filters.
          *
          * @return sample frequency in Hz
          */
-        FrequencyType getSampleFrequency() const { return m_sampleFrequency; }
+        FrequencyType get_sample_frequency() const { return m_sampleFrequency; }
 
         /**
          * Returns spectrum size of any filter spectra.
          *
          * @return spectrum size
          */
-        std::size_t getSpectrumLength() const { return N; }
+        std::size_t get_spectrum_length() const { return N; }
 
         /**
          * Returns the number of filters in bank.
@@ -62,7 +62,7 @@ namespace Aquila
         /**
          * Vector of Mel filters.
          */
-        std::vector<MelFilter> m_filters;
+        std::vector<mel_filter> m_filters;
 
         /**
          * Sample frequency of the filtered signal.

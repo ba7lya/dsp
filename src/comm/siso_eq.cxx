@@ -44,7 +44,7 @@
 #endif
 
 namespace ba7lya::dsp {
-void SISO::gen_chtrellis(void)
+void siso::gen_chtrellis(void)
 // generate trellis for precoded FIR channels with real coefficients
 {
     // get parameters
@@ -110,7 +110,7 @@ void SISO::gen_chtrellis(void)
     }
 }
 
-void SISO::equalizer_logMAP(
+void siso::equalizer_log_map(
     itpp::vec& extrinsic_data,
     const itpp::vec& rec_sig,
     const itpp::vec& apriori_data
@@ -241,7 +241,7 @@ void SISO::equalizer_logMAP(
     delete[] B;
 }
 
-void SISO::equalizer_maxlogMAP(
+void siso::equalizer_maxlog_map(
     itpp::vec& extrinsic_data,
     const itpp::vec& rec_sig,
     const itpp::vec& apriori_data

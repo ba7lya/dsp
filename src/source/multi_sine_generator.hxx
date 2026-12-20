@@ -18,30 +18,30 @@ namespace ba7lya::dsp {
 // 多频正弦波（和弦）
 class multi_sine_source {
 private:
-    struct SineComponent {
+    struct sine_component {
         double frequency;
         double amplitude;
         double phase;
     };
 
-    std::vector<SineComponent> components;
+    std::vector<sine_component> components;
     audio_format format;
 
 public:
     multi_sine_source(const audio_format& fmt = audio_format())
         : format(fmt) {}
 
-    void addComponent(double freq, double amp, double phase = 0.0) {
+    void add_component(double freq, double amp, double phase = 0.0) {
         components.push_back({ freq, amp, phase });
     }
 
-    void clearComponents() { components.clear(); }
+    void clear_components() { components.clear(); }
 
-    std::vector<double> generateWave() {
-        std::vector<double> samples(format.getTotalSamples(), 0.0);
+    std::vector<double> generate_wave() {
+        std::vector<double> samples(format.get_total_samples(), 0.0);
         double dt = 1.0 / format.sample_rate;
 
-        for (int i = 0; i < format.getTotalSamples(); ++i) {
+        for (int i = 0; i < format.get_total_samples(); ++i) {
             double t = i * dt;
             double sample = 0.0;
 

@@ -102,10 +102,10 @@ namespace ba7lya::dsp {
   IEEE Transactions on Information Theory,
  * vol. 48, pp. 1804-1824, July 2002
  */
-class ITPP_EXPORT STC {
+class ITPP_EXPORT stc {
 public:
     //! Space Time Code constructor (sets up the generator matrices using Hassibi's method)
-    inline STC(
+    inline stc(
         const std::string& in_code_name, //!< code name (see available codes)
         int in_const_size,               //!< constellation size (should be at least two)
         int in_em_antenna = 0,  //!< number of emission antenna (for some codes it is set internally
@@ -131,7 +131,7 @@ public:
         const_size = in_const_size;
         em_antenna = in_em_antenna;
         channel_uses = in_channel_uses;
-        Hassibi_block_code();
+        hassibi_block_code();
     }
 
     //! Gets the number of emission antenna (for some codes this is a predefined parameter)
@@ -153,14 +153,14 @@ public:
     itpp::cmat encode(const itpp::cvec& symb);
 
 private:
-    STC(const STC&);            // not used
-    STC& operator=(const STC&); // not used
-    void Hassibi_block_code(void);
+    stc(const stc&);            // not used
+    stc& operator=(const stc&); // not used
+    void hassibi_block_code(void);
     itpp::cmat diag_pow(const itpp::cmat& in_mat, double in_exp);
     itpp::mat mat_pow(const itpp::mat& in_mat, int in_exp);
 
-    struct ITPP_EXPORT Code_Names {
-        enum Type {
+    struct ITPP_EXPORT code_names {
+        enum type {
             Unknown,
             V_BLAST_MxN,
             imp_V_BLAST_MxN,
@@ -176,21 +176,21 @@ private:
             LD39_3xN
         };
 
-        Code_Names()
+        code_names()
             : _t(Unknown) {}
 
-        Code_Names(Type t)
+        code_names(type t)
             : _t(t) {}
 
-        operator Type() const { return _t; }
+        operator type() const { return _t; }
 
     private:
-        Type _t;
+        type _t;
         template<typename T>
         operator T() const;
     };
 
-    Code_Names code_name;
+    code_names code_name;
 
     int const_size;
     int em_antenna;
@@ -199,41 +199,41 @@ private:
     itpp::cmat A;
     itpp::cmat B;
 
-    static Code_Names code_name_from_string(const std::string& name);
-    static std::string string_from_code_name(const Code_Names& cn);
+    static code_names code_name_from_string(const std::string& name);
+    static std::string string_from_code_name(const code_names& cn);
 };
 
-inline STC::Code_Names STC::code_name_from_string(const std::string& name) {
-    if (name == "V-BLAST_MxN") { return Code_Names::V_BLAST_MxN; }
-    else if (name == "imp_V-BLAST_MxN") { return Code_Names::imp_V_BLAST_MxN; }
-    else if (name == "Alamouti_2xN") { return Code_Names::Alamouti_2xN; }
-    else if (name == "Switched_Alamouti_4xN") { return Code_Names::Switched_Alamouti_4xN; }
-    else if (name == "Double_Alamouti_4xN") { return Code_Names::Double_Alamouti_4xN; }
-    else if (name == "Jafarkhani_4xN") { return Code_Names::Jafarkhani_4xN; }
-    else if (name == "Golden_2x2") { return Code_Names::Golden_2x2; }
-    else if (name == "Damen_2x2") { return Code_Names::Damen_2x2; }
-    else if (name == "34ortho_3xN") { return Code_Names::ortho34_3xN; }
-    else if (name == "36LD_3xN") { return Code_Names::LD36_3xN; }
-    else if (name == "37LD_3xN") { return Code_Names::LD37_3xN; }
-    else if (name == "39LD_3xN") { return Code_Names::LD39_3xN; }
-    else { return Code_Names::Unknown; }
+inline stc::code_names stc::code_name_from_string(const std::string& name) {
+    if (name == "V-BLAST_MxN") { return code_names::V_BLAST_MxN; }
+    else if (name == "imp_V-BLAST_MxN") { return code_names::imp_V_BLAST_MxN; }
+    else if (name == "Alamouti_2xN") { return code_names::Alamouti_2xN; }
+    else if (name == "Switched_Alamouti_4xN") { return code_names::Switched_Alamouti_4xN; }
+    else if (name == "Double_Alamouti_4xN") { return code_names::Double_Alamouti_4xN; }
+    else if (name == "Jafarkhani_4xN") { return code_names::Jafarkhani_4xN; }
+    else if (name == "Golden_2x2") { return code_names::Golden_2x2; }
+    else if (name == "Damen_2x2") { return code_names::Damen_2x2; }
+    else if (name == "34ortho_3xN") { return code_names::ortho34_3xN; }
+    else if (name == "36LD_3xN") { return code_names::LD36_3xN; }
+    else if (name == "37LD_3xN") { return code_names::LD37_3xN; }
+    else if (name == "39LD_3xN") { return code_names::LD39_3xN; }
+    else { return code_names::Unknown; }
 }
 
-inline std::string STC::string_from_code_name(const STC::Code_Names& cn) {
-    if (cn == Code_Names::V_BLAST_MxN) { return std::string("V-BLAST_MxN"); }
-    else if (cn == Code_Names::imp_V_BLAST_MxN) { return std::string("imp_V-BLAST_MxN"); }
-    else if (cn == Code_Names::Alamouti_2xN) { return std::string("Alamouti_2xN"); }
-    else if (cn == Code_Names::Switched_Alamouti_4xN) {
+inline std::string stc::string_from_code_name(const stc::code_names& cn) {
+    if (cn == code_names::V_BLAST_MxN) { return std::string("V-BLAST_MxN"); }
+    else if (cn == code_names::imp_V_BLAST_MxN) { return std::string("imp_V-BLAST_MxN"); }
+    else if (cn == code_names::Alamouti_2xN) { return std::string("Alamouti_2xN"); }
+    else if (cn == code_names::Switched_Alamouti_4xN) {
         return std::string("Switched_Alamouti_4xN");
     }
-    else if (cn == Code_Names::Double_Alamouti_4xN) { return std::string("Double_Alamouti_4xN"); }
-    else if (cn == Code_Names::Jafarkhani_4xN) { return std::string("Jafarkhani_4xN"); }
-    else if (cn == Code_Names::Golden_2x2) { return std::string("Golden_2x2"); }
-    else if (cn == Code_Names::Damen_2x2) { return std::string("Damen_2x2"); }
-    else if (cn == Code_Names::ortho34_3xN) { return std::string("34ortho_3xN"); }
-    else if (cn == Code_Names::LD36_3xN) { return std::string("36LD_3xN"); }
-    else if (cn == Code_Names::LD37_3xN) { return std::string("37LD_3xN"); }
-    else if (cn == Code_Names::LD39_3xN) { return std::string("39LD_3xN"); }
+    else if (cn == code_names::Double_Alamouti_4xN) { return std::string("Double_Alamouti_4xN"); }
+    else if (cn == code_names::Jafarkhani_4xN) { return std::string("Jafarkhani_4xN"); }
+    else if (cn == code_names::Golden_2x2) { return std::string("Golden_2x2"); }
+    else if (cn == code_names::Damen_2x2) { return std::string("Damen_2x2"); }
+    else if (cn == code_names::ortho34_3xN) { return std::string("34ortho_3xN"); }
+    else if (cn == code_names::LD36_3xN) { return std::string("36LD_3xN"); }
+    else if (cn == code_names::LD37_3xN) { return std::string("37LD_3xN"); }
+    else if (cn == code_names::LD39_3xN) { return std::string("39LD_3xN"); }
     else { return std::string("Unknown"); }
 }
 } // namespace ba7lya::dsp

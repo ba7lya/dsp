@@ -27,7 +27,7 @@ namespace Aquila
     /**
      * Rectangular window.
      */
-    class AQUILA_EXPORT RectangularWindow : public SignalSource
+    class AQUILA_EXPORT rectangular_window : public signal_source
     {
     public:
         /**
@@ -35,8 +35,8 @@ namespace Aquila
          *
          * @param size window length
          */
-        RectangularWindow(std::size_t size):
-            SignalSource()
+        rectangular_window(std::size_t size):
+            signal_source()
         {
             m_data.assign(size, 1.0);
         }

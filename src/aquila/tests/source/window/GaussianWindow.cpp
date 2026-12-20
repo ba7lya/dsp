@@ -3,12 +3,12 @@
 #include "UnitTest++/UnitTest++.h"
 #include <cstddef>
 
-SUITE(GaussianWindow)
+SUITE(gaussian_window)
 {
     TEST(NonZeroAtEnds)
     {
         const std::size_t SIZE = 4;
-        Aquila::GaussianWindow w(SIZE);
+        Aquila::gaussian_window w(SIZE);
         CHECK(w.sample(0) > 0.000001);
         CHECK(w.sample(SIZE - 1) > 0.000001);
     }

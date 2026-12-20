@@ -9,7 +9,7 @@
 #include <ctime>
 #include <vector>
 
-void drawDtwPath(const Aquila::Dtw& dtw, std::size_t xSize, std::size_t ySize)
+void draw_dtw_path(const Aquila::dtw& dtw, std::size_t xSize, std::size_t ySize)
 {
     std::vector<std::vector<char>> data(ySize);
     for (auto it = data.rbegin(); it != data.rend(); ++it)
@@ -17,7 +17,7 @@ void drawDtwPath(const Aquila::Dtw& dtw, std::size_t xSize, std::size_t ySize)
         std::fill_n(std::back_inserter(*it), xSize, '.');
     }
 
-    auto path = dtw.getPath();
+    auto path = dtw.get_path();
     for (auto it = path.begin(); it != path.end(); ++it)
     {
         data[it->x][it->y] = 'o';
@@ -43,29 +43,29 @@ int main(int argc, char *argv[])
 
     std::generate_n(std::back_inserter(from), Y_SIZE, [] () {
         std::vector<double> features;
-        features.push_back(Aquila::randomDouble());
-        features.push_back(Aquila::randomDouble());
-        features.push_back(Aquila::randomDouble());
+        features.push_back(Aquila::random_double());
+        features.push_back(Aquila::random_double());
+        features.push_back(Aquila::random_double());
         return features;
     });
 
     std::generate_n(std::back_inserter(to), X_SIZE, [] () {
         std::vector<double> features;
-        features.push_back(Aquila::randomDouble());
-        features.push_back(Aquila::randomDouble());
-        features.push_back(Aquila::randomDouble());
+        features.push_back(Aquila::random_double());
+        features.push_back(Aquila::random_double());
+        features.push_back(Aquila::random_double());
         return features;
     });
 
-    Aquila::Dtw dtw;
-    double distance = dtw.getDistance(from, to);
+    Aquila::dtw dtw;
+    double distance = dtw.get_distance(from, to);
     std::cout << "DTW distance (neighbors): " << distance << "\n";
-    drawDtwPath(dtw, X_SIZE, Y_SIZE);
+    draw_dtw_path(dtw, X_SIZE, Y_SIZE);
 
-    Aquila::Dtw dtwDiag(Aquila::euclideanDistance, Aquila::Dtw::Diagonals);
-    distance = dtwDiag.getDistance(from, to);
+    Aquila::dtw dtwDiag(Aquila::euclidean_distance, Aquila::dtw::Diagonals);
+    distance = dtwDiag.get_distance(from, to);
     std::cout << "DTW distance (diagonals): " << distance << "\n";
-    drawDtwPath(dtwDiag, X_SIZE, Y_SIZE);
+    draw_dtw_path(dtwDiag, X_SIZE, Y_SIZE);
 
     return 0;
 }

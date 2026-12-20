@@ -44,12 +44,12 @@
 
 namespace ba7lya::dsp {
 
-Packet_Channel::Packet_Channel() {
+packet_channel::packet_channel() {
     parameters_ok = false;
     keep_running = false;
 }
 
-Packet_Channel::Packet_Channel(
+packet_channel::packet_channel(
     const double Pr,
     const Ttype Delay,
     const double Block_rate,
@@ -58,9 +58,9 @@ Packet_Channel::Packet_Channel(
     set_parameters(Pr, Delay, Block_rate, Max_slots);
 }
 
-Packet_Channel::~Packet_Channel() {}
+packet_channel::~packet_channel() {}
 
-void Packet_Channel::set_parameters(
+void packet_channel::set_parameters(
     const double Pr,
     const Ttype Delay,
     const double Block_rate,
@@ -74,9 +74,9 @@ void Packet_Channel::set_parameters(
     pr = Pr;
     block_time = 1.0 / Block_rate;
     max_slots = Max_slots;
-    input.forward(this, &Packet_Channel::handle_input);
-    nof_inputs.forward(this, &Packet_Channel::handle_nof_inputs);
-    start.forward(this, &Packet_Channel::handle_start);
+    input.forward(this, &packet_channel::handle_input);
+    nof_inputs.forward(this, &packet_channel::handle_nof_inputs);
+    start.forward(this, &packet_channel::handle_start);
     keep_running = false;
     explicit_errors = false;
     K = 0;
@@ -84,7 +84,7 @@ void Packet_Channel::set_parameters(
     parameters_ok = true;
 }
 
-void Packet_Channel::handle_input(Link_Packet* M) {
+void packet_channel::handle_input(link_packet* M) {
     it_assert(parameters_ok, "Packet_Channel::handle_input(): ");
     it_assert(M != NULL, "Packet_Channel::handle_input(): ");
     if (explicit_errors) {
@@ -100,27 +100,27 @@ void Packet_Channel::handle_input(Link_Packet* M) {
     lose = false;
 }
 
-void Packet_Channel::block_rate_loop() {
+void packet_channel::block_rate_loop() {
     it_assert(parameters_ok, "Packet_Channel::block_rate_loop(): ");
     get_nof_inputs(NULL);
     if (keep_running) {
-        Event_Queue::add(
-            new Event<Packet_Channel>(this, &Packet_Channel::block_rate_loop, block_time)
+        event_queue::add(
+            new event<packet_channel>(this, &packet_channel::block_rate_loop, block_time)
         );
     }
 }
 
-void Packet_Channel::handle_start(const bool run) {
+void packet_channel::handle_start(const bool run) {
     it_assert(parameters_ok, "Packet_Channel::handle_start(): ");
     if (run && !keep_running) { // Channel is in 'stop' state. Start it and keep running.
-        Event_Queue::add(
-            new Event<Packet_Channel>(this, &Packet_Channel::block_rate_loop, block_time)
+        event_queue::add(
+            new event<packet_channel>(this, &packet_channel::block_rate_loop, block_time)
         );
     }
     keep_running = run;
 }
 
-void Packet_Channel::handle_nof_inputs(const int Nof_ready_messages) {
+void packet_channel::handle_nof_inputs(const int Nof_ready_messages) {
     it_assert(Nof_ready_messages >= 0, "Packet_Channel::handle_nof_inputs(): ");
     int L = 0;
     if (max_slots > 0) { L = std::min(Nof_ready_messages, round_i(randu() * max_slots)); }
@@ -128,7 +128,7 @@ void Packet_Channel::handle_nof_inputs(const int Nof_ready_messages) {
     if (L > 0) { input_request(L); }
 }
 
-void Packet_Channel::set_errors(const ivec& Lost) {
+void packet_channel::set_errors(const ivec& Lost) {
     L = Lost.length();
     if (L > 0) {
         it_assert(min(Lost) >= 0, "Packet_Channel::set_errors(): ");
@@ -140,25 +140,25 @@ void Packet_Channel::set_errors(const ivec& Lost) {
 
 // ----------------------------- Ack_Channel --------------------------------
 
-ACK_Channel::ACK_Channel() { parameters_ok = false; }
+ack_channel::ack_channel() { parameters_ok = false; }
 
-ACK_Channel::ACK_Channel(const double Pr, const Ttype Delay) { set_parameters(Pr, Delay); }
+ack_channel::ack_channel(const double Pr, const Ttype Delay) { set_parameters(Pr, Delay); }
 
-ACK_Channel::~ACK_Channel() {}
+ack_channel::~ack_channel() {}
 
-void ACK_Channel::set_parameters(const double Pr, const Ttype Delay) {
+void ack_channel::set_parameters(const double Pr, const Ttype Delay) {
     it_assert(Delay >= 0, "ACK_Channel::set_parameters(): ");
     it_assert(Pr >= 0.0 && Pr <= 1.0, "ACK_Channel::set_parameters(): ");
     delay = Delay;
     pr = Pr;
-    input.forward(this, &ACK_Channel::handle_input);
+    input.forward(this, &ack_channel::handle_input);
     explicit_errors = false;
     K = 0;
     k = 0;
     parameters_ok = true;
 }
 
-void ACK_Channel::handle_input(ACK* M) {
+void ack_channel::handle_input(ack* M) {
     it_assert(parameters_ok, "ACK_Channel::handle_input(): ");
     it_assert(M != NULL, "ACK_Channel::handle_input(): ");
     if (explicit_errors) {
@@ -174,7 +174,7 @@ void ACK_Channel::handle_input(ACK* M) {
     lose = false;
 }
 
-void ACK_Channel::set_errors(const ivec& Lost) {
+void ack_channel::set_errors(const ivec& Lost) {
     L = Lost.length();
     if (L > 0) {
         it_assert(min(Lost) >= 0, "ACK_Channel::set_errors(): ");

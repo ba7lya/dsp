@@ -26,7 +26,7 @@ namespace ba7lya::dsp {
 ///
 /// @brief 实时音频播放(Windows实现)
 ///
-class AudioPlayer {
+class audio_player {
 private:
     HWAVEOUT hWaveOut = nullptr;
     WAVEFORMATEX waveFormat = {};
@@ -82,7 +82,7 @@ public:
         return true;
     }
 
-    ~AudioPlayer() {
+    ~audio_player() {
         if (hWaveOut) { waveOutClose(hWaveOut); }
     }
 };

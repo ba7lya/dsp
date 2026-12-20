@@ -27,7 +27,7 @@ public:
     polyphase_resampler(const int up_factor, const int down_factor)
         : L(up_factor)
         , M(down_factor) {
-        designPolyphaseFilters();
+        design_polyphase_filters();
     }
 
     polyphase_resampler(
@@ -46,7 +46,7 @@ public:
         for (int i = 0; i < L; ++i) { delay_lines_[i].resize(polyphase_filters[i].size(), 0.0); }
     }
 
-    void designPolyphaseFilters() {
+    void design_polyphase_filters() {
         // 设计原型滤波器
         int prototype_order = 128;
         std::vector<double> prototype = designLowPassFilter(prototype_order, 1.0 / std::max(L, M));
@@ -70,7 +70,7 @@ public:
     /// @param L 上采样因子
     /// @param M 下采样因子
     /// @param fs_in 输入采样率
-    void designIntegratedFilter(const int L, const int M, const double fs_in) {
+    void design_integrated_filter(const int L, const int M, const double fs_in) {
         this->L = L;
         this->M = M;
 
@@ -80,7 +80,7 @@ public:
 
         // 设计原型滤波器
         int prototype_order = 128;
-        std::vector<double> prototype = designPrototypeFilter(f_cutoff, fs_in * L, prototype_order);
+        std::vector<double> prototype = design_prototype_filter(f_cutoff, fs_in * L, prototype_order);
 
         // 分解为LCM(L,M)个多相分量
         int phases = std::lcm(L, M);

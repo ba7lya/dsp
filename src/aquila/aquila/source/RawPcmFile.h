@@ -37,7 +37,7 @@ namespace Aquila
      * sample frequency as its second argument.
      */
     template <typename Numeric = SampleType>
-    class AQUILA_EXPORT RawPcmFile : public SignalSource
+    class AQUILA_EXPORT raw_pcm_file : public signal_source
     {
     public:
         /**
@@ -46,8 +46,8 @@ namespace Aquila
          * @param filename full path to data file
          * @param sampleFrequency sample frequency of the data in file
          */
-        RawPcmFile(std::string filename, FrequencyType sampleFrequency):
-            SignalSource(sampleFrequency)
+        raw_pcm_file(std::string filename, FrequencyType sampleFrequency):
+            signal_source(sampleFrequency)
         {
             std::fstream fs;
             fs.open(filename.c_str(), std::ios::in | std::ios::binary);
@@ -72,11 +72,11 @@ namespace Aquila
          * @param source source of the data to save
          * @param filename destination file
          */
-        static void save(const SignalSource& source, const std::string& filename)
+        static void save(const signal_source& source, const std::string& filename)
         {
             std::fstream fs;
             fs.open(filename.c_str(), std::ios::out | std::ios::binary);
-            std::size_t samplesCount = source.getSamplesCount();
+            std::size_t samplesCount = source.get_samples_count();
             Numeric* buffer = new Numeric[samplesCount];
             // copy and convert from SampleType to target type
             std::copy(std::begin(source), std::end(source), buffer);

@@ -14,12 +14,12 @@
 namespace Iir {
 namespace Custom {
 
-void OnePole::setup(double scale, double pole, double zero) {
-    setOnePole(pole, zero);
-    applyScale(scale);
+void one_pole::setup(double scale, double pole, double zero) {
+    set_one_pole(pole, zero);
+    apply_scale(scale);
 }
 
-void TwoPole::setup(
+void two_pole::setup(
     double scale,
     double poleRho,
     double poleTheta,
@@ -29,8 +29,8 @@ void TwoPole::setup(
     complex_t pole = std::polar(poleRho, poleTheta);
     complex_t zero = std::polar(zeroRho, zeroTheta);
 
-    setTwoPole(pole, zero, std::conj(pole), std::conj(zero));
-    applyScale(scale);
+    set_two_pole(pole, zero, std::conj(pole), std::conj(zero));
+    apply_scale(scale);
 }
 
 } // namespace Custom

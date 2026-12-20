@@ -10,27 +10,27 @@
 #include <string>
 
 
-class NoteReader
+class note_reader
 {
 public:
-    NoteReader(Aquila::Synthesizer& synthesizer):
+    note_reader(Aquila::synthesizer& synthesizer):
         m_synthesizer(synthesizer)
     {
     }
 
-    void playString(const std::string& notes)
+    void play_string(const std::string& notes)
     {
         std::istringstream stream(notes);
-        playStream(stream);
+        play_stream(stream);
     }
 
-    void playFile(const std::string& filename)
+    void play_file(const std::string& filename)
     {
         std::ifstream stream(filename);
-        playStream(stream);
+        play_stream(stream);
     }
 
-    void playStream(std::istream& stream)
+    void play_stream(std::istream& stream)
     {
         std::string line, note;
         unsigned int duration, lineNumber = 0;
@@ -42,7 +42,7 @@ public:
                 std::istringstream lineStream(line);
                 if (lineStream >> note >> duration)
                 {
-                    m_synthesizer.playNote(note, duration);
+                    m_synthesizer.play_note(note, duration);
                 }
                 else
                 {
@@ -54,7 +54,7 @@ public:
     }
 
 private:
-    Aquila::Synthesizer& m_synthesizer;
+    Aquila::synthesizer& m_synthesizer;
 };
 
 const std::string Cmajor =
@@ -80,17 +80,17 @@ int main(int argc, char** argv)
 {
     std::cout << "Plucked string synthesis using Karplus-Strong algorithm\n";
     const Aquila::FrequencyType SAMPLE_FREQUENCY = 44100;
-    Aquila::KarplusStrongSynthesizer synth(SAMPLE_FREQUENCY);
-    NoteReader reader(synth);
+    Aquila::karplus_strong_synthesizer synth(SAMPLE_FREQUENCY);
+    note_reader reader(synth);
     if (argc < 2)
     {
         std::cout << "No filename provided, playing C major scale" << std::endl;
-        reader.playString(Cmajor);
+        reader.play_string(Cmajor);
     }
     else
     {
         std::cout << "Playing notes from " << argv[1] << std::endl;
-        reader.playFile(argv[1]);
+        reader.play_file(argv[1]);
     }
 
     return 0;

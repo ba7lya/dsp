@@ -12,10 +12,10 @@
 
 #include "particle_filter.hxx"
 
-void testOneDimPF() {
+void test_one_dim_pf() {
     std::cout << "=== 一维非线性系统粒子滤波测试 ===" << std::endl;
 
-    OneDimParticleFilter pf(1000, 0.0, 5.0);
+    one_dim_particle_filter pf(1000, 0.0, 5.0);
 
     // 模拟真实状态和观测
     double true_state = 0.0;
@@ -35,8 +35,8 @@ void testOneDimPF() {
         pf.step(observation);
 
         // 获取估计
-        double estimated_state = pf.getStateEstimate();
-        double effective_samples = pf.getEffectiveSampleSize();
+        double estimated_state = pf.get_state_estimate();
+        double effective_samples = pf.get_effective_sample_size();
 
         std::cout << "Step " << std::setw(2) << step << ": "
                   << "True=" << std::setw(8) << std::fixed << std::setprecision(3) << true_state
@@ -46,7 +46,7 @@ void testOneDimPF() {
     }
 }
 
-void testRobotLocalization() {
+void test_robot_localization() {
     std::cout << "\n=== 机器人定位粒子滤波测试 ===" << std::endl;
 
     // 地标位置
@@ -57,10 +57,10 @@ void testRobotLocalization() {
         { -5.0, -5.0 }
     };
 
-    RobotLocalizationPF pf(2000, landmarks);
+    robot_localization_pf pf(2000, landmarks);
 
     // 模拟机器人运动
-    RobotState true_state { 0.0, 0.0, 0.0, 1.0, 0.1 };
+    robot_state true_state { 0.0, 0.0, 0.0, 1.0, 0.1 };
     std::mt19937 rng(42);
     std::normal_distribution<> range_noise(0.0, 0.2);
     std::normal_distribution<> bearing_noise(0.0, 0.05);
@@ -68,12 +68,12 @@ void testRobotLocalization() {
     for (int step = 0; step < 20; ++step) {
         // 机器人运动
         true_state.theta += true_state.w * 0.1;
-        true_state.theta = RobotLocalizationPF::normalizeAngle(true_state.theta);
+        true_state.theta = robot_localization_pf::normalize_angle(true_state.theta);
         true_state.x += true_state.v * 0.1 * std::cos(true_state.theta);
         true_state.y += true_state.v * 0.1 * std::sin(true_state.theta);
 
         // 生成观测（到最近地标的距离和角度）
-        Observation obs;
+        observation obs;
         double min_distance = std::numeric_limits<double>::max();
 
         for (const auto& landmark : landmarks) {
@@ -94,7 +94,7 @@ void testRobotLocalization() {
         pf.update(obs);
 
         // 获取估计
-        RobotState estimated_state = pf.getStateEstimate();
+        robot_state estimated_state = pf.get_state_estimate();
         double pos_error = std::sqrt(
             std::pow(true_state.x - estimated_state.x, 2)
             + std::pow(true_state.y - estimated_state.y, 2)
@@ -107,12 +107,12 @@ void testRobotLocalization() {
                   << estimated_state.y << ")"
                   << ", Error=" << std::setw(5) << std::setprecision(2) << pos_error
                   << ", Neff=" << std::setw(6) << std::setprecision(0)
-                  << pf.getEffectiveSampleSize() << std::endl;
+                  << pf.get_effective_sample_size() << std::endl;
     }
 }
 
 int main() {
-    testOneDimPF();
-    testRobotLocalization();
+    test_one_dim_pf();
+    test_robot_localization();
     return 0;
 }

@@ -18,7 +18,7 @@
 
 namespace ba7lya::dsp {
 
-spectrum_analyzer::spectrum_analyzer(const SpectrumConfig& config)
+spectrum_analyzer::spectrum_analyzer(const spectrum_config& config)
     : config_(config) {
     if (!config_.validate()) { throw std::invalid_argument("Invalid spectrum configuration"); }
 
@@ -106,7 +106,7 @@ void spectrum_analyzer::warmup(size_t num_iterations) {
 
 // ==================== 核心FFT计算 ====================
 
-SpectrumData spectrum_analyzer::compute_fft(
+chart_spectrum_data spectrum_analyzer::compute_fft(
     const std::vector<double>& time_data,
     const std::string& label
 ) {
@@ -167,7 +167,7 @@ SpectrumData spectrum_analyzer::compute_fft(
         stats_.ffts_computed++;
     }
 
-    return SpectrumData(spectrum, config_.sampling_rate, config_.fft_size, label);
+    return chart_spectrum_data(spectrum, config_.sampling_rate, config_.fft_size, label);
 }
 
 void spectrum_analyzer::remove_dc_and_trend(double* data, size_t size) {
@@ -204,7 +204,7 @@ void spectrum_analyzer::apply_window(double* data, size_t size) {
 
 // ==================== 轴承诊断专用 ====================
 
-SpectrumData spectrum_analyzer::compute_envelope_spectrum(
+chart_spectrum_data spectrum_analyzer::compute_envelope_spectrum(
     const std::vector<double>& vibration,
     const Bearing& bearing,
     double rpm
@@ -220,12 +220,12 @@ SpectrumData spectrum_analyzer::compute_envelope_spectrum(
         = extract_envelope(bandpassed, config_.envelope_freq_low, config_.envelope_freq_high);
 
     // 3. 计算包络的频谱
-    SpectrumConfig env_config = config_;
+    spectrum_config env_config = config_;
     env_config.fft_size = config_.envelope_fft_size;
     env_config.sampling_rate = config_.sampling_rate; // 包络信号的采样率不变
 
     spectrum_analyzer env_analyzer(env_config);
-    SpectrumData envelope_spectrum = env_analyzer.compute_power_spectrum(envelope);
+    chart_spectrum_data envelope_spectrum = env_analyzer.compute_power_spectrum(envelope);
 
     // 4. 标记轴承故障频率
     double fr = rpm / 60.0;
@@ -343,7 +343,7 @@ void spectrum_analyzer::realtime_worker() {
 
         // 处理数据
         try {
-            SpectrumData spectrum = compute_fft(data.data, "realtime");
+            chart_spectrum_data spectrum = compute_fft(data.data, "realtime");
 
             if (realtime_callback_) { realtime_callback_(spectrum, data.timestamp); }
         }

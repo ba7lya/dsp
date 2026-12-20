@@ -125,7 +125,7 @@ static void whitenv(
 );
 static mat orth(const mat A);
 static mat mpower(const mat A, const double y);
-static ivec getSamples(const int max, const double percentage);
+static ivec get_samples(const int max, const double percentage);
 static vec sumcol(const mat A);
 static bool fpica(
     const mat X,
@@ -154,7 +154,7 @@ static bool fpica(
 namespace ba7lya::dsp {
 
 // Constructor, init default values
-Fast_ICA::Fast_ICA(mat ma_mixedSig) {
+fast_ica::fast_ica(mat ma_mixedSig) {
     // Init default values
     approach = FICA_APPROACH_SYMM;
     g = FICA_NONLIN_POW3;
@@ -178,7 +178,7 @@ Fast_ICA::Fast_ICA(mat ma_mixedSig) {
 }
 
 // Call main function
-bool Fast_ICA::separate(void) {
+bool fast_ica::separate(void) {
     int Dim = numOfIC;
 
     mat mixedSigC;
@@ -246,47 +246,47 @@ bool Fast_ICA::separate(void) {
     return result;
 }
 
-void Fast_ICA::set_approach(int in_approach) {
+void fast_ica::set_approach(int in_approach) {
     approach = in_approach;
     if (approach == FICA_APPROACH_DEFL) { finetune = true; }
 }
 
-void Fast_ICA::set_nrof_independent_components(int in_nrIC) { numOfIC = in_nrIC; }
+void fast_ica::set_nrof_independent_components(int in_nrIC) { numOfIC = in_nrIC; }
 
-void Fast_ICA::set_non_linearity(int in_g) { g = in_g; }
+void fast_ica::set_non_linearity(int in_g) { g = in_g; }
 
-void Fast_ICA::set_fine_tune(bool in_finetune) { finetune = in_finetune; }
+void fast_ica::set_fine_tune(bool in_finetune) { finetune = in_finetune; }
 
-void Fast_ICA::set_a1(double fl_a1) { a1 = fl_a1; }
+void fast_ica::set_a1(double fl_a1) { a1 = fl_a1; }
 
-void Fast_ICA::set_a2(double fl_a2) { a2 = fl_a2; }
+void fast_ica::set_a2(double fl_a2) { a2 = fl_a2; }
 
-void Fast_ICA::set_mu(double fl_mu) { mu = fl_mu; }
+void fast_ica::set_mu(double fl_mu) { mu = fl_mu; }
 
-void Fast_ICA::set_epsilon(double fl_epsilon) { epsilon = fl_epsilon; }
+void fast_ica::set_epsilon(double fl_epsilon) { epsilon = fl_epsilon; }
 
-void Fast_ICA::set_sample_size(double fl_sampleSize) { sampleSize = fl_sampleSize; }
+void fast_ica::set_sample_size(double fl_sampleSize) { sampleSize = fl_sampleSize; }
 
-void Fast_ICA::set_stabilization(bool in_stabilization) { stabilization = in_stabilization; }
+void fast_ica::set_stabilization(bool in_stabilization) { stabilization = in_stabilization; }
 
-void Fast_ICA::set_max_num_iterations(int in_maxNumIterations) {
+void fast_ica::set_max_num_iterations(int in_maxNumIterations) {
     maxNumIterations = in_maxNumIterations;
 }
 
-void Fast_ICA::set_max_fine_tune(int in_maxFineTune) { maxFineTune = in_maxFineTune; }
+void fast_ica::set_max_fine_tune(int in_maxFineTune) { maxFineTune = in_maxFineTune; }
 
-void Fast_ICA::set_first_eig(int in_firstEig) { firstEig = in_firstEig; }
+void fast_ica::set_first_eig(int in_firstEig) { firstEig = in_firstEig; }
 
-void Fast_ICA::set_last_eig(int in_lastEig) { lastEig = in_lastEig; }
+void fast_ica::set_last_eig(int in_lastEig) { lastEig = in_lastEig; }
 
-void Fast_ICA::set_pca_only(bool in_PCAonly) { PCAonly = in_PCAonly; }
+void fast_ica::set_pca_only(bool in_PCAonly) { PCAonly = in_PCAonly; }
 
-void Fast_ICA::set_init_guess(mat ma_initGuess) {
+void fast_ica::set_init_guess(mat ma_initGuess) {
     initGuess = ma_initGuess;
     initState = FICA_INIT_GUESS;
 }
 
-mat Fast_ICA::get_mixing_matrix() {
+mat fast_ica::get_mixing_matrix() {
     if (PCAonly) {
         it_warning("No ICA performed.");
         return (zeros(1, 1));
@@ -294,7 +294,7 @@ mat Fast_ICA::get_mixing_matrix() {
     else { return A; }
 }
 
-mat Fast_ICA::get_separating_matrix() {
+mat fast_ica::get_separating_matrix() {
     if (PCAonly) {
         it_warning("No ICA performed.");
         return (zeros(1, 1));
@@ -302,7 +302,7 @@ mat Fast_ICA::get_separating_matrix() {
     else { return W; }
 }
 
-mat Fast_ICA::get_independent_components() {
+mat fast_ica::get_independent_components() {
     if (PCAonly) {
         it_warning("No ICA performed.");
         return (zeros(1, 1));
@@ -310,15 +310,15 @@ mat Fast_ICA::get_independent_components() {
     else { return icasig; }
 }
 
-int Fast_ICA::get_nrof_independent_components() { return numOfIC; }
+int fast_ica::get_nrof_independent_components() { return numOfIC; }
 
-mat Fast_ICA::get_principal_eigenvectors() { return VecPr; }
+mat fast_ica::get_principal_eigenvectors() { return VecPr; }
 
-mat Fast_ICA::get_whitening_matrix() { return whiteningMatrix; }
+mat fast_ica::get_whitening_matrix() { return whiteningMatrix; }
 
-mat Fast_ICA::get_dewhitening_matrix() { return dewhiteningMatrix; }
+mat fast_ica::get_dewhitening_matrix() { return dewhiteningMatrix; }
 
-mat Fast_ICA::get_white_sig() { return whitesig; }
+mat fast_ica::get_white_sig() { return whitesig; }
 
 } // namespace ba7lya::dsp
 
@@ -468,7 +468,7 @@ static void whitenv(
 }
 
 static mat orth(const mat A) {
-    mat Q;
+    mat q;
     mat U, V;
     vec S;
     double eps = 2.2e-16;
@@ -490,9 +490,9 @@ static mat orth(const mat A) {
         if (S(i) > tol) { r++; }
     }
 
-    Q = U(0, U.rows() - 1, 0, r - 1);
+    q = U(0, U.rows() - 1, 0, r - 1);
 
-    return (Q);
+    return (q);
 }
 
 static mat mpower(const mat A, const double y) {
@@ -512,7 +512,7 @@ static mat mpower(const mat A, const double y) {
     return (T * dd * transpose(T));
 }
 
-static ivec getSamples(const int max, const double percentage) {
+static ivec get_samples(const int max, const double percentage) {
     vec rd = randu(max);
     sparse_vec sV;
     ivec out;
@@ -691,13 +691,13 @@ static bool fpica(
             }
             case (FICA_NONLIN_POW3 + 2):
             {
-                mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                 B = (Xsub * pow(transpose(Xsub) * B, 3)) / Xsub.cols() - 3 * B;
                 break;
             }
             case (FICA_NONLIN_POW3 + 3):
             {
-                mat Ysub = transpose(X.get_cols(getSamples(numSamples, sampleSize))) * B;
+                mat Ysub = transpose(X.get_cols(get_samples(numSamples, sampleSize))) * B;
                 mat Gpow3 = pow(Ysub, 3);
                 vec Beta = sumcol(pow(Ysub, 4));
                 mat D = diag(pow(Beta - 3 * Ysub.rows(), -1));
@@ -729,7 +729,7 @@ static bool fpica(
             }
             case (FICA_NONLIN_TANH + 2):
             {
-                mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                 mat hypTan = tanh(a1 * transpose(Xsub) * B);
                 B = (Xsub * hypTan) / Xsub.cols()
                   - elem_mult(
@@ -741,7 +741,7 @@ static bool fpica(
             }
             case (FICA_NONLIN_TANH + 3):
             {
-                mat Ysub = transpose(X.get_cols(getSamples(numSamples, sampleSize))) * B;
+                mat Ysub = transpose(X.get_cols(get_samples(numSamples, sampleSize))) * B;
                 mat hypTan = tanh(a1 * Ysub);
                 vec Beta = sumcol(elem_mult(Ysub, hypTan));
                 vec Beta2 = sumcol(1 - pow(hypTan, 2));
@@ -776,7 +776,7 @@ static bool fpica(
             }
             case (FICA_NONLIN_GAUSS + 2):
             {
-                mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                 mat U = transpose(Xsub) * B;
                 mat Usquared = pow(U, 2);
                 mat ex = exp(-a2 * Usquared / 2);
@@ -789,7 +789,7 @@ static bool fpica(
             }
             case (FICA_NONLIN_GAUSS + 3):
             {
-                mat Ysub = transpose(X.get_cols(getSamples(numSamples, sampleSize))) * B;
+                mat Ysub = transpose(X.get_cols(get_samples(numSamples, sampleSize))) * B;
                 mat ex = exp(-a2 * pow(Ysub, 2) / 2);
                 mat gauss = elem_mult(Ysub, ex);
                 vec Beta = sumcol(elem_mult(Ysub, gauss));
@@ -816,13 +816,13 @@ static bool fpica(
             }
             case (FICA_NONLIN_SKEW + 2):
             {
-                mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                 B = (Xsub * (pow(transpose(Xsub) * B, 2))) / Xsub.cols();
                 break;
             }
             case (FICA_NONLIN_SKEW + 3):
             {
-                mat Ysub = transpose(X.get_cols(getSamples(numSamples, sampleSize))) * B;
+                mat Ysub = transpose(X.get_cols(get_samples(numSamples, sampleSize))) * B;
                 mat Gskew = pow(Ysub, 2);
                 vec Beta = sumcol(elem_mult(Ysub, Gskew));
                 mat D = diag(pow(Beta, -1));
@@ -978,13 +978,13 @@ static bool fpica(
                 }
                 case (FICA_NONLIN_POW3 + 2):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     w = (Xsub * pow(transpose(Xsub) * w, 3)) / Xsub.cols() - 3 * w;
                     break;
                 }
                 case (FICA_NONLIN_POW3 + 3):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec Gpow3 = Xsub * pow(transpose(Xsub) * w, 3) / (Xsub.cols());
                     double Beta = dot(w, Gpow3);
                     w = w - myy * (Gpow3 - Beta * w) / (3 - Beta);
@@ -1008,14 +1008,14 @@ static bool fpica(
                 }
                 case (FICA_NONLIN_TANH + 2):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec hypTan = tanh(a1 * transpose(Xsub) * w);
                     w = (Xsub * hypTan - a1 * sum(1 - pow(hypTan, 2)) * w) / Xsub.cols();
                     break;
                 }
                 case (FICA_NONLIN_TANH + 3):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec hypTan = tanh(a1 * transpose(Xsub) * w);
                     double Beta = dot(w, Xsub * hypTan);
                     w = w
@@ -1048,7 +1048,7 @@ static bool fpica(
                 }
                 case (FICA_NONLIN_GAUSS + 2):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec u = transpose(Xsub) * w;
                     vec Usquared = pow(u, 2);
                     vec ex = exp(-a2 * Usquared / 2);
@@ -1059,7 +1059,7 @@ static bool fpica(
                 }
                 case (FICA_NONLIN_GAUSS + 3):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec u = transpose(Xsub) * w;
                     vec Usquared = pow(u, 2);
                     vec ex = exp(-a2 * Usquared / 2);
@@ -1086,13 +1086,13 @@ static bool fpica(
                 }
                 case (FICA_NONLIN_SKEW + 2):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     w = (Xsub * (pow(transpose(Xsub) * w, 2))) / Xsub.cols();
                     break;
                 }
                 case (FICA_NONLIN_SKEW + 3):
                 {
-                    mat Xsub = X.get_cols(getSamples(numSamples, sampleSize));
+                    mat Xsub = X.get_cols(get_samples(numSamples, sampleSize));
                     vec Gskew = Xsub * pow(transpose(Xsub) * w, 2) / Xsub.cols();
                     double Beta = dot(w, Gskew);
                     w = w - myy * (Gskew - Beta * w) / (-Beta);

@@ -46,9 +46,9 @@
 
 namespace ba7lya::dsp {
 
-OFDM::OFDM(int inNfft, int inNcp, int inNupsample) { set_parameters(inNfft, inNcp, inNupsample); }
+ofdm::ofdm(int inNfft, int inNcp, int inNupsample) { set_parameters(inNfft, inNcp, inNupsample); }
 
-void OFDM::set_parameters(const int inNfft, const int inNcp, const int inNupsample) {
+void ofdm::set_parameters(const int inNfft, const int inNcp, const int inNupsample) {
     it_assert(inNfft >= 2, "OFDM: Nfft must be >=2.");
     it_assert(inNcp >= 0 && inNcp <= inNfft, "OFDM: Ncp must be >=0 and <=Nfft.");
     it_assert(inNupsample >= 1 && inNupsample <= 100, "OFDM: Ncp must be >=1 and <=100.");
@@ -59,7 +59,7 @@ void OFDM::set_parameters(const int inNfft, const int inNcp, const int inNupsamp
     setup_done = true;
 }
 
-void OFDM::modulate(const cvec& input, cvec& output) {
+void ofdm::modulate(const cvec& input, cvec& output) {
     it_assert(
         setup_done == true,
         "OFDM::modulate: You must set the length of the FFT and the cyclic prefix!"
@@ -87,13 +87,13 @@ void OFDM::modulate(const cvec& input, cvec& output) {
     }
 }
 
-cvec OFDM::modulate(const cvec& input) {
+cvec ofdm::modulate(const cvec& input) {
     cvec output;
     modulate(input, output);
     return output;
 }
 
-void OFDM::demodulate(const cvec& input, cvec& output) {
+void ofdm::demodulate(const cvec& input, cvec& output) {
     it_assert(
         setup_done == true,
         "OFDM::demodulate: You must set the length of the FFT and the cyclic prefix!"
@@ -112,7 +112,7 @@ void OFDM::demodulate(const cvec& input, cvec& output) {
     }
 }
 
-cvec OFDM::demodulate(const cvec& input) {
+cvec ofdm::demodulate(const cvec& input) {
     cvec output;
     demodulate(input, output);
     return output;

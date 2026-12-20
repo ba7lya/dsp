@@ -60,10 +60,10 @@ the order of the outbut bits will be:
   error = crc.decode(rec_bits, decoded_bits);
   \endcode
 */
-class ITPP_EXPORT CRC_Code {
+class ITPP_EXPORT crc_code {
 public:
     //! Default Constructor
-    CRC_Code() { reverse_parity = false; }
+    crc_code() { reverse_parity = false; }
 
     /*!
       \brief Set CRC code to one of the standardpolynomials using the
@@ -72,7 +72,7 @@ public:
       CRC-24, CRC-32, CCITT-4, CCITT-5, CCITT-6, CCITT-16, CCITT-32,
       WCDMA-8, WCDMA-12, WCDMA-16, WCDMA-24, ATM-8, ANSI-16, SDLC-16
     */
-    CRC_Code(const std::string& code) {
+    crc_code(const std::string& code) {
         reverse_parity = false;
         set_code(code);
     }

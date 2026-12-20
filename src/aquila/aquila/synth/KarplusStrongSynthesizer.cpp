@@ -34,12 +34,12 @@ namespace Aquila
      * @param frequency base frequency of the guitar note
      * @param duration tone duration in milliseconds
      */
-    void KarplusStrongSynthesizer::playFrequency(FrequencyType frequency,
+    void karplus_strong_synthesizer::play_frequency(FrequencyType frequency,
                                                  unsigned int duration)
     {
         std::size_t delay = static_cast<std::size_t>(m_sampleFrequency / frequency);
         std::size_t totalSamples = static_cast<std::size_t>(m_sampleFrequency * duration / 1000.0);
-        m_generator.setAmplitude(8192).generate(delay);
+        m_generator.set_amplitude(8192).generate(delay);
 
         // copy initial noise burst at the beginning of output array
         sf::Int16* arr = new sf::Int16[totalSamples];

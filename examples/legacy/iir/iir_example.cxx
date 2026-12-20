@@ -22,7 +22,7 @@ int main() {
     double cutoff = 100.0;       // 100 Hz
 
     // 设计一个 100Hz 截止频率的低通滤波器
-    iir lowpass = FilterDesign::design_low_pass(cutoff, sample_rate, 2);
+    iir lowpass = iir_filter_design::design_low_pass(cutoff, sample_rate, 2);
 
     // 测试信号：低频正弦波 + 高频噪声
     std::vector<double> inputSignal;
@@ -53,7 +53,7 @@ int main() {
     // 示例 2：使用双二阶滤波器
     // 设计一个峰值滤波器
     double centerFreq = 1000.0;
-    double Q = 2.0;
+    double q = 2.0;
     double gainDB = 6.0;
 
     // 这里可以添加峰值滤波器设计代码

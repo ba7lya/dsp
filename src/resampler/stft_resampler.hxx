@@ -12,22 +12,22 @@
 namespace ba7lya::dsp {
 
 // 基于STFT的重采样
-class STFTResampler {
+class stft_resampler {
 private:
     int window_size;
     int hop_size;
     int fft_size;
 
 public:
-    STFTResampler(int win_size = 1024, int hop = 256)
+    stft_resampler(int win_size = 1024, int hop = 256)
         : window_size(win_size)
         , hop_size(hop)
         , fft_size(win_size) {}
 
     // 相位声码器风格重采样
-    vector<double> phaseVocoderResample(const vector<double>& input, double factor) {
+    vector<double> phase_vocoder_resample(const vector<double>& input, double factor) {
         // 1. 计算STFT
-        auto stft_result = computeSTFT(input);
+        auto stft_result = compute_stft(input);
         const auto& magnitudes = stft_result.first;
         const auto& phases = stft_result.second;
 
@@ -71,7 +71,7 @@ public:
     }
 
 private:
-    pair<vector<vector<double>>, vector<vector<double>>> computeSTFT(const vector<double>& signal) {
+    pair<vector<vector<double>>, vector<vector<double>>> compute_stft(const vector<double>& signal) {
         // 实现STFT计算
         vector<vector<double>> magnitudes;
         vector<vector<double>> phases;

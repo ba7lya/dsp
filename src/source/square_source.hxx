@@ -68,7 +68,7 @@ class square_wave_generator : public wave_generator {
 public:
     using wave_generator::wave_generator;
 
-    double generateSample(double time) override {
+    double generate_sample(double time) override {
         double phase = std::fmod(pi2 * freq * time + this->phase, pi2);
         return amplitude * (sin(phase) > 0 ? 1.0 : -1.0);
     }

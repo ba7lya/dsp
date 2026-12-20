@@ -3,13 +3,13 @@
 
 int main(int argc, char *argv[])
 {
-    Aquila::SineGenerator generator(1000);
-    generator.setFrequency(32).setAmplitude(255).generate(64);
-    Aquila::TextPlot plot("Sine wave");
+    Aquila::sine_generator generator(1000);
+    generator.set_frequency(32).set_amplitude(255).generate(64);
+    Aquila::text_plot plot("Sine wave");
     plot.plot(generator);
 
     // resize the generator
-    generator.setFrequency(50).generate(32);
+    generator.set_frequency(50).generate(32);
     plot.plot(generator);
 
     return 0;

@@ -36,7 +36,7 @@ int main() {
     std::cout << "Impulse response:\n" << Y.t() << std::endl;
 
     // Create a IIR filter
-    IIR_filt<double, double, double> iir_filt;
+    iir_filt<double, double, double> iir_filt;
     vec a;
     b = { 0.25, 0.5, 0.25 };
     a = { 1, -0.9 };

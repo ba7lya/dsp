@@ -9,11 +9,11 @@ int main(int argc, char *argv[])
     std::srand(std::time(0));
     double value = 100.0;
     // convert a value to decibels
-    std::cout << value << " is " << Aquila::dB(value) << " dB" << std::endl;
-    std::cout << value << " is " << Aquila::dB(value, 0.001) << " dBm" << std::endl;
+    std::cout << value << " is " << Aquila::db(value) << " dB" << std::endl;
+    std::cout << value << " is " << Aquila::db(value, 0.001) << " dBm" << std::endl;
     // convert a complex number to decibels
     Aquila::ComplexType c(346.43, -125.1);
-    std::cout << "Magnitude in decibels is " << Aquila::dB(c) << " dB" << std::endl;
+    std::cout << "Magnitude in decibels is " << Aquila::db(c) << " dB" << std::endl;
 
     for (int i = 0; i < 10; ++i)
     {

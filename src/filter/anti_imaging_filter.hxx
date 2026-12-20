@@ -38,9 +38,9 @@ public:
     }
 
     // 设计多相滤波器（高效实现）
-    std::vector<std::vector<double>> designPolyphaseFilters(int prototype_order) {
+    std::vector<std::vector<double>> design_polyphase_filters(int prototype_order) {
         // 1. 设计原型低通滤波器
-        std::vector<double> prototype = designPrototypeFilter(prototype_order);
+        std::vector<double> prototype = design_prototype_filter(prototype_order);
 
         // 2. 分解为L个多相分量
         std::vector<std::vector<double>> polyphase_filters(L);
@@ -59,7 +59,7 @@ public:
     }
 
 private:
-    std::vector<double> designPrototypeFilter(int order) {
+    std::vector<double> design_prototype_filter(int order) {
         double omega_c = 2.0 * std::numbers::pi_v<double> * f_cutoff / (f_s_old * L);
         std::vector<double> coeffs(order + 1);
 

@@ -6,7 +6,7 @@
 
 // ==================== SpectrumData 实现 ====================
 
-SpectrumData::SpectrumData(const std::vector<std::complex<double>>& data,
+chart_spectrum_data::chart_spectrum_data(const std::vector<std::complex<double>>& data,
                            double sampling_rate,
                            uint32_t fft_size,
                            const std::string& label)
@@ -15,7 +15,7 @@ SpectrumData::SpectrumData(const std::vector<std::complex<double>>& data,
     , fft_size_(fft_size)
     , label_(label) {}
 
-std::vector<double> SpectrumData::magnitude() const {
+std::vector<double> chart_spectrum_data::magnitude() const {
     std::vector<double> mag(data_.size());
     for (size_t i = 0; i < data_.size(); ++i) {
         mag[i] = std::abs(data_[i]);
@@ -23,7 +23,7 @@ std::vector<double> SpectrumData::magnitude() const {
     return mag;
 }
 
-std::vector<double> SpectrumData::power() const {
+std::vector<double> chart_spectrum_data::power() const {
     std::vector<double> pwr(data_.size());
     for (size_t i = 0; i < data_.size(); ++i) {
         double mag = std::abs(data_[i]);
@@ -32,7 +32,7 @@ std::vector<double> SpectrumData::power() const {
     return pwr;
 }
 
-std::vector<double> SpectrumData::db(double ref) const {
+std::vector<double> chart_spectrum_data::db(double ref) const {
     auto mag = magnitude();
     for (auto& val : mag) {
         val = 20.0 * log10(std::max(val, 1e-12) / ref);
@@ -40,7 +40,7 @@ std::vector<double> SpectrumData::db(double ref) const {
     return mag;
 }
 
-std::vector<double> SpectrumData::phase() const {
+std::vector<double> chart_spectrum_data::phase() const {
     std::vector<double> ph(data_.size());
     for (size_t i = 0; i < data_.size(); ++i) {
         ph[i] = std::arg(data_[i]);
@@ -48,7 +48,7 @@ std::vector<double> SpectrumData::phase() const {
     return ph;
 }
 
-void SpectrumData::ensure_freq_axis_cached() const {
+void chart_spectrum_data::ensure_freq_axis_cached() const {
     if (!freq_axis_cached_) {
         cached_freq_axis_.resize(data_.size());
         double df = sampling_rate_ / fft_size_;
@@ -59,12 +59,12 @@ void SpectrumData::ensure_freq_axis_cached() const {
     }
 }
 
-std::vector<double> SpectrumData::frequency_axis() const {
+std::vector<double> chart_spectrum_data::frequency_axis() const {
     ensure_freq_axis_cached();
     return cached_freq_axis_;
 }
 
-double SpectrumData::frequency_at(size_t index) const {
+double chart_spectrum_data::frequency_at(size_t index) const {
     ensure_freq_axis_cached();
     if (index < cached_freq_axis_.size()) {
         return cached_freq_axis_[index];
@@ -72,7 +72,7 @@ double SpectrumData::frequency_at(size_t index) const {
     return 0.0;
 }
 
-size_t SpectrumData::index_at_frequency(double freq) const {
+size_t chart_spectrum_data::index_at_frequency(double freq) const {
     ensure_freq_axis_cached();
     if (cached_freq_axis_.empty()) return 0;
     
@@ -84,20 +84,20 @@ size_t SpectrumData::index_at_frequency(double freq) const {
     return std::distance(cached_freq_axis_.begin(), it);
 }
 
-double SpectrumData::rms() const {
+double chart_spectrum_data::rms() const {
     auto pwr = power();
     double sum = std::accumulate(pwr.begin(), pwr.end(), 0.0);
     return std::sqrt(sum / pwr.size());
 }
 
-double SpectrumData::crest_factor() const {
+double chart_spectrum_data::crest_factor() const {
     auto mag = magnitude();
     double peak = *std::max_element(mag.begin(), mag.end());
     double rms_val = rms();
     return (rms_val > 0) ? peak / rms_val : 0.0;
 }
 
-double SpectrumData::kurtosis() const {
+double chart_spectrum_data::kurtosis() const {
     auto mag = magnitude();
     double mean = std::accumulate(mag.begin(), mag.end(), 0.0) / mag.size();
     
@@ -113,22 +113,22 @@ double SpectrumData::kurtosis() const {
     return (variance > 0) ? (sum4 / mag.size()) / (variance * variance) : 0.0;
 }
 
-double SpectrumData::peak_value() const {
+double chart_spectrum_data::peak_value() const {
     auto mag = magnitude();
     return *std::max_element(mag.begin(), mag.end());
 }
 
-size_t SpectrumData::peak_index() const {
+size_t chart_spectrum_data::peak_index() const {
     auto mag = magnitude();
     return std::distance(mag.begin(), 
                         std::max_element(mag.begin(), mag.end()));
 }
 
-double SpectrumData::peak_frequency() const {
+double chart_spectrum_data::peak_frequency() const {
     return frequency_at(peak_index());
 }
 
-double SpectrumData::band_energy(double f_low, double f_high) const {
+double chart_spectrum_data::band_energy(double f_low, double f_high) const {
     size_t idx_low = index_at_frequency(f_low);
     size_t idx_high = index_at_frequency(f_high);
     
@@ -140,8 +140,8 @@ double SpectrumData::band_energy(double f_low, double f_high) const {
     return energy;
 }
 
-SpectrumData::BearingFeatures SpectrumData::extract_bearing_features(const BearingFreqBands& bands) const {
-    BearingFeatures features;
+chart_spectrum_data::bearing_features chart_spectrum_data::extract_bearing_features(const bearing_freq_bands& bands) const {
+    bearing_features features;
     
     // 总体水平
     features.overall_level = rms();

@@ -30,7 +30,7 @@ namespace Custom {
 /// @param pole Position of the pole on the real axis
 /// @param zero Position of the zero on the real axis
 ///
-struct OnePole : public Biquad {
+struct one_pole : public biquad {
     void setup(double scale, double pole, double zero);
 };
 
@@ -41,7 +41,7 @@ struct OnePole : public Biquad {
 /// @param zeroRho Radius of the zero
 /// @param zeroTheta Angle of the zero
 ///
-struct TwoPole : public Biquad {
+struct two_pole : public biquad {
     void setup(double scale, double poleRho, double poleTheta, double zeroRho, double zeroTheta);
 };
 
@@ -51,12 +51,12 @@ struct TwoPole : public Biquad {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int NSOS, class StateType = DEFAULT_STATE>
-struct SOSCascade : CascadeStages<NSOS, StateType> {
+struct sos_cascade : cascade_stages<NSOS, StateType> {
     ///
     /// Default constructor which creates a unity gain filter of NSOS biquads.
     /// Set the filter coefficients later with the setup() method.
     ///
-    SOSCascade() = default;
+    sos_cascade() = default;
 
     ///
     /// Python scipy.signal-friendly setting of coefficients.
@@ -67,8 +67,8 @@ struct SOSCascade : CascadeStages<NSOS, StateType> {
     /// @param sosCoefficients 2D array Python style sos[NSOS][6]. Indexing: 0-2: FIR-, 3-5:
     /// IIR-coefficients.
     ///
-    SOSCascade(const double (&sosCoefficients)[NSOS][6]) {
-        CascadeStages<NSOS, StateType>::setup(sosCoefficients);
+    sos_cascade(const double (&sosCoefficients)[NSOS][6]) {
+        cascade_stages<NSOS, StateType>::setup(sosCoefficients);
     }
 
     ///
@@ -81,7 +81,7 @@ struct SOSCascade : CascadeStages<NSOS, StateType> {
     /// IIR-coefficients.
     ///
     void setup(const double (&sosCoefficients)[NSOS][6]) {
-        CascadeStages<NSOS, StateType>::setup(sosCoefficients);
+        cascade_stages<NSOS, StateType>::setup(sosCoefficients);
     }
 };
 

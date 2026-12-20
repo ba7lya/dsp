@@ -12,7 +12,7 @@
 using namespace ba7lya::dsp;
 
 // Specs from http://soundfile.sapp.org/doc/WaveFormat/
-typedef struct WAV_HEADER {
+typedef struct wav_header {
     uint8_t RIFF[4];        // RIFF Header Magic header
     uint32_t chunkSize;     // RIFF Chunk Size
     uint8_t WAVE[4];        // WAVE Header
@@ -64,11 +64,11 @@ int main(int argc, char* argv[]) {
     arma::mat P = 10 * log10(abs(specgram(x_left, FFT_SIZE, FFT_OVERLAP)));
 
     // Plot
-    arma::mat Q = P.rows(FFT_SIZE / 2, FFT_SIZE - 1); // Cut out the positive parts
+    arma::mat q = P.rows(FFT_SIZE / 2, FFT_SIZE - 1); // Cut out the positive parts
     gplot gp0;
     gp0.window("Deep note spectrogram", 100, 100, 1200, 400);
     gp0.send2gp("unset tics");
     gp0.send2gp("unset colorbox");
-    gp0.image(Q);
+    gp0.image(q);
     return 0;
 }

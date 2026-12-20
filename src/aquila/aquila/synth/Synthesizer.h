@@ -32,12 +32,12 @@ namespace Aquila
      */
     typedef std::map<std::string, FrequencyType> NoteMapType;
 
-    NoteMapType initNoteMap();
+    NoteMapType init_note_map();
 
     /**
      * An abstract class from which sound synthesizers should be derived.
      */
-    class AQUILA_EXPORT Synthesizer
+    class AQUILA_EXPORT synthesizer
     {
     public:
         /**
@@ -45,7 +45,7 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency of the audio signal
          */
-        Synthesizer(FrequencyType sampleFrequency):
+        synthesizer(FrequencyType sampleFrequency):
             m_sampleFrequency(sampleFrequency), m_buffer()
         {
         }
@@ -53,9 +53,9 @@ namespace Aquila
         /**
          * No-op virtual destructor.
          */
-        virtual ~Synthesizer() {}
+        virtual ~synthesizer() {}
 
-        void playNote(std::string note, unsigned int duration = 500);
+        void play_note(std::string note, unsigned int duration = 500);
 
     protected:
         /**
@@ -66,7 +66,7 @@ namespace Aquila
          * @param frequency base frequency of the generated sound
          * @param duration tone duration in milliseconds
          */
-        virtual void playFrequency(FrequencyType frequency, unsigned int duration) = 0;
+        virtual void play_frequency(FrequencyType frequency, unsigned int duration) = 0;
 
         /**
          * Sample frequency of the generated signal.
@@ -76,7 +76,7 @@ namespace Aquila
         /**
          * Audio buffer for playback.
          */
-        SoundBufferAdapter m_buffer;
+        sound_buffer_adapter m_buffer;
 
         /**
          * A mapping from note names to frequencies.

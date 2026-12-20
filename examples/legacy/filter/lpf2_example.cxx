@@ -17,7 +17,7 @@
 using namespace ba7lya::dsp;
 
 // 生成测试信号
-std::vector<double> generateTestSignal(double fs, double duration) {
+std::vector<double> generate_test_signal(double fs, double duration) {
     int N = static_cast<int>(fs * duration);
     std::vector<double> signal(N);
 
@@ -38,7 +38,7 @@ std::vector<double> generateTestSignal(double fs, double duration) {
 }
 
 // 保存信号到CSV文件
-void saveToCSV(const std::vector<double>& signal, const std::string& filename, double fs) {
+void save_to_csv(const std::vector<double>& signal, const std::string& filename, double fs) {
     std::ofstream file(filename);
     if (!file.is_open()) {
         std::cerr << "无法创建文件: " << filename << std::endl;
@@ -56,7 +56,7 @@ void saveToCSV(const std::vector<double>& signal, const std::string& filename, d
 }
 
 // 测试函数
-void testLowPassFilter() {
+void test_low_pass_filter() {
     std::cout << "=== 简单低通滤波器测试 ===" << std::endl;
 
     // 参数设置
@@ -66,8 +66,8 @@ void testLowPassFilter() {
 
     // 生成测试信号
     std::cout << "生成测试信号..." << std::endl;
-    auto signal = generateTestSignal(fs, duration);
-    saveToCSV(signal, "原始信号.csv", fs);
+    auto signal = generate_test_signal(fs, duration);
+    save_to_csv(signal, "原始信号.csv", fs);
 
     // 创建滤波器
     std::cout << "创建低通滤波器 (截止频率: " << cutoff << " Hz)..." << std::endl;
@@ -75,29 +75,29 @@ void testLowPassFilter() {
 
     // 处理信号
     std::cout << "滤波处理中..." << std::endl;
-    auto filtered = filter.processSignal(signal);
-    saveToCSV(filtered, "滤波后信号.csv", fs);
+    auto filtered = filter.process_signal(signal);
+    save_to_csv(filtered, "滤波后信号.csv", fs);
 
     // 显示滤波器信息
     std::cout << "\n滤波器参数:" << std::endl;
-    std::cout << "  滤波器系数 α = " << filter.getAlpha() << std::endl;
-    std::cout << "  实际截止频率 = " << filter.getActualCutoff() << " Hz" << std::endl;
+    std::cout << "  滤波器系数 α = " << filter.get_alpha() << std::endl;
+    std::cout << "  实际截止频率 = " << filter.get_actual_cutoff() << " Hz" << std::endl;
 
     // 计算频率响应
     std::cout << "\n频率响应 (幅度):" << std::endl;
-    std::cout << "  0 Hz: " << filter.frequencyResponse(0) << std::endl;
-    std::cout << "  100 Hz: " << filter.frequencyResponse(100) << std::endl;
-    std::cout << "  500 Hz: " << filter.frequencyResponse(500) << std::endl;
-    std::cout << "  1000 Hz: " << filter.frequencyResponse(1000) << std::endl;
-    std::cout << "  5000 Hz: " << filter.frequencyResponse(5000) << std::endl;
-    std::cout << "  22050 Hz: " << filter.frequencyResponse(22050) << std::endl;
+    std::cout << "  0 Hz: " << filter.frequency_response(0) << std::endl;
+    std::cout << "  100 Hz: " << filter.frequency_response(100) << std::endl;
+    std::cout << "  500 Hz: " << filter.frequency_response(500) << std::endl;
+    std::cout << "  1000 Hz: " << filter.frequency_response(1000) << std::endl;
+    std::cout << "  5000 Hz: " << filter.frequency_response(5000) << std::endl;
+    std::cout << "  22050 Hz: " << filter.frequency_response(22050) << std::endl;
 
     // 保存频率响应
     std::ofstream freqFile("频率响应.csv");
     if (freqFile.is_open()) {
         freqFile << "频率(Hz),幅度" << std::endl;
         for (int f = 0; f <= 10000; f += 100) {
-            freqFile << f << "," << filter.frequencyResponse(f) << std::endl;
+            freqFile << f << "," << filter.frequency_response(f) << std::endl;
         }
         freqFile.close();
         std::cout << "\n频率响应已保存到: 频率响应.csv" << std::endl;
@@ -105,6 +105,6 @@ void testLowPassFilter() {
 }
 
 int main() {
-    testLowPassFilter();
+    test_low_pass_filter();
     return 0;
 }

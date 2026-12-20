@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    SquareGenerator::SquareGenerator(FrequencyType sampleFrequency):
-        Generator(sampleFrequency), m_duty(0.5)
+    square_generator::square_generator(FrequencyType sampleFrequency):
+        generator(sampleFrequency), m_duty(0.5)
     {
     }
 
@@ -35,7 +35,7 @@ namespace Aquila
      *`
      * @param samplesCount how many samples to generate
      */
-    void SquareGenerator::generate(std::size_t samplesCount)
+    void square_generator::generate(std::size_t samplesCount)
     {
         m_data.resize(samplesCount);
         std::size_t samplesPerPeriod = static_cast<std::size_t>(

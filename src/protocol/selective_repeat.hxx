@@ -64,13 +64,13 @@ namespace ba7lya::dsp {
 /*! ADD DOCUMENTATION HERE
 
  */
-class Selective_Repeat_ARQ_Sender {
+class selective_repeat_arq_sender {
 public:
     //! ADD DOCUMENTATION HERE
-    Selective_Repeat_ARQ_Sender();
+    selective_repeat_arq_sender();
 
     //! ADD DOCUMENTATION HERE
-    Selective_Repeat_ARQ_Sender(
+    selective_repeat_arq_sender(
         const int Seq_no_size,
         const int Buffer_size_factor,
         const int Link_packet_size,
@@ -78,7 +78,7 @@ public:
     );
 
     //! ADD DOCUMENTATION HERE
-    ~Selective_Repeat_ARQ_Sender();
+    ~selective_repeat_arq_sender();
 
     //! ADD DOCUMENTATION HERE
     void set_parameters(
@@ -90,18 +90,18 @@ public:
     ); // Idle time before retransmission.
 
     // -- Slots -- //
-    Slot<Selective_Repeat_ARQ_Sender, Packet*> packet_input;     //!< Receives incoming packets.
-    Slot<Selective_Repeat_ARQ_Sender, Array<Packet*>> ack_input; //!< Receives incoming ack/nacks.
-    Slot<Selective_Repeat_ARQ_Sender, void*>
+    slot<selective_repeat_arq_sender, packet*> packet_input;     //!< Receives incoming packets.
+    slot<selective_repeat_arq_sender, array<packet*>> ack_input; //!< Receives incoming ack/nacks.
+    slot<selective_repeat_arq_sender, void*>
         query_nof_ready_packets; //!< Receives incoming query for number of packets ready to
                                  //!< transmit.
-    Slot<Selective_Repeat_ARQ_Sender, int>
+    slot<selective_repeat_arq_sender, int>
         packet_output_request; //!< Receives incoming packet output requests.
 
     // -- Signals -- //
-    Signal<Array<Packet*>> packet_output; //!< Delivers transmitted packets.
-    Signal<int> nof_ready_packets;        //!< Delivers no ready packets.
-    Signal<int> buffer_overflow;          //!< Signals buffer overflows.
+    signal<array<packet*>> packet_output; //!< Delivers transmitted packets.
+    signal<int> nof_ready_packets;        //!< Delivers no ready packets.
+    signal<int> buffer_overflow;          //!< Signals buffer overflows.
 
     //! ADD DOCUMENTATION HERE
     int buffer_size();
@@ -114,18 +114,18 @@ public:
     //! ADD DOCUMENTATION HERE
     Ttype link_packets_max_queuing_time();
     //! ADD DOCUMENTATION HERE
-    void get_link_packets(const int K, Array<Packet*>& pa);
+    void get_link_packets(const int K, array<packet*>& pa);
 
 private:
-    void handle_ack_input(Array<Packet*> packet_array); // Take care of incomming ack/nacks.
-    void handle_packet_input(Packet* P);                // Take care of incomming packets.
+    void handle_ack_input(array<packet*> packet_array); // Take care of incomming ack/nacks.
+    void handle_packet_input(packet* P);                // Take care of incomming packets.
     void handle_packet_output_request(int K);           // Take care of incomming packet requests.
     void handle_query_nof_ready_packets(void*); // Take care of incomming query for number of
                                                 // packets ready to transmit.
     void retransmit(int Sequence_number
     ); // Take care of incomming query for number of packets ready to transmit.
     void remove(const int Sequence_number);
-    void push_packet_on_tx_buffer(Packet* packet);
+    void push_packet_on_tx_buffer(packet* packet);
     int buffered_non_outstanding();
     int free_sequence_numbers();
     int sequence_number_2_buffer_index(const int Sequence_number);
@@ -138,8 +138,8 @@ private:
     void fill_output();
     int feasable_blocks();
     bool parameters_ok;
-    Front_Drop_Queue ip_pkt_queue;
-    Array<Link_Packet*> input_buffer;
+    front_drop_queue ip_pkt_queue;
+    array<link_packet*> input_buffer;
     int input_buffer_size;
     int input_next;
     int input_free_space;
@@ -151,7 +151,7 @@ private:
     int outstanding;
     int id;
     Ttype time_out;
-    Array<ATimer<Selective_Repeat_ARQ_Sender, int>> timer;
+    array<a_timer<selective_repeat_arq_sender, int>> timer;
     ivec output_indexes;
     ivec retransmission_indexes;
     int rd_pos;
@@ -165,34 +165,34 @@ private:
 /*! ADD DOCUMENTATION HERE
 
  */
-class Selective_Repeat_ARQ_Receiver {
+class selective_repeat_arq_receiver {
 public:
     //! ADD DOCUMENTATION HERE
-    Selective_Repeat_ARQ_Receiver();
+    selective_repeat_arq_receiver();
 
     //! ADD DOCUMENTATION HERE
-    Selective_Repeat_ARQ_Receiver(const int Seq_no_size);
+    selective_repeat_arq_receiver(const int Seq_no_size);
 
     //! ADD DOCUMENTATION HERE
-    ~Selective_Repeat_ARQ_Receiver();
+    ~selective_repeat_arq_receiver();
 
     // -- Slots -- //
-    Slot<Selective_Repeat_ARQ_Receiver, Array<Packet*>>
+    slot<selective_repeat_arq_receiver, array<packet*>>
         packet_input; //!< Receives incoming packets.
 
     // -- Signals -- //
-    Signal<Array<Packet*>> ack_output; //!< Delivers ack.
-    Signal<Packet*> packet_output;     //!< Delivers received packets.
+    signal<array<packet*>> ack_output; //!< Delivers ack.
+    signal<packet*> packet_output;     //!< Delivers received packets.
 
     //! ADD DOCUMENTATION HERE
     void set_parameters(const int Seq_no_size); // # bits in sequence no.
 
 private:
-    bool greater_modulo_L(const int a, const int b);
-    void handle_packet_input(Array<Packet*>); // Take care of incomming packets.
+    bool greater_modulo_l(const int a, const int b);
+    void handle_packet_input(array<packet*>); // Take care of incomming packets.
     int seq_no_size;
     int seq_no_max;
-    Array<Link_Packet*> rx_buffer;
+    array<link_packet*> rx_buffer;
     int Rnext;
     int id;
     bool parameters_ok;

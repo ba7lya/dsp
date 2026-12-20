@@ -62,16 +62,16 @@ namespace ba7lya::dsp {
 /*! ADD DOCUMENTATION HERE
 
  */
-class Packet_Generator {
+class packet_generator {
 public:
     //! ADD DOCUMENTATION HERE
-    Packet_Generator(const int Packet_size = 150, const unsigned long int Max_packets = 0);
+    packet_generator(const int Packet_size = 150, const unsigned long int Max_packets = 0);
     //! ADD DOCUMENTATION HERE
-    virtual ~Packet_Generator();
+    virtual ~packet_generator();
     //! ADD DOCUMENTATION HERE
-    Signal<Packet*> output;
+    signal<packet*> output;
     //! ADD DOCUMENTATION HERE
-    Slot<Packet_Generator, bool> start;
+    slot<packet_generator, bool> start;
     //! ADD DOCUMENTATION HERE
     void set_parameters(const int Packet_size, const unsigned long int Max_packets);
     //! ADD DOCUMENTATION HERE
@@ -84,8 +84,8 @@ protected:
     virtual Ttype delta_t() = 0;
 
 private:
-    Slot<Packet_Generator, Packet*> next;
-    void handle_next(Packet*);
+    slot<packet_generator, packet*> next;
+    void handle_next(packet*);
     void handle_start(const bool run);
     bool keep_running;
     unsigned long int id;
@@ -96,16 +96,16 @@ private:
 /*! ADD DOCUMENTATION HERE
 
  */
-class Poisson_Packet_Generator : public Packet_Generator {
+class poisson_packet_generator : public packet_generator {
 public:
     //! ADD DOCUMENTATION HERE
-    Poisson_Packet_Generator(
+    poisson_packet_generator(
         const double Avg_bit_rate = 1.0,
         const int Packet_size = 150,
         const unsigned long int Max_packets = 0
     );
     //! ADD DOCUMENTATION HERE
-    virtual ~Poisson_Packet_Generator();
+    virtual ~poisson_packet_generator();
     //! ADD DOCUMENTATION HERE
     void set_parameters(
         const double Avg_bit_rate,
@@ -129,16 +129,16 @@ protected:
 /*! ADD DOCUMENTATION HERE
 
  */
-class Constant_Rate_Packet_Generator : public Poisson_Packet_Generator {
+class constant_rate_packet_generator : public poisson_packet_generator {
 public:
     //! ADD DOCUMENTATION HERE
-    Constant_Rate_Packet_Generator(
+    constant_rate_packet_generator(
         const double Avg_bit_rate = 1.0,
         const int Packet_size = 150,
         const unsigned long int Max_packets = 0
     );
     //! ADD DOCUMENTATION HERE
-    virtual ~Constant_Rate_Packet_Generator();
+    virtual ~constant_rate_packet_generator();
 
 protected:
     //! ADD DOCUMENTATION HERE
@@ -148,16 +148,16 @@ protected:
 /*! ADD DOCUMENTATION HERE
 
  */
-class Burst_WWW_Packet_Generator : public Poisson_Packet_Generator {
+class burst_www_packet_generator : public poisson_packet_generator {
 public:
     //! ADD DOCUMENTATION HERE
-    Burst_WWW_Packet_Generator(
+    burst_www_packet_generator(
         const double Avg_bit_rate = 1.0,
         const int Packet_size = 150,
         const int Max_packets = 0
     );
     //! ADD DOCUMENTATION HERE
-    virtual ~Burst_WWW_Packet_Generator();
+    virtual ~burst_www_packet_generator();
 
 protected:
     //! ADD DOCUMENTATION HERE
@@ -175,18 +175,18 @@ protected:
 /*! ADD DOCUMENTATION HERE
 
  */
-class Sink {
+class sink {
 public:
     //! ADD DOCUMENTATION HERE
-    Sink(const unsigned long int Max_packets = 1000);
+    sink(const unsigned long int Max_packets = 1000);
     //! ADD DOCUMENTATION HERE
-    ~Sink();
+    ~sink();
     // -- Slots -- //
     //! ADD DOCUMENTATION HERE
-    Slot<Sink, Packet*> packet_input;
+    slot<sink, packet*> packet_input;
 
 private:
-    void handle_packet_input(Packet* packet);
+    void handle_packet_input(packet* packet);
     unsigned long int Ncp;
     unsigned long int Nbytes;
     unsigned long int max_packets;

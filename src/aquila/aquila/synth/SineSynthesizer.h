@@ -27,7 +27,7 @@ namespace Aquila
     /**
      * Sine wave synthesizer.
      */
-    class AQUILA_EXPORT SineSynthesizer : public Synthesizer
+    class AQUILA_EXPORT sine_synthesizer : public synthesizer
     {
     public:
         /**
@@ -35,20 +35,20 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency of the audio signal
          */
-        SineSynthesizer(FrequencyType sampleFrequency):
-            Synthesizer(sampleFrequency), m_generator(sampleFrequency)
+        sine_synthesizer(FrequencyType sampleFrequency):
+            synthesizer(sampleFrequency), m_generator(sampleFrequency)
         {
-            m_generator.setAmplitude(8192);
+            m_generator.set_amplitude(8192);
         }
 
     protected:
-        void playFrequency(FrequencyType note, unsigned int duration);
+        void play_frequency(FrequencyType note, unsigned int duration);
 
     private:
         /**
          * Underlying sine generator.
          */
-        SineGenerator m_generator;
+        sine_generator m_generator;
     };
 }
 

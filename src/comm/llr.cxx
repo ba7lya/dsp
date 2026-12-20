@@ -42,13 +42,13 @@
 
 namespace ba7lya::dsp {
 
-LLR_calc_unit::LLR_calc_unit() { init_llr_tables(); }
+llr_calc_unit::llr_calc_unit() { init_llr_tables(); }
 
-LLR_calc_unit::LLR_calc_unit(short int d1, short int d2, short int d3) {
+llr_calc_unit::llr_calc_unit(short int d1, short int d2, short int d3) {
     init_llr_tables(d1, d2, d3);
 }
 
-ivec LLR_calc_unit::get_Dint() {
+ivec llr_calc_unit::get_dint() {
     ivec r(3);
     r(0) = Dint1;
     r(1) = Dint2;
@@ -56,7 +56,7 @@ ivec LLR_calc_unit::get_Dint() {
     return r;
 }
 
-void LLR_calc_unit::init_llr_tables(short int d1, short int d2, short int d3) {
+void llr_calc_unit::init_llr_tables(short int d1, short int d2, short int d3) {
     Dint1 = d1; // 1<<Dint1 determines how integral LLRs relate to real LLRs
                 // (to_double=(1<<Dint)*int_llr)
     Dint2 = d2; // number of entries in table for LLR operations
@@ -64,7 +64,7 @@ void LLR_calc_unit::init_llr_tables(short int d1, short int d2, short int d3) {
     logexp_table = construct_logexp_table();
 }
 
-ivec LLR_calc_unit::construct_logexp_table() {
+ivec llr_calc_unit::construct_logexp_table() {
     ivec result(Dint2);
     for (int i = 0; i < Dint2; i++) {
         double x = pow2(static_cast<double>(Dint3 - Dint1)) * i;
@@ -75,21 +75,21 @@ ivec LLR_calc_unit::construct_logexp_table() {
     return result;
 }
 
-QLLRvec LLR_calc_unit::to_qllr(const vec& l) const {
+QLLRvec llr_calc_unit::to_qllr(const vec& l) const {
     int n = length(l);
     ivec result(n);
     for (int i = 0; i < n; i++) { result.set(i, to_qllr(l(i))); }
     return result;
 }
 
-vec LLR_calc_unit::to_double(const QLLRvec& l) const {
+vec llr_calc_unit::to_double(const QLLRvec& l) const {
     int n = length(l);
     vec result(n);
     for (int i = 0; i < n; i++) { result.set(i, to_double(l(i))); }
     return result;
 }
 
-QLLRmat LLR_calc_unit::to_qllr(const mat& l) const {
+QLLRmat llr_calc_unit::to_qllr(const mat& l) const {
     int m = l.rows();
     int n = l.cols();
     imat result(m, n);
@@ -99,7 +99,7 @@ QLLRmat LLR_calc_unit::to_qllr(const mat& l) const {
     return result;
 }
 
-mat LLR_calc_unit::to_double(const QLLRmat& l) const {
+mat llr_calc_unit::to_double(const QLLRmat& l) const {
     int m = l.rows();
     int n = l.cols();
     mat result(m, n);
@@ -111,7 +111,7 @@ mat LLR_calc_unit::to_double(const QLLRmat& l) const {
 
 // This function used to be inline, but in my experiments,
 // the non-inlined version was actually faster /Martin Senst
-QLLR LLR_calc_unit::Boxplus(QLLR a, QLLR b) const {
+QLLR llr_calc_unit::boxplus(QLLR a, QLLR b) const {
     QLLR a_abs = (a > 0 ? a : -a);
     QLLR b_abs = (b > 0 ? b : -b);
     QLLR minabs = (a_abs > b_abs ? b_abs : a_abs);
@@ -148,7 +148,7 @@ QLLR LLR_calc_unit::Boxplus(QLLR a, QLLR b) const {
     return result;
 }
 
-std::ostream& operator<<(std::ostream& os, const LLR_calc_unit& lcu) {
+std::ostream& operator<<(std::ostream& os, const llr_calc_unit& lcu) {
     os << "---------- LLR calculation unit -----------------" << std::endl;
     os << "LLR_calc_unit table properties:" << std::endl;
     os << "The granularity in the LLR representation is " << pow2(static_cast<double>(-lcu.Dint1))

@@ -39,7 +39,7 @@ Numerical values of these
 type identifier in snd file format, introduced by Sun
  * Microsystems.
 */
-enum Audio_Encoding {
+enum audio_encoding {
     enc_unknown = 0,
     enc_mulaw8 = 1,
     enc_alaw8 = 27,
@@ -92,15 +92,15 @@ representations of audio samples. Encoding
 Decoding outputs are scaled to [-1.0,1.0] range.
 */
 
-template<Audio_Encoding>
-class Audio_Sample;
+template<audio_encoding>
+class audio_sample;
 
 /*!
 \ingroup audio
 \brief uLaw-encoded Audio samples.
 */
 template<>
-class Audio_Sample<enc_mulaw8> {
+class audio_sample<enc_mulaw8> {
 public:
     typedef uint8_t enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -120,7 +120,7 @@ public:
 \brief 8-bit PCM encoded audio samples.
 */
 template<>
-class Audio_Sample<enc_linear8> {
+class audio_sample<enc_linear8> {
 public:
     typedef int8_t enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -139,7 +139,7 @@ public:
 \brief 16-bit PCM encoded audio samples
 */
 template<>
-class Audio_Sample<enc_linear16> {
+class audio_sample<enc_linear16> {
 public:
     typedef int16_t enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -154,11 +154,11 @@ public:
 };
 
 //! Small class to represent 24-bit PCM samples.
-class Sample_24 {
+class sample_24 {
 public:
     static const int32_t max_abs_value = (1 << 23) - 1;
 
-    explicit Sample_24(uint32_t v = 0)
+    explicit sample_24(uint32_t v = 0)
         : _value(v) {}
 
     uint32_t value() const { return _value; }
@@ -171,7 +171,7 @@ private:
 
 //! insertion operator for 24-bit PCM sample
 template<typename Binary_Out_Stream>
-Binary_Out_Stream& operator<<(Binary_Out_Stream& s, Sample_24 v) {
+Binary_Out_Stream& operator<<(Binary_Out_Stream& s, sample_24 v) {
     uint32_t sample = v.value();
     char* c = reinterpret_cast<char*>(&sample);
     if (s.get_endianity() == s.get_native_endianity()) {
@@ -189,7 +189,7 @@ Binary_Out_Stream& operator<<(Binary_Out_Stream& s, Sample_24 v) {
 
 //! extraction operator for 24-bit PCM sample
 template<typename Binary_In_Stream>
-Binary_In_Stream& operator>>(Binary_In_Stream& s, Sample_24& v) {
+Binary_In_Stream& operator>>(Binary_In_Stream& s, sample_24& v) {
     uint32_t sample;
     char* c = reinterpret_cast<char*>(&sample);
     if (s.get_endianity() == s.get_native_endianity()) {
@@ -211,17 +211,17 @@ Binary_In_Stream& operator>>(Binary_In_Stream& s, Sample_24& v) {
 \brief 24-bit PCM encoded audio samples.
 */
 template<>
-class Audio_Sample<enc_linear24> {
+class audio_sample<enc_linear24> {
 public:
-    typedef Sample_24 enc_sample_type;
+    typedef sample_24 enc_sample_type;
     static const std::size_t enc_sample_size = 3; // 3 bytes per sample
 
     static enc_sample_type encode(const double& s) {
-        return Sample_24(limit_audio_sample<int32_t, Sample_24::max_abs_value>(s));
+        return sample_24(limit_audio_sample<int32_t, sample_24::max_abs_value>(s));
     }
 
     static double decode(const enc_sample_type& s) {
-        return audio_sample_to_double<int32_t, Sample_24::max_abs_value>(s.value());
+        return audio_sample_to_double<int32_t, sample_24::max_abs_value>(s.value());
     }
 };
 
@@ -230,7 +230,7 @@ public:
 \brief 32-bit PCM encoded audio samples.
 */
 template<>
-class Audio_Sample<enc_linear32> {
+class audio_sample<enc_linear32> {
 public:
     typedef int32_t enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -254,7 +254,7 @@ Encoded values are limited to [INT_MIN,INT_MAX] to avoid
  * overflow on conversion.
 */
 template<>
-class Audio_Sample<enc_float> {
+class audio_sample<enc_float> {
 public:
     typedef float enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -274,7 +274,7 @@ Samples are NOT saturated to +/- 1.0
  * during conversion to this format.
 */
 template<>
-class Audio_Sample<enc_double> {
+class audio_sample<enc_double> {
 public:
     typedef double enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -289,7 +289,7 @@ public:
 \ingroup audio
 */
 template<>
-class Audio_Sample<enc_alaw8> {
+class audio_sample<enc_alaw8> {
 public:
     typedef uint8_t enc_sample_type;
     static const std::size_t enc_sample_size = sizeof(enc_sample_type);
@@ -305,16 +305,16 @@ public:
 };
 
 //! Size of encoded sample based on the encoding type \a e.
-inline std::size_t encoded_sample_size(Audio_Encoding e) {
+inline std::size_t encoded_sample_size(audio_encoding e) {
     switch (e) {
-    case enc_mulaw8:   return Audio_Sample<enc_mulaw8>::enc_sample_size;
-    case enc_linear8:  return Audio_Sample<enc_linear8>::enc_sample_size;
-    case enc_linear16: return Audio_Sample<enc_linear16>::enc_sample_size;
-    case enc_linear24: return Audio_Sample<enc_linear24>::enc_sample_size;
-    case enc_linear32: return Audio_Sample<enc_linear32>::enc_sample_size;
-    case enc_float:    return Audio_Sample<enc_float>::enc_sample_size;
-    case enc_double:   return Audio_Sample<enc_double>::enc_sample_size;
-    case enc_alaw8:    return Audio_Sample<enc_alaw8>::enc_sample_size;
+    case enc_mulaw8:   return audio_sample<enc_mulaw8>::enc_sample_size;
+    case enc_linear8:  return audio_sample<enc_linear8>::enc_sample_size;
+    case enc_linear16: return audio_sample<enc_linear16>::enc_sample_size;
+    case enc_linear24: return audio_sample<enc_linear24>::enc_sample_size;
+    case enc_linear32: return audio_sample<enc_linear32>::enc_sample_size;
+    case enc_float:    return audio_sample<enc_float>::enc_sample_size;
+    case enc_double:   return audio_sample<enc_double>::enc_sample_size;
+    case enc_alaw8:    return audio_sample<enc_alaw8>::enc_sample_size;
     case enc_unknown:
     default:           return 0;
     }

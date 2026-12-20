@@ -43,12 +43,12 @@
 #include <itpp/stat/histogram.h> //histogram class for mutual information computation
 
 namespace ba7lya::dsp {
-double EXIT::Gaussian_Fct::operator()(double x) const {
+double exit::gaussian_fct::operator()(double x) const {
     return (1.0 / std::sqrt(_sigma * itpp::m_2pi))
          * std::exp(-itpp::sqr(x - (_sigma / 2.0)) / (2.0 * _sigma)) * ::log2(1 + std::exp(-x));
 }
 
-double EXIT::extrinsic_mutual_info(const itpp::vec& obs, const itpp::bvec& cond, const int& N) {
+double exit::extrinsic_mutual_info(const itpp::vec& obs, const itpp::bvec& cond, const int& N) {
     // initialize histogram
     itpp::Histogram<double> hist(
         itpp::min(obs),

@@ -9,30 +9,30 @@
 int main(int argc, char *argv[])
 {
     const std::size_t LENGTH = 65;
-    Aquila::TextPlot plot;
+    Aquila::text_plot plot;
 
-    Aquila::BarlettWindow barlett(LENGTH);
-    plot.setTitle("Barlett");
+    Aquila::barlett_window barlett(LENGTH);
+    plot.set_title("Barlett");
     plot.plot(barlett);
 
-    Aquila::BlackmanWindow blackman(LENGTH);
-    plot.setTitle("Blackman");
+    Aquila::blackman_window blackman(LENGTH);
+    plot.set_title("Blackman");
     plot.plot(blackman);
 
-    Aquila::FlattopWindow flattop(LENGTH);
-    plot.setTitle("Flattop");
+    Aquila::flattop_window flattop(LENGTH);
+    plot.set_title("Flattop");
     plot.plot(flattop);
 
-    Aquila::HammingWindow hamming(LENGTH);
-    plot.setTitle("Hamming");
+    Aquila::hamming_window hamming(LENGTH);
+    plot.set_title("Hamming");
     plot.plot(hamming);
 
-    Aquila::HannWindow hann(LENGTH);
-    plot.setTitle("Hann");
+    Aquila::hann_window hann(LENGTH);
+    plot.set_title("Hann");
     plot.plot(hann);
 
-    Aquila::RectangularWindow rect(LENGTH);
-    plot.setTitle("Rectangular");
+    Aquila::rectangular_window rect(LENGTH);
+    plot.set_title("Rectangular");
     plot.plot(rect);
 
     return 0;

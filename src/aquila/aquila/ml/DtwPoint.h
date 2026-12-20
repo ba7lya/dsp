@@ -26,12 +26,12 @@ namespace Aquila
     /**
      * A struct representing a single point in the DTW array.
      */
-    struct AQUILA_EXPORT DtwPoint
+    struct AQUILA_EXPORT dtw_point
     {
         /**
          * Creates the point with default values.
          */
-        DtwPoint():
+        dtw_point():
             x(0), y(0), dLocal(0.0), dAccumulated(0.0), previous(0)
         {
         }
@@ -43,7 +43,7 @@ namespace Aquila
          * @param y_ y coordinate in DTW array
          * @param distanceLocal value of local distance at (x, y)
          */
-        DtwPoint(std::size_t x_, std::size_t y_, double distanceLocal = 0.0):
+        dtw_point(std::size_t x_, std::size_t y_, double distanceLocal = 0.0):
             x(x_), y(y_), dLocal(distanceLocal),
             // at the edges set accumulated distance to local. otherwise 0
             dAccumulated((0 == x || 0 == y) ? dLocal : 0.0),
@@ -74,7 +74,7 @@ namespace Aquila
         /**
          * Non-owning pointer to previous point in the lowest-cost path.
          */
-        DtwPoint* previous;
+        dtw_point* previous;
     };
 }
 

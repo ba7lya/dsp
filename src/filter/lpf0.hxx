@@ -24,14 +24,14 @@ namespace ba7lya::dsp {
 // α = T / (RC + T)  其中 T = 1/fs, RC = 1/(2πfc)
 
 // 单次滤波
-float simpleLowPass(float input, float& previous, float alpha) {
+float simple_low_pass(float input, float& previous, float alpha) {
     float output = alpha * input + (1.0f - alpha) * previous;
     previous = output;
     return output;
 }
 
 // 批量滤波
-std::vector<float> simpleLowPassBatch(const std::vector<float>& input, float cutoff, float fs) {
+std::vector<float> simple_low_pass_batch(const std::vector<float>& input, float cutoff, float fs) {
     std::vector<float> output;
     output.reserve(input.size());
 
@@ -40,7 +40,7 @@ std::vector<float> simpleLowPassBatch(const std::vector<float>& input, float cut
 
     float previous = 0.0f;
     for (float sample : input) {
-        float filtered = simpleLowPass(sample, previous, alpha);
+        float filtered = simple_low_pass(sample, previous, alpha);
         output.push_back(filtered);
     }
 

@@ -3,17 +3,17 @@
 
 int main(int argc, char *argv[])
 {
-    Aquila::SquareGenerator generator(1000);
-    generator.setFrequency(125).setAmplitude(255).generate(64);
-    Aquila::TextPlot plot("Square wave");
+    Aquila::square_generator generator(1000);
+    generator.set_frequency(125).set_amplitude(255).generate(64);
+    Aquila::text_plot plot("Square wave");
     plot.plot(generator);
 
-    generator.setDuty(0.25).generate(64);
-    plot.setTitle("Square wave, duty cycle = 25%");
+    generator.set_duty(0.25).generate(64);
+    plot.set_title("Square wave, duty cycle = 25%");
     plot.plot(generator);
 
-    generator.setDuty(0.75).generate(64);
-    plot.setTitle("Square wave, duty cycle = 75%");
+    generator.set_duty(0.75).generate(64);
+    plot.set_title("Square wave, duty cycle = 75%");
     plot.plot(generator);
 
     return 0;

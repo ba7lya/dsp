@@ -47,23 +47,23 @@ using namespace std;
 
 namespace ba7lya::dsp {
 
-struct Point {
+struct point {
     double x;
     double y;
     double z;
 };
 
 // class for managing a set of integers (indices)
-class IndexSet {
+class index_set {
 public:
-    IndexSet(unsigned int max_size)
+    index_set(unsigned int max_size)
         : size_(0)
         , max_size_(max_size)
         , data_(new unsigned int[max_size]) {}
 
     unsigned int get_size() const { return size_; }
 
-    ~IndexSet() { delete[] data_; }
+    ~index_set() { delete[] data_; }
 
     unsigned int& operator[](unsigned int n) { return data_[n]; }
 
@@ -113,9 +113,9 @@ private:
 };
 
 // helper class
-class PosHelper {
+class pos_helper {
 public:
-    static double get_dist(const Point* p0, const Point* p1) {
+    static double get_dist(const point* p0, const point* p1) {
         double out = 0.0;
         double* coord_p0 = (double*)p0;
         double* coord_p1 = (double*)p1;
@@ -125,7 +125,7 @@ public:
         return std::sqrt(out);
     }
 
-    static bool test_uniqueness(const Point* bs_pos, int bs_pos_len, double eps) {
+    static bool test_uniqueness(const point* bs_pos, int bs_pos_len, double eps) {
         int i, j;
 
         for (i = bs_pos_len - 1; i >= 0; --i) {
@@ -181,7 +181,7 @@ public:
         return true;
     }
 
-    static bool test_noncoplanar(const Point* bs_pos, int bs_pos_len) {
+    static bool test_noncoplanar(const point* bs_pos, int bs_pos_len) {
         double mat[3 * 3];
         double* coord[] = { NULL, NULL };
         int i;
@@ -284,8 +284,8 @@ public:
     }
 
     static bool update_subsets(
-        IndexSet& used_subset_idx,
-        IndexSet& unused_subset_idx,
+        index_set& used_subset_idx,
+        index_set& unused_subset_idx,
         const unsigned int* subset_idx,
         unsigned int subset_idx_len
     ) {
@@ -328,14 +328,14 @@ public:
 };
 
 // interface for multilateration algorithms: spherical or hyperbolic
-class Algorithm {
+class algorithm {
 public:
-    enum GeoPos { GEO_POS_NO = 0, GEO_POS_YES, GEO_POS_EXACT };
+    enum geo_pos { GEO_POS_NO = 0, GEO_POS_YES, GEO_POS_EXACT };
 
-    virtual GeoPos validate(const Point* bs_pos, unsigned int bs_pos_len, const double* r) = 0;
-    virtual bool setup(const Point* bs_pos, unsigned int bs_pos_len) = 0;
+    virtual geo_pos validate(const point* bs_pos, unsigned int bs_pos_len, const double* r) = 0;
+    virtual bool setup(const point* bs_pos, unsigned int bs_pos_len) = 0;
     /* compute an unique MS position */
-    virtual bool get_pos(Point* ms_pos, const double* range, unsigned int range_len) = 0;
+    virtual bool get_pos(point* ms_pos, const double* range, unsigned int range_len) = 0;
     virtual void set_meas_mat(const double* meas) = 0;
     virtual void get_meas(double* meas, const unsigned int* bs_subset_idx, unsigned int len) = 0;
     virtual bool get_meas_mult_mat(
@@ -350,27 +350,27 @@ public:
     ) = 0;
     virtual bool get_grad(
         double* grad,
-        const Point* bs_pos,
+        const point* bs_pos,
         unsigned int bs_nb,
-        const Point* ms_pos
+        const point* ms_pos
     ) = 0;
     virtual double* get_meas_mat() const = 0;
     virtual unsigned int* get_mult_mat() const = 0;
 
-    virtual ~Algorithm() {}
+    virtual ~algorithm() {}
 };
 
-class Spherical : public Algorithm {
+class spherical : public algorithm {
 public:
-    explicit Spherical(unsigned int nb_bs);
-    virtual ~Spherical();
-    virtual Algorithm::GeoPos validate(
-        const Point* bs_pos,
+    explicit spherical(unsigned int nb_bs);
+    virtual ~spherical();
+    virtual algorithm::geo_pos validate(
+        const point* bs_pos,
         unsigned int bs_pos_len,
         const double* r
     );
-    virtual bool setup(const Point* bs_pos, unsigned int bs_pos_len);
-    virtual bool get_pos(Point* ms_pos, const double* range, unsigned int range_len);
+    virtual bool setup(const point* bs_pos, unsigned int bs_pos_len);
+    virtual bool get_pos(point* ms_pos, const double* range, unsigned int range_len);
 
     virtual void set_meas_mat(const double* meas) {
         memcpy(meas_mat_, meas, nb_bs_ * sizeof(*meas));
@@ -389,9 +389,9 @@ public:
     );
     virtual bool get_grad(
         double* grad,
-        const Point* bs_pos,
+        const point* bs_pos,
         unsigned int bs_nb,
-        const Point* ms_pos
+        const point* ms_pos
     );
 
     virtual double* get_meas_mat() const { return meas_mat_; }
@@ -399,7 +399,7 @@ public:
     virtual unsigned int* get_mult_mat() const { return mult_mat_; }
 
 private:
-    double mult_vTMw(double v[2], double M[4], double w[2]) {
+    double mult_v_t_mw(double v[2], double M[4], double w[2]) {
         return w[0] * (M[0] * v[0] + M[1] * v[1]) + w[1] * (M[2] * v[0] + M[3] * v[1]);
     }
 
@@ -427,7 +427,7 @@ private:
     }
 
     // data members
-    Point bs_pos_;
+    point bs_pos_;
     unsigned int bs_pos_len_;
     double xi[10];
     double Lambda[12];
@@ -438,29 +438,29 @@ private:
     unsigned int* mult_mat_;
 };
 
-Spherical::Spherical(unsigned int nb_bs)
+spherical::spherical(unsigned int nb_bs)
     : nb_bs_(nb_bs)
     , meas_mat_(new double[nb_bs])
     , mult_mat_(new unsigned int[nb_bs]) {}
 
-Spherical::~Spherical() {
+spherical::~spherical() {
     delete[] meas_mat_;
     delete[] mult_mat_;
 }
 
 /*validate a given set of BSs and the associated measurements*/
-Algorithm::GeoPos Spherical::validate(
-    const Point* bs_pos,
+algorithm::geo_pos spherical::validate(
+    const point* bs_pos,
     unsigned int bs_pos_len,
     const double* r
 ) {
-    GeoPos out = GEO_POS_NO;
+    geo_pos out = GEO_POS_NO;
 
     if (3 > bs_pos_len) {
         it_warning("invalid input");
         return GEO_POS_NO;
     }
-    if (true == Spherical::setup(bs_pos, bs_pos_len)) {
+    if (true == spherical::setup(bs_pos, bs_pos_len)) {
         double u[4]; /*not used*/
         double scalar = comp_quadratic(u, r);
         if (0 == scalar) { out = GEO_POS_EXACT; }
@@ -470,7 +470,7 @@ Algorithm::GeoPos Spherical::validate(
     return out;
 }
 
-bool Spherical::setup(const Point* bs_pos, unsigned int bs_pos_len) {
+bool spherical::setup(const point* bs_pos, unsigned int bs_pos_len) {
     double S[3];
     double W[4];
     double detW;
@@ -526,9 +526,9 @@ bool Spherical::setup(const Point* bs_pos, unsigned int bs_pos_len) {
         e[i] = 0.5 * (delta[0] * G[2 * i] + delta[1] * G[2 * i + 1]) + rh1[0] * invW[2 * i]
              + rh1[1] * invW[2 * i + 1];
     }
-    a = 1.0 + mult_vTMw(d, G, d);
+    a = 1.0 + mult_v_t_mw(d, G, d);
 
-    lambda[0] = -(2 * mult_vTMw(rh1, invW, d) - 2 * bs_pos[0].z + mult_vTMw(d, G, delta)) / (2 * a);
+    lambda[0] = -(2 * mult_v_t_mw(rh1, invW, d) - 2 * bs_pos[0].z + mult_v_t_mw(d, G, delta)) / (2 * a);
     lambda[1] = ((bs_pos[1].z - bs_pos[0].z) * (G[0] + G[1])
                  + (bs_pos[2].z - bs_pos[0].z) * (G[1] + G[3]))
               / (2 * a);
@@ -538,7 +538,7 @@ bool Spherical::setup(const Point* bs_pos, unsigned int bs_pos_len) {
         = -((bs_pos[2].z - bs_pos[0].z) * G[3] + (bs_pos[1].z - bs_pos[0].z) * G[1]) / (2 * a);
 
     xi[0] = lambda[0] * lambda[0]
-          - (0.25 * mult_vTMw(delta, G, delta) + mult_vTMw(rh1, invW, delta) + S[0]) / a;
+          - (0.25 * mult_v_t_mw(delta, G, delta) + mult_v_t_mw(rh1, invW, delta) + S[0]) / a;
     xi[1] = 2 * lambda[0] * lambda[1] + (1 + e[0] + e[1]) / a;
     xi[2] = 2 * lambda[0] * lambda[2] - e[0] / a;
     xi[3] = 2 * lambda[0] * lambda[3] - e[1] / a;
@@ -576,7 +576,7 @@ bool Spherical::setup(const Point* bs_pos, unsigned int bs_pos_len) {
     mu[5] = -1;
 
     if (4 == bs_pos_len) {
-        if (false == PosHelper::test_noncoplanar(bs_pos, bs_pos_len)) {
+        if (false == pos_helper::test_noncoplanar(bs_pos, bs_pos_len)) {
             // it_warning("4 noncoplanar BSs are needed");
             return false;
         }
@@ -587,7 +587,7 @@ bool Spherical::setup(const Point* bs_pos, unsigned int bs_pos_len) {
     return true;
 }
 
-bool Spherical::get_pos(Point* ms_pos, const double* range, unsigned int range_len) {
+bool spherical::get_pos(point* ms_pos, const double* range, unsigned int range_len) {
     double u[4];
     double scalar;
     int i;
@@ -619,7 +619,7 @@ bool Spherical::get_pos(Point* ms_pos, const double* range, unsigned int range_l
 
     if (0 != scalar) {
         double r1[2];
-        Point tmp_pos;
+        point tmp_pos;
 
         /* second solution */
         coord = (double*)(&tmp_pos);
@@ -628,20 +628,20 @@ bool Spherical::get_pos(Point* ms_pos, const double* range, unsigned int range_l
             for (i = 0; i < 4; ++i) { coord[j] += Lambda[3 * i + j] * u[i]; }
         }
         /*smallest distance wrt the fourth measure gives the position*/
-        r1[0] = fabs(PosHelper::get_dist(ms_pos, &bs_pos_) - range[3]);
-        r1[1] = fabs(PosHelper::get_dist(&tmp_pos, &bs_pos_) - range[3]);
+        r1[0] = fabs(pos_helper::get_dist(ms_pos, &bs_pos_) - range[3]);
+        r1[1] = fabs(pos_helper::get_dist(&tmp_pos, &bs_pos_) - range[3]);
         if (r1[0] > r1[1]) { *ms_pos = tmp_pos; }
     }
 
     return true;
 }
 
-void Spherical::get_meas(double* meas, const unsigned int* bs_subset_idx, unsigned int len) {
+void spherical::get_meas(double* meas, const unsigned int* bs_subset_idx, unsigned int len) {
     unsigned int i;
     for (i = 0; i < len; ++i) { meas[i] = meas_mat_[bs_subset_idx[i]]; }
 }
 
-bool Spherical::get_meas_mult_mat(
+bool spherical::get_meas_mult_mat(
     const unsigned int* bs_pos_idx,
     unsigned int rows,
     unsigned int cols
@@ -658,7 +658,7 @@ bool Spherical::get_meas_mult_mat(
     return true;
 }
 
-void Spherical::get_meas_mult(
+void spherical::get_meas_mult(
     unsigned int* meas_mult,
     const unsigned int* subset_idx,
     unsigned int meas_mult_len
@@ -666,11 +666,11 @@ void Spherical::get_meas_mult(
     for (unsigned int i = 0; i < meas_mult_len; ++i) { meas_mult[i] = mult_mat_[subset_idx[i]]; }
 }
 
-bool Spherical::get_grad(
+bool spherical::get_grad(
     double* grad,
-    const Point* bs_pos,
+    const point* bs_pos,
     unsigned int bs_nb,
-    const Point* ms_pos
+    const point* ms_pos
 ) {
     double* coord_ms = NULL;
     double* coord_bs = NULL;
@@ -680,7 +680,7 @@ bool Spherical::get_grad(
 
     coord_ms = (double*)ms_pos;
     for (n = 0; n < bs_nb; ++n) {
-        denom = PosHelper::get_dist(ms_pos, bs_pos + n);
+        denom = pos_helper::get_dist(ms_pos, bs_pos + n);
         if (0 == denom) {
             it_warning("division by zero");
             return false;
@@ -691,17 +691,17 @@ bool Spherical::get_grad(
     return true;
 }
 
-class Hyperbolic : public Algorithm {
+class hyperbolic : public algorithm {
 public:
-    explicit Hyperbolic(unsigned int nb_bs);
-    virtual ~Hyperbolic();
-    virtual Algorithm::GeoPos validate(
-        const Point* bs_pos,
+    explicit hyperbolic(unsigned int nb_bs);
+    virtual ~hyperbolic();
+    virtual algorithm::geo_pos validate(
+        const point* bs_pos,
         unsigned int bs_pos_len,
         const double* r
     );
-    virtual bool setup(const Point* bs_pos, unsigned int bs_pos_len);
-    virtual bool get_pos(Point* ms_pos, const double* range, unsigned int range_len);
+    virtual bool setup(const point* bs_pos, unsigned int bs_pos_len);
+    virtual bool get_pos(point* ms_pos, const double* range, unsigned int range_len);
 
     virtual void set_meas_mat(const double* meas) {
         memcpy(meas_mat_, meas, nb_bs_ * nb_bs_ * sizeof(*meas));
@@ -720,9 +720,9 @@ public:
     );
     virtual bool get_grad(
         double* grad,
-        const Point* bs_pos,
+        const point* bs_pos,
         unsigned int bs_nb,
-        const Point* ms_pos
+        const point* ms_pos
     );
 
     virtual double* get_meas_mat() const { return meas_mat_; }
@@ -779,7 +779,7 @@ private:
     // internal data
     double b[3];
     double A[9];
-    Point bs_pos_[2]; /*BS 1 and 5*/
+    point bs_pos_[2]; /*BS 1 and 5*/
     unsigned int bs_pos_len_;
 
     double* meas_mat_;
@@ -787,17 +787,17 @@ private:
     unsigned int nb_bs_;
 };
 
-Hyperbolic::Hyperbolic(unsigned int nb_bs)
+hyperbolic::hyperbolic(unsigned int nb_bs)
     : nb_bs_(nb_bs)
     , meas_mat_(new double[nb_bs * nb_bs])
     , mult_mat_(new unsigned int[nb_bs * nb_bs]) {}
 
-Hyperbolic::~Hyperbolic() {
+hyperbolic::~hyperbolic() {
     delete[] meas_mat_;
     delete[] mult_mat_;
 }
 
-bool Hyperbolic::setup(const Point* bs_pos, unsigned int bs_pos_len) {
+bool hyperbolic::setup(const point* bs_pos, unsigned int bs_pos_len) {
     double K[3];
     double K0;
     double tmp[3 * 3];
@@ -818,7 +818,7 @@ bool Hyperbolic::setup(const Point* bs_pos, unsigned int bs_pos_len) {
         tmp[i + 3] = bs_pos[i + 1].y - bs_pos[0].y;
         tmp[i + 2 * 3] = bs_pos[i + 1].z - bs_pos[0].z;
     }
-    if (false == PosHelper::inv_3by3(A, tmp)) {
+    if (false == pos_helper::inv_3by3(A, tmp)) {
         // it_warning("base stations cannot be all in the same plane");
         return false;
     }
@@ -842,7 +842,7 @@ bool Hyperbolic::setup(const Point* bs_pos, unsigned int bs_pos_len) {
     if (5 == bs_pos_len) {
         /*test that all BSs are unique*/
         /*TODO: condition on 5th BS position*/
-        if (false == PosHelper::test_uniqueness(bs_pos, bs_pos_len, 1e-3)) { return false; }
+        if (false == pos_helper::test_uniqueness(bs_pos, bs_pos_len, 1e-3)) { return false; }
         /*copy the 5th BS position*/
         memcpy(bs_pos_ + 1, bs_pos + 4, sizeof(bs_pos_[1]));
         ++bs_pos_len_;
@@ -851,15 +851,15 @@ bool Hyperbolic::setup(const Point* bs_pos, unsigned int bs_pos_len) {
     return true;
 }
 
-Algorithm::GeoPos Hyperbolic::validate(
-    const Point* bs_pos,
+algorithm::geo_pos hyperbolic::validate(
+    const point* bs_pos,
     unsigned int bs_pos_len,
     const double* r
 ) {
     double c[3];
     double r1[2];
     double beta[3];
-    Algorithm::GeoPos out = GEO_POS_NO;
+    algorithm::geo_pos out = GEO_POS_NO;
     char delta_sign;
 
     if ((NULL == bs_pos) || (0 == bs_pos_len) || (NULL == r)) {
@@ -887,14 +887,14 @@ Algorithm::GeoPos Hyperbolic::validate(
                 tmp[2 * 4 + i] = bs_pos[i + 1].z - bs_pos[0].z;
                 tmp[3 * 4 + i] = r[i];
             }
-            det = PosHelper::det_4by4(tmp);
+            det = pos_helper::det_4by4(tmp);
             out = (0 != det) ? GEO_POS_YES : GEO_POS_NO;
         }
     }
     return out;
 }
 
-bool Hyperbolic::get_pos(Point* ms_pos, const double* r, unsigned int r_len) {
+bool hyperbolic::get_pos(point* ms_pos, const double* r, unsigned int r_len) {
     int i, j;
     double c[3];
     double r1[2];
@@ -925,7 +925,7 @@ bool Hyperbolic::get_pos(Point* ms_pos, const double* r, unsigned int r_len) {
         for (j = 0; j < 3; ++j) { coord[j] = c[j] - beta[j] * r1[0]; }
     }
     else {
-        Point out[2]; /* two possible solutions */
+        point out[2]; /* two possible solutions */
 
         if ((4 != r_len) || (2 != bs_pos_len_)) {
             it_warning("4 measurements from 5 BSs are needed");
@@ -939,7 +939,7 @@ bool Hyperbolic::get_pos(Point* ms_pos, const double* r, unsigned int r_len) {
         /* compute TDOA distance for each solution */
         for (i = 0; i < 2; ++i) {
             r1[i]
-                = PosHelper::get_dist(bs_pos_ + 1, out + i) - PosHelper::get_dist(bs_pos_, out + i);
+                = pos_helper::get_dist(bs_pos_ + 1, out + i) - pos_helper::get_dist(bs_pos_, out + i);
             r1[i] = fabs(r1[i] - r[3]);
         }
         /*smallest distance wrt the fourth measure gives the position*/
@@ -950,13 +950,13 @@ bool Hyperbolic::get_pos(Point* ms_pos, const double* r, unsigned int r_len) {
     return true;
 }
 
-void Hyperbolic::get_meas(double* meas, const unsigned int* bs_subset_idx, unsigned int len) {
+void hyperbolic::get_meas(double* meas, const unsigned int* bs_subset_idx, unsigned int len) {
     for (unsigned int i = 0; i < (len - 1); ++i) {
         meas[i] = meas_mat_[bs_subset_idx[i + 1] + nb_bs_ * bs_subset_idx[0]];
     }
 }
 
-bool Hyperbolic::get_meas_mult_mat(
+bool hyperbolic::get_meas_mult_mat(
     const unsigned int* bs_pos_idx,
     unsigned int rows,
     unsigned int cols
@@ -978,7 +978,7 @@ bool Hyperbolic::get_meas_mult_mat(
     return true;
 }
 
-void Hyperbolic::get_meas_mult(
+void hyperbolic::get_meas_mult(
     unsigned int* meas_mult,
     const unsigned int* subset_idx,
     unsigned int meas_mult_len
@@ -994,11 +994,11 @@ void Hyperbolic::get_meas_mult(
  * Output
  * grad: matrix 3x(bs_nb-1) stored
  * column-wise*/
-bool Hyperbolic::get_grad(
+bool hyperbolic::get_grad(
     double* grad,
-    const Point* bs_pos,
+    const point* bs_pos,
     unsigned int bs_nb,
-    const Point* ms_pos
+    const point* ms_pos
 ) {
     double dr[3];
     double* coord_ms = NULL;
@@ -1007,7 +1007,7 @@ bool Hyperbolic::get_grad(
     int i;
     unsigned int n;
 
-    denom = PosHelper::get_dist(ms_pos, bs_pos);
+    denom = pos_helper::get_dist(ms_pos, bs_pos);
     if (0 == denom) {
         it_warning("division by zero");
         return false;
@@ -1016,7 +1016,7 @@ bool Hyperbolic::get_grad(
     coord_bs = (double*)bs_pos; /*BS0*/
     for (i = 0; i < 3; ++i) { dr[i] = (coord_ms[i] - coord_bs[i]) / denom; }
     for (n = 1; n < bs_nb; ++n) {
-        denom = PosHelper::get_dist(ms_pos, bs_pos + n);
+        denom = pos_helper::get_dist(ms_pos, bs_pos + n);
         if (0 == denom) {
             it_warning("division by zero");
             return false;
@@ -1029,7 +1029,7 @@ bool Hyperbolic::get_grad(
     return true;
 }
 
-bool Multilateration::set_method(const itpp::bvec& method) {
+bool multilateration::set_method(const itpp::bvec& method) {
     int method_len = length(method);
     int n = 0;
 
@@ -1073,7 +1073,7 @@ set_algo:
             );
             return false;
         }
-        algo_ = new Hyperbolic(nb_bs_);
+        algo_ = new hyperbolic(nb_bs_);
         break;
     case MULTI_HYBRID:
         if ((method_len + 1) != nb_bs_) {
@@ -1084,7 +1084,7 @@ set_algo:
             return false;
         }
         algo_
-            = new Spherical(nb_bs_ - 1); /* after conversion the number of BSs is reduced by one */
+            = new spherical(nb_bs_ - 1); /* after conversion the number of BSs is reduced by one */
         break;
     case MULTI_SPHERICAL:
         if (method_len != nb_bs_) {
@@ -1094,7 +1094,7 @@ set_algo:
             );
             return false;
         }
-        algo_ = new Spherical(nb_bs_);
+        algo_ = new spherical(nb_bs_);
         break;
     default: it_warning("unknown multilateration method"); algo_ = NULL;
     }
@@ -1103,7 +1103,7 @@ set_algo:
     return (NULL != algo_) ? true : false;
 }
 
-bool Multilateration::set_bs_pos(const itpp::mat& bs_pos) {
+bool multilateration::set_bs_pos(const itpp::mat& bs_pos) {
     int rows = bs_pos.rows();
     int cols = bs_pos.cols();
 
@@ -1115,7 +1115,7 @@ bool Multilateration::set_bs_pos(const itpp::mat& bs_pos) {
     }
     nb_bs_ = (3 == cols) ? rows : cols;
     if (NULL != bs_pos_) { delete[] bs_pos_; }
-    bs_pos_ = new Point[nb_bs_];
+    bs_pos_ = new point[nb_bs_];
     unsigned int n = 0;
     if (3 == cols) {
         for (n = 0; n < nb_bs_; ++n) {
@@ -1134,21 +1134,21 @@ bool Multilateration::set_bs_pos(const itpp::mat& bs_pos) {
     return true;
 }
 
-Multilateration::~Multilateration() {
+multilateration::~multilateration() {
     delete algo_;
     delete bs_pos_;
 }
 
-bool Multilateration::get_pos(itpp::vec& ms_pos, const double* measures) {
+bool multilateration::get_pos(itpp::vec& ms_pos, const double* measures) {
     unsigned int* subsets_idx = NULL;
     unsigned int subsets_nb = 0;
     unsigned int subset_len = 0;
-    Point* tmp_bs_pos = NULL;
-    Point* bs_pos = bs_pos_;
+    point* tmp_bs_pos = NULL;
+    point* bs_pos = bs_pos_;
     unsigned int nb_bs = nb_bs_;
     bool out = false;
     const int method_len = length(method_);
-    Point tmp_ms_pos;
+    point tmp_ms_pos;
 
     if ((0 == method_len) || (NULL == bs_pos_) || (0 == nb_bs_) || (NULL == algo_)) {
         return false;
@@ -1159,7 +1159,7 @@ bool Multilateration::get_pos(itpp::vec& ms_pos, const double* measures) {
     switch (type_) {
     case MULTI_HYPERBOLIC: subset_len = 5; break;
     case MULTI_HYBRID:
-        tmp_bs_pos = (Point*)malloc(nb_bs_ * sizeof(*tmp_bs_pos));
+        tmp_bs_pos = (point*)malloc(nb_bs_ * sizeof(*tmp_bs_pos));
         memcpy(tmp_bs_pos, bs_pos_, nb_bs_ * sizeof(*tmp_bs_pos));
         if (false == hybrid2spherical(tmp_bs_pos, algo_->get_meas_mat())) { goto exit; }
         bs_pos = tmp_bs_pos; /* BS position might be changed after conversion */
@@ -1206,10 +1206,10 @@ exit:
     return out;
 }
 
-bool Multilateration::hybrid2spherical(Point* bs_pos, double* meas) {
+bool multilateration::hybrid2spherical(point* bs_pos, double* meas) {
     int n;
     int k;
-    Point* out_bs_pos = NULL;
+    point* out_bs_pos = NULL;
     double* out_meas = NULL;
     int method_len = length(method_);
     static const bin zero = bin(0);
@@ -1224,7 +1224,7 @@ bool Multilateration::hybrid2spherical(Point* bs_pos, double* meas) {
     }
     if (n == method_len) { return false; /* no TOA measure (must be hyperbolic multilateration) */ }
 
-    out_bs_pos = (Point*)malloc(method_len * sizeof(*out_bs_pos));
+    out_bs_pos = (point*)malloc(method_len * sizeof(*out_bs_pos));
     if (NULL == out_bs_pos) { return false; }
     out_meas = (double*)malloc(method_len * sizeof(*out_meas));
     if (NULL == out_meas) {
@@ -1277,10 +1277,10 @@ bool Multilateration::hybrid2spherical(Point* bs_pos, double* meas) {
     return true;
 }
 
-bool Multilateration::partition(
+bool multilateration::partition(
     unsigned int** subsets_idx,
     unsigned int* subsets_nb,
-    const Point* bs_pos,
+    const point* bs_pos,
     unsigned int nb_bs,
     unsigned int subset_len
 ) {
@@ -1290,11 +1290,11 @@ bool Multilateration::partition(
     unsigned int i = 0;
     unsigned int n = 0;
     unsigned int k = 0;
-    Point bs_pos_subset[5]; /*enough for both hyperbolic and spherical trilateration*/
+    point bs_pos_subset[5]; /*enough for both hyperbolic and spherical trilateration*/
     unsigned int* bs_subset_idx = NULL;
     double meas[4];
     char subset_found = 0;
-    int valid_res = Algorithm::GEO_POS_NO;
+    int valid_res = algorithm::GEO_POS_NO;
     bool res = true;
 
     if ((nb_avail_bs < subset_len) || (NULL == subsets_idx) || (NULL == subsets_nb)
@@ -1306,11 +1306,11 @@ bool Multilateration::partition(
     *subsets_nb = 0;
 
     /* init subsets */
-    IndexSet unused_subset_idx(nb_avail_bs);
+    index_set unused_subset_idx(nb_avail_bs);
     for (n = 0; n < nb_avail_bs; ++n) { unused_subset_idx[n] = n; }
     unused_subset_idx.set_size(nb_avail_bs);
-    IndexSet used_subset_idx(nb_avail_bs); // size is zero
-    nb_comb = PosHelper::comb_nb(nb_avail_bs - 1, subset_len - 1);
+    index_set used_subset_idx(nb_avail_bs); // size is zero
+    nb_comb = pos_helper::comb_nb(nb_avail_bs - 1, subset_len - 1);
     comb_mat = (unsigned int*)malloc(subset_len * nb_comb * sizeof(*comb_mat));
     if (NULL == comb_mat) {
         it_warning("cannot allocate memory");
@@ -1328,7 +1328,7 @@ bool Multilateration::partition(
     while ((0 != unused_subset_idx.get_size()) && (nb_avail_bs >= subset_len)) {
         /* check the unused set */
         if (false
-            == PosHelper::combination(
+            == pos_helper::combination(
                 comb_mat,
                 &nb_comb,
                 subset_len,
@@ -1346,10 +1346,10 @@ bool Multilateration::partition(
             }
             algo_->get_meas(meas, bs_subset_idx, subset_len);
             valid_res = algo_->validate(bs_pos_subset, subset_len, meas);
-            if ((Algorithm::GEO_POS_EXACT == valid_res) || (Algorithm::GEO_POS_YES == valid_res)) {
+            if ((algorithm::GEO_POS_EXACT == valid_res) || (algorithm::GEO_POS_YES == valid_res)) {
                 /*store the subset*/
                 if (false
-                    == PosHelper::store_subset(
+                    == pos_helper::store_subset(
                         subsets_idx,
                         bs_subset_idx,
                         subset_len,
@@ -1361,7 +1361,7 @@ bool Multilateration::partition(
                 }
                 /*update used and unused sets*/
                 if (false
-                    == PosHelper::update_subsets(
+                    == pos_helper::update_subsets(
                         used_subset_idx,
                         unused_subset_idx,
                         bs_subset_idx,
@@ -1376,7 +1376,7 @@ bool Multilateration::partition(
                 /* next iteration */
                 n = 0;
                 if (false
-                    == PosHelper::combination(
+                    == pos_helper::combination(
                         comb_mat,
                         &nb_comb,
                         subset_len,
@@ -1394,7 +1394,7 @@ bool Multilateration::partition(
 
         /* combine unused and used sets */
 combine_both:
-        if (false == PosHelper::combination(comb_mat, &nb_comb, subset_len, nb_avail_bs)) {
+        if (false == pos_helper::combination(comb_mat, &nb_comb, subset_len, nb_avail_bs)) {
             it_warning("error in geo_pos_combination");
             res = false; /* should not fail at this point */
             break;
@@ -1416,10 +1416,10 @@ combine_both:
             }
             algo_->get_meas(meas, bs_subset_idx, subset_len);
             valid_res = algo_->validate(bs_pos_subset, subset_len, meas);
-            if ((Algorithm::GEO_POS_EXACT == valid_res) || (Algorithm::GEO_POS_YES == valid_res)) {
+            if ((algorithm::GEO_POS_EXACT == valid_res) || (algorithm::GEO_POS_YES == valid_res)) {
                 /*store the subset*/
                 if (false
-                    == PosHelper::store_subset(
+                    == pos_helper::store_subset(
                         subsets_idx,
                         bs_subset_idx,
                         subset_len,
@@ -1431,7 +1431,7 @@ combine_both:
                 }
                 /*update used and unused sets*/
                 if (false
-                    == PosHelper::update_subsets(
+                    == pos_helper::update_subsets(
                         used_subset_idx,
                         unused_subset_idx,
                         bs_subset_idx,
@@ -1468,9 +1468,9 @@ combine_both:
     return res;
 }
 
-bool Multilateration::get_bs_pos_subset(
-    Point* bs_pos_subset,
-    const Point* bs_pos,
+bool multilateration::get_bs_pos_subset(
+    point* bs_pos_subset,
+    const point* bs_pos,
     unsigned int nb_bs,
     const unsigned int* subset_idx,
     unsigned int subset_len
@@ -1488,15 +1488,15 @@ bool Multilateration::get_bs_pos_subset(
     return true;
 }
 
-bool Multilateration::get_ml_pos(
-    Point* ms_pos,
-    const Point* bs_pos,
+bool multilateration::get_ml_pos(
+    point* ms_pos,
+    const point* bs_pos,
     unsigned int nb_bs,
     const unsigned int* subsets_idx,
     unsigned int subsets_nb,
     unsigned int subset_len
 ) {
-    Point bs_pos_subset[5];
+    point bs_pos_subset[5];
     double meas[4];
     unsigned int meas_mult[4];
     double grad[3 * 4];
@@ -1565,7 +1565,7 @@ bool Multilateration::get_ml_pos(
         }
     }
     /*ML estimator from several subsets*/
-    if (true == PosHelper::inv_3by3(coeff, denom)) {
+    if (true == pos_helper::inv_3by3(coeff, denom)) {
         coord = (double*)ms_pos;
         for (n = 0; n < 3; ++n) {
             coord[n] = 0;
@@ -1578,7 +1578,7 @@ exit:
     return res;
 }
 
-bool Multilateration::prod(
+bool multilateration::prod(
     double* out,
     const double* AT,
     const unsigned int* d,
@@ -1610,7 +1610,7 @@ bool Multilateration::prod(
     return true;
 }
 
-double Multilateration::get_crlb(const vec& ms_pos, double sigma2) {
+double multilateration::get_crlb(const vec& ms_pos, double sigma2) {
     if ((3 != length(ms_pos)) || (0 == nb_bs_)) { it_error("invalid input"); }
     if (0.0 == sigma2) { return 0.0; }
 

@@ -12,12 +12,12 @@ namespace ba7lya::dsp {
 ///
 /// @brief 滤波器工厂
 ///
-class FilterFactory {
+class filter_factory {
 public:
     using FilterCreator = std::function<std::unique_ptr<filter>()>;
 
     /// @brief 获取工厂单例
-    static FilterFactory& instance();
+    static filter_factory& instance();
 
     /// @brief 注册滤波器实现
     void register_filter(const std::string& name, FilterCreator creator);
@@ -34,7 +34,7 @@ public:
     std::vector<std::string> get_available_filters() const;
 
 private:
-    FilterFactory();
+    filter_factory();
     void register_default_filters();
 
     std::mutex mtx_;

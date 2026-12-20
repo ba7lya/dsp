@@ -267,7 +267,7 @@ namespace ba7lya::dsp {
 //@{
 
 //! Predefined channel profiles. Includes LOS and Doppler spectrum settings.
-enum CHANNEL_PROFILE {
+enum channel_profile {
     ITU_Vehicular_A,
     ITU_Vehicular_B,
     ITU_Pedestrian_A,
@@ -292,16 +292,16 @@ enum CHANNEL_PROFILE {
 };
 
 //! Fading generator type: Independent (default), Static or Correlated.
-enum FADING_TYPE { Independent, Static, Correlated };
+enum fading_type { Independent, Static, Correlated };
 
 //! Correlated fading generation methods: Rice_MEDS (default), IFFT or FIR.
-enum CORRELATED_METHOD { Rice_MEDS, IFFT, FIR };
+enum correlated_method { Rice_MEDS, IFFT, fir };
 
 //! Rice fading generation methods: MEDS.
-enum RICE_METHOD { MEDS };
+enum rice_method { MEDS };
 
 //! Predefined Doppler spectra
-enum DOPPLER_SPECTRUM {
+enum doppler_spectrum {
     Jakes = 0,
     J = 0,
     Classic = 0,
@@ -328,18 +328,18 @@ enum DOPPLER_SPECTRUM {
  * setting up the Rice factor to be used in
  * fading generators, which inherit from this class.
  */
-class ITPP_EXPORT Fading_Generator {
+class ITPP_EXPORT fading_generator {
 public:
     //! Default constructor
-    Fading_Generator();
+    fading_generator();
 
     //! Destructor
-    virtual ~Fading_Generator() {}
+    virtual ~fading_generator() {}
 
     //! Set relative LOS power
-    void set_LOS_power(double relative_power);
+    void set_los_power(double relative_power);
     //! Set relative Doppler of the LOS component (for correlated fading generators)
-    virtual void set_LOS_doppler(double relative_doppler);
+    virtual void set_los_doppler(double relative_doppler);
     //! Set time offset in samples (for correlated fading generators)
     virtual void set_time_offset(int offset);
     //! Set FIR filter length (for FIR fading generator)
@@ -347,17 +347,17 @@ public:
     //! Set normalized Doppler (for correlated fading generators)
     virtual void set_norm_doppler(double norm_doppler);
     //! Set Doppler spectrum (for Rice fading generator)
-    virtual void set_doppler_spectrum(DOPPLER_SPECTRUM spectrum);
+    virtual void set_doppler_spectrum(doppler_spectrum spectrum);
     //! Set number of sine frequencies (for Rice fading generator)
     virtual void set_no_frequencies(int no_freq);
     //! Set calculation method of Doppler frequencies and amplitudes (for Rice fading generator)
-    virtual void set_rice_method(RICE_METHOD method);
+    virtual void set_rice_method(rice_method method);
 
     //! Get relative power of LOS component (Rice factor)
-    double get_LOS_power() const { return los_power; }
+    double get_los_power() const { return los_power; }
 
     //! Get relative Doppler of the LOS component (for correlated fading generators)
-    virtual double get_LOS_doppler() const;
+    virtual double get_los_doppler() const;
     //! Get time offset in samples (for correlated fading generators)
     virtual double get_time_offset() const;
     //! Set FIR filter length (for FIR fading generator)
@@ -365,11 +365,11 @@ public:
     //! Return normalized Doppler (for correlated fading generators)
     virtual double get_norm_doppler() const;
     //! Return Doppler spectrum (for Rice fading generator)
-    virtual DOPPLER_SPECTRUM get_doppler_spectrum() const;
+    virtual doppler_spectrum get_doppler_spectrum() const;
     //! Get number of sine frequencies (for Rice fading generator)
     virtual int get_no_frequencies() const;
     //! Get calculation method of Doppler frequencies and amplitudes (for Rice fading generator)
-    virtual RICE_METHOD get_rice_method() const;
+    virtual rice_method get_rice_method() const;
 
     //! Shift generator time offset by a number of samples (for correlated fading generators)
     virtual void shift_time_offset(int no_samples);
@@ -394,26 +394,26 @@ protected:
 #if (!defined(_MSC_VER) || (defined(_MSC_VER) && defined(ITPP_SHARED_LIB)))
 // define two input stream operators for data types involved
 // otherwise explicit instantiation of Array is impossible
-inline std::istream& operator>>(std::istream& is, Fading_Generator*& pfg) {
+inline std::istream& operator>>(std::istream& is, fading_generator*& pfg) {
     void* p;
     is >> p;
-    if (is) { pfg = (Fading_Generator*)p; }
+    if (is) { pfg = (fading_generator*)p; }
     return is;
 }
 
-inline std::istream& operator>>(std::istream& is, DOPPLER_SPECTRUM& sp) {
+inline std::istream& operator>>(std::istream& is, doppler_spectrum& sp) {
     int val;
     is >> val;
     if (!is) { return is; }
-    if (val > 0 && val <= G2) { sp = (DOPPLER_SPECTRUM)val; }
+    if (val > 0 && val <= G2) { sp = (doppler_spectrum)val; }
     else { is.setstate(std::ios_base::failbit); }
     return is;
 }
 
 // MSVC explicitly instantiate required template while building the shared library
 #ifdef _WIN32
-template class ITPP_EXPORT Array<DOPPLER_SPECTRUM>;
-template class ITPP_EXPORT Array<Fading_Generator*>;
+template class ITPP_EXPORT array<doppler_spectrum>;
+template class ITPP_EXPORT array<fading_generator*>;
 #endif
 #endif
 
@@ -430,19 +430,19 @@ template class ITPP_EXPORT Array<Fading_Generator*>;
  * set of independent Rayleigh or Rice distributed channel
  * coefficients.
  */
-class ITPP_EXPORT Independent_Fading_Generator : public Fading_Generator {
+class ITPP_EXPORT independent_fading_generator : public fading_generator {
 public:
     //! Default constructor
-    Independent_Fading_Generator()
-        : Fading_Generator() {}
+    independent_fading_generator()
+        : fading_generator() {}
 
     //! Destructor
-    virtual ~Independent_Fading_Generator() {}
+    virtual ~independent_fading_generator() {}
 
     //! Initialize the generator
     virtual void init() { init_flag = true; }
 
-    using Fading_Generator::generate;
+    using fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output);
@@ -460,19 +460,19 @@ public:
  *
  * coefficients.
  */
-class ITPP_EXPORT Static_Fading_Generator : public Fading_Generator {
+class ITPP_EXPORT static_fading_generator : public fading_generator {
 public:
     //! Default constructor
-    Static_Fading_Generator()
-        : Fading_Generator() {}
+    static_fading_generator()
+        : fading_generator() {}
 
     //! Destructor
-    virtual ~Static_Fading_Generator() {}
+    virtual ~static_fading_generator() {}
 
     //! Initialize the generator
     virtual void init();
 
-    using Fading_Generator::generate;
+    using fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output);
@@ -499,18 +499,18 @@ protected:
  * - [Pat02] Matthias Patzold, Mobile
  * fading channels, Wiley, 2002.
  */
-class ITPP_EXPORT Correlated_Fading_Generator : public Fading_Generator {
+class ITPP_EXPORT correlated_fading_generator : public fading_generator {
 public:
     //! Default constructor
-    Correlated_Fading_Generator(double norm_doppler);
+    correlated_fading_generator(double norm_doppler);
 
     //! Destructor
-    virtual ~Correlated_Fading_Generator() {}
+    virtual ~correlated_fading_generator() {}
 
     //! Set normalized Doppler
     virtual void set_norm_doppler(double norm_doppler);
     //! Set relative Doppler (compared to the maximum Doppler) for the LOS component
-    virtual void set_LOS_doppler(double relative_doppler);
+    virtual void set_los_doppler(double relative_doppler);
     //! Set time offset in samples
     virtual void set_time_offset(int offset);
 
@@ -518,7 +518,7 @@ public:
     virtual double get_norm_doppler() const { return n_dopp; }
 
     //! Get relative Doppler (compared to the maximum doppler) for the LOS component
-    virtual double get_LOS_doppler() const { return los_dopp; }
+    virtual double get_los_doppler() const { return los_dopp; }
 
     //! Get time offset in samples
     virtual double get_time_offset() const { return time_offset; }
@@ -529,7 +529,7 @@ public:
     //! Initialize the generator
     virtual void init() = 0;
 
-    using Fading_Generator::generate;
+    using fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output) = 0;
@@ -540,7 +540,7 @@ protected:
     double time_offset; //!< Time offset in samples (time state in the generator)
 
     //! add LOS component to the \a sample with index \a idx
-    void add_LOS(int idx, std::complex<double>& sample);
+    void add_los(int idx, std::complex<double>& sample);
 };
 
 /*!
@@ -593,49 +593,49 @@ protected:
  * - [Pat02] Matthias Patzold, Mobile fading channels, Wiley,
  * 2002.
  */
-class ITPP_EXPORT Rice_Fading_Generator : public Correlated_Fading_Generator {
+class ITPP_EXPORT rice_fading_generator : public correlated_fading_generator {
 public:
     //! Default constructor
-    Rice_Fading_Generator(
+    rice_fading_generator(
         double norm_doppler,
-        DOPPLER_SPECTRUM spectrum = Jakes,
+        doppler_spectrum spectrum = Jakes,
         int no_freq = 16,
-        RICE_METHOD method = MEDS
+        rice_method method = MEDS
     );
 
     //! Destructor
-    virtual ~Rice_Fading_Generator() {}
+    virtual ~rice_fading_generator() {}
 
     //! Set Doppler spectrum
-    virtual void set_doppler_spectrum(DOPPLER_SPECTRUM spectrum);
+    virtual void set_doppler_spectrum(doppler_spectrum spectrum);
     //! Set number of Doppler frequencies
     virtual void set_no_frequencies(int no_freq);
     //! Set calculation method of Doppler frequencies and amplitudes
-    virtual void set_rice_method(RICE_METHOD method);
+    virtual void set_rice_method(rice_method method);
 
     //! Return Doppler spectrum
-    virtual DOPPLER_SPECTRUM get_doppler_spectrum() const { return dopp_spectrum; }
+    virtual doppler_spectrum get_doppler_spectrum() const { return dopp_spectrum; }
 
     //! Get number of Doppler frequencies
     virtual int get_no_frequencies() const { return Ni; }
 
     //! Get calculation method of Doppler frequencies and amplitudes
-    virtual RICE_METHOD get_rice_method() const { return rice_method; }
+    virtual rice_method get_rice_method() const { return rice_method; }
 
     //! Initialize the generator
     virtual void init();
 
-    using Correlated_Fading_Generator::generate;
+    using correlated_fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output);
 
 protected:
-    DOPPLER_SPECTRUM dopp_spectrum; //!< Doppler spectrum type (Jakes by default)
+    doppler_spectrum dopp_spectrum; //!< Doppler spectrum type (Jakes by default)
     //! Number of sine waves in a Gaussian process
     int Ni;
     //! Rice process generation method
-    RICE_METHOD rice_method;
+    rice_method rice_method;
     /*! Doppler frequencies, amplitudes and phases
    * @{ */
     vec f1, f2, c1, c2, th1, th2;
@@ -646,7 +646,7 @@ protected:
     /*! @} */
 
     //! Init function for MEDS method
-    void init_MEDS();
+    void init_meds();
 };
 
 /*!
@@ -675,13 +675,13 @@ protected:
  * and practise, Prentice Hall, 1996.
 
  */
-class ITPP_EXPORT FIR_Fading_Generator : public Correlated_Fading_Generator {
+class ITPP_EXPORT fir_fading_generator : public correlated_fading_generator {
 public:
     //! Default constructor
-    FIR_Fading_Generator(double norm_doppler, int filter_length = 500);
+    fir_fading_generator(double norm_doppler, int filter_length = 500);
 
     //! Destructor
-    virtual ~FIR_Fading_Generator() {}
+    virtual ~fir_fading_generator() {}
 
     //! Set FIR filter length
     virtual void set_filter_length(int filter_length);
@@ -692,7 +692,7 @@ public:
     //! Initialize the generator
     virtual void init();
 
-    using Correlated_Fading_Generator::generate;
+    using correlated_fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output);
@@ -718,7 +718,7 @@ protected:
    * \return A
      * vector containing the filter taps of the Jakes filter.
    */
-    vec Jakes_filter(double norm_dopp, int order = 100);
+    vec jakes_filter(double norm_dopp, int order = 100);
 };
 
 /*!
@@ -756,26 +756,26 @@ protected:
  * communications: principles
  * and practise, Prentice Hall, 1996.
  */
-class ITPP_EXPORT IFFT_Fading_Generator : public Correlated_Fading_Generator {
+class ITPP_EXPORT ifft_fading_generator : public correlated_fading_generator {
 public:
     //! Default constructor
-    IFFT_Fading_Generator(double norm_doppler)
-        : Correlated_Fading_Generator(norm_doppler) {}
+    ifft_fading_generator(double norm_doppler)
+        : correlated_fading_generator(norm_doppler) {}
 
     //! Destructor
-    virtual ~IFFT_Fading_Generator() {}
+    virtual ~ifft_fading_generator() {}
 
     //! Initialize the generator
     virtual void init() { init_flag = true; }
 
-    using Correlated_Fading_Generator::generate;
+    using correlated_fading_generator::generate;
 
     //! Generate \a no_samples values from the fading process
     virtual void generate(int no_samples, cvec& output);
 
 protected:
     //! Generator for Jakes spectrum
-    void generate_Jakes(int no_samples, cvec& output);
+    void generate_jakes(int no_samples, cvec& output);
 };
 
 /*!
@@ -882,57 +882,57 @@ protected:
  * Deployment aspects.
  * Version 5.1.0 (2002-06).
  */
-class ITPP_EXPORT Channel_Specification {
+class ITPP_EXPORT channel_specification {
 public:
     //! Default constructor (power profile in dB, delay profile in seconds)
-    Channel_Specification(const vec& avg_power_dB = "0", const vec& delay_prof = "0");
+    channel_specification(const vec& avg_power_dB = "0", const vec& delay_prof = "0");
     //! Initialize with predetermined channel profile
-    Channel_Specification(const CHANNEL_PROFILE profile);
+    channel_specification(const channel_profile profile);
 
     //! Destructor
-    virtual ~Channel_Specification() {}
+    virtual ~channel_specification() {}
 
     //! Set both average power profile in dB and power delay profile in seconds
     void set_channel_profile(const vec& avg_power_dB, const vec& delay_prof);
     //! Set channel profile to a predetermined profile
-    void set_channel_profile(const CHANNEL_PROFILE profile);
+    void set_channel_profile(const channel_profile profile);
 
     //! Set doppler spectrum for each tap in the channel profile
-    void set_doppler_spectrum(DOPPLER_SPECTRUM* tap_spectrum);
+    void set_doppler_spectrum(doppler_spectrum* tap_spectrum);
     //! Set doppler spectrum for tap \a tap_number in the channel profile.
-    void set_doppler_spectrum(int tap_number, DOPPLER_SPECTRUM tap_spectrum);
+    void set_doppler_spectrum(int tap_number, doppler_spectrum tap_spectrum);
 
     //! Set LOS (Rice) components for tap \a tap_number
-    void set_LOS(int tap_number, double relative_power, double relative_doppler = 0.7);
+    void set_los(int tap_number, double relative_power, double relative_doppler = 0.7);
     //! Set LOS (Rice) components for all taps
-    void set_LOS(const vec& relative_power, const vec& relative_doppler = "");
+    void set_los(const vec& relative_power, const vec& relative_doppler = "");
 
     //! Get both average power profile in dB and power delay profile in seconds
     void get_channel_profile(vec& avg_power_dB, vec& delay_prof) const;
 
     //! Return power profile in dB
-    vec get_avg_power_dB() const { return a_prof_dB; }
+    vec get_avg_power_d_b() const { return a_prof_dB; }
 
     //! Return delay profile in seconds
     vec get_delay_prof() const { return d_prof; }
 
     //! Get doppler spectrum for tap \a index
-    Array<DOPPLER_SPECTRUM> get_doppler_spectrum() const { return tap_doppler_spectrum; }
+    array<doppler_spectrum> get_doppler_spectrum() const { return tap_doppler_spectrum; }
 
     //! Get doppler spectrum for tap \a index
-    DOPPLER_SPECTRUM get_doppler_spectrum(int index) const;
+    doppler_spectrum get_doppler_spectrum(int index) const;
 
     //! Get relative power (Rice factor) for each tap
-    vec get_LOS_power() const { return los_power; }
+    vec get_los_power() const { return los_power; }
 
     //! Get relative Doppler for each tap
-    vec get_LOS_doppler() const { return los_dopp; }
+    vec get_los_doppler() const { return los_dopp; }
 
     //! Get relative power (Rice factor) for tap \a tap_number
-    double get_LOS_power(int tap_number) const { return los_power(tap_number); }
+    double get_los_power(int tap_number) const { return los_power(tap_number); }
 
     //! Get relative Doppler for tap \a tap_number
-    double get_LOS_doppler(int tap_number) const { return los_dopp(tap_number); }
+    double get_los_doppler(int tap_number) const { return los_dopp(tap_number); }
 
     //! Return the number of channel taps
     int taps() const { return N_taps; }
@@ -945,7 +945,7 @@ public:
 protected:
     vec a_prof_dB;                                //!< Power profile in dB
     vec d_prof;                                   //!< Delay profile in seconds
-    Array<DOPPLER_SPECTRUM> tap_doppler_spectrum; //!< Doppler spectrum for each tap
+    array<doppler_spectrum> tap_doppler_spectrum; //!< Doppler spectrum for each tap
     int N_taps;                                   //!< Number of taps
     vec los_power;                                //!< Relative power for each Rice component
     vec los_dopp;                                 //!< Relative Rice Doppler for each Rice component
@@ -1094,15 +1094,15 @@ protected:
  * Rappaport, Wireless communications: principles
  * and practise, Prentice Hall, 1996.
  */
-class ITPP_EXPORT TDL_Channel {
+class ITPP_EXPORT tdl_channel {
 public:
     //! Default constructor
-    TDL_Channel(const vec& avg_power_dB = "0", const ivec& delay_prof = "0");
+    tdl_channel(const vec& avg_power_dB = "0", const ivec& delay_prof = "0");
     //! Constructor with defined Channel_Specification. Delay profile will be discretized with \a
     //! sampling_time in seconds.
-    TDL_Channel(const Channel_Specification& channel_spec, double sampling_time);
+    tdl_channel(const channel_specification& channel_spec, double sampling_time);
     //! Destructor
-    virtual ~TDL_Channel();
+    virtual ~tdl_channel();
 
     //! Set both average power profile in dB and power delay profile in samples
     void set_channel_profile(const vec& avg_power_dB, const ivec& delay_prof);
@@ -1112,27 +1112,27 @@ public:
     void set_channel_profile_exponential(int no_taps);
     //! Set channel profile using Channel_Specification. Delay profile will be discretized with \a
     //! sampling_time in seconds.
-    void set_channel_profile(const Channel_Specification& channel_spec, double sampling_time);
+    void set_channel_profile(const channel_specification& channel_spec, double sampling_time);
 
     //! Set the fading generation method to \a method
-    void set_correlated_method(CORRELATED_METHOD method);
+    void set_correlated_method(correlated_method method);
     //! Set fading type to one of \a Independent, \a Static or \a Correlated
-    void set_fading_type(FADING_TYPE fading_type);
+    void set_fading_type(fading_type fading_type);
 
     //! Set normalized Doppler rate. A \a Correlated fading type will be used.
     void set_norm_doppler(double norm_doppler);
 
     //! Set LOS parameters for each tap. LOS Doppler will be set to 0.7 by default.
-    void set_LOS(const vec& relative_power, const vec& relative_doppler = "");
+    void set_los(const vec& relative_power, const vec& relative_doppler = "");
     //! Set LOS power for each tap. LOS Doppler will be set to 0.7 by default.
-    void set_LOS_power(const vec& relative_power);
+    void set_los_power(const vec& relative_power);
     //! Set LOS doppler for each tap. A \a Correlated fading type will be used.
-    void set_LOS_doppler(const vec& relative_doppler);
+    void set_los_doppler(const vec& relative_doppler);
 
     //! Set doppler spectrum for each tap in the channel profile. \a Rice_MEDS method will be used.
-    void set_doppler_spectrum(const DOPPLER_SPECTRUM* tap_spectrum);
+    void set_doppler_spectrum(const doppler_spectrum* tap_spectrum);
     //! Set doppler spectrum of tap \a tap_number. \a Rice_MEDS method will be used.
-    void set_doppler_spectrum(int tap_number, DOPPLER_SPECTRUM tap_spectrum);
+    void set_doppler_spectrum(int tap_number, doppler_spectrum tap_spectrum);
     //! Set number of sine frequencies. \a Rice_MEDS method will be used.
     void set_no_frequencies(int no_freq);
 
@@ -1150,31 +1150,31 @@ public:
     //! Get both average power profile in dB and power delay profile in samples
     void get_channel_profile(vec& avg_power_dB, ivec& delay_prof) const;
     //! Return power profile in dB
-    vec get_avg_power_dB() const;
+    vec get_avg_power_d_b() const;
 
     //! Return delay profile in samples
     ivec get_delay_prof() const { return d_prof; }
 
     //! Return fading generation method
-    CORRELATED_METHOD get_correlated_method() const { return method; }
+    correlated_method get_correlated_method() const { return method; }
 
     //! Return fading type
-    FADING_TYPE get_fading_type() const { return fading_type; }
+    fading_type get_fading_type() const { return fading_type; }
 
     //! Return normalized doppler rate
     double get_norm_doppler() const { return n_dopp; }
 
     //! Get relative power (Rice factor) for each tap
-    vec get_LOS_power() const { return los_power; }
+    vec get_los_power() const { return los_power; }
 
     //! Get relative Doppler (to the maximum Doppler) for each tap
-    vec get_LOS_doppler() const { return los_dopp; }
+    vec get_los_doppler() const { return los_dopp; }
 
     //! Get relative power (Rice factor) for tap \a tap_number
-    double get_LOS_power(int tap_number) const { return los_power(tap_number); }
+    double get_los_power(int tap_number) const { return los_power(tap_number); }
 
     //! Get relative Doppler (to the maximum Doppler) for tap \a tap_number
-    double get_LOS_doppler(int tap_number) const { return los_dopp(tap_number); }
+    double get_los_doppler(int tap_number) const { return los_dopp(tap_number); }
 
     //! Get the minimum number of frequencies used in Rice MEDS fading generator
     int get_no_frequencies() const { return nrof_freq; }
@@ -1191,26 +1191,26 @@ public:
     void init();
 
     //! Generate \a no_samples values of the channel
-    void generate(int no_samples, Array<cvec>& channel_coeff);
+    void generate(int no_samples, array<cvec>& channel_coeff);
     //! Generate \a no_samples values of the channel. Returns the matrix with one tap per column.
     void generate(int no_samples, cmat& channel_coeff);
 
     //! Filter the \a input with the known channel values \a channel_coeff (e.g. from the generate
     //! function)
-    void filter_known_channel(const cvec& input, cvec& output, const Array<cvec>& channel_coeff);
+    void filter_known_channel(const cvec& input, cvec& output, const array<cvec>& channel_coeff);
     //! Filter the \a input with the known channel values \a channel_coeff (e.g. from the generate
     //! function)
     void filter_known_channel(const cvec& input, cvec& output, const cmat& channel_coeff);
 
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
-    void filter(const cvec& input, cvec& output, Array<cvec>& channel_coeff);
+    void filter(const cvec& input, cvec& output, array<cvec>& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
     void filter(const cvec& input, cvec& output, cmat& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
-    cvec filter(const cvec& input, Array<cvec>& channel_coeff);
+    cvec filter(const cvec& input, array<cvec>& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
     cvec filter(const cvec& input, cmat& channel_coeff);
@@ -1221,13 +1221,13 @@ public:
 
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
-    void operator()(const cvec& input, cvec& output, Array<cvec>& channel_coeff);
+    void operator()(const cvec& input, cvec& output, array<cvec>& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
     void operator()(const cvec& input, cvec& output, cmat& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
-    cvec operator()(const cvec& input, Array<cvec>& channel_coeff);
+    cvec operator()(const cvec& input, array<cvec>& channel_coeff);
     //! Generate channel coefficients and filter the \a input. Return output and channel
     //! coefficients
     cvec operator()(const cvec& input, cmat& channel_coeff);
@@ -1236,13 +1236,13 @@ public:
 
     //! Calculate impulse-response on the supplied channel coefficients (produced by the generate()
     //! function)
-    void calc_impulse_response(const Array<cvec>& channel_coeff, Array<cvec>& impulse_response);
+    void calc_impulse_response(const array<cvec>& channel_coeff, array<cvec>& impulse_response);
 
     //! Calculate frequency-response on the supplied channel coefficients (produced by the
     //! generate() function)
     void calc_frequency_response(
-        const Array<cvec>& channel_coeff,
-        Array<cvec>& frequency_response,
+        const array<cvec>& channel_coeff,
+        array<cvec>& frequency_response,
         const int fft_size
     );
     //! Calculate frequency-response on the supplied channel coefficients (produced by the
@@ -1264,11 +1264,11 @@ protected:
     vec los_dopp;            //!< Relative LOS Doppler for each Rice component
     int N_taps;              //!< Number of taps
     double n_dopp;           //!< Normalized Doppler of the correlated fading
-    FADING_TYPE fading_type; //!< Fading type: Independent (default), Static or Correlated
-    CORRELATED_METHOD
+    fading_type fading_type; //!< Fading type: Independent (default), Static or Correlated
+    correlated_method
         method; //!< Correlated fading generation method: Rice_MEDS (default), IFFT or FIR
-    Array<DOPPLER_SPECTRUM> tap_doppler_spectrum; //!< Doppler spectrum for each tap
-    Array<Fading_Generator*> fading_gen;          //!< Fading generators for each tap
+    array<doppler_spectrum> tap_doppler_spectrum; //!< Doppler spectrum for each tap
+    array<fading_generator*> fading_gen;          //!< Fading generators for each tap
     int filter_length;                            //!< Filter length of FIR fading generator
     int nrof_freq;      //!< Number of sine frequencies in the Rice MEDS fading generator
     double discrete_Ts; //!< Sampling time of discretization
@@ -1306,10 +1306,10 @@ protected:
   }
   \endcode
 */
-class ITPP_EXPORT BSC {
+class ITPP_EXPORT bsc {
 public:
     //! Class constructor. Sets the error probability to p
-    BSC(double in_p = 0.0)
+    bsc(double in_p = 0.0)
         : u(0.0, 1.0) {
         p = in_p;
     };
@@ -1372,11 +1372,11 @@ private:
   }
   \endcode
 */
-class ITPP_EXPORT AWGN_Channel {
+class ITPP_EXPORT awgn_channel {
 public:
     //! Class constructor. Sets the noise variance (for complex-valued channels the sum of real and
     //! imaginary parts)
-    AWGN_Channel(double noisevar = 0.0)
+    awgn_channel(double noisevar = 0.0)
         : sigma(std::sqrt(noisevar)) {}
 
     //! Set noise variance (for complex-valued channels the sum of real and imaginary parts)

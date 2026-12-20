@@ -27,7 +27,7 @@ namespace Aquila
     /**
      * The base interface for signal generators.
      */
-    class AQUILA_EXPORT Generator : public SignalSource
+    class AQUILA_EXPORT generator : public signal_source
     {
     public:
         /**
@@ -35,7 +35,7 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency of the data in array
          */
-        Generator(FrequencyType sampleFrequency);
+        generator(FrequencyType sampleFrequency);
 
         /**
          * Sets frequency of the generated signal.
@@ -43,7 +43,7 @@ namespace Aquila
          * @param frequency signal frequency
          * @return the current object for fluent interface
          */
-        Generator& setFrequency(FrequencyType frequency)
+        generator& set_frequency(FrequencyType frequency)
         {
             m_frequency = frequency;
 
@@ -56,7 +56,7 @@ namespace Aquila
          * @param amplitude signal amplitude
          * @return the current object for fluent interface
          */
-        Generator& setAmplitude(SampleType amplitude)
+        generator& set_amplitude(SampleType amplitude)
         {
             m_amplitude = amplitude;
 
@@ -69,7 +69,7 @@ namespace Aquila
          * @param phase phase shift (0 < phase <= 1)
          * @return the current object for fluent interface
          */
-        Generator& setPhase(double phase)
+        generator& set_phase(double phase)
         {
             m_phase = phase;
 

@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    WhiteNoiseGenerator::WhiteNoiseGenerator(FrequencyType sampleFrequency):
-        Generator(sampleFrequency)
+    white_noise_generator::white_noise_generator(FrequencyType sampleFrequency):
+        generator(sampleFrequency)
     {
     }
 
@@ -35,12 +35,12 @@ namespace Aquila
      *
      * @param samplesCount how many samples to generate
      */
-    void WhiteNoiseGenerator::generate(std::size_t samplesCount)
+    void white_noise_generator::generate(std::size_t samplesCount)
     {
         m_data.resize(samplesCount);
         for (std::size_t i = 0; i < samplesCount; ++i)
         {
-            m_data[i] = m_amplitude * (randomDouble() - 0.5);
+            m_data[i] = m_amplitude * (random_double() - 0.5);
         }
     }
 }

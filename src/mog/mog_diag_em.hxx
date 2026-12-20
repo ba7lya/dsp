@@ -18,24 +18,24 @@ namespace ba7lya::dsp {
 ///
 /// @brief Expectation Maximisation (EM) based optimisers for MOG
 ///
-class MOG_diag_EM_sup : public MOG_diag {
+class mog_diag_em_sup : public mog_diag {
 public:
-    MOG_diag_EM_sup() { verbose = false; }
+    mog_diag_em_sup() { verbose = false; }
 
-    ~MOG_diag_EM_sup() {}
+    ~mog_diag_em_sup() {}
 
     void ml(
-        MOG_diag& model_in,
-        Array<vec>& X_in,
+        mog_diag& model_in,
+        array<vec>& X_in,
         int max_iter_in = 10,
         double var_floor_in = 0.0,
         double weight_floor_in = 0.0,
         bool verbose_in = false
     );
     void map(
-        MOG_diag& model_in,
-        MOG_diag& prior_model,
-        Array<vec>& X_in,
+        mog_diag& model_in,
+        mog_diag& prior_model,
+        array<vec>& X_in,
         int max_iter_in = 10,
         double alpha_in = 0.5,
         double var_floor_in = 0.0,
@@ -61,8 +61,8 @@ private:
     vec tmpvecD;
     vec acc_loglhood_K;
 
-    Array<vec> acc_means;
-    Array<vec> acc_covs;
+    array<vec> acc_means;
+    array<vec> acc_covs;
 
     double* c_tmpvecK;
     double* c_tmpvecD;
@@ -101,9 +101,9 @@ private:
 //         if they are below that value. As such, they are machine dependant.
 //         The largest allowable weight floor is 1/K, where K is the number of Gaussians.
 ///
-void MOG_diag_ML(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_ml(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in = 10,
     double var_floor_in = 0.0,
     double weight_floor_in = 0.0,
@@ -128,10 +128,10 @@ void MOG_diag_ML(
 // below that value.
 //       The largest allowable weight floor is 1/K, where K is the number of Gaussians.
 // */
-void MOG_diag_MAP(
-    MOG_diag& model_in,
-    MOG_diag& prior_model_in,
-    Array<vec>& X_in,
+void mog_diag_map(
+    mog_diag& model_in,
+    mog_diag& prior_model_in,
+    array<vec>& X_in,
     int max_iter_in = 10,
     double alpha_in = 0.5,
     double var_floor_in = 0.0,

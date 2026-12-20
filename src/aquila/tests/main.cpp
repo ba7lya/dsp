@@ -7,15 +7,15 @@
 #include "UnitTest++/Test.h"
 
 
-class AquilaTestReporter : public UnitTest::TestReporterStdout
+class aquila_test_reporter : public UnitTest::TestReporterStdout
 {
-    void ReportTestStart(UnitTest::TestDetails const& test)
+    void report_test_start(UnitTest::TestDetails const& test)
     {
         std::cout << std::setw(64) << std::setfill('.') << std::left;
         std::cout << test.suiteName + std::string("::") + test.testName;
     }
 
-    void ReportTestFinish(UnitTest::TestDetails const& /* test */, float secondsElapsed)
+    void report_test_finish(UnitTest::TestDetails const& /* test */, float secondsElapsed)
     {
         std::cout << " [";
         if (secondsElapsed < 0.05) {
@@ -32,7 +32,7 @@ class AquilaTestReporter : public UnitTest::TestReporterStdout
 
 int main()
 {
-    AquilaTestReporter reporter;
+    aquila_test_reporter reporter;
     UnitTest::TestRunner runner(reporter);
     return runner.RunTestsIf(UnitTest::Test::GetTestList(), NULL, UnitTest::True(), 0);
 }

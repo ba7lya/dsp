@@ -3,12 +3,12 @@
 #include "UnitTest++/UnitTest++.h"
 #include <cstddef>
 
-SUITE(HammingWindow)
+SUITE(hamming_window)
 {
     TEST(NonZeroAtEnds)
     {
         const std::size_t SIZE = 4;
-        Aquila::HammingWindow w(SIZE);
+        Aquila::hamming_window w(SIZE);
         CHECK(w.sample(0) > 0.000001);
         CHECK(w.sample(SIZE - 1) > 0.000001);
     }

@@ -44,7 +44,7 @@ namespace ba7lya::dsp {
 // --------------------- Punctured_Conv_Code --------------------------------
 
 //------- Protected functions -----------------------
-int Punctured_Convolutional_Code::weight(int state, int input, int time) {
+int punctured_convolutional_code::weight(int state, int input, int time) {
     int i, j, temp, out, w = 0, shiftreg = state;
 
     shiftreg = shiftreg | (int(input) << m);
@@ -62,7 +62,7 @@ int Punctured_Convolutional_Code::weight(int state, int input, int time) {
     return w;
 }
 
-int Punctured_Convolutional_Code::weight_reverse(int state, int input, int time) {
+int punctured_convolutional_code::weight_reverse(int state, int input, int time) {
     int i, j, temp, out, w = 0, shiftreg = state;
 
     shiftreg = shiftreg | (int(input) << m);
@@ -80,7 +80,7 @@ int Punctured_Convolutional_Code::weight_reverse(int state, int input, int time)
     return w;
 }
 
-void Punctured_Convolutional_Code::weight(int state, int& w0, int& w1, int time) {
+void punctured_convolutional_code::weight(int state, int& w0, int& w1, int time) {
     int i, j, temp, out, shiftreg = state;
     w0 = 0;
     w1 = 0;
@@ -100,7 +100,7 @@ void Punctured_Convolutional_Code::weight(int state, int& w0, int& w1, int time)
     }
 }
 
-void Punctured_Convolutional_Code::weight_reverse(int state, int& w0, int& w1, int time) {
+void punctured_convolutional_code::weight_reverse(int state, int& w0, int& w1, int time) {
     int i, j, temp, out, shiftreg = state;
     w0 = 0;
     w1 = 0;
@@ -122,7 +122,7 @@ void Punctured_Convolutional_Code::weight_reverse(int state, int& w0, int& w1, i
 
 //------- Public functions -----------------------
 
-void Punctured_Convolutional_Code::set_puncture_matrix(const bmat& pmatrix) {
+void punctured_convolutional_code::set_puncture_matrix(const bmat& pmatrix) {
     it_error_if((pmatrix.rows() != n) || (pmatrix.cols() == 0), "Wrong size of puncture matrix");
     puncture_matrix = pmatrix;
     Period = puncture_matrix.cols();
@@ -136,7 +136,7 @@ void Punctured_Convolutional_Code::set_puncture_matrix(const bmat& pmatrix) {
     rate = (double)Period / total;
 }
 
-void Punctured_Convolutional_Code::encode(const bvec& input, bvec& output) {
+void punctured_convolutional_code::encode(const bvec& input, bvec& output) {
     switch (cc_method) {
     case Trunc:    encode_trunc(input, output); break;
     case Tail:     encode_tail(input, output); break;
@@ -145,8 +145,8 @@ void Punctured_Convolutional_Code::encode(const bvec& input, bvec& output) {
     };
 }
 
-void Punctured_Convolutional_Code::encode_trunc(const bvec& input, bvec& output) {
-    Convolutional_Code::encode_trunc(input, output);
+void punctured_convolutional_code::encode_trunc(const bvec& input, bvec& output) {
+    convolutional_code::encode_trunc(input, output);
 
     int nn = 0, i, p = 0, j;
 
@@ -162,8 +162,8 @@ void Punctured_Convolutional_Code::encode_trunc(const bvec& input, bvec& output)
     output.set_size(nn, true);
 }
 
-void Punctured_Convolutional_Code::encode_tail(const bvec& input, bvec& output) {
-    Convolutional_Code::encode_tail(input, output);
+void punctured_convolutional_code::encode_tail(const bvec& input, bvec& output) {
+    convolutional_code::encode_tail(input, output);
 
     int nn = 0, i, p = 0, j;
 
@@ -179,8 +179,8 @@ void Punctured_Convolutional_Code::encode_tail(const bvec& input, bvec& output) 
     output.set_size(nn, true);
 }
 
-void Punctured_Convolutional_Code::encode_tailbite(const bvec& input, bvec& output) {
-    Convolutional_Code::encode_tailbite(input, output);
+void punctured_convolutional_code::encode_tailbite(const bvec& input, bvec& output) {
+    convolutional_code::encode_tailbite(input, output);
 
     int nn = 0, i, p = 0, j;
 
@@ -197,14 +197,14 @@ void Punctured_Convolutional_Code::encode_tailbite(const bvec& input, bvec& outp
 }
 
 // --------------- Hard-decision decoding is not implemented --------------------------------
-void Punctured_Convolutional_Code::decode(const bvec&, bvec&) {
+void punctured_convolutional_code::decode(const bvec&, bvec&) {
     it_error(
         "Punctured_Convolutional_Code::decode(bvec, bvec); hard-decision decoding is not "
         "implemented"
     );
 }
 
-bvec Punctured_Convolutional_Code::decode(const bvec&) {
+bvec punctured_convolutional_code::decode(const bvec&) {
     it_error(
         "Punctured_Convolutional_Code::decode(bvec, bvec); hard-decision decoding is not "
         "implemented"
@@ -215,7 +215,7 @@ bvec Punctured_Convolutional_Code::decode(const bvec&) {
 /*
   Decode a block of encoded data using specified method
 */
-void Punctured_Convolutional_Code::decode(const vec& received_signal, bvec& output) {
+void punctured_convolutional_code::decode(const vec& received_signal, bvec& output) {
     switch (cc_method) {
     case Trunc:    decode_trunc(received_signal, output); break;
     case Tail:     decode_tail(received_signal, output); break;
@@ -225,7 +225,7 @@ void Punctured_Convolutional_Code::decode(const vec& received_signal, bvec& outp
 }
 
 // Viterbi decoder using TruncLength (=5*K if not specified)
-void Punctured_Convolutional_Code::decode_trunc(const vec& received_signal, bvec& output) {
+void punctured_convolutional_code::decode_trunc(const vec& received_signal, bvec& output) {
     int nn = 0, i = 0, p = received_signal.size() / total, j;
 
     int temp_size = p * Period * n;
@@ -271,11 +271,11 @@ void Punctured_Convolutional_Code::decode_trunc(const vec& received_signal, bvec
         }
     } // while
 
-    Convolutional_Code::decode_trunc(temp, output);
+    convolutional_code::decode_trunc(temp, output);
 }
 
 // Viterbi decoder using TruncLength (=5*K if not specified)
-void Punctured_Convolutional_Code::decode_tail(const vec& received_signal, bvec& output) {
+void punctured_convolutional_code::decode_tail(const vec& received_signal, bvec& output) {
     int nn = 0, i = 0, p = received_signal.size() / total, j;
 
     int temp_size = p * Period * n;
@@ -322,11 +322,11 @@ void Punctured_Convolutional_Code::decode_tail(const vec& received_signal, bvec&
         }
     } // while
 
-    Convolutional_Code::decode_tail(temp, output);
+    convolutional_code::decode_tail(temp, output);
 }
 
 // Decode a block of encoded data where encode_tailbite has been used. Tries all start states.
-void Punctured_Convolutional_Code::decode_tailbite(const vec& received_signal, bvec& output) {
+void punctured_convolutional_code::decode_tailbite(const vec& received_signal, bvec& output) {
     int nn = 0, i = 0, p = received_signal.size() / total, j;
 
     int temp_size = p * Period * n;
@@ -374,7 +374,7 @@ void Punctured_Convolutional_Code::decode_tailbite(const vec& received_signal, b
         }
     } // while
 
-    Convolutional_Code::decode_tailbite(temp, output);
+    convolutional_code::decode_tailbite(temp, output);
 }
 
 /*
@@ -386,7 +386,7 @@ void Punctured_Convolutional_Code::decode_tailbite(const vec& received_signal, b
  * that the tail forces
   the encoder into the zeroth state.
 */
-bool Punctured_Convolutional_Code::inverse_tail(const bvec coded_sequence, bvec& input) {
+bool punctured_convolutional_code::inverse_tail(const bvec coded_sequence, bvec& input) {
     int state = 0, zero_state, one_state, zero_temp, one_temp, i, j, p = 0, prev_pos = 0,
         no_symbols;
     int block_length = 0;
@@ -434,7 +434,7 @@ bool Punctured_Convolutional_Code::inverse_tail(const bvec coded_sequence, bvec&
    that
  * has zero metric (just and with the generators). After that build paths from a input=1 state.
 */
-bool Punctured_Convolutional_Code::catastrophic(void) {
+bool punctured_convolutional_code::catastrophic(void) {
     int max_stack_size = 50000;
     ivec S_stack(max_stack_size), t_stack(max_stack_size);
     int start, S, W0, W1, S0, S1, pos, t = 0;
@@ -492,7 +492,7 @@ stack:
     return false;
 }
 
-void Punctured_Convolutional_Code::distance_profile(
+void punctured_convolutional_code::distance_profile(
     ivec& dist_prof,
     int start_time,
     int dmax,
@@ -560,8 +560,8 @@ stack:
     }
 }
 
-int Punctured_Convolutional_Code::fast(
-    Array<ivec>& spectrum,
+int punctured_convolutional_code::fast(
+    array<ivec>& spectrum,
     int start_time,
     int dfree,
     int no_terms,
@@ -697,12 +697,12 @@ end:
     return 1;
 }
 
-void Punctured_Convolutional_Code::calculate_spectrum(
-    Array<ivec>& spectrum,
+void punctured_convolutional_code::calculate_spectrum(
+    array<ivec>& spectrum,
     int dmax,
     int no_terms
 ) {
-    Array<ivec> temp_spectra(2);
+    array<ivec> temp_spectra(2);
     spectrum.set_size(2);
     spectrum(0).set_size(dmax + no_terms, false);
     spectrum(1).set_size(dmax + no_terms, false);
@@ -716,8 +716,8 @@ void Punctured_Convolutional_Code::calculate_spectrum(
     }
 }
 
-void Punctured_Convolutional_Code::calculate_spectrum(
-    Array<ivec>& spectrum,
+void punctured_convolutional_code::calculate_spectrum(
+    array<ivec>& spectrum,
     int time,
     int dmax,
     int no_terms,

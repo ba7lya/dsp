@@ -4,15 +4,15 @@
 #include <algorithm>
 #include <cstddef>
 
-SUITE(SquareGenerator)
+SUITE(square_generator)
 {
     // sample frequency is fixed at 1 kHz
-    Aquila::SquareGenerator gen(1000);
+    Aquila::square_generator gen(1000);
     auto isPositive = [](double x) { return x > 0; };
 
     TEST(Amplitude)
     {
-        gen.setAmplitude(250).setFrequency(10).generate(1000);
+        gen.set_amplitude(250).set_frequency(10).generate(1000);
         auto max = *std::max_element(gen.begin(), gen.end());
         CHECK_EQUAL(250, max);
         auto min = *std::min_element(gen.begin(), gen.end());
@@ -21,7 +21,7 @@ SUITE(SquareGenerator)
 
     TEST(UnipolarAmplitude)
     {
-        gen.setAmplitude(250).setFrequency(10).generate(1000);
+        gen.set_amplitude(250).set_frequency(10).generate(1000);
         auto getUnipolar = gen + 250;
         auto max = *std::max_element(getUnipolar.begin(), getUnipolar.end());
         CHECK_EQUAL(500, max);
@@ -33,7 +33,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle05)
     {
         double duty = 0.5;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(500, samplesCount);
     }
@@ -41,7 +41,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle025)
     {
         double duty = 0.25;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(250, samplesCount);
     }
@@ -49,7 +49,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle075)
     {
         double duty = 0.75;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(750, samplesCount);
     }
@@ -57,7 +57,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle0)
     {
         double duty = 0.0;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(0, samplesCount);
     }
@@ -65,7 +65,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle1)
     {
         double duty = 1.0;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(1000, samplesCount);
     }
@@ -73,7 +73,7 @@ SUITE(SquareGenerator)
     TEST(DutyCycle001)
     {
         double duty = 0.01;
-        gen.setDuty(duty).setAmplitude(1).setFrequency(10).generate(1000);
+        gen.set_duty(duty).set_amplitude(1).set_frequency(10).generate(1000);
         int samplesCount = std::count_if(gen.begin(), gen.end(), isPositive);
         CHECK_EQUAL(10, samplesCount);
     }

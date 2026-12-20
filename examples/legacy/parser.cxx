@@ -78,14 +78,14 @@ int main() {
     // Create parser
     parser testpar("test.par");
 
-    rowvec x = testpar.getRow("x", def_vec);                       // Row vector
-    cx_vec y = testpar.getCxCol("y", def_vec_cx);                  // Col vector complex
-    mat A = testpar.getMat("A", def_mat);                          // Mat
-    cx_mat B = testpar.getCxMat("B", def_matx);                    // Mat complex
-    std::string my_text = testpar.getString("my_text", "DEFAULT"); // String
-    int N = testpar.getParam<int>("N", 125000);                    // Int
-    double pi_val = testpar.getParam<double>("pi_val", 3.1);       // Double
-    Col<int> Z = testpar.getCol("Z", def_vec_int);                 // Col integer - false test
+    rowvec x = testpar.get_row("x", def_vec);                       // Row vector
+    cx_vec y = testpar.get_cx_col("y", def_vec_cx);                  // Col vector complex
+    mat A = testpar.get_mat("A", def_mat);                          // Mat
+    cx_mat B = testpar.get_cx_mat("B", def_matx);                    // Mat complex
+    std::string my_text = testpar.get_string("my_text", "DEFAULT"); // String
+    int N = testpar.get_param<int>("N", 125000);                    // Int
+    double pi_val = testpar.get_param<double>("pi_val", 3.1);       // Double
+    Col<int> Z = testpar.get_col("Z", def_vec_int);                 // Col integer - false test
 
     std::cout << "my_text= " << my_text << std::endl;
     std::cout << "N= " << N << std::endl;

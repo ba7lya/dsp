@@ -25,7 +25,7 @@ namespace Aquila
     /**
      * Creates the buffer with no initial data.
      */
-    SoundBufferAdapter::SoundBufferAdapter():
+    sound_buffer_adapter::sound_buffer_adapter():
         SoundBuffer()
     {
     }
@@ -35,7 +35,7 @@ namespace Aquila
      *
      * @param other buffer instance to copy from
      */
-    SoundBufferAdapter::SoundBufferAdapter(const SoundBufferAdapter &other):
+    sound_buffer_adapter::sound_buffer_adapter(const sound_buffer_adapter &other):
         SoundBuffer(other)
     {
     }
@@ -45,10 +45,10 @@ namespace Aquila
      *
      * @param source signal source
      */
-    SoundBufferAdapter::SoundBufferAdapter(const SignalSource &source):
+    sound_buffer_adapter::sound_buffer_adapter(const signal_source &source):
         SoundBuffer()
     {
-        loadFromSignalSource(source);
+        load_from_signal_source(source);
     }
 
     /**
@@ -56,7 +56,7 @@ namespace Aquila
      *
      * Relies on virtual call to the destructor of the parent class.
      */
-    SoundBufferAdapter::~SoundBufferAdapter()
+    sound_buffer_adapter::~sound_buffer_adapter()
     {
     }
 
@@ -73,14 +73,14 @@ namespace Aquila
      * @param source signal source
      * @return true if successfully loaded
      */
-    bool SoundBufferAdapter::loadFromSignalSource(const SignalSource &source)
+    bool sound_buffer_adapter::load_from_signal_source(const signal_source &source)
     {
-        sf::Int16* samples = new sf::Int16[source.getSamplesCount()];
+        sf::Int16* samples = new sf::Int16[source.get_samples_count()];
         std::copy(source.begin(), source.end(), samples);
         bool result = loadFromSamples(samples,
-                                     source.getSamplesCount(),
+                                     source.get_samples_count(),
                                      1,
-                                     static_cast<unsigned int>(source.getSampleFrequency()));
+                                     static_cast<unsigned int>(source.get_sample_frequency()));
         delete [] samples;
 
         return result;

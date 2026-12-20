@@ -49,14 +49,14 @@ namespace ba7lya::dsp {
   - For a table of primtive polynomials see p. 117 in the reference above
   or a suitable book on coding
 */
-class ITPP_EXPORT LFSR {
+class ITPP_EXPORT lfsr {
 public:
     //! Constructor
-    LFSR(void) {};
+    lfsr(void) {};
     //! Input connect_polynomial=1+g1*D+g2*D^2+...+gr*D^r in bvec format [g0,g1,...,gr]
-    LFSR(const bvec& connections);
+    lfsr(const bvec& connections);
     //! Input connect_polynomial=1+g1*D+g2*D^2+...+gr*D^r in octal format
-    LFSR(const ivec& connections);
+    lfsr(const ivec& connections);
     //! Input connect_polynomial=1+g1*D+g2*D^2+...+gr*D^r in bvec format [g0,g1,...,gr]
     void set_connections(const bvec& connections);
     //! Input connect_polynomial=1+g1*D+g2*D^2+...+gr*D^r in octal format
@@ -82,7 +82,7 @@ private:
   \brief Gold Sequences
   \ingroup sequence
 */
-class ITPP_EXPORT Gold {
+class ITPP_EXPORT gold {
 public:
     /*!
       \brief Class constructor
@@ -91,11 +91,11 @@ public:
       degree \f$N = 2^{deg} - 1\f$ where \f$deg = \{ 5, 7, 8, 9 \}\f$.
       Only one pair is available for each degree.
     */
-    Gold(int degree);
+    gold(int degree);
     //! Input connect_polynomials=1+g1*D+g2*D^2+...+gr*D^r in bvec format [g0,g1,...,gr]
-    Gold(const bvec& mseq1_connections, const bvec& mseq2_connections);
+    gold(const bvec& mseq1_connections, const bvec& mseq2_connections);
     //! Input connect_polynomials=1+g1*D+g2*D^2+...+gr*D^r in octal format
-    Gold(const ivec& mseq1_connections, const ivec& mseq2_connections);
+    gold(const ivec& mseq1_connections, const ivec& mseq2_connections);
     //! Set state (contents in the shift registers) in bvec format
     void set_state(const bvec& state1, const bvec& state2);
     //! Set state (contents in the shift registers) in octal format
@@ -117,23 +117,23 @@ public:
 
 private:
     int N;
-    LFSR mseq1, mseq2;
+    lfsr mseq1, mseq2;
 };
 
 // --------------- Inlines ---------------------
-inline bin LFSR::shift(void) {
+inline bin lfsr::shift(void) {
     bin temp = memory * Connections;
     memory.shift_right(temp);
     return temp;
 }
 
-inline int LFSR::get_length(void) { return memory.size(); }
+inline int lfsr::get_length(void) { return memory.size(); }
 
-inline bvec LFSR::get_state(void) { return memory; }
+inline bvec lfsr::get_state(void) { return memory; }
 
-inline bin Gold::shift(void) { return (mseq1.shift() + mseq2.shift()); }
+inline bin gold::shift(void) { return (mseq1.shift() + mseq2.shift()); }
 
-inline int Gold::get_sequence_length(void) { return N; }
+inline int gold::get_sequence_length(void) { return N; }
 
 // --------------- Functions ---------------------
 

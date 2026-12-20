@@ -41,18 +41,18 @@
 
 namespace ba7lya::dsp {
 
-void Front_Drop_Queue::push(Packet* packet) {
+void front_drop_queue::push(packet* packet) {
     if (debug) {
         std::cout << "Front_Drop_Queue::push_packet"
                   // << " byte_size=" << packet->bit_size()/8
-                  << " ptr=" << packet << " time=" << Event_Queue::now() << std::endl;
+                  << " ptr=" << packet << " time=" << event_queue::now() << std::endl;
     }
 
-    Packet* hol_packet;
-    while ((!std::queue<Packet*>::empty())
+    packet* hol_packet;
+    while ((!std::queue<packet*>::empty())
            && ((8 * bytes_in_queue + packet->bit_size()) > 8 * max_bytes_in_queue)) {
-        hol_packet = std::queue<Packet*>::front();
-        Front_Drop_Queue::pop();
+        hol_packet = std::queue<packet*>::front();
+        front_drop_queue::pop();
         delete hol_packet;
 
         // TTCPPacket *tcp_packet = (TTCPPacket *) hol_packet;
@@ -65,18 +65,18 @@ void Front_Drop_Queue::push(Packet* packet) {
     }
 
     bytes_in_queue += packet->bit_size() / 8;
-    std::queue<Packet*>::push(packet);
+    std::queue<packet*>::push(packet);
 }
 
-void Front_Drop_Queue::pop() {
-    Packet* hol_packet;
-    hol_packet = std::queue<Packet*>::front();
+void front_drop_queue::pop() {
+    packet* hol_packet;
+    hol_packet = std::queue<packet*>::front();
     bytes_in_queue -= (hol_packet->bit_size() / 8);
     if (debug) {
         std::cout << "Front_Drop_Queue::pop_packet"
-                  << " ptr=" << hol_packet << " time=" << Event_Queue::now() << std::endl;
+                  << " ptr=" << hol_packet << " time=" << event_queue::now() << std::endl;
     }
-    std::queue<Packet*>::pop();
+    std::queue<packet*>::pop();
 }
 
 } // namespace ba7lya::dsp

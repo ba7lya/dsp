@@ -52,14 +52,14 @@ namespace ba7lya::dsp {
 // The Bit error rate counter class (BERC)
 //-----------------------------------------------------------
 
-BERC::BERC(int indelay, int inignorefirst, int inignorelast)
+berc::berc(int indelay, int inignorefirst, int inignorelast)
     : delay(indelay)
     , ignorefirst(inignorefirst)
     , ignorelast(inignorelast)
     , errors(0)
     , corrects(0) {}
 
-void BERC::count(const bvec& in1, const bvec& in2) {
+void berc::count(const bvec& in1, const bvec& in2) {
     int countlength
         = std::min(in1.length(), in2.length()) - std::abs(delay) - ignorefirst - ignorelast;
 
@@ -77,12 +77,12 @@ void BERC::count(const bvec& in1, const bvec& in2) {
     }
 }
 
-void BERC::count(const bool x) {
+void berc::count(const bool x) {
     if (x) { errors++; }
     else { corrects++; }
 }
 
-void BERC::estimate_delay(const bvec& in1, const bvec& in2, int mindelay, int maxdelay) {
+void berc::estimate_delay(const bvec& in1, const bvec& in2, int mindelay, int maxdelay) {
     int num, start1, start2;
     int min_input_length = std::min(in1.length(), in2.length());
     int bestdelay = mindelay;
@@ -101,7 +101,7 @@ void BERC::estimate_delay(const bvec& in1, const bvec& in2, int mindelay, int ma
     delay = bestdelay;
 }
 
-void BERC::report() const {
+void berc::report() const {
     std::cout.setf(std::ios::fixed);
     std::cout << std::endl
               << "==================================" << std::endl
@@ -120,7 +120,7 @@ void BERC::report() const {
               << std::endl;
 }
 
-double BERC::count_errors(
+double berc::count_errors(
     const bvec& in1,
     const bvec& in2,
     int indelay,
@@ -149,19 +149,19 @@ double BERC::count_errors(
 // The Block error rate counter class (BERC)
 //-----------------------------------------------------------
 
-BLERC::BLERC()
+blerc::blerc()
     : setup_done(false)
     , blocksize(0)
     , errors(0)
     , corrects(0) {}
 
-BLERC::BLERC(int inblocksize)
+blerc::blerc(int inblocksize)
     : setup_done(true)
     , blocksize(inblocksize)
     , errors(0)
     , corrects(0) {}
 
-void BLERC::set_blocksize(int inblocksize, bool clear) {
+void blerc::set_blocksize(int inblocksize, bool clear) {
     blocksize = inblocksize;
     if (clear) {
         errors = 0;
@@ -170,7 +170,7 @@ void BLERC::set_blocksize(int inblocksize, bool clear) {
     setup_done = true;
 }
 
-void BLERC::count(const bvec& in1, const bvec& in2) {
+void blerc::count(const bvec& in1, const bvec& in2) {
     it_assert(
         setup_done == true,
         "BLERC::count(): Block size has to be setup before counting errors."
@@ -194,7 +194,7 @@ void BLERC::count(const bvec& in1, const bvec& in2) {
     }
 }
 
-void BLERC::count(const bool x) {
+void blerc::count(const bool x) {
     if (x) { errors++; }
     else { corrects++; }
 }

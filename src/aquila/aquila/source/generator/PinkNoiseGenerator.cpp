@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    PinkNoiseGenerator::PinkNoiseGenerator(FrequencyType sampleFrequency):
-        Generator(sampleFrequency), key(0), maxKey(0xFFFF)
+    pink_noise_generator::pink_noise_generator(FrequencyType sampleFrequency):
+        generator(sampleFrequency), key(0), maxKey(0xFFFF)
     {
     }
 
@@ -35,7 +35,7 @@ namespace Aquila
      *
      * @param samplesCount how many samples to generate
      */
-    void PinkNoiseGenerator::generate(std::size_t samplesCount)
+    void pink_noise_generator::generate(std::size_t samplesCount)
     {
         m_data.resize(samplesCount);
 
@@ -44,12 +44,12 @@ namespace Aquila
         key = 0;
         for (std::size_t i = 0; i < whiteSamplesNum; ++i)
         {
-            whiteSamples[i] = randomDouble() - 0.5;
+            whiteSamples[i] = random_double() - 0.5;
         }
 
         for (std::size_t i = 0; i < samplesCount; ++i)
         {
-            m_data[i] = m_amplitude * pinkSample();
+            m_data[i] = m_amplitude * pink_sample();
         }
     }
 
@@ -58,7 +58,7 @@ namespace Aquila
      *
      * @return pink noise sample
      */
-    double PinkNoiseGenerator::pinkSample()
+    double pink_noise_generator::pink_sample()
     {
         int lastKey = key;
         double sum = 0;
@@ -71,7 +71,7 @@ namespace Aquila
         for (std::size_t i = 0; i < whiteSamplesNum; ++i)
         {
             if (diff & (1 << i))
-                whiteSamples[i] = randomDouble() - 0.5;
+                whiteSamples[i] = random_double() - 0.5;
             sum += whiteSamples[i];
         }
 

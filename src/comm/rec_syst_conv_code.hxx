@@ -47,14 +47,14 @@ namespace ba7lya::dsp {
   E. Ryan, New Mexico State University. This paper was found on the web and is probably
   unpublished.
 */
-class ITPP_EXPORT Rec_Syst_Conv_Code {
+class ITPP_EXPORT rec_syst_conv_code {
 public:
     //! Class constructor
-    Rec_Syst_Conv_Code()
+    rec_syst_conv_code()
         : infinity(1e30) {}
 
     //! Class constructor
-    virtual ~Rec_Syst_Conv_Code() {}
+    virtual ~rec_syst_conv_code() {}
 
     /*!
       \brief Set generator polynomials.
@@ -85,7 +85,7 @@ public:
     /*!
       \brief Set the lookup table for algebra with quantized LLR values (see \c LLR_calc_unit class)
     */
-    void set_llrcalc(LLR_calc_unit in_llrcalc);
+    void set_llrcalc(llr_calc_unit in_llrcalc);
 
     /*!
       \brief Encode a binary vector of inputs and also adds a tail of \a K-1 zeros to force the
@@ -235,7 +235,7 @@ public:
     // ========================================================
 
     //! Dummy assignment operator - MSVC++ warning C4512
-    Rec_Syst_Conv_Code& operator=(const Rec_Syst_Conv_Code&) { return *this; }
+    rec_syst_conv_code& operator=(const rec_syst_conv_code&) { return *this; }
 
 private:
     //! Used for precalculations of the trellis state transitions
@@ -253,7 +253,7 @@ private:
       This instance of an \c LLR_calc_unit contains the tables used for table lookup
       in the table-based map decoder.
     */
-    LLR_calc_unit llrcalc;
+    llr_calc_unit llrcalc;
 
     // This const value replaces INT definition used previously
     const double infinity;

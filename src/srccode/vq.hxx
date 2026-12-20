@@ -71,12 +71,12 @@ namespace ba7lya::dsp {
   y=Quantizer.decode(i);
   \endcode
 */
-class ITPP_EXPORT Vector_Quantizer {
+class ITPP_EXPORT vector_quantizer {
 public:
     //! Default constructor
-    Vector_Quantizer();
+    vector_quantizer();
     //! Create a VQ from a VQ file
-    Vector_Quantizer(const char* Name);
+    vector_quantizer(const char* Name);
     //! Encode the input vector
     int encode(const vec& x);
     //! Encode the input vector, and return the num best indices
@@ -84,9 +84,9 @@ public:
     //! Decode the index
     vec decode(int Index) const;
     //! Decode the indices
-    Array<vec> decode(const ivec& Index) const;
+    array<vec> decode(const ivec& Index) const;
     //! Quantize the input vector
-    vec Q(const vec& x);
+    vec q(const vec& x);
     //! Quantize the input vector
     vec operator()(const vec& x);
     //! Initialize the codebook by a matrix
@@ -137,19 +137,19 @@ protected:
 
 // INLINE FUNCTIONS
 
-inline int Vector_Quantizer::size() const { return Size; }
+inline int vector_quantizer::size() const { return Size; }
 
-inline int Vector_Quantizer::nobits() const { return levels2bits(Size); }
+inline int vector_quantizer::nobits() const { return levels2bits(Size); }
 
-inline int Vector_Quantizer::dim() const { return Dim; }
+inline int vector_quantizer::dim() const { return Dim; }
 
-inline double Vector_Quantizer::latest_distortion() { return LatestDist; }
+inline double vector_quantizer::latest_distortion() { return LatestDist; }
 
-inline vec Vector_Quantizer::decode(int Index) const { return get_codevector(Index); }
+inline vec vector_quantizer::decode(int Index) const { return get_codevector(Index); }
 
-inline vec Vector_Quantizer::Q(const vec& x) { return decode(encode(x)); }
+inline vec vector_quantizer::q(const vec& x) { return decode(encode(x)); }
 
-inline vec Vector_Quantizer::operator()(const vec& x) { return Q(x); }
+inline vec vector_quantizer::operator()(const vec& x) { return q(x); }
 
 /*!
   \ingroup sourcecoding
@@ -172,12 +172,12 @@ inline vec Vector_Quantizer::operator()(const vec& x) { return Q(x); }
   \endcode
 */
 
-class ITPP_EXPORT Scalar_Quantizer {
+class ITPP_EXPORT scalar_quantizer {
 public:
     //! Default constructor
-    Scalar_Quantizer();
+    scalar_quantizer();
     //! Create a VQ from a VQ file
-    Scalar_Quantizer(const char* Name);
+    scalar_quantizer(const char* Name);
     //! Encode
     int encode(double x) const;
     //! Encode the input vector
@@ -187,9 +187,9 @@ public:
     //! Decode the indices
     vec decode(const ivec& Index) const;
     //! Quantize
-    double Q(double x) const;
+    double q(double x) const;
     //! Quantize the input vector
-    vec Q(const vec& x) const;
+    vec q(const vec& x) const;
     //! Quantize
     double operator()(double x) const;
     //! Quantize the input vector
@@ -208,22 +208,22 @@ protected:
     double LatestDist;
 };
 
-inline int Scalar_Quantizer::size() const { return Levels.length(); }
+inline int scalar_quantizer::size() const { return Levels.length(); }
 
-inline double Scalar_Quantizer::decode(int Index) const { return Levels(Index); }
+inline double scalar_quantizer::decode(int Index) const { return Levels(Index); }
 
-inline double Scalar_Quantizer::Q(double x) const { return decode(encode(x)); }
+inline double scalar_quantizer::q(double x) const { return decode(encode(x)); }
 
-inline double Scalar_Quantizer::operator()(double x) const { return Q(x); }
+inline double scalar_quantizer::operator()(double x) const { return q(x); }
 
-inline vec Scalar_Quantizer::operator()(const vec& x) const { return Q(x); }
+inline vec scalar_quantizer::operator()(const vec& x) const { return q(x); }
 
-inline void Scalar_Quantizer::set_levels(const vec& L) {
+inline void scalar_quantizer::set_levels(const vec& L) {
     Levels = L;
     sort(Levels);
 }
 
-inline vec Scalar_Quantizer::get_levels() const { return Levels; }
+inline vec scalar_quantizer::get_levels() const { return Levels; }
 
 //! ADD DOCUMENTATION HERE
 ITPP_EXPORT int scalar_encode(double x, vec& Levels);

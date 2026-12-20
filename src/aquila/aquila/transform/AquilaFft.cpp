@@ -25,7 +25,7 @@ namespace Aquila
     /**
      * Complex unit.
      */
-    const ComplexType AquilaFft::j(0, 1);
+    const ComplexType aquila_fft::j(0, 1);
 
     /**
      * Applies the transformation to the signal.
@@ -33,9 +33,9 @@ namespace Aquila
      * @param x input signal
      * @return calculated spectrum
      */
-    SpectrumType AquilaFft::fft(const SampleType x[])
+    spectrum_type aquila_fft::fft(const SampleType x[])
     {
-        SpectrumType spectrum(N);
+        spectrum_type spectrum(N);
 
         // bit-reversing the samples - a requirement of radix-2
         // instead of reversing in place, put the samples to result array
@@ -73,7 +73,7 @@ namespace Aquila
         unsigned int L = 0, M = 0, p = 0, q = 0, r = 0;
         ComplexType Wi(0, 0), Temp(0, 0);
 
-        ComplexType** Wi_cache = getCachedFftWi(numStages);
+        ComplexType** Wi_cache = get_cached_fft_wi(numStages);
 
         // iterate over the stages
         for (unsigned int k = 1; k <= numStages; ++k)
@@ -106,9 +106,9 @@ namespace Aquila
      * @param spectrum input spectrum
      * @param x output signal
      */
-    void AquilaFft::ifft(SpectrumType spectrum, double x[])
+    void aquila_fft::ifft(spectrum_type spectrum, double x[])
     {
-        SpectrumType spectrumCopy(spectrum);
+        spectrum_type spectrumCopy(spectrum);
         unsigned int a = 1, b = 0, c = 0;
         for (b = 1; b < N; ++b)
         {
@@ -130,7 +130,7 @@ namespace Aquila
             std::log(static_cast<double>(N)) / LN_2);
         unsigned int L = 0, M = 0, p = 0, q = 0, r = 0;
         ComplexType Wi(0, 0), Temp(0, 0);
-        ComplexType** Wi_cache = getCachedFftWi(numStages);
+        ComplexType** Wi_cache = get_cached_fft_wi(numStages);
         for (unsigned int k = 1; k <= numStages; ++k)
         {
             L = 1 << k;
@@ -161,7 +161,7 @@ namespace Aquila
      * @param numStages the FFT stages count
      * @return pointer to an array of pointers to arrays of complex numbers
      */
-    ComplexType** AquilaFft::getCachedFftWi(unsigned int numStages)
+    ComplexType** aquila_fft::get_cached_fft_wi(unsigned int numStages)
     {
         fftWiCacheKeyType key = numStages;
         // cache hit, return immediately
@@ -197,7 +197,7 @@ namespace Aquila
     /**
      * Clears the twiddle factor cache.
      */
-    void AquilaFft::clearFftWiCache()
+    void aquila_fft::clear_fft_wi_cache()
     {
         for (auto it = fftWiCache.begin(); it != fftWiCache.end(); it++)
         {

@@ -45,8 +45,8 @@
 
 namespace ba7lya::dsp {
 
-class Algorithm;
-struct Point;
+class algorithm;
+struct point;
 
 /*!
   \ingroup misccommfunc
@@ -118,10 +118,10 @@ struct Point;
   [1] Urruela, A. and Riba, J. - Novel closed-form
  * ML position estimator for hyperbolic location, ICASSP'04
 */
-class ITPP_EXPORT Multilateration {
+class ITPP_EXPORT multilateration {
 public:
     //! %Multilateration types as detected from user input (method binary vector)
-    enum Type {
+    enum type {
         MULTI_FAILURE = -1, //!< the algorithm has failed
         MULTI_SPHERICAL,    //!< spherical multilateration
         MULTI_HYPERBOLIC,   //!< hyperbolic multilateration
@@ -129,7 +129,7 @@ public:
     };
 
     //! %Multilateration class default constructor
-    Multilateration()
+    multilateration()
         : algo_(NULL)
         , nb_fails_part(0)
         , nb_fails_pos(0)
@@ -151,7 +151,7 @@ public:
    * For hybrid and hyperbolic
      * multilateration the number of BSs must be the method length plus one.
    */
-    Multilateration(
+    multilateration(
         const itpp::bvec& method, //!< multilateration method
         const itpp::mat& bs_pos   //!< base station positions in 3D cartezian coordinates
     )
@@ -166,7 +166,7 @@ public:
     }
 
     //! %Multilateration destructor
-    virtual ~Multilateration();
+    virtual ~multilateration();
 
     //! Setup function for specifying the multilateration method and the base station positions
     /*! The BS positions are specified as a matrix, each BS position can be specified on either rows
@@ -246,7 +246,7 @@ public:
     }
 
     //! Gets the type of the multilateration method currently used by the ML-estimator
-    Type get_type() const { return type_; }
+    type get_type() const { return type_; }
 
     //! Computes the Cramer Rao lower bound for the ML-estimator assuming the same noise variance
     //! for all measures
@@ -263,18 +263,18 @@ private:
     //! Sets BS positions (must be called before set_method)
     bool set_bs_pos(const itpp::mat& bs_pos);
     //! Converts a hybrid multilateration into an equivalent multilateration
-    bool hybrid2spherical(Point* bs_pos, double* meas);
+    bool hybrid2spherical(point* bs_pos, double* meas);
     bool partition(
         unsigned int** subsets_idx,
         unsigned int* subsets_nb,
-        const Point* bs_pos,
+        const point* bs_pos,
         unsigned int nb_bs,
         unsigned int subset_len
     );
     //! Computes MS position using the ML-estimator
     bool get_ml_pos(
-        Point* ms_pos,
-        const Point* bs_pos,
+        point* ms_pos,
+        const point* bs_pos,
         unsigned int nb_bs,
         const unsigned int* subsets_idx,
         unsigned int subsets_nb,
@@ -282,8 +282,8 @@ private:
     );
     //! Gets a subset of BSs based on an input subset of indices in the initial array of BSs
     bool get_bs_pos_subset(
-        Point* bs_pos_subset,
-        const Point* bs_pos,
+        point* bs_pos_subset,
+        const point* bs_pos,
         unsigned int nb_bs,
         const unsigned int* subset_idx,
         unsigned int subset_len
@@ -296,12 +296,12 @@ private:
         unsigned int cols,
         unsigned int rows
     );
-    Algorithm* algo_;
+    algorithm* algo_;
     unsigned int nb_fails_part;
     unsigned int nb_fails_pos;
-    Type type_;
+    type type_;
     itpp::bvec method_;
-    Point* bs_pos_;
+    point* bs_pos_;
     unsigned int nb_bs_;
 };
 

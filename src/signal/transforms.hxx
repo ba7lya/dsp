@@ -282,23 +282,23 @@ ITPP_EXPORT vec idct(const vec& in, const int N);
 
 //! Fast Hadamard Transform
 template<class T>
-Vec<T> dht(const Vec<T>& v);
+vec<T> dht(const vec<T>& v);
 //! Fast Hadamard Transform
 template<class T>
-void dht(const Vec<T>& vin, Vec<T>& vout);
+void dht(const vec<T>& vin, vec<T>& vout);
 //! Fast Hadamard Transform - memory efficient. Stores the result in \c v
 template<class T>
-void self_dht(Vec<T>& v);
+void self_dht(vec<T>& v);
 
 //! Fast Walsh Hadamard Transform
 template<class T>
-Vec<T> dwht(const Vec<T>& v);
+vec<T> dwht(const vec<T>& v);
 //! Fast Walsh Hadamard Transform
 template<class T>
-void dwht(const Vec<T>& vin, Vec<T>& vout);
+void dwht(const vec<T>& vin, vec<T>& vout);
 //! Fast Walsh Hadamard Transform - memory efficient (result in \c v)
 template<class T>
-void self_dwht(Vec<T>& v);
+void self_dwht(vec<T>& v);
 
 //! Fast 2D Hadamard Transform
 template<class T>
@@ -310,15 +310,15 @@ Mat<T> dwht2(const Mat<T>& m);
 //!@}
 
 template<class T>
-Vec<T> dht(const Vec<T>& v) {
-    Vec<T> ret(v.size());
+vec<T> dht(const vec<T>& v) {
+    vec<T> ret(v.size());
     dht(v, ret);
     return ret;
 }
 
 //! Bit reverse
 template<class T>
-void bitrv(Vec<T>& out) {
+void bitrv(vec<T>& out) {
     int N = out.size();
     int j = 0;
     int N1 = N - 1;
@@ -338,7 +338,7 @@ void bitrv(Vec<T>& out) {
 }
 
 template<class T>
-void dht(const Vec<T>& vin, Vec<T>& vout) {
+void dht(const vec<T>& vin, vec<T>& vout) {
     int N = vin.size();
     int m = levels2bits(N);
     it_assert_debug((1 << m) == N, "dht(): The vector size must be a power of two");
@@ -371,7 +371,7 @@ void dht(const Vec<T>& vin, Vec<T>& vout) {
 }
 
 template<class T>
-void self_dht(Vec<T>& v) {
+void self_dht(vec<T>& v) {
     int N = v.size();
     int m = levels2bits(N);
     it_assert_debug(
@@ -399,20 +399,20 @@ void self_dht(Vec<T>& v) {
 }
 
 template<class T>
-Vec<T> dwht(const Vec<T>& v) {
-    Vec<T> ret(v.size());
+vec<T> dwht(const vec<T>& v) {
+    vec<T> ret(v.size());
     dwht(v, ret);
     return ret;
 }
 
 template<class T>
-void dwht(const Vec<T>& vin, Vec<T>& vout) {
+void dwht(const vec<T>& vin, vec<T>& vout) {
     dht(vin, vout);
     bitrv(vout);
 }
 
 template<class T>
-void self_dwht(Vec<T>& v) {
+void self_dwht(vec<T>& v) {
     self_dht(v);
     bitrv(v);
 }
@@ -420,7 +420,7 @@ void self_dwht(Vec<T>& v) {
 template<class T>
 Mat<T> dht2(const Mat<T>& m) {
     Mat<T> ret(m.rows(), m.cols());
-    Vec<T> v;
+    vec<T> v;
 
     for (int i = 0; i < m.rows(); ++i) {
         v = m.get_row(i);
@@ -439,7 +439,7 @@ Mat<T> dht2(const Mat<T>& m) {
 template<class T>
 Mat<T> dwht2(const Mat<T>& m) {
     Mat<T> ret(m.rows(), m.cols());
-    Vec<T> v;
+    vec<T> v;
 
     for (int i = 0; i < m.rows(); ++i) {
         v = m.get_row(i);

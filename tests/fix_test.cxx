@@ -54,7 +54,7 @@ int main() {
     e_mode emode(TC);   // TC or US (TC is default)
     o_mode omode(WRAP); // WRAP or SAT (WRAP is default)
     q_mode qmode(TRN);  // RND or TRN (TRN is default)
-    Stat* stat_ptr(0);  // 0 or Stat* value (0 is default)
+    stat* stat_ptr(0);  // 0 or Stat* value (0 is default)
 
     cout << "For double and complex<double>:" << endl;
     double real_value(3.14159265358979323846);
@@ -108,7 +108,7 @@ int main() {
     cout << "=================" << endl;
 
     cout << "Function is_fix:" << endl;
-    Array<Array<fixvec>> the_array2d_fixvec;
+    array<array<fixvec>> the_array2d_fixvec;
     cout << "  is_fix(the_array2d_fixvec) = " << is_fix(the_array2d_fixvec) << endl;
 
     cout << "Function set_fix:" << endl;

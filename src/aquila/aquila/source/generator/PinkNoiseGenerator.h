@@ -25,15 +25,15 @@ namespace Aquila
     /**
      * Pink noise generator using Voss algorithm.
      */
-    class AQUILA_EXPORT PinkNoiseGenerator : public Generator
+    class AQUILA_EXPORT pink_noise_generator : public generator
     {
     public:
-        PinkNoiseGenerator(FrequencyType sampleFrequency);
+        pink_noise_generator(FrequencyType sampleFrequency);
 
         virtual void generate(std::size_t samplesCount);
 
     private:
-        double pinkSample();
+        double pink_sample();
 
         /**
          * Number of white noise samples to use in Voss algorithm.

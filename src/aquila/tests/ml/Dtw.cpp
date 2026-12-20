@@ -5,7 +5,7 @@
 #include <vector>
 
 
-void checkEqualPaths(Aquila::DtwPathType expectedPath, Aquila::DtwPathType path)
+void check_equal_paths(Aquila::DtwPathType expectedPath, Aquila::DtwPathType path)
 {
     for (std::size_t i = 0; i < path.size(); ++i)
     {
@@ -15,7 +15,7 @@ void checkEqualPaths(Aquila::DtwPathType expectedPath, Aquila::DtwPathType path)
 }
 
 
-SUITE(Dtw)
+SUITE(dtw)
 {
     TEST(GetPointsDimensions)
     {
@@ -31,9 +31,9 @@ SUITE(Dtw)
         to.push_back(v1);
         to.push_back(v2);
 
-        Aquila::Dtw dtw;
-        dtw.getDistance(from, to);
-        auto points = dtw.getPoints();
+        Aquila::dtw dtw;
+        dtw.get_distance(from, to);
+        auto points = dtw.get_points();
 
         CHECK_EQUAL(from.size(), points.size());
         CHECK_EQUAL(to.size(), points[0].size());
@@ -51,8 +51,8 @@ SUITE(Dtw)
         to.push_back(v1);
         to.push_back(v2);
 
-        Aquila::Dtw dtw;
-        double distance = dtw.getDistance(from, to);
+        Aquila::dtw dtw;
+        double distance = dtw.get_distance(from, to);
 
         CHECK_CLOSE(0.0, distance, 0.000001);
     }
@@ -81,8 +81,8 @@ SUITE(Dtw)
          * and the lowest-cost path will be on the diagonal.
          */
 
-        Aquila::Dtw dtw(Aquila::manhattanDistance);
-        double distance = dtw.getDistance(from, to);
+        Aquila::dtw dtw(Aquila::manhattan_distance);
+        double distance = dtw.get_distance(from, to);
 
         CHECK_CLOSE(0.0, distance, 0.000001);
     }
@@ -114,8 +114,8 @@ SUITE(Dtw)
          * the distance is a non-zero value.
          */
 
-        Aquila::Dtw dtw(Aquila::manhattanDistance);
-        double distance = dtw.getDistance(from, to);
+        Aquila::dtw dtw(Aquila::manhattan_distance);
+        double distance = dtw.get_distance(from, to);
 
         CHECK_CLOSE(9.0, distance, 0.000001);
     }
@@ -141,9 +141,9 @@ SUITE(Dtw)
          * 000 is more "similar" to 001 than 011, therefore distance between
          * from and to1 should be smaller
          */
-        Aquila::Dtw dtw;
-        double distance1 = dtw.getDistance(from, to1);
-        double distance2 = dtw.getDistance(from, to2);
+        Aquila::dtw dtw;
+        double distance1 = dtw.get_distance(from, to1);
+        double distance2 = dtw.get_distance(from, to2);
 
         CHECK(distance1 < distance2);
     }
@@ -167,9 +167,9 @@ SUITE(Dtw)
          * 000 is more "similar" to 01 than 11, therefore distance between
          * from and to1 should be smaller
          */
-        Aquila::Dtw dtw;
-        double distance1 = dtw.getDistance(from, to1);
-        double distance2 = dtw.getDistance(from, to2);
+        Aquila::dtw dtw;
+        double distance1 = dtw.get_distance(from, to1);
+        double distance2 = dtw.get_distance(from, to2);
 
         CHECK(distance1 < distance2);
     }
@@ -184,15 +184,15 @@ SUITE(Dtw)
         from.push_back(zeros);
         to.push_back(ones);
 
-        Aquila::Dtw dtw;
-        dtw.getDistance(from, to);
-        auto path = dtw.getPath();
+        Aquila::dtw dtw;
+        dtw.get_distance(from, to);
+        auto path = dtw.get_path();
 
         CHECK_EQUAL(1ul, path.size());
 
         Aquila::DtwPathType expectedPath;
-        expectedPath.push_back(Aquila::DtwPoint(0, 0));
-        checkEqualPaths(expectedPath, path);
+        expectedPath.push_back(Aquila::dtw_point(0, 0));
+        check_equal_paths(expectedPath, path);
     }
 
     TEST(DiagonalPath)
@@ -209,17 +209,17 @@ SUITE(Dtw)
         to.push_back(ones);
         to.push_back(ones);
 
-        Aquila::Dtw dtw;
-        dtw.getDistance(from, to);
-        auto path = dtw.getPath();
+        Aquila::dtw dtw;
+        dtw.get_distance(from, to);
+        auto path = dtw.get_path();
 
         CHECK_EQUAL(3ul, path.size());
 
         Aquila::DtwPathType expectedPath;
-        expectedPath.push_back(Aquila::DtwPoint(2, 2));
-        expectedPath.push_back(Aquila::DtwPoint(1, 1));
-        expectedPath.push_back(Aquila::DtwPoint(0, 0));
-        checkEqualPaths(expectedPath, path);
+        expectedPath.push_back(Aquila::dtw_point(2, 2));
+        expectedPath.push_back(Aquila::dtw_point(1, 1));
+        expectedPath.push_back(Aquila::dtw_point(0, 0));
+        check_equal_paths(expectedPath, path);
     }
 
     TEST(DiagonalPathPassTypeDiagonal)
@@ -236,15 +236,15 @@ SUITE(Dtw)
         to.push_back(ones);
         to.push_back(ones);
 
-        Aquila::Dtw dtw(Aquila::euclideanDistance, Aquila::Dtw::Diagonals);
-        dtw.getDistance(from, to);
-        auto path = dtw.getPath();
+        Aquila::dtw dtw(Aquila::euclidean_distance, Aquila::dtw::Diagonals);
+        dtw.get_distance(from, to);
+        auto path = dtw.get_path();
 
         CHECK_EQUAL(2ul, path.size());
 
         Aquila::DtwPathType expectedPath;
-        expectedPath.push_back(Aquila::DtwPoint(2, 2));
-        expectedPath.push_back(Aquila::DtwPoint(0, 1));
-        checkEqualPaths(expectedPath, path);
+        expectedPath.push_back(Aquila::dtw_point(2, 2));
+        expectedPath.push_back(Aquila::dtw_point(0, 1));
+        check_equal_paths(expectedPath, path);
     }
 }

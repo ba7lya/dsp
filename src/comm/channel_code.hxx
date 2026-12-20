@@ -22,13 +22,13 @@ namespace ba7lya::dsp {
   \brief Generic Channel Code class
 
 */
-class ITPP_EXPORT Channel_Code {
+class ITPP_EXPORT channel_code {
 public:
     //! Default constructor
-    Channel_Code() {}
+    channel_code() {}
 
     //! Destructor
-    virtual ~Channel_Code() {}
+    virtual ~channel_code() {}
 
     //! Encode a bvec of input
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits) = 0;
@@ -57,13 +57,13 @@ public:
 
   A dummy code class. Uncoded output.
 */
-class ITPP_EXPORT Dummy_Code : public Channel_Code {
+class ITPP_EXPORT dummy_code : public channel_code {
 public:
     //! Default constructor
-    Dummy_Code() {}
+    dummy_code() {}
 
     //! Destructor
-    virtual ~Dummy_Code() {}
+    virtual ~dummy_code() {}
 
     //! Encode a bvec of input
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits) { coded_bits = uncoded_bits; }
@@ -79,7 +79,7 @@ public:
 
     //! Decode a vec of received data. Assumes soft input (BPSK modulated)
     virtual void decode(const vec& received_signal, bvec& decoded_bits) {
-        BPSK bpsk;
+        bpsk bpsk;
         bpsk.demodulate_bits(received_signal, decoded_bits);
     }
 

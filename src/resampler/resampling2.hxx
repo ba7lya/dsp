@@ -57,7 +57,7 @@ public:
     /// @param _H FIR filter coefficients
     resampling(const arma::uword _P, const arma::uword _Q, const arma::vec _H) {
         P = _P;
-        Q = _Q;
+        q = _Q;
         H = _H;
         K = H.n_elem;
         aa_filt.set_coeffs(H);
@@ -69,8 +69,8 @@ public:
     /// @param _Q Downsampling rate
     resampling(const arma::uword _P, const arma::uword _Q) {
         P = _P;
-        Q = _Q;
-        arma::uword M = (P > Q) ? P : Q;
+        q = _Q;
+        arma::uword M = (P > q) ? P : q;
         H = fir1(8 * M, 1.0f / M);
         K = H.n_elem;
         aa_filt.set_coeffs(H);
@@ -85,7 +85,7 @@ public:
         arma::uword sz = in.n_elem;
         for (arma::uword n = 0; n < sz; n++) {
             T1 tmp = aa_filt(in[n]);
-            if (n % Q == 0) { out[n / Q] = tmp; }
+            if (n % q == 0) { out[n / q] = tmp; }
         }
     }
 
@@ -111,7 +111,7 @@ public:
         for (arma::uword n = 0; n < sz; n++) {
             if (n % P == 0) { tmp = aa_filt(in[n / P]); }
             else { tmp = aa_filt(0.0); }
-            if (n % Q == 0) { out[n / Q] = P * tmp; }
+            if (n % q == 0) { out[n / q] = P * tmp; }
         }
     }
 
@@ -120,7 +120,7 @@ private:
     arma::vec H;   // Filter coefficients
     arma::vec K;   // Number of filter coefficients
     arma::uword P; // Upsampling rate
-    arma::uword Q; // Downsampling rate
+    arma::uword q; // Downsampling rate
 };
 
 } // namespace ba7lya::dsp

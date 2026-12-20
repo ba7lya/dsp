@@ -20,7 +20,7 @@ int main() {
     // Instatiate a Extended Kalman Filter
     // EKF kalman(N,M,L);
     // Instatiate an Unscented Kalman Filter
-    UKF kalman(N, M, L);
+    ukf kalman(N, M, L);
 
     // Initialisation and setup of system
     double P0 = 50;
@@ -56,8 +56,8 @@ int main() {
     // kalman.set_trans_fcn(f);
 
     // Set process noise
-    arma::mat Q = Q0 * arma::diagmat(arma::vec("1 1 0.1 0.1 0.01 0.01"));
-    kalman.set_proc_noise(Q);
+    arma::mat q = Q0 * arma::diagmat(arma::vec("1 1 0.1 0.1 0.01 0.01"));
+    kalman.set_proc_noise(q);
 
     // Nonlinear measurement function
     fcn_t h0 = FCN_XUW { return sqrt(x(0) * x(0) + x(1) * x(1)); };
@@ -97,7 +97,7 @@ int main() {
         arma::mat v0(N, 1, arma::fill::zeros);
 
         // Update state
-        x = A * x + Q * arma::randn(N, 1);
+        x = A * x + q * arma::randn(N, 1);
 
         // Update measurement
         z0(0, n) = x(0);

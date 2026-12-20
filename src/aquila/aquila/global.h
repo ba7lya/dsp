@@ -64,7 +64,7 @@ namespace Aquila
     /**
      * Spectrum type - a vector of complex values.
      */
-    typedef std::vector<ComplexType> SpectrumType;
+    typedef std::vector<ComplexType> spectrum_type;
 }
 
 #endif // GLOBAL_H

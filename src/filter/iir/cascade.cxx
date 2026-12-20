@@ -18,13 +18,13 @@ static const char minFError[] = "The normalised frequency needs to be >= 0.";
 
 namespace Iir {
 
-void Cascade::setCascadeStorage(const Storage& storage) {
+void cascade::set_cascade_storage(const storage& storage) {
     m_numStages = 0; // fixme
     m_maxStages = storage.maxStages;
     m_stageArray = storage.stageArray;
 }
 
-complex_t Cascade::response(double normalizedFrequency) const {
+complex_t cascade::response(double normalizedFrequency) const {
     if (normalizedFrequency > 0.5) { throw_invalid_argument(maxFError); }
     if (normalizedFrequency < 0.0) { throw_invalid_argument(minFError); }
     double w = 2 * doublePi * normalizedFrequency;
@@ -33,14 +33,14 @@ complex_t Cascade::response(double normalizedFrequency) const {
     complex_t ch(1);
     complex_t cbot(1);
 
-    const Biquad* stage = m_stageArray;
+    const biquad* stage = m_stageArray;
     for (int i = m_numStages; --i >= 0; ++stage) {
         complex_t cb(1);
-        complex_t ct(stage->getB0() / stage->getA0());
-        ct = addmul(ct, stage->getB1() / stage->getA0(), czn1);
-        ct = addmul(ct, stage->getB2() / stage->getA0(), czn2);
-        cb = addmul(cb, stage->getA1() / stage->getA0(), czn1);
-        cb = addmul(cb, stage->getA2() / stage->getA0(), czn2);
+        complex_t ct(stage->get_b0() / stage->get_a0());
+        ct = addmul(ct, stage->get_b1() / stage->get_a0(), czn1);
+        ct = addmul(ct, stage->get_b2() / stage->get_a0(), czn2);
+        cb = addmul(cb, stage->get_a1() / stage->get_a0(), czn1);
+        cb = addmul(cb, stage->get_a2() / stage->get_a0(), czn2);
         ch *= ct;
         cbot *= cb;
     }
@@ -48,38 +48,38 @@ complex_t Cascade::response(double normalizedFrequency) const {
     return ch / cbot;
 }
 
-std::vector<PoleZeroPair> Cascade::getPoleZeros() const {
-    std::vector<PoleZeroPair> vpz;
+std::vector<pole_zero_pair> cascade::get_pole_zeros() const {
+    std::vector<pole_zero_pair> vpz;
     vpz.reserve((unsigned long)m_numStages);
 
-    const Biquad* stage = m_stageArray;
+    const biquad* stage = m_stageArray;
     for (int i = m_numStages; --i >= 0;) {
-        BiquadPoleState bps(*stage++);
+        biquad_pole_state bps(*stage++);
         vpz.push_back(bps);
     }
 
     return vpz;
 }
 
-void Cascade::applyScale(double scale) {
+void cascade::apply_scale(double scale) {
     if (m_numStages < 1) { return; }
-    m_stageArray->applyScale(scale);
+    m_stageArray->apply_scale(scale);
 }
 
-void Cascade::setLayout(const LayoutBase& proto) {
-    const int numPoles = proto.getNumPoles();
+void cascade::set_layout(const layout_base& proto) {
+    const int numPoles = proto.get_num_poles();
     m_numStages = (numPoles + 1) / 2;
     if (m_numStages > m_maxStages) {
         throw_invalid_argument("Number of stages is larger than the max stages.");
     }
 
-    Biquad* stage = m_stageArray;
-    for (int i = 0; i < m_maxStages; ++i, ++stage) { stage->setIdentity(); }
+    biquad* stage = m_stageArray;
+    for (int i = 0; i < m_maxStages; ++i, ++stage) { stage->set_identity(); }
 
     stage = m_stageArray;
-    for (int i = 0; i < m_numStages; ++i, ++stage) { stage->setPoleZeroPair(proto[i]); }
+    for (int i = 0; i < m_numStages; ++i, ++stage) { stage->set_pole_zero_pair(proto[i]); }
 
-    applyScale(proto.getNormalGain() / std::abs(response(proto.getNormalW() / (2 * doublePi))));
+    apply_scale(proto.get_normal_gain() / std::abs(response(proto.get_normal_w() / (2 * doublePi))));
 }
 
 } // namespace Iir

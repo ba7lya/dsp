@@ -13,7 +13,7 @@
 
 namespace ba7lya::dsp {
 
-double MOG_diag::log_lhood_single_gaus_internal(const double* c_x_in, const int k) const {
+double mog_diag::log_lhood_single_gaus_internal(const double* c_x_in, const int k) const {
     const double* c_mean = c_means[k];
     const double* c_diag_cov_inv_etc = c_diag_covs_inv_etc[k];
 
@@ -26,11 +26,11 @@ double MOG_diag::log_lhood_single_gaus_internal(const double* c_x_in, const int 
     return (c_log_det_etc[k] - acc);
 }
 
-double MOG_diag::log_lhood_single_gaus_internal(const vec& x_in, const int k) const {
+double mog_diag::log_lhood_single_gaus_internal(const vec& x_in, const int k) const {
     return log_lhood_single_gaus_internal(x_in._data(), k);
 }
 
-double MOG_diag::log_lhood_single_gaus(const double* c_x_in, const int k) const {
+double mog_diag::log_lhood_single_gaus(const double* c_x_in, const int k) const {
     if (do_checks) {
         it_assert(valid, "MOG_diag::log_lhood_single_gaus(): model not valid");
         it_assert(
@@ -41,7 +41,7 @@ double MOG_diag::log_lhood_single_gaus(const double* c_x_in, const int k) const 
     return log_lhood_single_gaus_internal(c_x_in, k);
 }
 
-double MOG_diag::log_lhood_single_gaus(const vec& x_in, const int k) const {
+double mog_diag::log_lhood_single_gaus(const vec& x_in, const int k) const {
     if (do_checks) {
         it_assert(valid, "MOG_diag::log_lhood_single_gaus(): model not valid");
         it_assert(
@@ -56,7 +56,7 @@ double MOG_diag::log_lhood_single_gaus(const vec& x_in, const int k) const {
     return log_lhood_single_gaus_internal(x_in._data(), k);
 }
 
-double MOG_diag::log_lhood_internal(const double* c_x_in) {
+double mog_diag::log_lhood_internal(const double* c_x_in) {
     bool danger = paranoid;
 
     for (int k = 0; k < K; k++) {
@@ -78,9 +78,9 @@ double MOG_diag::log_lhood_internal(const double* c_x_in) {
     }
 }
 
-double MOG_diag::log_lhood_internal(const vec& x_in) { return log_lhood_internal(x_in._data()); }
+double mog_diag::log_lhood_internal(const vec& x_in) { return log_lhood_internal(x_in._data()); }
 
-double MOG_diag::log_lhood(const vec& x_in) {
+double mog_diag::log_lhood(const vec& x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::log_lhood(): model not valid");
         it_assert(check_size(x_in), "MOG_diag::log_lhood(): x has wrong dimensionality");
@@ -88,7 +88,7 @@ double MOG_diag::log_lhood(const vec& x_in) {
     return log_lhood_internal(x_in._data());
 }
 
-double MOG_diag::log_lhood(const double* c_x_in) {
+double mog_diag::log_lhood(const double* c_x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::log_lhood(): model not valid");
         it_assert((c_x_in != 0), "MOG_diag::log_lhood(): c_x_in is a null pointer");
@@ -97,7 +97,7 @@ double MOG_diag::log_lhood(const double* c_x_in) {
     return log_lhood_internal(c_x_in);
 }
 
-double MOG_diag::lhood_internal(const double* c_x_in) {
+double mog_diag::lhood_internal(const double* c_x_in) {
     bool danger = paranoid;
 
     for (int k = 0; k < K; k++) {
@@ -119,9 +119,9 @@ double MOG_diag::lhood_internal(const double* c_x_in) {
     }
 }
 
-double MOG_diag::lhood_internal(const vec& x_in) { return lhood_internal(x_in._data()); }
+double mog_diag::lhood_internal(const vec& x_in) { return lhood_internal(x_in._data()); }
 
-double MOG_diag::lhood(const vec& x_in) {
+double mog_diag::lhood(const vec& x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::lhood(): model not valid");
         it_assert(check_size(x_in), "MOG_diag::lhood(): x has wrong dimensionality");
@@ -129,7 +129,7 @@ double MOG_diag::lhood(const vec& x_in) {
     return lhood_internal(x_in._data());
 }
 
-double MOG_diag::lhood(const double* c_x_in) {
+double mog_diag::lhood(const double* c_x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::lhood(): model not valid");
         it_assert((c_x_in != 0), "MOG_diag::lhood(): c_x_in is a null pointer");
@@ -138,7 +138,7 @@ double MOG_diag::lhood(const double* c_x_in) {
     return lhood_internal(c_x_in);
 }
 
-double MOG_diag::avg_log_lhood(const double** c_x_in, const int N) {
+double mog_diag::avg_log_lhood(const double** c_x_in, const int N) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::avg_log_lhood(): model not valid");
         it_assert((c_x_in != 0), "MOG_diag::avg_log_lhood(): c_x_in is a null pointer");
@@ -150,7 +150,7 @@ double MOG_diag::avg_log_lhood(const double** c_x_in, const int N) {
     return (acc / N);
 }
 
-double MOG_diag::avg_log_lhood(const Array<vec>& X_in) {
+double mog_diag::avg_log_lhood(const array<vec>& X_in) {
     if (do_checks) {
         it_assert(valid, "MOG_diag::avg_log_lhood(): model not valid");
         it_assert(
@@ -165,7 +165,7 @@ double MOG_diag::avg_log_lhood(const Array<vec>& X_in) {
     return (acc / N);
 }
 
-void MOG_diag::zero_all_ptrs() {
+void mog_diag::zero_all_ptrs() {
     c_means = 0;
     c_diag_covs = 0;
     c_diag_covs_inv_etc = 0;
@@ -175,7 +175,7 @@ void MOG_diag::zero_all_ptrs() {
     c_tmpvecK = 0;
 }
 
-void MOG_diag::free_all_ptrs() {
+void mog_diag::free_all_ptrs() {
     c_means = disable_c_access(c_means);
     c_diag_covs = disable_c_access(c_diag_covs);
     c_diag_covs_inv_etc = disable_c_access(c_diag_covs_inv_etc);
@@ -185,14 +185,14 @@ void MOG_diag::free_all_ptrs() {
     c_tmpvecK = disable_c_access(c_tmpvecK);
 }
 
-void MOG_diag::setup_means() {
-    MOG_generic::setup_means();
+void mog_diag::setup_means() {
+    mog_generic::setup_means();
     disable_c_access(c_means);
     c_means = enable_c_access(means);
 }
 
-void MOG_diag::setup_covs() {
-    MOG_generic::setup_covs();
+void mog_diag::setup_covs() {
+    mog_generic::setup_covs();
     if (full) { return; }
 
     disable_c_access(c_diag_covs);
@@ -204,8 +204,8 @@ void MOG_diag::setup_covs() {
     c_log_det_etc = enable_c_access(log_det_etc);
 }
 
-void MOG_diag::setup_weights() {
-    MOG_generic::setup_weights();
+void mog_diag::setup_weights() {
+    mog_generic::setup_weights();
 
     disable_c_access(c_weights);
     disable_c_access(c_log_weights);
@@ -214,21 +214,21 @@ void MOG_diag::setup_weights() {
     c_log_weights = enable_c_access(log_weights);
 }
 
-void MOG_diag::setup_misc() {
+void mog_diag::setup_misc() {
     disable_c_access(c_tmpvecK);
     tmpvecK.set_size(K);
     c_tmpvecK = enable_c_access(tmpvecK);
 
-    MOG_generic::setup_misc();
+    mog_generic::setup_misc();
     if (full) { convert_to_diag_internal(); }
 }
 
-void MOG_diag::load(const std::string& name_in) {
-    MOG_generic::load(name_in);
+void mog_diag::load(const std::string& name_in) {
+    mog_generic::load(name_in);
     if (full) { convert_to_diag(); }
 }
 
-double** MOG_diag::enable_c_access(Array<vec>& A_in) {
+double** mog_diag::enable_c_access(array<vec>& A_in) {
     int rows = A_in.size();
     double** A = (double**)std::malloc(rows * sizeof(double*));
     if (A) {
@@ -237,7 +237,7 @@ double** MOG_diag::enable_c_access(Array<vec>& A_in) {
     return (A);
 }
 
-int** MOG_diag::enable_c_access(Array<ivec>& A_in) {
+int** mog_diag::enable_c_access(array<ivec>& A_in) {
     int rows = A_in.size();
     int** A = (int**)std::malloc(rows * sizeof(int*));
     if (A) {
@@ -246,22 +246,22 @@ int** MOG_diag::enable_c_access(Array<ivec>& A_in) {
     return (A);
 }
 
-double** MOG_diag::disable_c_access(double** A_in) {
+double** mog_diag::disable_c_access(double** A_in) {
     if (A_in) { std::free(A_in); }
     return (0);
 }
 
-int** MOG_diag::disable_c_access(int** A_in) {
+int** mog_diag::disable_c_access(int** A_in) {
     if (A_in) { std::free(A_in); }
     return (0);
 }
 
-double* MOG_diag::enable_c_access(vec& v_in) { return v_in._data(); }
+double* mog_diag::enable_c_access(vec& v_in) { return v_in._data(); }
 
-int* MOG_diag::enable_c_access(ivec& v_in) { return v_in._data(); }
+int* mog_diag::enable_c_access(ivec& v_in) { return v_in._data(); }
 
-double* MOG_diag::disable_c_access(double*) { return (0); }
+double* mog_diag::disable_c_access(double*) { return (0); }
 
-int* MOG_diag::disable_c_access(int*) { return (0); }
+int* mog_diag::disable_c_access(int*) { return (0); }
 
 } // namespace ba7lya::dsp

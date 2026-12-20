@@ -16,18 +16,18 @@ namespace ba7lya::dsp {
 ///
 /// @brief 示例：一维非线性系统粒子滤波
 ///
-class OneDimParticleFilter : public ParticleFilter<double, double> {
+class one_dim_particle_filter : public particle_filter<double, double> {
 public:
-    OneDimParticleFilter(
+    one_dim_particle_filter(
         size_t num_particles = 1000,
         double initial_mean = 0.0,
         double initial_std = 1.0
     )
-        : ParticleFilter(num_particles)
+        : particle_filter(num_particles)
         , initial_mean_(initial_mean)
         , initial_std_(initial_std) {
         // 设置状态转移函数（非线性）
-        setStateTransition(
+        set_state_transition(
             [](double state, double control) -> double
             {
                 // 非线性状态转移：x = 0.5*x + 25*x/(1+x^2) + 8*cos(1.2*t) + noise
@@ -39,7 +39,7 @@ public:
         );
 
         // 设置观测似然函数
-        setObservationLikelihood(
+        set_observation_likelihood(
             [](double state, double observation) -> double
             {
                 // 观测模型：z = x^2/20 + noise
@@ -50,11 +50,11 @@ public:
             }
         );
 
-        setNoiseParameters(0.1, 0.1);
-        initializeParticles();
+        set_noise_parameters(0.1, 0.1);
+        initialize_particles();
     }
 
-    void initializeParticles() override {
+    void initialize_particles() override {
         particles_.clear();
         particles_.reserve(num_particles_);
 
@@ -71,7 +71,7 @@ public:
     }
 
 protected:
-    void addProcessNoise(double& state) override {
+    void add_process_noise(double& state) override {
         std::normal_distribution<> dist(0.0, process_noise_);
         state += dist(rng_);
     }

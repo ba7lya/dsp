@@ -12,13 +12,13 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    Aquila::WaveFile wav(argv[1]);
-    std::cout << "Loaded file: " << wav.getFilename()
-              << " (" << wav.getBitsPerSample() << "b)" << std::endl;
+    Aquila::wave_file wav(argv[1]);
+    std::cout << "Loaded file: " << wav.get_filename()
+              << " (" << wav.get_bits_per_sample() << "b)" << std::endl;
     Aquila::SampleType maxValue = 0, minValue = 0, average = 0;
 
     // simple index-based iteration
-    for (std::size_t i = 0; i < wav.getSamplesCount(); ++i)
+    for (std::size_t i = 0; i < wav.get_samples_count(); ++i)
     {
         if (wav.sample(i) > maxValue)
             maxValue = wav.sample(i);
@@ -38,7 +38,7 @@ int main(int argc, char *argv[])
     {
         average += sample;
     }
-    average /= wav.getSamplesCount();
+    average /= wav.get_samples_count();
     std::cout << "Average: " << average << std::endl;
 
     // STL algorithms work too, so the previous examples could be rewritten

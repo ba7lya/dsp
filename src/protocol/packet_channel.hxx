@@ -60,12 +60,12 @@ namespace ba7lya::dsp {
 //@{
 
 //! ADD DOCUMENTATION HERE
-class Packet_Channel {
+class packet_channel {
 public:
     //! ADD DOCUMENTATION HERE
-    Packet_Channel();
+    packet_channel();
     //! ADD DOCUMENTATION HERE
-    Packet_Channel(
+    packet_channel(
         const double Pr,
         const Ttype Delay,
         const double Block_rate,
@@ -73,23 +73,23 @@ public:
     );
 
     //! ADD DOCUMENTATION HERE
-    ~Packet_Channel();
+    ~packet_channel();
 
     // -- Slots -- //
     //! ADD DOCUMENTATION HERE
-    Slot<Packet_Channel, bool> start;
+    slot<packet_channel, bool> start;
     //! ADD DOCUMENTATION HERE
-    Slot<Packet_Channel, Link_Packet*> input;
+    slot<packet_channel, link_packet*> input;
     //! ADD DOCUMENTATION HERE
-    Slot<Packet_Channel, int> nof_inputs;
+    slot<packet_channel, int> nof_inputs;
 
     // -- Signals -- //
     //! ADD DOCUMENTATION HERE
-    Signal<Link_Packet*> output;
+    signal<link_packet*> output;
     //! ADD DOCUMENTATION HERE
-    Signal<int> input_request;
+    signal<int> input_request;
     //! ADD DOCUMENTATION HERE
-    Signal<void*> get_nof_inputs;
+    signal<void*> get_nof_inputs;
 
     //! ADD DOCUMENTATION HERE
     void set_parameters(
@@ -104,7 +104,7 @@ public:
 
 private:
     void block_rate_loop();
-    void handle_input(Link_Packet* M);
+    void handle_input(link_packet* M);
     void handle_start(const bool start);
     void handle_nof_inputs(const int N);
 
@@ -121,24 +121,24 @@ private:
 };
 
 //! ADD DOCUMENTATION HERE
-class ACK_Channel {
+class ack_channel {
 public:
     //! ADD DOCUMENTATION HERE
-    ACK_Channel();
+    ack_channel();
 
     //! ADD DOCUMENTATION HERE
-    ACK_Channel(const double Pr, const Ttype Delay);
+    ack_channel(const double Pr, const Ttype Delay);
 
     //! ADD DOCUMENTATION HERE
-    ~ACK_Channel();
+    ~ack_channel();
 
     // -- Slots -- //
     //! ADD DOCUMENTATION HERE
-    Slot<ACK_Channel, ACK*> input;
+    slot<ack_channel, ack*> input;
 
     // -- Signals -- //
     //! ADD DOCUMENTATION HERE
-    Signal<ACK*> output;
+    signal<ack*> output;
 
     //! ADD DOCUMENTATION HERE
     void set_parameters(const double Pr, const Ttype Delay);
@@ -146,7 +146,7 @@ public:
     void set_errors(const ivec& Lost);
 
 private:
-    void handle_input(ACK* M);
+    void handle_input(ack* M);
 
     bool parameters_ok;
     bool explicit_errors;

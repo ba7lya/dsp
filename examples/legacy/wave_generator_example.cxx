@@ -22,9 +22,9 @@ int main() {
     {
         std::cout << "\n1. 生成440Hz正弦波 (A4音)" << std::endl;
         SineWaveGenerator sineGen(440.0, 0.7);
-        sineGen.setFormat(format);
+        sineGen.set_format(format);
 
-        auto samples = sineGen.generateWave();
+        auto samples = sineGen.generate_wave();
         AudioFileWriter::saveAsWav("sine_440Hz.wav", samples, format);
         AudioFileWriter::saveAsCSV("sine_440Hz.csv", samples, format.sampleRate);
     }
@@ -33,9 +33,9 @@ int main() {
     {
         std::cout << "\n2. 生成1kHz方波" << std::endl;
         SquareWaveGenerator squareGen(1000.0, 0.5);
-        squareGen.setFormat(format);
+        squareGen.set_format(format);
 
-        auto samples = squareGen.generateWave();
+        auto samples = squareGen.generate_wave();
         AudioFileWriter::saveAsWav("square_1kHz.wav", samples, format);
     }
 
@@ -43,9 +43,9 @@ int main() {
     {
         std::cout << "\n3. 生成500Hz锯齿波" << std::endl;
         SawtoothWaveGenerator sawGen(500.0, 0.6);
-        sawGen.setFormat(format);
+        sawGen.set_format(format);
 
-        auto samples = sawGen.generateWave();
+        auto samples = sawGen.generate_wave();
         AudioFileWriter::saveAsWav("sawtooth_500Hz.wav", samples, format);
     }
 
@@ -53,9 +53,9 @@ int main() {
     {
         std::cout << "\n4. 生成300Hz三角波" << std::endl;
         TriangleWaveGenerator triGen(300.0, 0.5);
-        triGen.setFormat(format);
+        triGen.set_format(format);
 
-        auto samples = triGen.generateWave();
+        auto samples = triGen.generate_wave();
         AudioFileWriter::saveAsWav("triangle_300Hz.wav", samples, format);
     }
 
@@ -63,9 +63,9 @@ int main() {
     {
         std::cout << "\n5. 生成白噪声" << std::endl;
         NoiseGenerator noiseGen(0.3);
-        noiseGen.setFormat(format);
+        noiseGen.set_format(format);
 
-        auto samples = noiseGen.generateWave();
+        auto samples = noiseGen.generate_wave();
         AudioFileWriter::saveAsWav("white_noise.wav", samples, format);
     }
 
@@ -73,11 +73,11 @@ int main() {
     {
         std::cout << "\n6. 生成带谐波的正弦波" << std::endl;
         SineWaveGenerator richSineGen(220.0, 0.5);
-        richSineGen.setFormat(format);
+        richSineGen.set_format(format);
 
         // 添加谐波
         std::vector<double> harmonicAmps = { 0.3, 0.2, 0.1, 0.05 }; // 2,3,4,5次谐波
-        auto samples = richSineGen.generateWithHarmonics(harmonicAmps);
+        auto samples = richSineGen.generate_with_harmonics(harmonicAmps);
         AudioFileWriter::saveAsWav("rich_sine.wav", samples, format);
     }
 
@@ -87,11 +87,11 @@ int main() {
         MultiSineGenerator chordGen(format);
 
         // C4, E4, G4
-        chordGen.addComponent(261.63, 0.3); // C4
-        chordGen.addComponent(329.63, 0.3); // E4
-        chordGen.addComponent(392.00, 0.3); // G4
+        chordGen.add_component(261.63, 0.3); // C4
+        chordGen.add_component(329.63, 0.3); // E4
+        chordGen.add_component(392.00, 0.3); // G4
 
-        auto samples = chordGen.generateWave();
+        auto samples = chordGen.generate_wave();
         AudioFileWriter::saveAsWav("c_major_chord.wav", samples, format);
     }
 
@@ -99,21 +99,21 @@ int main() {
     {
         std::cout << "\n8. 生成FM调制正弦波" << std::endl;
         SineWaveGenerator fmGen(440.0, 0.5);
-        fmGen.setModulation(0.2, 10.0); // 深度0.2, 调制频率10Hz
-        fmGen.setFormat(format);
+        fmGen.set_modulation(0.2, 10.0); // 深度0.2, 调制频率10Hz
+        fmGen.set_format(format);
 
-        auto samples = fmGen.generateWave();
+        auto samples = fmGen.generate_wave();
         AudioFileWriter::saveAsWav("fm_sine.wav", samples, format);
     }
 
     // 示例9: 扫频信号
     {
         std::cout << "\n9. 生成扫频信号 (100Hz-1000Hz)" << std::endl;
-        std::vector<double> samples(format.getTotalSamples());
+        std::vector<double> samples(format.get_total_samples());
         double startFreq = 100.0;
         double endFreq = 1000.0;
 
-        for (int i = 0; i < format.getTotalSamples(); ++i) {
+        for (int i = 0; i < format.get_total_samples(); ++i) {
             double t = static_cast<double>(i) / format.sampleRate;
             double freq = startFreq + (endFreq - startFreq) * (t / format.duration);
             samples[i] = 0.5 * sin(TWO_PI * freq * t);
@@ -133,10 +133,10 @@ int main() {
 
     if (choice == 'y' || choice == 'Y') {
         SineWaveGenerator sineGen(440.0, 0.5);
-        sineGen.setFormat(format);
-        auto samples = sineGen.generateWave();
+        sineGen.set_format(format);
+        auto samples = sineGen.generate_wave();
 
-        AudioPlayer player;
+        audio_player player;
         if (player.initialize(samples, format.sampleRate)) {
             std::cout << "正在播放440Hz正弦波..." << std::endl;
             player.play();

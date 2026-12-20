@@ -28,7 +28,7 @@ namespace Aquila
      *
      * @param filename .wav file name
      */
-    WaveFileHandler::WaveFileHandler(const std::string& filename):
+    wave_file_handler::wave_file_handler(const std::string& filename):
         m_filename(filename)
     {
     }
@@ -40,15 +40,15 @@ namespace Aquila
      * @param leftChannel reference to left audio channel
      * @param rightChannel reference to right audio channel
      */
-    void WaveFileHandler::readHeaderAndChannels(WaveHeader &header,
-        WaveFile::ChannelType& leftChannel, WaveFile::ChannelType& rightChannel)
+    void wave_file_handler::read_header_and_channels(wave_header &header,
+        wave_file::ChannelType& leftChannel, wave_file::ChannelType& rightChannel)
     {
         // first we read header from the stream
         // then as we know now the data size, we create a temporary
         // buffer and read raw data into that buffer
         std::fstream fs;
         fs.open(m_filename.c_str(), std::ios::in | std::ios::binary);
-        fs.read((char*)(&header), sizeof(WaveHeader));
+        fs.read((char*)(&header), sizeof(wave_header));
         short* data = new short[header.WaveSize/2];
         fs.read((char*)data, header.WaveSize);
         fs.close();
@@ -63,14 +63,14 @@ namespace Aquila
         if (16 == header.BitsPerSamp)
         {
             if (2 == header.Channels)
-                decode16bitStereo(leftChannel, rightChannel, data, channelSize);
+                decode16bit_stereo(leftChannel, rightChannel, data, channelSize);
             else
                 decode16bit(leftChannel, data, channelSize);
         }
         else
         {
             if (2 == header.Channels)
-                decode8bitStereo(leftChannel, rightChannel, data, channelSize);
+                decode8bit_stereo(leftChannel, rightChannel, data, channelSize);
             else
                 decode8bit(leftChannel, data, channelSize);
         }
@@ -84,13 +84,13 @@ namespace Aquila
      *
      * @param source source of the data to save
      */
-    void WaveFileHandler::save(const SignalSource& source)
+    void wave_file_handler::save(const signal_source& source)
     {
-        WaveHeader header;
-        createHeader(source, header);
+        wave_header header;
+        create_header(source, header);
         std::ofstream fs;
         fs.open(m_filename.c_str(), std::ios::out | std::ios::binary);
-        fs.write((const char*)(&header), sizeof(WaveHeader));
+        fs.write((const char*)(&header), sizeof(wave_header));
 
         std::size_t waveSize = header.WaveSize;
         short* data = new short[waveSize/2];
@@ -115,22 +115,22 @@ namespace Aquila
      * @param source data source
      * @param header the header which will be filled with correct parameters
      */
-    void WaveFileHandler::createHeader(const SignalSource &source, WaveHeader &header)
+    void wave_file_handler::create_header(const signal_source &source, wave_header &header)
     {
-        std::uint32_t frequency = static_cast<std::uint32_t>(source.getSampleFrequency());
+        std::uint32_t frequency = static_cast<std::uint32_t>(source.get_sample_frequency());
         // saving only mono files at the moment
         std::uint16_t channels = 1;
-        std::uint16_t bitsPerSample = source.getBitsPerSample();
+        std::uint16_t bitsPerSample = source.get_bits_per_sample();
         // higher dynamic sources will be converted down to 16 bits per sample
         if (bitsPerSample > 16)
             bitsPerSample = 16;
         std::uint32_t bytesPerSec = frequency * channels * bitsPerSample / 8;
-        std::uint32_t waveSize = source.getSamplesCount() * channels * bitsPerSample / 8;
+        std::uint32_t waveSize = source.get_samples_count() * channels * bitsPerSample / 8;
 
         strncpy(header.RIFF, "RIFF", 4);
         // DataLength is the file size excluding first two header fields -
         // - RIFF and DataLength itself, which together take 8 bytes to store
-        header.DataLength = waveSize + sizeof(WaveHeader) - 8;
+        header.DataLength = waveSize + sizeof(wave_header) - 8;
         strncpy(header.WAVE, "WAVE", 4);
         strncpy(header.fmt_, "fmt ", 4);
         header.SubBlockLength = 16;
@@ -151,7 +151,7 @@ namespace Aquila
      * @param data raw data buffer
      * @param channelSize expected number of samples in channel
      */
-    void WaveFileHandler::decode16bit(WaveFile::ChannelType& channel, short* data, std::size_t channelSize)
+    void wave_file_handler::decode16bit(wave_file::ChannelType& channel, short* data, std::size_t channelSize)
     {
         for (std::size_t i = 0; i < channelSize; ++i)
         {
@@ -167,8 +167,8 @@ namespace Aquila
      * @param data raw data buffer
      * @param channelSize expected number of samples (same for both channels)
      */
-    void WaveFileHandler::decode16bitStereo(WaveFile::ChannelType& leftChannel,
-        WaveFile::ChannelType& rightChannel, short* data, std::size_t channelSize)
+    void wave_file_handler::decode16bit_stereo(wave_file::ChannelType& leftChannel,
+        wave_file::ChannelType& rightChannel, short* data, std::size_t channelSize)
     {
         for (std::size_t i = 0; i < channelSize; ++i)
         {
@@ -184,13 +184,13 @@ namespace Aquila
      * @param data raw data buffer
      * @param channelSize expected number of samples in channel
      */
-    void WaveFileHandler::decode8bit(WaveFile::ChannelType& channel, short* data, std::size_t channelSize)
+    void wave_file_handler::decode8bit(wave_file::ChannelType& channel, short* data, std::size_t channelSize)
     {
         // low byte and high byte of a 16b word
         unsigned char lb, hb;
         for (std::size_t i = 0; i < channelSize; ++i)
         {
-            splitBytes(data[i / 2], lb, hb);
+            split_bytes(data[i / 2], lb, hb);
             // only one channel collects samples
             channel[i] = lb - 128;
         }
@@ -204,14 +204,14 @@ namespace Aquila
      * @param data raw data buffer
      * @param channelSize expected number of samples (same for both channels)
      */
-    void WaveFileHandler::decode8bitStereo(WaveFile::ChannelType& leftChannel,
-        WaveFile::ChannelType& rightChannel, short* data, std::size_t channelSize)
+    void wave_file_handler::decode8bit_stereo(wave_file::ChannelType& leftChannel,
+        wave_file::ChannelType& rightChannel, short* data, std::size_t channelSize)
     {
         // low byte and high byte of a 16b word
         unsigned char lb, hb;
         for (std::size_t i = 0; i < channelSize; ++i)
         {
-            splitBytes(data[i / 2], lb, hb);
+            split_bytes(data[i / 2], lb, hb);
             // left channel is in low byte, right in high
             // values are unipolar, so we move them by half
             // of the dynamic range
@@ -227,7 +227,7 @@ namespace Aquila
      * @param data the data buffer to be written
      * @param dataSize size of the buffer
      */
-    void WaveFileHandler::encode16bit(const SignalSource& source, short* data, std::size_t dataSize)
+    void wave_file_handler::encode16bit(const signal_source& source, short* data, std::size_t dataSize)
     {
         for (std::size_t i = 0; i < dataSize; ++i)
         {
@@ -243,7 +243,7 @@ namespace Aquila
      * @param data the data buffer to be written
      * @param dataSize size of the buffer
      */
-    void WaveFileHandler::encode8bit(const SignalSource& source, short* data, std::size_t dataSize)
+    void wave_file_handler::encode8bit(const signal_source& source, short* data, std::size_t dataSize)
     {
         for (std::size_t i = 0; i < dataSize; ++i)
         {
@@ -261,7 +261,7 @@ namespace Aquila
      * @param lb lower byte (by reference)
      * @param hb upper byte (by reference)
      */
-    void WaveFileHandler::splitBytes(short twoBytes, unsigned char& lb, unsigned char& hb)
+    void wave_file_handler::split_bytes(short twoBytes, unsigned char& lb, unsigned char& hb)
     {
         lb = twoBytes & 0x00FF;
         hb = (twoBytes >> 8) & 0x00FF;

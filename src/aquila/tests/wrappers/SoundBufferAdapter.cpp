@@ -3,36 +3,36 @@
 #include "UnitTest++/UnitTest++.h"
 
 
-SUITE(SoundBufferAdapter)
+SUITE(sound_buffer_adapter)
 {
     TEST(Empty)
     {
-        Aquila::SoundBufferAdapter buffer;
+        Aquila::sound_buffer_adapter buffer;
         CHECK_EQUAL(0u, buffer.getSampleCount());
     }
 
     TEST(NumSamples)
     {
-        Aquila::SineGenerator generator(128);
-        generator.setAmplitude(1).setFrequency(8).generate(64);
-        Aquila::SoundBufferAdapter buffer(generator);
+        Aquila::sine_generator generator(128);
+        generator.set_amplitude(1).set_frequency(8).generate(64);
+        Aquila::sound_buffer_adapter buffer(generator);
         CHECK_EQUAL(generator.length(), buffer.getSampleCount());
     }
 
     TEST(SampleFrequency)
     {
-        Aquila::SineGenerator generator(128);
-        generator.setAmplitude(1).setFrequency(8).generate(64);
-        Aquila::SoundBufferAdapter buffer(generator);
-        CHECK_EQUAL(static_cast<unsigned int>(generator.getSampleFrequency()), buffer.getSampleRate());
+        Aquila::sine_generator generator(128);
+        generator.set_amplitude(1).set_frequency(8).generate(64);
+        Aquila::sound_buffer_adapter buffer(generator);
+        CHECK_EQUAL(static_cast<unsigned int>(generator.get_sample_frequency()), buffer.getSampleRate());
     }
 
     TEST(Copy)
     {
-        Aquila::SineGenerator generator(128);
-        generator.setAmplitude(1).setFrequency(8).generate(64);
-        Aquila::SoundBufferAdapter buffer(generator);
-        Aquila::SoundBufferAdapter buffer2(buffer);
+        Aquila::sine_generator generator(128);
+        generator.set_amplitude(1).set_frequency(8).generate(64);
+        Aquila::sound_buffer_adapter buffer(generator);
+        Aquila::sound_buffer_adapter buffer2(buffer);
         CHECK_EQUAL(generator.length(), buffer2.getSampleCount());
     }
 }

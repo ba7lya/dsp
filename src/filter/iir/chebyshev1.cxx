@@ -14,10 +14,10 @@
 namespace Iir {
 namespace ChebyshevI {
 
-AnalogLowPass::AnalogLowPass()
+analog_low_pass::analog_low_pass()
     : m_numPoles(-1) {}
 
-void AnalogLowPass::design(int numPoles, double rippleDb) {
+void analog_low_pass::design(int numPoles, double rippleDb) {
     if (m_numPoles != numPoles || m_rippleDb != rippleDb) {
         m_numPoles = numPoles;
         m_rippleDb = rippleDb;
@@ -36,14 +36,14 @@ void AnalogLowPass::design(int numPoles, double rippleDb) {
             double a = sinh_v0 * cos(k * doublePi / n2);
             double b = cosh_v0 * sin(k * doublePi / n2);
 
-            addPoleZeroConjugatePairs(complex_t(a, b), infinity());
+            add_pole_zero_conjugate_pairs(complex_t(a, b), infinity());
         }
 
         if (numPoles & 1) {
             add(complex_t(sinh_v0, 0), infinity());
-            setNormal(0, 1);
+            set_normal(0, 1);
         }
-        else { setNormal(0, pow(10, -rippleDb / 20.)); }
+        else { set_normal(0, pow(10, -rippleDb / 20.)); }
     }
 }
 
@@ -54,9 +54,9 @@ void AnalogLowPass::design(int numPoles, double rippleDb) {
 // http://www.ece.rutgers.edu/~orfanidi/ece521/hpeq.pdf
 //
 
-AnalogLowShelf::AnalogLowShelf() { setNormal(doublePi, 1); }
+analog_low_shelf::analog_low_shelf() { set_normal(doublePi, 1); }
 
-void AnalogLowShelf::design(int numPoles, double gainDb, double rippleDb) {
+void analog_low_shelf::design(int numPoles, double gainDb, double rippleDb) {
     if (m_numPoles != numPoles || m_rippleDb != rippleDb || m_gainDb != gainDb) {
         m_numPoles = numPoles;
         m_rippleDb = rippleDb;
@@ -94,7 +94,7 @@ void AnalogLowShelf::design(int numPoles, double gainDb, double rippleDb) {
             const double a = doublePi * (2 * i - 1) / n2;
             const double sn = sin(a);
             const double cs = cos(a);
-            addPoleZeroConjugatePairs(
+            add_pole_zero_conjugate_pairs(
                 complex_t(-sn * sinh_u, cs * cosh_u),
                 complex_t(-sn * sinh_v, cs * cosh_v)
             );
@@ -104,23 +104,23 @@ void AnalogLowShelf::design(int numPoles, double gainDb, double rippleDb) {
     }
 }
 
-void LowPassBase::setup(int order, double cutoffFrequency, double rippleDb) {
+void low_pass_base::setup(int order, double cutoffFrequency, double rippleDb) {
     m_analogProto.design(order, rippleDb);
 
-    LowPassTransform(cutoffFrequency, m_digitalProto, m_analogProto);
+    low_pass_transform(cutoffFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void HighPassBase::setup(int order, double cutoffFrequency, double rippleDb) {
+void high_pass_base::setup(int order, double cutoffFrequency, double rippleDb) {
     m_analogProto.design(order, rippleDb);
 
-    HighPassTransform(cutoffFrequency, m_digitalProto, m_analogProto);
+    high_pass_transform(cutoffFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void BandPassBase::setup(
+void band_pass_base::setup(
     int order,
     double centerFrequency,
     double widthFrequency,
@@ -128,12 +128,12 @@ void BandPassBase::setup(
 ) {
     m_analogProto.design(order, rippleDb);
 
-    BandPassTransform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
+    band_pass_transform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void BandStopBase::setup(
+void band_stop_base::setup(
     int order,
     double centerFrequency,
     double widthFrequency,
@@ -141,28 +141,28 @@ void BandStopBase::setup(
 ) {
     m_analogProto.design(order, rippleDb);
 
-    BandStopTransform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
+    band_stop_transform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void LowShelfBase::setup(int order, double cutoffFrequency, double gainDb, double rippleDb) {
+void low_shelf_base::setup(int order, double cutoffFrequency, double gainDb, double rippleDb) {
     m_analogProto.design(order, gainDb, rippleDb);
 
-    LowPassTransform(cutoffFrequency, m_digitalProto, m_analogProto);
+    low_pass_transform(cutoffFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void HighShelfBase::setup(int order, double cutoffFrequency, double gainDb, double rippleDb) {
+void high_shelf_base::setup(int order, double cutoffFrequency, double gainDb, double rippleDb) {
     m_analogProto.design(order, gainDb, rippleDb);
 
-    HighPassTransform(cutoffFrequency, m_digitalProto, m_analogProto);
+    high_pass_transform(cutoffFrequency, m_digitalProto, m_analogProto);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
-void BandShelfBase::setup(
+void band_shelf_base::setup(
     int order,
     double centerFrequency,
     double widthFrequency,
@@ -171,11 +171,11 @@ void BandShelfBase::setup(
 ) {
     m_analogProto.design(order, gainDb, rippleDb);
 
-    BandPassTransform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
+    band_pass_transform(centerFrequency, widthFrequency, m_digitalProto, m_analogProto);
 
-    m_digitalProto.setNormal((centerFrequency < 0.25) ? doublePi : 0, 1);
+    m_digitalProto.set_normal((centerFrequency < 0.25) ? doublePi : 0, 1);
 
-    Cascade::setLayout(m_digitalProto);
+    cascade::set_layout(m_digitalProto);
 }
 
 } // namespace ChebyshevI

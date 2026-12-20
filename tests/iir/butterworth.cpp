@@ -9,7 +9,7 @@
 int main(int, char**)
 {
 	// create the filter structure for 3rd order
-	Iir::Butterworth::LowPass<3> f;
+	Iir::Butterworth::low_pass<3> f;
 
 	// filter parameters
 	const float samplingrate = 1000; // Hz
@@ -33,7 +33,7 @@ int main(int, char**)
 	}
 	assert_print(fabs(b) < 1E-25, "Lowpass value for t->inf to high!");
 
-	Iir::Butterworth::BandStop<4, Iir::DirectFormI> bs;
+	Iir::Butterworth::band_stop<4, Iir::direct_form_i> bs;
 	const float center_frequency = 50;
 	const float frequency_width = 5;
 	bs.setup(samplingrate, center_frequency, frequency_width);
@@ -49,10 +49,10 @@ int main(int, char**)
 	assert_print(fabs(b) < 1E-25, "Bandstop value for t->inf to high!");
 
 
-	Iir::Butterworth::BandStop<4> bs2;
+	Iir::Butterworth::band_stop<4> bs2;
 	const double norm_center_frequency = 0.1019;
 	const double norm_frequency_width = 0.01;
-	bs2.setupN(norm_center_frequency, norm_frequency_width);
+	bs2.setup_n(norm_center_frequency, norm_frequency_width);
 	for (int i = 0; i < 10000; i++)
 	{
 		b = fabs(bs2.filter(sin(2 * M_PI*norm_center_frequency*i)));
@@ -61,9 +61,9 @@ int main(int, char**)
 		}
 	}
 
-	Iir::Butterworth::LowPass<8> lp2;
+	Iir::Butterworth::low_pass<8> lp2;
 	double norm_cutoff_frequency = 0.01;
-	lp2.setupN(norm_cutoff_frequency);
+	lp2.setup_n(norm_cutoff_frequency);
 	double norm_signal_frequency = 0.09;
 	for (int i = 0; i < 10000; i++)
 	{
@@ -73,9 +73,9 @@ int main(int, char**)
 		}
 	}
 
-	Iir::Butterworth::HighPass<8> hp2;
+	Iir::Butterworth::high_pass<8> hp2;
 	norm_cutoff_frequency = 0.05;
-	hp2.setupN(norm_cutoff_frequency);
+	hp2.setup_n(norm_cutoff_frequency);
 	norm_signal_frequency = 0.005;
 	for (int i = 0; i < 10000; i++)
 	{

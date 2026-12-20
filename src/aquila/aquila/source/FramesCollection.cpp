@@ -23,7 +23,7 @@ namespace Aquila
     /**
      * Creates an empty frames collection.
      */
-    FramesCollection::FramesCollection():
+    frames_collection::frames_collection():
         m_frames(), m_samplesPerFrame(0)
     {
     }
@@ -35,18 +35,18 @@ namespace Aquila
      * @param samplesPerFrame how many samples will each frame hold
      * @param samplesPerOverlap how many samples are common to adjacent frames
      */
-    FramesCollection::FramesCollection(const SignalSource& source,
+    frames_collection::frames_collection(const signal_source& source,
                                        unsigned int samplesPerFrame,
                                        unsigned int samplesPerOverlap):
         m_frames(), m_samplesPerFrame(0)
     {
-        divideFrames(source, samplesPerFrame, samplesPerOverlap);
+        divide_frames(source, samplesPerFrame, samplesPerOverlap);
     }
 
     /**
      * Destroys the collection, clearing the container.
      */
-    FramesCollection::~FramesCollection()
+    frames_collection::~frames_collection()
     {
         clear();
     }
@@ -58,16 +58,16 @@ namespace Aquila
      * @param frameDuration frame duration in milliseconds
      * @param overlap overlap as a fraction of frame length (0.0 - 1.0)
      */
-    FramesCollection FramesCollection::createFromDuration(
-        const SignalSource &source, double frameDuration, double overlap)
+    frames_collection frames_collection::create_from_duration(
+        const signal_source &source, double frameDuration, double overlap)
     {
         unsigned int samplesPerFrame = static_cast<unsigned int>(
-            source.getSampleFrequency() * frameDuration / 1000.0
+            source.get_sample_frequency() * frameDuration / 1000.0
         );
         unsigned int samplesPerOverlap = static_cast<unsigned int>(
             samplesPerFrame * overlap
         );
-        return FramesCollection(source, samplesPerFrame, samplesPerOverlap);
+        return frames_collection(source, samplesPerFrame, samplesPerOverlap);
     }
 
     /**
@@ -81,7 +81,7 @@ namespace Aquila
      * @param samplesPerFrame how many samples will each frame hold
      * @param samplesPerOverlap how many samples are common to adjacent frames
      */
-    void FramesCollection::divideFrames(const SignalSource& source,
+    void frames_collection::divide_frames(const signal_source& source,
                                         unsigned int samplesPerFrame,
                                         unsigned int samplesPerOverlap)
     {
@@ -90,7 +90,7 @@ namespace Aquila
             return;
         }
         m_samplesPerFrame = samplesPerFrame;
-        const std::size_t sourceSize = source.getSamplesCount();
+        const std::size_t sourceSize = source.get_samples_count();
         const unsigned int nonOverlapped = samplesPerFrame - samplesPerOverlap;
         const unsigned int framesCount = sourceSize / nonOverlapped;
 
@@ -103,7 +103,7 @@ namespace Aquila
             indexBegin = i * nonOverlapped;
             indexEnd = indexBegin + samplesPerFrame;
             if (indexEnd <= sourceSize)
-                m_frames.push_back(Frame(source, indexBegin, indexEnd));
+                m_frames.push_back(frame(source, indexBegin, indexEnd));
             else
                 break;
         }
@@ -112,7 +112,7 @@ namespace Aquila
     /**
      * Deletes all contained frames and clears the collection.
      */
-    void FramesCollection::clear()
+    void frames_collection::clear()
     {
         m_frames.clear();
     }

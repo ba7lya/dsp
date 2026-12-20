@@ -10,7 +10,7 @@
  *
  * @param parent parent object
  */
-WavePropertiesWidget::WavePropertiesWidget(QWidget* parent):
+wave_properties_widget::wave_properties_widget(QWidget* parent):
     QTableWidget(8, 1, parent)
 {
     // row labels
@@ -38,18 +38,18 @@ WavePropertiesWidget::WavePropertiesWidget(QWidget* parent):
  *
  * @param wav the object to display
  */
-void WavePropertiesWidget::setWaveFile(Aquila::WaveFile* wav)
+void wave_properties_widget::set_wave_file(Aquila::wave_file* wav)
 {
-    QString path = QString::fromStdString(wav->getFilename());
+    QString path = QString::fromStdString(wav->get_filename());
     QFileInfo fi(path);
     setItem(0, 0, new QTableWidgetItem(fi.fileName()));
     setItem(1, 0, new QTableWidgetItem(path));
-    setItem(2, 0, new QTableWidgetItem(tr("%1 ms").arg(wav->getAudioLength())));
-    QString channels = wav->getChannelsNum() == 2 ? tr("2 (stereo)") : tr("1 (mono)");
+    setItem(2, 0, new QTableWidgetItem(tr("%1 ms").arg(wav->get_audio_length())));
+    QString channels = wav->get_channels_num() == 2 ? tr("2 (stereo)") : tr("1 (mono)");
     setItem(3, 0, new QTableWidgetItem(channels));
-    setItem(4, 0, new QTableWidgetItem(tr("%1 bits").arg(wav->getBitsPerSample())));
-    setItem(5, 0, new QTableWidgetItem(tr("%1 Hz").arg(wav->getSampleFrequency())));
-    setItem(6, 0, new QTableWidgetItem(tr("%1 bytes").arg(wav->getBytesPerSample())));
-    setItem(7, 0, new QTableWidgetItem(tr("%1 bytes").arg(wav->getBytesPerSec())));
+    setItem(4, 0, new QTableWidgetItem(tr("%1 bits").arg(wav->get_bits_per_sample())));
+    setItem(5, 0, new QTableWidgetItem(tr("%1 Hz").arg(wav->get_sample_frequency())));
+    setItem(6, 0, new QTableWidgetItem(tr("%1 bytes").arg(wav->get_bytes_per_sample())));
+    setItem(7, 0, new QTableWidgetItem(tr("%1 bytes").arg(wav->get_bytes_per_sec())));
     setEnabled(true);
 }

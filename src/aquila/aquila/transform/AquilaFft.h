@@ -32,7 +32,7 @@ namespace Aquila
     /**
      * A custom implementation of FFT radix-2 algorithm.
      */
-    class AQUILA_EXPORT AquilaFft : public Fft
+    class AQUILA_EXPORT aquila_fft : public fft_transform
     {
     public:
         /**
@@ -40,8 +40,8 @@ namespace Aquila
          *
          * @param length input signal size (usually a power of 2)
          */
-        AquilaFft(std::size_t length):
-            Fft(length), fftWiCache()
+        aquila_fft(std::size_t length):
+            fft_transform(length), fftWiCache()
         {
         }
 
@@ -50,13 +50,13 @@ namespace Aquila
          *
          * @todo clear the cache somewhere else, not here!
          */
-        ~AquilaFft()
+        ~aquila_fft()
         {
-            clearFftWiCache();
+            clear_fft_wi_cache();
         }
 
-        virtual SpectrumType fft(const SampleType x[]);
-        virtual void ifft(SpectrumType spectrum, double x[]);
+        virtual spectrum_type fft(const SampleType x[]);
+        virtual void ifft(spectrum_type spectrum, double x[]);
 
     private:
         /**
@@ -79,9 +79,9 @@ namespace Aquila
          */
         fftWiCacheType fftWiCache;
 
-        ComplexType** getCachedFftWi(unsigned int numStages);
+        ComplexType** get_cached_fft_wi(unsigned int numStages);
 
-        void clearFftWiCache();
+        void clear_fft_wi_cache();
     };
 }
 

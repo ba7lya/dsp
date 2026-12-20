@@ -50,11 +50,11 @@ namespace ba7lya::dsp {
   \brief Gaussian Mixture Model Class
   \author Thomas Eriksson
  */
-class ITPP_EXPORT GMM {
+class ITPP_EXPORT gmm {
 public:
-    GMM();
-    GMM(int nomix, int dim);
-    GMM(std::string filename);
+    gmm();
+    gmm(int nomix, int dim);
+    gmm(std::string filename);
     void init_from_vq(const vec& codebook, int dim);
     // void init(const vec &w_in, const vec &m_in, const vec &sigma_in);
     void init(const vec& w_in, const mat& m_in, const mat& sigma_in);
@@ -80,7 +80,7 @@ public:
     vec get_covariance();
     vec get_covariance(int i);
     void marginalize(int d_new);
-    void join(const GMM& newgmm);
+    void join(const gmm& newgmm);
     void clear();
     double likelihood(const vec& x);
     double likelihood_aposteriori(const vec& x, int mixture);
@@ -96,41 +96,41 @@ private:
     vec normweight, normexp;
 };
 
-inline void GMM::set_weight(const vec& weights, bool compflag) {
+inline void gmm::set_weight(const vec& weights, bool compflag) {
     w = weights;
     if (compflag) { compute_internals(); }
 }
 
-inline void GMM::set_weight(int i, double weight, bool compflag) {
+inline void gmm::set_weight(int i, double weight, bool compflag) {
     w(i) = weight;
     if (compflag) { compute_internals(); }
 }
 
-inline void GMM::set_mean(const vec& means, bool compflag) {
+inline void gmm::set_mean(const vec& means, bool compflag) {
     m = means;
     if (compflag) { compute_internals(); }
 }
 
-inline void GMM::set_covariance(const vec& covariances, bool compflag) {
+inline void gmm::set_covariance(const vec& covariances, bool compflag) {
     sigma = covariances;
     if (compflag) { compute_internals(); }
 }
 
-inline int GMM::get_dimension() { return d; }
+inline int gmm::get_dimension() { return d; }
 
-inline vec GMM::get_weight() { return w; }
+inline vec gmm::get_weight() { return w; }
 
-inline double GMM::get_weight(int i) { return w(i); }
+inline double gmm::get_weight(int i) { return w(i); }
 
-inline vec GMM::get_mean() { return m; }
+inline vec gmm::get_mean() { return m; }
 
-inline vec GMM::get_mean(int i) { return m.mid(i * d, d); }
+inline vec gmm::get_mean(int i) { return m.mid(i * d, d); }
 
-inline vec GMM::get_covariance() { return sigma; }
+inline vec gmm::get_covariance() { return sigma; }
 
-inline vec GMM::get_covariance(int i) { return sigma.mid(i * d, d); }
+inline vec gmm::get_covariance(int i) { return sigma.mid(i * d, d); }
 
-ITPP_EXPORT GMM gmmtrain(Array<vec>& TrainingData, int M, int NOITER = 30, bool VERBOSE = true);
+ITPP_EXPORT gmm gmmtrain(array<vec>& TrainingData, int M, int NOITER = 30, bool VERBOSE = true);
 
 //! \endcond
 

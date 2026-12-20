@@ -25,7 +25,7 @@ namespace Aquila
      *
      * @return initialized note map
      */
-    NoteMapType initNoteMap()
+    NoteMapType init_note_map()
     {
         NoteMapType notes;
         notes["C2"] = 65.406;
@@ -80,7 +80,7 @@ namespace Aquila
         return notes;
     }
 
-    NoteMapType Synthesizer::m_notes = initNoteMap();
+    NoteMapType synthesizer::m_notes = init_note_map();
 
     /**
      * Plays a single note.
@@ -93,7 +93,7 @@ namespace Aquila
      * @param note note name (@see m_notes)
      * @param duration duration in milliseconds
      */
-    void Synthesizer::playNote(std::string note, unsigned int duration)
+    void synthesizer::play_note(std::string note, unsigned int duration)
     {
         if (m_notes.count(note) == 0)
         {
@@ -102,7 +102,7 @@ namespace Aquila
         else
         {
             FrequencyType frequency = m_notes[note];
-            playFrequency(frequency, duration);
+            play_frequency(frequency, duration);
         }
     }
 }

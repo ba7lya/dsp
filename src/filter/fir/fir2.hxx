@@ -13,16 +13,16 @@
 #include <cstdlib>
 #include <iostream>
 
-struct FIR {
+struct fir {
     int coefBLen;
     float* coefsB;
     float* dlyX;
 };
 
-void firInit(FIR* fir, int coefBLen, float* coefsB);
-float firFilt(FIR* fir, int input);
+void fir_init(fir* fir, int coefBLen, float* coefsB);
+float fir_filt(fir* fir, int input);
 
-void firInit(FIR* fir, int coefBLen, float* coefsB) {
+void fir_init(fir* fir, int coefBLen, float* coefsB) {
     fir->coefBLen = coefBLen;
     fir->coefsB = (float*)malloc(fir->coefBLen * 4);
     fir->dlyX = (float*)malloc(fir->coefBLen * 4);
@@ -30,7 +30,7 @@ void firInit(FIR* fir, int coefBLen, float* coefsB) {
     fir->coefsB = coefsB;
 }
 
-float firFilt(FIR* fir, int input) {
+float fir_filt(fir* fir, int input) {
     float acc = 0.0;
     fir->dlyX[0] = input;
     for (int i = 0; i < fir->coefBLen; i++) { acc += fir->coefsB[i] * fir->dlyX[i]; }

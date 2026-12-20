@@ -148,7 +148,7 @@ private:
 /// taps in the IIR filter. The filter order is (M-1,M-1)
 ///
 template<class T1, class T2, class T3>
-class IIR_filt {
+class iir_filt {
 private:
     arma::uword M;       ///< Nr of MA filter taps
     arma::uword N;       ///< Nr of AR filter taps
@@ -163,12 +163,12 @@ public:
     ////////////////////////////////////////////////////////////////////////////////////////////
     /// \brief Constructor.
     ////////////////////////////////////////////////////////////////////////////////////////////
-    IIR_filt() {}
+    iir_filt() {}
 
     ////////////////////////////////////////////////////////////////////////////////////////////
     /// \brief Destructor.
     ////////////////////////////////////////////////////////////////////////////////////////////
-    ~IIR_filt() {}
+    ~iir_filt() {}
 
     ////////////////////////////////////////////////////////////////////////////////////////////
     /// \brief Clears the internal states and pointers.
@@ -263,7 +263,7 @@ public:
 ///
 /// @brief 低通滤波器设计工具
 ///
-class FilterDesign {
+class iir_filter_design {
 public:
     // 设计低通滤波器(双线性变换法)
     static iir design_low_pass(
@@ -273,9 +273,9 @@ public:
     ) {
         // 简单的二阶低通滤波器设计示例
         double omega_c = 2.0 * std::numbers::pi_v<double> * cutoff / sample_rate;
-        double Q = 1.0 / std::sqrt(2.0); // 巴特沃斯响应
+        double q = 1.0 / std::sqrt(2.0); // 巴特沃斯响应
 
-        double alpha = std::sin(omega_c) / (2.0 * Q);
+        double alpha = std::sin(omega_c) / (2.0 * q);
         double cos_wc = std::cos(omega_c);
 
         // 双二阶系数

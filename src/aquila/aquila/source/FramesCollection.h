@@ -27,7 +27,7 @@
 
 namespace Aquila
 {
-    class SignalSource;
+    class signal_source;
 
     /**
      * A lightweight wrapper for a vector of Frames.
@@ -47,12 +47,12 @@ namespace Aquila
      * using begin() and end() methods. These calls simply return iterators
      * pointing to the underlying container.
      */
-    class AQUILA_EXPORT FramesCollection
+    class AQUILA_EXPORT frames_collection
     {
         /**
          * Internal storage type.
          */
-        typedef std::vector<Frame> Container;
+        typedef std::vector<frame> Container;
 
     public:
         /**
@@ -65,17 +65,17 @@ namespace Aquila
          */
         typedef Container::const_iterator const_iterator;
 
-        FramesCollection();
-        FramesCollection(const SignalSource& source,
+        frames_collection();
+        frames_collection(const signal_source& source,
                          unsigned int samplesPerFrame,
                          unsigned int samplesPerOverlap = 0);
-        ~FramesCollection();
+        ~frames_collection();
 
-        static FramesCollection createFromDuration(const SignalSource& source,
+        static frames_collection create_from_duration(const signal_source& source,
                                                    double frameDuration,
                                                    double overlap = 0.0);
 
-        void divideFrames(const SignalSource& source,
+        void divide_frames(const signal_source& source,
                           unsigned int samplesPerFrame,
                           unsigned int samplesPerOverlap = 0);
         void clear();
@@ -95,7 +95,7 @@ namespace Aquila
          *
          * @return frame size in samples
          */
-        unsigned int getSamplesPerFrame() const
+        unsigned int get_samples_per_frame() const
         {
             return m_samplesPerFrame;
         }
@@ -106,7 +106,7 @@ namespace Aquila
          * @param index index of the frame in the collection
          * @return Frame instance
          */
-        Frame frame(std::size_t index) const
+        frame frame(std::size_t index) const
         {
             return m_frames[index];
         }
@@ -159,7 +159,7 @@ namespace Aquila
          */
         template <typename ResultType>
         std::vector<ResultType> apply(
-            std::function<ResultType (const SignalSource&)> f) const
+            std::function<ResultType (const signal_source&)> f) const
         {
             std::vector<ResultType> results;
             std::transform(begin(), end(), std::back_inserter(results), f);

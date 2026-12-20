@@ -4,37 +4,37 @@
 
 SUITE(Exceptions)
 {
-    TEST(Exception)
+    TEST(exception)
     {
         try
         {
-            throw Aquila::Exception("message");
+            throw Aquila::exception("message");
         }
-        catch (const Aquila::Exception& exc)
+        catch (const Aquila::exception& exc)
         {
             CHECK_EQUAL("message", exc.what());
         }
     }
 
-    TEST(FormatException)
+    TEST(format_exception)
     {
         try
         {
-            throw Aquila::FormatException("message");
+            throw Aquila::format_exception("message");
         }
-        catch (const Aquila::FormatException& exc)
+        catch (const Aquila::format_exception& exc)
         {
             CHECK_EQUAL("message", exc.what());
         }
     }
 
-    TEST(ConfigurationException)
+    TEST(configuration_exception)
     {
         try
         {
-            throw Aquila::ConfigurationException("message");
+            throw Aquila::configuration_exception("message");
         }
-        catch (const Aquila::ConfigurationException& exc)
+        catch (const Aquila::configuration_exception& exc)
         {
             CHECK_EQUAL("message", exc.what());
         }

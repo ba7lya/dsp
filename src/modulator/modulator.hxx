@@ -20,7 +20,7 @@ namespace ba7lya::dsp {
 ///
 /// @brief Soft demodulation methods
 /// 
-enum Soft_Method {
+enum soft_method {
     LOGMAP, //!< Log-MAP full calculation
     APPROX  //!< Approximate faster method
 };
@@ -46,14 +46,14 @@ enum Soft_Method {
 /// It is also assumed that the channel estimates are perfect when calculating the soft bits.
 ///
 template<typename T>
-class Modulator {
+class modulator {
 public:
-    Modulator();
-    Modulator(const Vec<T>& symbols, const ivec& bits2symbols);
-    virtual ~Modulator() {}
+    modulator();
+    modulator(const vec<T>& symbols, const ivec& bits2symbols);
+    virtual ~modulator() {}
 
     //! Set the constellation to use in the modulator
-    virtual void set(const Vec<T>& symbols, const ivec& bits2symbols);
+    virtual void set(const vec<T>& symbols, const ivec& bits2symbols);
 
     //! Returns number of bits per symbol
     virtual int bits_per_symbol() const { return k; }
@@ -62,10 +62,10 @@ public:
     virtual int get_k() const { return k; }
 
     //! Returns number of modulation symbols
-    virtual int get_M() const { return M; }
+    virtual int get_m() const { return M; }
 
     //! Get the symbol values used in the modulator
-    virtual Vec<T> get_symbols() const { return symbols; }
+    virtual vec<T> get_symbols() const { return symbols; }
 
     /*!
      * \brief Get the bitmap, which maps input bits into symbols
@@ -87,24 +87,24 @@ public:
     virtual ivec get_bits2symbols() const { return bits2symbols; }
 
     //! Modulation of symbols
-    virtual void modulate(const ivec& symbolnumbers, Vec<T>& output) const;
+    virtual void modulate(const ivec& symbolnumbers, vec<T>& output) const;
     //! Modulation of symbols
-    virtual Vec<T> modulate(const ivec& symbolnumbers) const;
+    virtual vec<T> modulate(const ivec& symbolnumbers) const;
 
     //! Demodulation of symbols
-    virtual void demodulate(const Vec<T>& signal, ivec& output) const;
+    virtual void demodulate(const vec<T>& signal, ivec& output) const;
     //! Demodulation of symbols
-    virtual ivec demodulate(const Vec<T>& signal) const;
+    virtual ivec demodulate(const vec<T>& signal) const;
 
     //! Modulation of bits
-    virtual void modulate_bits(const bvec& bits, Vec<T>& output) const;
+    virtual void modulate_bits(const bvec& bits, vec<T>& output) const;
     //! Modulation of bits
-    virtual Vec<T> modulate_bits(const bvec& bits) const;
+    virtual vec<T> modulate_bits(const bvec& bits) const;
 
     //! Hard demodulation of bits
-    virtual void demodulate_bits(const Vec<T>& signal, bvec& bits) const;
+    virtual void demodulate_bits(const vec<T>& signal, bvec& bits) const;
     //! Hard demodulation of bits
-    virtual bvec demodulate_bits(const Vec<T>& signal) const;
+    virtual bvec demodulate_bits(const vec<T>& signal) const;
 
     /*!
       \brief Soft demodulator for AWGN channels
@@ -148,16 +148,16 @@ public:
       Modulator_1D/\c Modulator_2D and \c Modulator_ND is not advised.
     */
     virtual void demodulate_soft_bits(
-        const Vec<T>& rx_symbols,
+        const vec<T>& rx_symbols,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for AWGN channels
     virtual vec demodulate_soft_bits(
-        const Vec<T>& rx_symbols,
+        const vec<T>& rx_symbols,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 
     /*!
@@ -199,18 +199,18 @@ public:
       Modulator_1D/\c Modulator_2D and \c Modulator_ND is not advised.
     */
     virtual void demodulate_soft_bits(
-        const Vec<T>& rx_symbols,
-        const Vec<T>& channel,
+        const vec<T>& rx_symbols,
+        const vec<T>& channel,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for fading channels
     virtual vec demodulate_soft_bits(
-        const Vec<T>& rx_symbols,
-        const Vec<T>& channel,
+        const vec<T>& rx_symbols,
+        const vec<T>& channel,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 
 protected:
@@ -225,7 +225,7 @@ protected:
     //! Bit to symbol mapping in decimal form (size: M)
     ivec bits2symbols;
     //! Corresponding modulation symbols (size: M)
-    Vec<T> symbols;
+    vec<T> symbols;
     /*! \brief Matrix where row k contains the constellation points with '0'
       in bit position k */
     imat S0;
@@ -244,19 +244,19 @@ protected:
 ///
 /// @brief Definition of 1D Modulator (with real symbols)
 /// 
-using Modulator_1D = Modulator<double> ;
+using Modulator_1D = modulator<double> ;
 
 ///
 /// @brief Definition of 2D Modulator (with complex symbols)
 /// 
-using Modulator_2D = Modulator<std::complex<double>> ;
+using Modulator_2D = modulator<std::complex<double>> ;
 
 // ----------------------------------------------------------------------
 // Implementation of templated Modulator members
 // ----------------------------------------------------------------------
 
 template<typename T>
-Modulator<T>::Modulator()
+modulator<T>::modulator()
     : setup_done(false)
     , k(0)
     , M(0)
@@ -267,12 +267,12 @@ Modulator<T>::Modulator()
     , S1("") {}
 
 template<typename T>
-Modulator<T>::Modulator(const Vec<T>& symbols, const ivec& bits2symbols) {
+modulator<T>::modulator(const vec<T>& symbols, const ivec& bits2symbols) {
     set(symbols, bits2symbols);
 }
 
 template<typename T>
-void Modulator<T>::set(const Vec<T>& in_symbols, const ivec& in_bits2symbols) {
+void modulator<T>::set(const vec<T>& in_symbols, const ivec& in_bits2symbols) {
     assert(
         in_symbols.size() == in_bits2symbols.size(),
         "Modulator<T>::set(): Number of symbols and bits2symbols does not match"
@@ -296,21 +296,21 @@ void Modulator<T>::set(const Vec<T>& in_symbols, const ivec& in_bits2symbols) {
 }
 
 template<typename T>
-void Modulator<T>::modulate(const ivec& symbolnumbers, Vec<T>& output) const {
+void modulator<T>::modulate(const ivec& symbolnumbers, vec<T>& output) const {
     assert_debug(setup_done, "Modulator<T>::modulate(): Modulator not ready.");
     output.set_size(symbolnumbers.length());
     for (int i = 0; i < symbolnumbers.length(); i++) { output(i) = symbols(symbolnumbers(i)); }
 }
 
 template<typename T>
-Vec<T> Modulator<T>::modulate(const ivec& symbolnumbers) const {
-    Vec<T> output(symbolnumbers.length());
+vec<T> modulator<T>::modulate(const ivec& symbolnumbers) const {
+    vec<T> output(symbolnumbers.length());
     modulate(symbolnumbers, output);
     return output;
 }
 
 template<typename T>
-void Modulator<T>::demodulate(const Vec<T>& signal, ivec& output) const {
+void modulator<T>::demodulate(const vec<T>& signal, ivec& output) const {
     assert_debug(setup_done, "Modulator<T>::demodulate(): Modulator not ready.");
     double dist, mindist;
     int closest;
@@ -331,14 +331,14 @@ void Modulator<T>::demodulate(const Vec<T>& signal, ivec& output) const {
 }
 
 template<typename T>
-ivec Modulator<T>::demodulate(const Vec<T>& signal) const {
+ivec modulator<T>::demodulate(const vec<T>& signal) const {
     ivec output(signal.length());
     demodulate(signal, output);
     return output;
 }
 
 template<typename T>
-void Modulator<T>::modulate_bits(const bvec& bits, Vec<T>& output) const {
+void modulator<T>::modulate_bits(const bvec& bits, vec<T>& output) const {
     assert_debug(setup_done, "Modulator<T>::modulate_bits(): Modulator not ready.");
     // Check if some bits have to be cut and print warning message in such
     // case.
@@ -356,14 +356,14 @@ void Modulator<T>::modulate_bits(const bvec& bits, Vec<T>& output) const {
 }
 
 template<typename T>
-Vec<T> Modulator<T>::modulate_bits(const bvec& bits) const {
-    Vec<T> output;
+vec<T> modulator<T>::modulate_bits(const bvec& bits) const {
+    vec<T> output;
     modulate_bits(bits, output);
     return output;
 }
 
 template<typename T>
-void Modulator<T>::demodulate_bits(const Vec<T>& signal, bvec& bits) const {
+void modulator<T>::demodulate_bits(const vec<T>& signal, bvec& bits) const {
     assert_debug(setup_done, "Modulator<T>::demodulate_bist(): Modulator not ready.");
     double dist, mindist;
     int closest;
@@ -384,18 +384,18 @@ void Modulator<T>::demodulate_bits(const Vec<T>& signal, bvec& bits) const {
 }
 
 template<typename T>
-bvec Modulator<T>::demodulate_bits(const Vec<T>& signal) const {
+bvec modulator<T>::demodulate_bits(const vec<T>& signal) const {
     bvec bits;
     demodulate_bits(signal, bits);
     return bits;
 }
 
 template<typename T>
-void Modulator<T>::demodulate_soft_bits(
-    const Vec<T>& rx_symbols,
+void modulator<T>::demodulate_soft_bits(
+    const vec<T>& rx_symbols,
     double N0,
     vec& soft_bits,
-    Soft_Method method
+    soft_method method
 ) const {
     assert_debug(setup_done, "Modulator<T>::demodulate_soft_bits(): Modulator not ready.");
     double P0, P1, d0min, d1min, temp;
@@ -436,7 +436,7 @@ void Modulator<T>::demodulate_soft_bits(
 }
 
 template<typename T>
-vec Modulator<T>::demodulate_soft_bits(const Vec<T>& rx_symbols, double N0, Soft_Method method)
+vec modulator<T>::demodulate_soft_bits(const vec<T>& rx_symbols, double N0, soft_method method)
     const {
     vec output;
     demodulate_soft_bits(rx_symbols, N0, output, method);
@@ -444,12 +444,12 @@ vec Modulator<T>::demodulate_soft_bits(const Vec<T>& rx_symbols, double N0, Soft
 }
 
 template<typename T>
-void Modulator<T>::demodulate_soft_bits(
-    const Vec<T>& rx_symbols,
-    const Vec<T>& channel,
+void modulator<T>::demodulate_soft_bits(
+    const vec<T>& rx_symbols,
+    const vec<T>& channel,
     double N0,
     vec& soft_bits,
-    Soft_Method method
+    soft_method method
 ) const {
     assert_debug(setup_done, "Modulator_2D::demodulate_soft_bits(): Modulator not ready.");
     double P0, P1, d0min, d1min, temp;
@@ -492,11 +492,11 @@ void Modulator<T>::demodulate_soft_bits(
 }
 
 template<typename T>
-vec Modulator<T>::demodulate_soft_bits(
-    const Vec<T>& rx_symbols,
-    const Vec<T>& channel,
+vec modulator<T>::demodulate_soft_bits(
+    const vec<T>& rx_symbols,
+    const vec<T>& channel,
     double N0,
-    Soft_Method method
+    soft_method method
 ) const {
     vec output;
     demodulate_soft_bits(rx_symbols, channel, N0, output, method);
@@ -504,7 +504,7 @@ vec Modulator<T>::demodulate_soft_bits(
 }
 
 template<typename T>
-void Modulator<T>::calculate_softbit_matrices() {
+void modulator<T>::calculate_softbit_matrices() {
     int count0, count1;
 
     // Allocate storage space for the result matrices:
@@ -526,8 +526,8 @@ void Modulator<T>::calculate_softbit_matrices() {
 // ----------------------------------------------------------------------
 // Instantiations
 // ----------------------------------------------------------------------
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Modulator<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Modulator<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT modulator<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT modulator<std::complex<double>>;
 
 //! \endcond
 
@@ -555,19 +555,19 @@ ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Modulator<std::complex<double>>;
   It is also assumed that the channel estimates are perfect when
   calculating the soft bits.
 */
-class ITPP_EXPORT QAM : public Modulator<std::complex<double>> {
+class ITPP_EXPORT qam : public modulator<std::complex<double>> {
 public:
     //! Default Constructor
-    QAM() {}
+    qam() {}
 
     //! Class Constructor
-    QAM(int M) { set_M(M); }
+    qam(int M) { set_m(M); }
 
     //! Destructor
-    virtual ~QAM() {}
+    virtual ~qam() {}
 
     //! Change the size of the signal constellation
-    void set_M(int M);
+    void set_m(int M);
 
     //! Hard demodulation of bits
     void demodulate_bits(const cvec& signal, bvec& bits) const;
@@ -605,19 +605,19 @@ protected:
   It is also assumed that the channel estimates are perfect when
   calculating the soft bits.
 */
-class ITPP_EXPORT PSK : public Modulator<std::complex<double>> {
+class ITPP_EXPORT psk : public modulator<std::complex<double>> {
 public:
     //! Default Constructor
-    PSK() {}
+    psk() {}
 
     //! Class constructor
-    PSK(int M) { set_M(M); }
+    psk(int M) { set_m(M); }
 
     //! Destructor
-    virtual ~PSK() {}
+    virtual ~psk() {}
 
     //! Change the size of the signal constellation
-    void set_M(int M);
+    void set_m(int M);
 
     //! Hard demodulation of bits
     void demodulate_bits(const cvec& signal, bvec& bits) const;
@@ -648,14 +648,14 @@ public:
   It is also assumed that the channel estimates are perfect when
   calculating the soft bits.
 */
-class ITPP_EXPORT QPSK : public PSK {
+class ITPP_EXPORT qpsk : public psk {
 public:
     //! Class Constructor
-    QPSK()
-        : PSK(4) {}
+    qpsk()
+        : psk(4) {}
 
     //! Destructor
-    virtual ~QPSK() {}
+    virtual ~qpsk() {}
 
     /*!
       \brief Soft demodulator for AWGN channel
@@ -682,10 +682,10 @@ public:
         const cvec& rx_symbols,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for AWGN channel
-    vec demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method = LOGMAP) const;
+    vec demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method = LOGMAP) const;
 
     /*!
       \brief Soft demodulator for a known channel in AWGN
@@ -714,14 +714,14 @@ public:
         const cvec& channel,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for a known channel in AWGN
     vec demodulate_soft_bits(
         const cvec& rx_symbols,
         const cvec& channel,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 };
 
@@ -753,14 +753,14 @@ public:
 
   \sa BPSK
 */
-class ITPP_EXPORT BPSK_c : public PSK {
+class ITPP_EXPORT bpsk_c : public psk {
 public:
     //! Constructor
-    BPSK_c()
-        : PSK(2) {}
+    bpsk_c()
+        : psk(2) {}
 
     //! Destructor
-    virtual ~BPSK_c() {}
+    virtual ~bpsk_c() {}
 
     //! Modulate bits into BPSK symbols in complex domain
     void modulate_bits(const bvec& bits, cvec& output) const;
@@ -794,10 +794,10 @@ public:
         const cvec& rx_symbols,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for AWGN channel
-    vec demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method = LOGMAP) const;
+    vec demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method = LOGMAP) const;
 
     /*!
       \brief Soft demodulator for a known channel in AWGN
@@ -824,14 +824,14 @@ public:
         const cvec& channel,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for a known channel in AWGN
     vec demodulate_soft_bits(
         const cvec& rx_symbols,
         const cvec& channel,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 };
 
@@ -862,14 +862,14 @@ public:
   a similar class named BPSK_c, which uses complex values for symbols and
   therefore is compatible with other PSK and QAM based modulators.
 */
-class ITPP_EXPORT BPSK : public Modulator<double> {
+class ITPP_EXPORT bpsk : public modulator<double> {
 public:
     //! Constructor
-    BPSK()
-        : Modulator<double>("1.0 -1.0", "0 1") {}
+    bpsk()
+        : modulator<double>("1.0 -1.0", "0 1") {}
 
     //! Destructor
-    virtual ~BPSK() {}
+    virtual ~bpsk() {}
 
     //! Modulate bits into BPSK symbols in complex domain
     void modulate_bits(const bvec& bits, vec& output) const;
@@ -901,10 +901,10 @@ public:
         const vec& rx_symbols,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for AWGN channel
-    vec demodulate_soft_bits(const vec& rx_symbols, double N0, Soft_Method method = LOGMAP) const;
+    vec demodulate_soft_bits(const vec& rx_symbols, double N0, soft_method method = LOGMAP) const;
 
     /*!
       \brief Soft demodulator for a known channel in AWGN
@@ -931,14 +931,14 @@ public:
         const vec& channel,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for a known channel in AWGN
     vec demodulate_soft_bits(
         const vec& rx_symbols,
         const vec& channel,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 };
 
@@ -967,19 +967,19 @@ public:
 
   \sa PAM
 */
-class ITPP_EXPORT PAM_c : public Modulator<std::complex<double>> {
+class ITPP_EXPORT pam_c : public modulator<std::complex<double>> {
 public:
     //! Default Constructor
-    PAM_c() {}
+    pam_c() {}
 
     //! Constructor
-    PAM_c(int M) { set_M(M); }
+    pam_c(int M) { set_m(M); }
 
     //! Destructor
-    virtual ~PAM_c() {}
+    virtual ~pam_c() {}
 
     //! Set the size of the signal constellation
-    void set_M(int M);
+    void set_m(int M);
 
     //! Hard demodulation of PAM symbols in complex domain to bits
     void demodulate_bits(const cvec& signal, bvec& output) const;
@@ -1029,10 +1029,10 @@ public:
         const cvec& rx_symbols,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for AWGN channels.
-    virtual vec demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method = LOGMAP)
+    virtual vec demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method = LOGMAP)
         const;
 
     /*!
@@ -1078,14 +1078,14 @@ public:
         const cvec& channel,
         double N0,
         vec& soft_bits,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
     //! Soft demodulator for known fading channels.
     virtual vec demodulate_soft_bits(
         const cvec& rx_symbols,
         const cvec& channel,
         double N0,
-        Soft_Method method = LOGMAP
+        soft_method method = LOGMAP
     ) const;
 
 protected:
@@ -1113,19 +1113,19 @@ protected:
   a similar class named PAM_c, which uses complex values for symbols and
   therefore is compatible with other PSK and QAM based modulators.
 */
-class ITPP_EXPORT PAM : public Modulator<double> {
+class ITPP_EXPORT pam : public modulator<double> {
 public:
     //! Default Constructor
-    PAM() {}
+    pam() {}
 
     //! Constructor
-    PAM(int M) { set_M(M); }
+    pam(int M) { set_m(M); }
 
     //! Destructor
-    virtual ~PAM() {}
+    virtual ~pam() {}
 
     //! Set the size of the signal constellation
-    void set_M(int M);
+    void set_m(int M);
 
     //! Hard demodulation of PAM symbols in complex domain to bits
     void demodulate_bits(const vec& signal, bvec& output) const;

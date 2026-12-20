@@ -72,24 +72,24 @@ namespace ba7lya::dsp {
 
 */
 template<class T>
-class Block_Interleaver {
+class block_interleaver {
 public:
     //! Block_Interleaver constructor
-    Block_Interleaver(void) {
+    block_interleaver(void) {
         rows = 0;
         cols = 0;
     };
 
     //! Block_Interleaver constructor
-    Block_Interleaver(int in_rows, int in_cols);
+    block_interleaver(int in_rows, int in_cols);
     //! Function for block interleaving. May add some zeros.
-    Vec<T> interleave(const Vec<T>& input);
+    vec<T> interleave(const vec<T>& input);
     //! Function for block interleaving. May add some zeros.
-    void interleave(const Vec<T>& input, Vec<T>& output);
+    void interleave(const vec<T>& input, vec<T>& output);
     //! Function for block deinterleaving. Removes additional zeros if \a keepzeros = 0.
-    Vec<T> deinterleave(const Vec<T>& input, short keepzeros = 0);
+    vec<T> deinterleave(const vec<T>& input, short keepzeros = 0);
     //! Function for block deinterleaving. Removes additional zeros if \a keepzeros = 0.
-    void deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros = 0);
+    void deinterleave(const vec<T>& input, vec<T>& output, short keepzeros = 0);
 
     //! Set the number of \a rows for block interleaving
     void set_rows(int in_rows) { rows = in_rows; };
@@ -132,21 +132,21 @@ private:
   </ul>
 */
 template<class T>
-class Cross_Interleaver {
+class cross_interleaver {
 public:
     //! Cross_Interleaver constructor
-    Cross_Interleaver(void) { order = 0; };
+    cross_interleaver(void) { order = 0; };
 
     //! Cross_Interleaver constructor
-    Cross_Interleaver(int in_order);
+    cross_interleaver(int in_order);
     //! Function for cross interleaving. Adds some zeros.
-    Vec<T> interleave(const Vec<T>& input);
+    vec<T> interleave(const vec<T>& input);
     //! Function for cross interleaving. Adds some zeros.
-    void interleave(const Vec<T>& input, Vec<T>& output);
+    void interleave(const vec<T>& input, vec<T>& output);
     //! Function for cross deinterleaving. Removes aditional zeros if \a keepzeros = 0.
-    Vec<T> deinterleave(const Vec<T>& input, short keepzeros = 0);
+    vec<T> deinterleave(const vec<T>& input, short keepzeros = 0);
     //! Function for cross deinterleaving. Removes aditional zeros if \a keepzeros = 0.
-    void deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros = 0);
+    void deinterleave(const vec<T>& input, vec<T>& output, short keepzeros = 0);
     //! Set the \a order of the Cross Interleaver
     void set_order(int in_order);
 
@@ -157,7 +157,7 @@ private:
     int order;
     int input_length;
     Mat<T> inter_matrix;
-    Vec<T> tempvec, zerostemp;
+    vec<T> tempvec, zerostemp;
 };
 
 /*! \ingroup interl
@@ -181,10 +181,10 @@ private:
 
 */
 template<class T>
-class Sequence_Interleaver {
+class sequence_interleaver {
 public:
     //! Sequence_Interleaver constructor.
-    Sequence_Interleaver(void) { interleaver_depth = 0; };
+    sequence_interleaver(void) { interleaver_depth = 0; };
 
     /*!
     \brief Sequence_Interleaver constructor.
@@ -192,22 +192,22 @@ public:
     Chooses a random sequence of length \a
      * in_interleaver_depth for interleaving.
   */
-    Sequence_Interleaver(int in_interleaver_depth);
+    sequence_interleaver(int in_interleaver_depth);
     /*!
     \brief Sequence_Interleaver constructor.
 
     Uses the \a in_interleaver_sequence for
      * interleaving.
   */
-    Sequence_Interleaver(ivec in_interleaver_sequence);
+    sequence_interleaver(ivec in_interleaver_sequence);
     //! Function for sequence interleaving. May add some zeros.
-    Vec<T> interleave(const Vec<T>& input);
+    vec<T> interleave(const vec<T>& input);
     //! Function for sequence interleaving. May add some zeros.
-    void interleave(const Vec<T>& input, Vec<T>& output);
+    void interleave(const vec<T>& input, vec<T>& output);
     //! Function for sequence deinterleaving. Removes additional zeros if \a keepzeros = 0.
-    Vec<T> deinterleave(const Vec<T>& input, short keepzeros = 0);
+    vec<T> deinterleave(const vec<T>& input, short keepzeros = 0);
     //! Function for sequence deinterleaving. Removes additional zeros if \a keepzeros = 0.
-    void deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros = 0);
+    void deinterleave(const vec<T>& input, vec<T>& output, short keepzeros = 0);
     //! Generate a new random sequence for interleaving.
     void randomize_interleaver_sequence();
     //! Returns the interleaver sequence presently used.
@@ -235,14 +235,14 @@ private:
 //-------------------------- Block Interleaver ---------------------------------
 
 template<class T>
-Block_Interleaver<T>::Block_Interleaver(int in_rows, int in_cols) {
+block_interleaver<T>::block_interleaver(int in_rows, int in_cols) {
     rows = in_rows;
     cols = in_cols;
     input_length = 0;
 }
 
 template<class T>
-void Block_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
+void block_interleaver<T>::interleave(const vec<T>& input, vec<T>& output) {
     input_length = input.length();
     int steps = (int)std::ceil(double(input_length) / double(rows * cols));
     int output_length = steps * rows * cols;
@@ -269,9 +269,9 @@ void Block_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
             }
         }
         // The last step.
-        Vec<T> zerovect(output_length - input_length);
+        vec<T> zerovect(output_length - input_length);
         zerovect.clear();
-        Vec<T> temp_last_input = concat(input.right(rows * cols - zerovect.length()), zerovect);
+        vec<T> temp_last_input = concat(input.right(rows * cols - zerovect.length()), zerovect);
         for (c = 0; c < cols; c++) {
             for (r = 0; r < rows; r++) {
                 output((steps - 1) * rows * cols + r * cols + c) = temp_last_input(c * rows + r);
@@ -281,14 +281,14 @@ void Block_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
 }
 
 template<class T>
-Vec<T> Block_Interleaver<T>::interleave(const Vec<T>& input) {
-    Vec<T> output;
+vec<T> block_interleaver<T>::interleave(const vec<T>& input) {
+    vec<T> output;
     interleave(input, output);
     return output;
 }
 
 template<class T>
-void Block_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros) {
+void block_interleaver<T>::deinterleave(const vec<T>& input, vec<T>& output, short keepzeros) {
     int thisinput_length = input.length();
     int steps = (int)std::ceil(double(thisinput_length) / double(rows * cols));
     int output_length = steps * rows * cols;
@@ -315,9 +315,9 @@ void Block_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, sho
             }
         }
         // The last step.
-        Vec<T> zerovect(output_length - thisinput_length);
+        vec<T> zerovect(output_length - thisinput_length);
         zerovect.clear();
-        Vec<T> temp_last_input = concat(input.right(rows * cols - zerovect.length()), zerovect);
+        vec<T> temp_last_input = concat(input.right(rows * cols - zerovect.length()), zerovect);
         for (r = 0; r < rows; r++) {
             for (c = 0; c < cols; c++) {
                 output((steps - 1) * rows * cols + c * rows + r) = temp_last_input(r * cols + c);
@@ -328,8 +328,8 @@ void Block_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, sho
 }
 
 template<class T>
-Vec<T> Block_Interleaver<T>::deinterleave(const Vec<T>& input, short keepzeros) {
-    Vec<T> output;
+vec<T> block_interleaver<T>::deinterleave(const vec<T>& input, short keepzeros) {
+    vec<T> output;
     deinterleave(input, output, keepzeros);
     return output;
 }
@@ -337,7 +337,7 @@ Vec<T> Block_Interleaver<T>::deinterleave(const Vec<T>& input, short keepzeros) 
 //---------------------------- Cross Interleaver ---------------------------
 
 template<class T>
-Cross_Interleaver<T>::Cross_Interleaver(int in_order) {
+cross_interleaver<T>::cross_interleaver(int in_order) {
     order = in_order;
     input_length = 0;
     inter_matrix.set_size(order, order, false);
@@ -346,7 +346,7 @@ Cross_Interleaver<T>::Cross_Interleaver(int in_order) {
 }
 
 template<class T>
-void Cross_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
+void cross_interleaver<T>::interleave(const vec<T>& input, vec<T>& output) {
     input_length = input.length();
     int steps = (int)std::ceil(float(input_length) / order) + order;
     int output_length = steps * order;
@@ -378,14 +378,14 @@ void Cross_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
 }
 
 template<class T>
-Vec<T> Cross_Interleaver<T>::interleave(const Vec<T>& input) {
-    Vec<T> output;
+vec<T> cross_interleaver<T>::interleave(const vec<T>& input) {
+    vec<T> output;
     interleave(input, output);
     return output;
 }
 
 template<class T>
-void Cross_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros) {
+void cross_interleaver<T>::deinterleave(const vec<T>& input, vec<T>& output, short keepzeros) {
     int thisinput_length = input.length();
     int steps = (int)std::ceil(float(thisinput_length) / order) + order;
     int output_length = steps * order;
@@ -420,14 +420,14 @@ void Cross_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, sho
 }
 
 template<class T>
-Vec<T> Cross_Interleaver<T>::deinterleave(const Vec<T>& input, short keepzeros) {
-    Vec<T> output;
+vec<T> cross_interleaver<T>::deinterleave(const vec<T>& input, short keepzeros) {
+    vec<T> output;
     deinterleave(input, output, keepzeros);
     return output;
 }
 
 template<class T>
-void Cross_Interleaver<T>::set_order(int in_order) {
+void cross_interleaver<T>::set_order(int in_order) {
     order = in_order;
     input_length = 0;
     inter_matrix.set_size(order, order, false);
@@ -438,21 +438,21 @@ void Cross_Interleaver<T>::set_order(int in_order) {
 //------------------- Sequence Interleaver --------------------------------
 
 template<class T>
-Sequence_Interleaver<T>::Sequence_Interleaver(int in_interleaver_depth) {
+sequence_interleaver<T>::sequence_interleaver(int in_interleaver_depth) {
     interleaver_depth = in_interleaver_depth;
     interleaver_sequence = sort_index(randu(in_interleaver_depth));
     input_length = 0;
 }
 
 template<class T>
-Sequence_Interleaver<T>::Sequence_Interleaver(ivec in_interleaver_sequence) {
+sequence_interleaver<T>::sequence_interleaver(ivec in_interleaver_sequence) {
     interleaver_depth = in_interleaver_sequence.length();
     interleaver_sequence = in_interleaver_sequence;
     input_length = 0;
 }
 
 template<class T>
-void Sequence_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
+void sequence_interleaver<T>::interleave(const vec<T>& input, vec<T>& output) {
     input_length = input.length();
     int steps = (int)std::ceil(double(input_length) / double(interleaver_depth));
     int output_length = steps * interleaver_depth;
@@ -477,9 +477,9 @@ void Sequence_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
             }
         }
         // The last step.
-        Vec<T> zerovect(output_length - input_length);
+        vec<T> zerovect(output_length - input_length);
         zerovect.clear();
-        Vec<T> temp_last_input
+        vec<T> temp_last_input
             = concat(input.right(interleaver_depth - zerovect.length()), zerovect);
         for (i = 0; i < interleaver_depth; i++) {
             output((steps - 1) * interleaver_depth + i) = temp_last_input(interleaver_sequence(i));
@@ -488,14 +488,14 @@ void Sequence_Interleaver<T>::interleave(const Vec<T>& input, Vec<T>& output) {
 }
 
 template<class T>
-Vec<T> Sequence_Interleaver<T>::interleave(const Vec<T>& input) {
-    Vec<T> output;
+vec<T> sequence_interleaver<T>::interleave(const vec<T>& input) {
+    vec<T> output;
     interleave(input, output);
     return output;
 }
 
 template<class T>
-void Sequence_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, short keepzeros) {
+void sequence_interleaver<T>::deinterleave(const vec<T>& input, vec<T>& output, short keepzeros) {
     int thisinput_length = input.length();
     int steps = (int)std::ceil(double(thisinput_length) / double(interleaver_depth));
     int output_length = steps * interleaver_depth;
@@ -520,9 +520,9 @@ void Sequence_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, 
             }
         }
         // The last step.
-        Vec<T> zerovect(output_length - thisinput_length);
+        vec<T> zerovect(output_length - thisinput_length);
         zerovect.clear();
-        Vec<T> temp_last_input
+        vec<T> temp_last_input
             = concat(input.right(interleaver_depth - zerovect.length()), zerovect);
         for (i = 0; i < interleaver_depth; i++) {
             output((steps - 1) * interleaver_depth + interleaver_sequence(i)) = temp_last_input(i);
@@ -532,24 +532,24 @@ void Sequence_Interleaver<T>::deinterleave(const Vec<T>& input, Vec<T>& output, 
 }
 
 template<class T>
-Vec<T> Sequence_Interleaver<T>::deinterleave(const Vec<T>& input, short keepzeros) {
-    Vec<T> output;
+vec<T> sequence_interleaver<T>::deinterleave(const vec<T>& input, short keepzeros) {
+    vec<T> output;
     deinterleave(input, output, keepzeros);
     return output;
 }
 
 template<class T>
-void Sequence_Interleaver<T>::randomize_interleaver_sequence() {
+void sequence_interleaver<T>::randomize_interleaver_sequence() {
     interleaver_sequence = sort_index(randu(interleaver_depth));
 }
 
 template<class T>
-ivec Sequence_Interleaver<T>::get_interleaver_sequence() {
+ivec sequence_interleaver<T>::get_interleaver_sequence() {
     return interleaver_sequence;
 }
 
 template<class T>
-void Sequence_Interleaver<T>::set_interleaver_sequence(ivec in_interleaver_sequence) {
+void sequence_interleaver<T>::set_interleaver_sequence(ivec in_interleaver_sequence) {
     interleaver_sequence = in_interleaver_sequence;
     interleaver_depth = interleaver_sequence.size();
 }
@@ -560,23 +560,23 @@ void Sequence_Interleaver<T>::set_interleaver_sequence(ivec in_interleaver_seque
 // Instantiations
 // ----------------------------------------------------------------------
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Block_Interleaver<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Block_Interleaver<short>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Block_Interleaver<int>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Block_Interleaver<std::complex<double>>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Block_Interleaver<bin>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT block_interleaver<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT block_interleaver<short>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT block_interleaver<int>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT block_interleaver<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT block_interleaver<bin>;
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Cross_Interleaver<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Cross_Interleaver<short>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Cross_Interleaver<int>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Cross_Interleaver<std::complex<double>>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Cross_Interleaver<bin>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT cross_interleaver<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT cross_interleaver<short>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT cross_interleaver<int>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT cross_interleaver<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT cross_interleaver<bin>;
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Sequence_Interleaver<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Sequence_Interleaver<short>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Sequence_Interleaver<int>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Sequence_Interleaver<std::complex<double>>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Sequence_Interleaver<bin>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT sequence_interleaver<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT sequence_interleaver<short>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT sequence_interleaver<int>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT sequence_interleaver<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT sequence_interleaver<bin>;
 
 //! \endcond
 

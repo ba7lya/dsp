@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param size window length
      */
-    BlackmanWindow::BlackmanWindow(std::size_t size):
-        SignalSource()
+    blackman_window::blackman_window(std::size_t size):
+        signal_source()
     {
         m_data.reserve(size);
         for (std::size_t n = 0; n < size; ++n)

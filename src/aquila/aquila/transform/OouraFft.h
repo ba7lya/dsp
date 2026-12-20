@@ -30,14 +30,14 @@ namespace Aquila
     /**
      * A wrapper for the FFT algorithm found in Ooura mathematical packages.
      */
-    class AQUILA_EXPORT OouraFft : public Fft
+    class AQUILA_EXPORT ooura_fft : public fft_transform
     {
     public:
-        OouraFft(std::size_t length);
-        ~OouraFft();
+        ooura_fft(std::size_t length);
+        ~ooura_fft();
 
-        virtual SpectrumType fft(const SampleType x[]);
-        virtual void ifft(SpectrumType spectrum, double x[]);
+        virtual spectrum_type fft(const SampleType x[]);
+        virtual void ifft(spectrum_type spectrum, double x[]);
 
     private:
         /**

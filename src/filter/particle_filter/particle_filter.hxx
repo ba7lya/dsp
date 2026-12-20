@@ -27,14 +27,14 @@ namespace ba7lya::dsp {
 /// @tparam StateType
 ///
 template<typename StateType>
-struct Particle {
+struct particle {
     StateType state; // 粒子状态
     double weight;   // 粒子权重
 
-    Particle()
+    particle()
         : weight(1.0) {}
 
-    Particle(const StateType& s, double w = 1.0)
+    particle(const StateType& s, double w = 1.0)
         : state(s)
         , weight(w) {}
 };
@@ -42,7 +42,7 @@ struct Particle {
 ///
 /// @brief 重采样策略枚举
 ///
-enum class ResamplingStrategy {
+enum class resampling_strategy {
     SYSTEMATIC,  // 系统重采样
     STRATIFIED,  // 分层重采样
     MULTINOMIAL, // 多项式重采样
@@ -56,12 +56,12 @@ enum class ResamplingStrategy {
 /// @tparam ObservationType
 ///
 template<typename StateType, typename ObservationType>
-class ParticleFilter {
+class particle_filter {
 public:
     // 构造函数
-    ParticleFilter(
+    particle_filter(
         size_t num_particles = 1000,
-        ResamplingStrategy strategy = ResamplingStrategy::SYSTEMATIC,
+        resampling_strategy strategy = resampling_strategy::SYSTEMATIC,
         double neff_threshold = 0.5
     )
         : num_particles_(num_particles)
@@ -79,28 +79,28 @@ public:
         rng_.seed(rd());
 
         // 初始化粒子
-        initializeParticles();
+        initialize_particles();
     }
 
     // 虚析构函数
-    virtual ~ParticleFilter() = default;
+    virtual ~particle_filter() = default;
 
     // 设置状态转移函数
-    void setStateTransition(const StateTransitionFunc& func) { state_transition_ = func; }
+    void set_state_transition(const StateTransitionFunc& func) { state_transition_ = func; }
 
     // 设置观测似然函数
-    void setObservationLikelihood(const ObservationLikelihoodFunc& func) {
+    void set_observation_likelihood(const ObservationLikelihoodFunc& func) {
         observation_likelihood_ = func;
     }
 
     // 设置噪声参数
-    void setNoiseParameters(double process_noise, double measurement_noise) {
+    void set_noise_parameters(double process_noise, double measurement_noise) {
         process_noise_ = process_noise;
         measurement_noise_ = measurement_noise;
     }
 
     // 初始化粒子（纯虚函数，由子类实现）
-    virtual void initializeParticles() = 0;
+    virtual void initialize_particles() = 0;
 
     // 预测步骤
     void predict(double control_input = 0.0) {
@@ -111,7 +111,7 @@ public:
             particle.state = state_transition_(particle.state, control_input);
 
             // 添加过程噪声
-            addProcessNoise(particle.state);
+            add_process_noise(particle.state);
         }
 
         time_ += delta_time_;
@@ -124,16 +124,16 @@ public:
         }
 
         // 更新权重
-        updateWeights(observation);
+        update_weights(observation);
 
         // 归一化权重
-        normalizeWeights();
+        normalize_weights();
 
         // 计算有效粒子数
-        calculateEffectiveSampleSize();
+        calculate_effective_sample_size();
 
         // 判断是否需要重采样
-        if (shouldResample()) {
+        if (should_resample()) {
             resample();
             resampled_last_step_ = true;
         }
@@ -147,17 +147,17 @@ public:
     }
 
     // 获取状态估计
-    StateType getStateEstimate() const {
+    StateType get_state_estimate() const {
         StateType estimate {};
 
-        if constexpr (isEigenType<StateType>()) {
+        if constexpr (is_eigen_type_v<StateType>()) {
             // Eigen类型：加权平均
             estimate = StateType::Zero(particles_[0].state.size());
             for (const auto& particle : particles_) {
                 estimate += particle.state * particle.weight;
             }
         }
-        else if constexpr (isArithmeticType<StateType>()) {
+        else if constexpr (is_arithmetic_type<StateType>()) {
             // 算术类型：加权平均
             estimate = StateType {};
             for (const auto& particle : particles_) {
@@ -166,7 +166,7 @@ public:
         }
         else {
             // 自定义类型：需要重载operator+和operator*
-            estimate = weightedAverage();
+            estimate = weighted_average();
         }
 
         return estimate;
@@ -174,8 +174,8 @@ public:
 
     // 获取状态协方差
     template<typename T = StateType>
-    auto getStateCovariance() const -> std::enable_if_t<isEigenType<T>(), Eigen::MatrixXd> {
-        Eigen::VectorXd mean = getStateEstimate();
+    auto get_state_covariance() const -> std::enable_if_t<is_eigen_type_v<T>(), Eigen::MatrixXd> {
+        Eigen::VectorXd mean = get_state_estimate();
         Eigen::MatrixXd cov = Eigen::MatrixXd::Zero(mean.size(), mean.size());
 
         for (const auto& particle : particles_) {
@@ -187,13 +187,13 @@ public:
     }
 
     // 获取粒子集合
-    const std::vector<Particle<StateType>>& getParticles() const { return particles_; }
+    const std::vector<particle<StateType>>& get_particles() const { return particles_; }
 
     // 获取有效粒子数
-    double getEffectiveSampleSize() const { return effective_sample_size_; }
+    double get_effective_sample_size() const { return effective_sample_size_; }
 
     // 获取权重熵
-    double getWeightEntropy() const {
+    double get_weight_entropy() const {
         double entropy = 0.0;
         for (const auto& particle : particles_) {
             if (particle.weight > 0) { entropy -= particle.weight * std::log(particle.weight); }
@@ -203,25 +203,25 @@ public:
 
     // 重置滤波器
     virtual void reset() {
-        initializeParticles();
+        initialize_particles();
         time_ = 0.0;
         resampled_last_step_ = false;
     }
 
     // 保存粒子状态
-    void saveState(const std::string& filename) const {
+    void save_state(const std::string& filename) const {
         // 实现粒子状态保存
     }
 
     // 加载粒子状态
-    void loadState(const std::string& filename) {
+    void load_state(const std::string& filename) {
         // 实现粒子状态加载
     }
 
 protected:
     // 添加过程噪声（虚函数，可被子类重写）
-    virtual void addProcessNoise(StateType& state) {
-        if constexpr (isArithmeticType<StateType>()) {
+    virtual void add_process_noise(StateType& state) {
+        if constexpr (is_arithmetic_type<StateType>()) {
             std::normal_distribution<> dist(0.0, process_noise_);
             state += dist(rng_);
         }
@@ -229,7 +229,7 @@ protected:
     }
 
     // 更新权重
-    void updateWeights(const ObservationType& observation) {
+    void update_weights(const ObservationType& observation) {
         weight_sum_ = 0.0;
 
         for (auto& particle : particles_) {
@@ -244,7 +244,7 @@ protected:
     }
 
     // 归一化权重
-    void normalizeWeights() {
+    void normalize_weights() {
         if (weight_sum_ <= 0) {
             // 权重归一化失败，重新均匀分布
             double uniform_weight = 1.0 / num_particles_;
@@ -257,7 +257,7 @@ protected:
     }
 
     // 计算有效粒子数
-    void calculateEffectiveSampleSize() {
+    void calculate_effective_sample_size() {
         double sum_sq_weights = 0.0;
         for (const auto& particle : particles_) {
             sum_sq_weights += particle.weight * particle.weight;
@@ -268,19 +268,19 @@ protected:
     }
 
     // 判断是否需要重采样
-    bool shouldResample() const {
+    bool should_resample() const {
         return (effective_sample_size_ < neff_threshold_ * num_particles_);
     }
 
     // 重采样
     void resample() {
         switch (resampling_strategy_) {
-        case ResamplingStrategy::SYSTEMATIC:  systematicResample(); break;
-        case ResamplingStrategy::STRATIFIED:  stratifiedResample(); break;
-        case ResamplingStrategy::MULTINOMIAL: multinomialResample(); break;
-        case ResamplingStrategy::RESIDUAL:    residualResample(); break;
-        case ResamplingStrategy::ADAPTIVE:    adaptiveResample(); break;
-        default:                              systematicResample();
+        case resampling_strategy::SYSTEMATIC:  systematic_resample(); break;
+        case resampling_strategy::STRATIFIED:  stratified_resample(); break;
+        case resampling_strategy::MULTINOMIAL: multinomial_resample(); break;
+        case resampling_strategy::RESIDUAL:    residual_resample(); break;
+        case resampling_strategy::ADAPTIVE:    adaptive_resample(); break;
+        default:                              systematic_resample();
         }
 
         // 重采样后权重归一化
@@ -290,8 +290,8 @@ protected:
     }
 
     // 系统重采样
-    void systematicResample() {
-        std::vector<Particle<StateType>> new_particles;
+    void systematic_resample() {
+        std::vector<particle<StateType>> new_particles;
         new_particles.reserve(num_particles_);
 
         // 构建累积权重
@@ -300,7 +300,7 @@ protected:
             particles_.begin(),
             particles_.end(),
             cumulative_weights.begin(),
-            [](double sum, const Particle<StateType>& p) { return sum + p.weight; }
+            [](double sum, const particle<StateType>& p) { return sum + p.weight; }
         );
 
         // 系统重采样
@@ -320,8 +320,8 @@ protected:
     }
 
     // 分层重采样
-    void stratifiedResample() {
-        std::vector<Particle<StateType>> new_particles;
+    void stratified_resample() {
+        std::vector<particle<StateType>> new_particles;
         new_particles.reserve(num_particles_);
 
         // 构建累积权重
@@ -330,7 +330,7 @@ protected:
             particles_.begin(),
             particles_.end(),
             cumulative_weights.begin(),
-            [](double sum, const Particle<StateType>& p) { return sum + p.weight; }
+            [](double sum, const particle<StateType>& p) { return sum + p.weight; }
         );
 
         for (size_t m = 0; m < num_particles_; ++m) {
@@ -353,8 +353,8 @@ protected:
     }
 
     // 多项式重采样
-    void multinomialResample() {
-        std::vector<Particle<StateType>> new_particles;
+    void multinomial_resample() {
+        std::vector<particle<StateType>> new_particles;
         new_particles.reserve(num_particles_);
 
         // 构建累积权重
@@ -363,7 +363,7 @@ protected:
             particles_.begin(),
             particles_.end(),
             cumulative_weights.begin(),
-            [](double sum, const Particle<StateType>& p) { return sum + p.weight; }
+            [](double sum, const particle<StateType>& p) { return sum + p.weight; }
         );
 
         std::uniform_real_distribution<> dist(0.0, 1.0);
@@ -383,8 +383,8 @@ protected:
     }
 
     // 残差重采样
-    void residualResample() {
-        std::vector<Particle<StateType>> new_particles;
+    void residual_resample() {
+        std::vector<particle<StateType>> new_particles;
 
         // 确定性部分
         for (size_t i = 0; i < num_particles_; ++i) {
@@ -431,28 +431,28 @@ protected:
     }
 
     // 自适应重采样
-    void adaptiveResample() {
+    void adaptive_resample() {
         // 根据有效粒子数选择重采样策略
         double ratio = effective_sample_size_ / num_particles_;
 
-        if (ratio < 0.3) { systematicResample(); }
-        else if (ratio < 0.7) { stratifiedResample(); }
+        if (ratio < 0.3) { systematic_resample(); }
+        else if (ratio < 0.7) { stratified_resample(); }
         else {
             // 不重采样，但添加少量噪声防止退化
-            addRegularizationNoise();
+            add_regularization_noise();
         }
     }
 
     // 添加正则化噪声
-    virtual void addRegularizationNoise() {
+    virtual void add_regularization_noise() {
         std::normal_distribution<> dist(0.0, process_noise_ * 0.1);
         for (auto& particle : particles_) {
-            if constexpr (isArithmeticType<StateType>()) { particle.state += dist(rng_); }
+            if constexpr (is_arithmetic_type<StateType>()) { particle.state += dist(rng_); }
         }
     }
 
     // 加权平均（用于自定义类型）
-    virtual StateType weightedAverage() const {
+    virtual StateType weighted_average() const {
         // 默认实现，需要StateType支持+和*运算
         StateType sum {};
         for (const auto& particle : particles_) { sum = sum + particle.state * particle.weight; }
@@ -461,7 +461,7 @@ protected:
 
 protected:
     // 粒子集合
-    std::vector<Particle<StateType>> particles_;
+    std::vector<particle<StateType>> particles_;
 
     // 粒子数量
     size_t num_particles_;
@@ -470,7 +470,7 @@ protected:
     double neff_threshold_;
 
     // 重采样策略
-    ResamplingStrategy resampling_strategy_;
+    resampling_strategy resampling_strategy_;
 
     // 随机数生成器
     std::mt19937 rng_;
@@ -515,19 +515,19 @@ private:
         : std::true_type {};
 
     template<typename T>
-    static constexpr bool isEigenType() {
+    static constexpr bool is_eigen_type_v() {
         return is_eigen_type<T>::value;
     }
 
     template<typename T>
-    static constexpr bool isArithmeticType() {
+    static constexpr bool is_arithmetic_type() {
         return std::is_arithmetic<T>::value;
     }
 };
 
 // 辅助函数：生成高斯分布粒子
 template<typename T>
-std::vector<T> generateGaussianParticles(
+std::vector<T> generate_gaussian_particles(
     size_t num_particles,
     const T& mean,
     const T& stddev,

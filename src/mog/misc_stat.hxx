@@ -19,11 +19,11 @@ namespace ba7lya::dsp {
 ///
 /// @brief A class for sampling a signal and calculating statistics
 /// 
-class Stat {
+class stat {
 public:
-    Stat() { clear(); }
+    stat() { clear(); }
 
-    virtual ~Stat() {}
+    virtual ~stat() {}
 
     //! Clear statistics
     virtual void clear() {
@@ -109,7 +109,7 @@ double mean(const imat& m);
 
 //! The geometric mean of a vector
 template<class T>
-double geometric_mean(const Vec<T>& v) {
+double geometric_mean(const vec<T>& v) {
     return std::exp(std::log(static_cast<double>(prod(v))) / v.length());
 }
 
@@ -121,8 +121,8 @@ double geometric_mean(const Mat<T>& m) {
 
 //! The median
 template<class T>
-double median(const Vec<T>& v) {
-    Vec<T> invect(v);
+double median(const vec<T>& v) {
+    vec<T> invect(v);
     sort(invect);
     return (double)(invect[(invect.length() - 1) / 2] + invect[invect.length() / 2]) / 2.0;
 }
@@ -132,7 +132,7 @@ double median(const Vec<T>& v) {
 
 //! Calculate the 2-norm: norm(v)=sqrt(sum(abs(v).^2))
 template<class T>
-double norm(const Vec<T>& v) {
+double norm(const vec<T>& v) {
     double E = 0.0;
     for (int i = 0; i < v.size(); i++) { E += sqr(static_cast<double>(v[i])); }
 
@@ -144,7 +144,7 @@ double norm(const Vec<T>& v) {
 
 //! Calculate the p-norm: norm(v,p)=sum(abs(v).^2)^(1/p)
 template<class T>
-double norm(const Vec<T>& v, int p) {
+double norm(const vec<T>& v, int p) {
     double E = 0.0;
     for (int i = 0; i < v.size(); i++) {
         E += std::pow(fabs(static_cast<double>(v[i])), static_cast<double>(p));
@@ -158,7 +158,7 @@ double norm(const Vec<T>& v, int p) {
 
 //! Calculate the Frobenius norm for s = "fro" (equal to 2-norm)
 template<class T>
-double norm(const Vec<T>& v, const std::string& s) {
+double norm(const vec<T>& v, const std::string& s) {
     it_assert(s == "fro", "norm(): Unrecognised norm");
 
     double E = 0.0;
@@ -198,7 +198,7 @@ double norm(const cmat& m, int p = 2);
 
 //! The variance of the elements in the vector. Normalized with N-1 to be unbiased.
 template<class T>
-double variance(const Vec<T>& v) {
+double variance(const vec<T>& v) {
     int len = v.size();
     const T* p = v._data();
     double sum = 0.0, sq_sum = 0.0;
@@ -213,7 +213,7 @@ double variance(const Vec<T>& v) {
 
 //! Calculate the energy: squared 2-norm. energy(v)=sum(abs(v).^2)
 template<class T>
-double energy(const Vec<T>& v) {
+double energy(const vec<T>& v) {
     return sqr(norm(v));
 }
 

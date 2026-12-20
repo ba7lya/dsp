@@ -73,28 +73,28 @@ namespace acml {
 //! \cond
 
 // multithreading mode selector
-enum MultithreadingTag { SingleThreaded = 1, OmpThreaded };
+enum multithreading_tag { SingleThreaded = 1, OmpThreaded };
 
 #ifdef _OPENMP
 
 #include <omp.h>
 
-static const MultithreadingTag ThreadingTag = OmpThreaded;
+static const multithreading_tag ThreadingTag = OmpThreaded;
 // number of context records kept per transform type
 // see comments for Transform_Provider class for futher details
 static const int contexts_per_transform_type = 10;
 
 // specialize mutex for multi-threaded code with OMP
-class Mutex {
+class mutex {
     omp_lock_t _lck;
     // disable copy-construction and assignment
-    Mutex(const Mutex&);
-    Mutex& operator=(const Mutex&);
+    mutex(const mutex&);
+    mutex& operator=(const mutex&);
 
 public:
-    Mutex() { omp_init_lock(&_lck); }
+    mutex() { omp_init_lock(&_lck); }
 
-    ~Mutex() { omp_destroy_lock(&_lck); }
+    ~mutex() { omp_destroy_lock(&_lck); }
 
     // lock the mutex
     void lock() { omp_set_lock(&_lck); }
@@ -108,21 +108,21 @@ public:
 
 #else
 
-static const MultithreadingTag ThreadingTag = SingleThreaded;
+static const multithreading_tag ThreadingTag = SingleThreaded;
 // number of context records kept per transform type
 // see comments for Transform_Provider class for futher details
 static const int contexts_per_transform_type = 1;
 
 // specialize mutex for single-threaded code
-class Mutex {
+class mutex {
     // disable copy-construction and assignment
-    Mutex(const Mutex&);
-    Mutex& operator=(const Mutex&);
+    mutex(const mutex&);
+    mutex& operator=(const mutex&);
 
 public:
-    Mutex() {}
+    mutex() {}
 
-    ~Mutex() {}
+    ~mutex() {}
 
     void lock() {}
 
@@ -134,60 +134,60 @@ public:
 #endif
 
 // mutex-based lock
-class Lock {
-    Mutex& _m;
+class lock {
+    mutex& _m;
     // disable copy-construction and assignment
-    Lock(const Lock&);
-    Lock& operator=(const Lock&);
+    lock(const lock&);
+    lock& operator=(const lock&);
 
 public:
-    Lock(Mutex& m)
+    lock(mutex& m)
         : _m(m) {
         _m.lock();
     }
 
-    ~Lock() { _m.unlock(); }
+    ~lock() { _m.unlock(); }
 };
 
 namespace ba7lya::dsp {
 
 // define traits for all supported transform types: FFT complex, FFT real, IFFT Complex, IFFT Real,
 // DCT, IDCT
-struct FFTCplx_Traits {
+struct fft_cplx_traits {
     typedef cvec InType;
     typedef cvec OutType;
 };
 
-struct IFFTCplx_Traits {
+struct ifft_cplx_traits {
     typedef cvec InType;
     typedef cvec OutType;
 };
 
-struct FFTReal_Traits {
+struct fft_real_traits {
     typedef vec InType;
     typedef cvec OutType;
 };
 
-struct IFFTReal_Traits {
+struct ifft_real_traits {
     typedef cvec InType;
     typedef vec OutType;
 };
 
-struct DCT_Traits {
+struct dct_traits {
     typedef vec InType;
     typedef vec OutType;
 };
 
-struct IDCT_Traits {
+struct idct_traits {
     typedef vec InType;
     typedef vec OutType;
 };
 
 // generic transforms implementation based on transform type and specific FFT library
 template<typename TransformTraits>
-class Transform;
+class transform;
 // FFT library initializer based on mutithreading model
-template<MultithreadingTag>
+template<multithreading_tag>
 inline void init_fft_library();
 
 #if defined(HAVE_FFT_MKL)
@@ -230,12 +230,12 @@ inline void release_descriptor(mkl::DFTI_DESCRIPTOR* h) {
 }
 
 template<>
-class Transform<FFTCplx_Traits> {
+class transform<fft_cplx_traits> {
     mkl::DFTI_DESCRIPTOR* _h;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _h(NULL)
         , _transform_length(0) {}
 
@@ -270,17 +270,17 @@ public:
 
     void reset() {
         release_descriptor(_h);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<IFFTCplx_Traits> {
+class transform<ifft_cplx_traits> {
     mkl::DFTI_DESCRIPTOR* _h;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _h(NULL)
         , _transform_length(0) {}
 
@@ -315,17 +315,17 @@ public:
 
     void reset() {
         release_descriptor(_h);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<FFTReal_Traits> {
+class transform<fft_real_traits> {
     mkl::DFTI_DESCRIPTOR* _h;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _h(NULL)
         , _transform_length(0) {}
 
@@ -366,17 +366,17 @@ public:
 
     void reset() {
         release_descriptor(_h);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<IFFTReal_Traits> {
+class transform<ifft_real_traits> {
     mkl::DFTI_DESCRIPTOR* _h;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _h(NULL)
         , _transform_length(0) {}
 
@@ -412,7 +412,7 @@ public:
 
     void reset() {
         release_descriptor(_h);
-        *this = Transform();
+        *this = transform();
     }
 };
 
@@ -440,12 +440,12 @@ inline void init_fft_library<OmpThreaded>() {}
 // FFT/IFFT based on ACML
 //---------------------------------------------------------------------------
 template<>
-class Transform<FFTCplx_Traits> {
+class transform<fft_cplx_traits> {
     cvec _scratchpad;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _transform_length(0) {}
 
     void compute_transform(const cvec& in, cvec& out) {
@@ -486,16 +486,16 @@ public:
         );
     }
 
-    void reset() { *this = Transform(); }
+    void reset() { *this = transform(); }
 };
 
 template<>
-class Transform<IFFTCplx_Traits> {
+class transform<ifft_cplx_traits> {
     cvec _scratchpad;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _transform_length(0) {}
 
     void compute_transform(const cvec& in, cvec& out) {
@@ -536,16 +536,16 @@ public:
         );
     }
 
-    void reset() { *this = Transform(); }
+    void reset() { *this = transform(); }
 };
 
 template<>
-class Transform<FFTReal_Traits> {
+class transform<fft_real_traits> {
     vec _scratchpad;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _transform_length(0) {}
 
     void compute_transform(const vec& in, cvec& out) {
@@ -588,16 +588,16 @@ public:
         out = to_cvec(out_re, out_im);
     }
 
-    void reset() { *this = Transform(); }
+    void reset() { *this = transform(); }
 };
 
 template<>
-class Transform<IFFTReal_Traits> {
+class transform<ifft_real_traits> {
     vec _scratchpad;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _transform_length(0) {}
 
     void compute_transform(const cvec& in, vec& out) {
@@ -625,7 +625,7 @@ public:
         out *= factor;
     }
 
-    void reset() { *this = Transform(); }
+    void reset() { *this = transform(); }
 };
 
 #endif // defined(HAVE_FFT_ACML)
@@ -648,8 +648,8 @@ template<>
 inline void init_fft_library<OmpThreaded>() {}
 
 // define global lock for operations with FFTW plans.
-Mutex& get_library_lock() {
-    static Mutex FFTW3LibraryLock;
+mutex& get_library_lock() {
+    static mutex FFTW3LibraryLock;
     return FFTW3LibraryLock;
 }
 
@@ -663,19 +663,19 @@ inline void destroy_plan(fftw_plan p) {
 }
 
 template<>
-class Transform<FFTCplx_Traits> {
+class transform<fft_cplx_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
     void compute_transform(const cvec& in, cvec& out) {
         out.set_size(in.size(), false);
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -694,24 +694,24 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<IFFTCplx_Traits> {
+class transform<ifft_cplx_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
     void compute_transform(const cvec& in, cvec& out) {
         out.set_size(in.size(), false);
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -734,24 +734,24 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<FFTReal_Traits> {
+class transform<fft_real_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
     void compute_transform(const vec& in, cvec& out) {
         out.set_size(in.size(), false);
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -776,24 +776,24 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<IFFTReal_Traits> {
+class transform<ifft_real_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
     void compute_transform(const cvec& in, vec& out) {
         out.set_size(in.size(), false);
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -815,7 +815,7 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
@@ -823,19 +823,19 @@ public:
 // DCT/IDCT based on FFTW
 //---------------------------------------------------------------------------
 template<>
-class Transform<DCT_Traits> {
+class transform<dct_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
     void compute_transform(const vec& in, vec& out) {
         out.set_size(in.size(), false);
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -859,17 +859,17 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
 template<>
-class Transform<IDCT_Traits> {
+class transform<idct_traits> {
     fftw_plan _p;
     int _transform_length;
 
 public:
-    Transform()
+    transform()
         : _p(NULL)
         , _transform_length(0) {}
 
@@ -881,7 +881,7 @@ public:
         out /= std::sqrt(2.0 * in.size());
 
         if (_transform_length != in.size()) {
-            Lock l(get_library_lock()); // apply global library lock on plan changes
+            lock l(get_library_lock()); // apply global library lock on plan changes
 
             _transform_length = in.size();
             destroy_plan(_p); // destroy the previous plan
@@ -901,7 +901,7 @@ public:
 
     void reset() {
         destroy_plan(_p);
-        *this = Transform();
+        *this = transform();
     }
 };
 
@@ -915,11 +915,11 @@ public:
 
 // use FFT on real values to perform DCT
 template<>
-class Transform<DCT_Traits> {
-    Transform<FFTReal_Traits> _tr;
+class transform<dct_traits> {
+    transform<fft_real_traits> _tr;
 
 public:
-    Transform() {}
+    transform() {}
 
     void compute_transform(const vec& in, vec& out) {
         int N = in.size();
@@ -942,11 +942,11 @@ public:
 
 // use IFFT with real output to perform IDCT
 template<>
-class Transform<IDCT_Traits> {
-    Transform<IFFTReal_Traits> _tr;
+class transform<idct_traits> {
+    transform<ifft_real_traits> _tr;
 
 public:
-    Transform() {}
+    transform() {}
 
     void compute_transform(const vec& in, vec& out) {
         int N = in.size();
@@ -976,16 +976,16 @@ public:
 #if defined(HAVE_FFT)
 // lock-protected transform to serialize accesses to the context from several threads
 template<typename TransformTraits>
-class Locked_Transform : private Transform<TransformTraits> {
-    typedef Transform<TransformTraits> Base;
-    Mutex _m;
+class locked_transform : private transform<TransformTraits> {
+    typedef transform<TransformTraits> Base;
+    mutex _m;
 
 public:
-    Locked_Transform() {}
+    locked_transform() {}
 
     // release context
     void release_context() {
-        Lock l(_m);
+        lock l(_m);
         Base::reset();
     }
 
@@ -993,7 +993,7 @@ public:
         const typename TransformTraits::InType& in,
         typename TransformTraits::OutType& out
     ) {
-        Lock l(_m);
+        lock l(_m);
         Base::compute_transform(in, out);
     }
 };
@@ -1020,13 +1020,13 @@ public:
 static bool is_library_initialized = false;
 
 template<typename TransformTraits>
-class Transform_Provider {
-    typedef Locked_Transform<TransformTraits> Transform;
-    Transform _transforms[contexts_per_transform_type];
+class transform_provider {
+    typedef locked_transform<TransformTraits> transform;
+    transform _transforms[contexts_per_transform_type];
     int _id;
 
 public:
-    Transform_Provider()
+    transform_provider()
         : _id(0) {
         if (!is_library_initialized) {
             // initialize FFT library on first conctruction of any of Transform_Provider objects
@@ -1054,15 +1054,15 @@ public:
     // provider destructor. releases context resources.
     // destructor is called after the main() exits, so there is no need to protect context release
     // with mutex
-    ~Transform_Provider() {
+    ~transform_provider() {
         for (int i = 0; i < contexts_per_transform_type; ++i) { _transforms[i].release_context(); }
     }
 };
 
 // Transform_Provider is constructed upon the first request
 template<typename TransformTraits>
-Transform_Provider<TransformTraits>& get_transform_provider() {
-    static Transform_Provider<TransformTraits> p;
+transform_provider<TransformTraits>& get_transform_provider() {
+    static transform_provider<TransformTraits> p;
     return p;
 }
 
@@ -1075,12 +1075,12 @@ void fft(const cvec& in, cvec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<FFTCplx_Traits>().get_context_id();
+            context_id = get_transform_provider<fft_cplx_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "fft(): zero-sized input detected");
     // there is no need to serialize here, since provider is constructed at this point
-    get_transform_provider<FFTCplx_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<fft_cplx_traits>().run_transform(context_id, in, out);
 }
 
 void ifft(const cvec& in, cvec& out) {
@@ -1092,12 +1092,12 @@ void ifft(const cvec& in, cvec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<IFFTCplx_Traits>().get_context_id();
+            context_id = get_transform_provider<ifft_cplx_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "ifft(): zero-sized input detected");
     // there is no need to serialize here, since provider is constructed at this point
-    get_transform_provider<IFFTCplx_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<ifft_cplx_traits>().run_transform(context_id, in, out);
 }
 
 void fft_real(const vec& in, cvec& out) {
@@ -1109,12 +1109,12 @@ void fft_real(const vec& in, cvec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<FFTReal_Traits>().get_context_id();
+            context_id = get_transform_provider<fft_real_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "fft_real(): zero-sized input detected");
     // there is no need to serialize here, since provider is constructed at this point
-    get_transform_provider<FFTReal_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<fft_real_traits>().run_transform(context_id, in, out);
 }
 
 void ifft_real(const cvec& in, vec& out) {
@@ -1126,12 +1126,12 @@ void ifft_real(const cvec& in, vec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<IFFTReal_Traits>().get_context_id();
+            context_id = get_transform_provider<ifft_real_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "ifft_real(): zero-sized input detected");
     // there is no need to serialize here, since provider is constructed at this point
-    get_transform_provider<IFFTReal_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<ifft_real_traits>().run_transform(context_id, in, out);
 }
 
 void dct(const vec& in, vec& out) {
@@ -1143,12 +1143,12 @@ void dct(const vec& in, vec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<DCT_Traits>().get_context_id();
+            context_id = get_transform_provider<dct_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "dct(): zero-sized input detected");
     // there is no need to serialize here, since provider is definitely constructed at this point
-    get_transform_provider<DCT_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<dct_traits>().run_transform(context_id, in, out);
 }
 
 void idct(const vec& in, vec& out) {
@@ -1160,12 +1160,12 @@ void idct(const vec& in, vec& out) {
 #pragma omp critical
         {
             // serialize access to  transform provider to get the id
-            context_id = get_transform_provider<IDCT_Traits>().get_context_id();
+            context_id = get_transform_provider<idct_traits>().get_context_id();
         }
     }
     it_assert(in.size() > 0, "dct(): zero-sized input detected");
     // there is no need to serialize here, since provider is definitely constructed at this point
-    get_transform_provider<IDCT_Traits>().run_transform(context_id, in, out);
+    get_transform_provider<idct_traits>().run_transform(context_id, in, out);
 }
 
 bool have_fourier_transforms() { return true; }

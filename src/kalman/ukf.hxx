@@ -26,10 +26,10 @@ namespace ba7lya::dsp {
 /// points of the input and/or the measurements. <br> For detailed info see:
 /// https://users.aalto.fi/~ssarkka/course_k2012/full_course_booklet_2012.pdf
 ///
-class UKF : public KF {
+class ukf : public kf {
 public:
-    UKF(uint64_t _N, uint64_t _M, uint64_t _L)
-        : KF(_N, _M, _L) {
+    ukf(uint64_t _N, uint64_t _M, uint64_t _L)
+        : kf(_N, _M, _L) {
         alpha = 1e-3;
         beta = 2.0;
         kappa = 0;
@@ -119,12 +119,12 @@ public:
         // Nonlinear process
         if (!lin_proc) {
             x = ut(x, P, f) + B * u; // Do the Unscented Transform
-            P = S + Q;               // Add process noise cov
+            P = S + q;               // Add process noise cov
         }
         // Linear process
         else {
             x = A * x + B * u;     // Project state
-            P = A * P * A.t() + Q; // Project error covariance
+            P = A * P * A.t() + q; // Project error covariance
         }
     }
 
@@ -186,7 +186,7 @@ public:
             if (!lin_proc) {
                 // Do the unscented transform
                 X_pred = ut(Xf.col(k), Pf.slice(k), f);
-                P_pred = S + Q;
+                P_pred = S + q;
 
                 // Update
                 D_pred = C * inv(P_pred);
@@ -196,7 +196,7 @@ public:
             // Linear process
             else {
                 X_pred = A * Xf.col(k);               // Project state
-                P_pred = A * Pf.slice(k) * A.t() + Q; // Project error covariance
+                P_pred = A * Pf.slice(k) * A.t() + q; // Project error covariance
 
                 // Update
                 D_pred = Pf.slice(k) * A.t() * inv(P_pred);

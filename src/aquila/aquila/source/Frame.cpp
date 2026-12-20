@@ -29,11 +29,11 @@ namespace Aquila
      * @param indexBegin position of first sample of this frame in the source
      * @param indexEnd position of last sample of this frame in the source
      */
-    Frame::Frame(const SignalSource& source, unsigned int indexBegin,
+    frame::frame(const signal_source& source, unsigned int indexBegin,
             unsigned int indexEnd):
-        SignalSource(source.getSampleFrequency()),
+        signal_source(source.get_sample_frequency()),
         m_source(&source), m_begin(indexBegin),
-        m_end((indexEnd > source.getSamplesCount()) ? source.getSamplesCount() : indexEnd)
+        m_end((indexEnd > source.get_samples_count()) ? source.get_samples_count() : indexEnd)
     {
     }
 
@@ -42,8 +42,8 @@ namespace Aquila
      *
      * @param other reference to another frame
      */
-    Frame::Frame(const Frame &other):
-        SignalSource(other.m_sampleFrequency),
+    frame::frame(const frame &other):
+        signal_source(other.m_sampleFrequency),
         m_source(other.m_source), m_begin(other.m_begin), m_end(other.m_end)
     {
     }
@@ -53,8 +53,8 @@ namespace Aquila
      *
      * @param other rvalue reference to another frame
      */
-    Frame::Frame(Frame&& other):
-        SignalSource(other.m_sampleFrequency),
+    frame::frame(frame&& other):
+        signal_source(other.m_sampleFrequency),
         m_source(other.m_source), m_begin(other.m_begin), m_end(other.m_end)
     {
     }
@@ -65,9 +65,9 @@ namespace Aquila
      * @param other reference to another frame
      * @return reference to the current object
      */
-    Frame& Frame::operator=(const Frame& other)
+    frame& frame::operator=(const frame& other)
     {
-        Frame temp(other);
+        frame temp(other);
         swap(temp);
 
         return *this;

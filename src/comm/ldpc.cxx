@@ -59,23 +59,23 @@ static const int LDPC_binary_file_version = 2;
 
 // public methods
 
-LDPC_Parity::LDPC_Parity(int nc, int nv)
+ldpc_parity::ldpc_parity(int nc, int nv)
     : init_flag(false) {
     initialize(nc, nv);
 }
 
-LDPC_Parity::LDPC_Parity(const std::string& filename, const std::string& format)
+ldpc_parity::ldpc_parity(const std::string& filename, const std::string& format)
     : init_flag(false) {
     if (format == "alist") { load_alist(filename); }
     else { it_error("LDPC_Parity::LDPC_Parity(): Only 'alist' format is supported"); }
 }
 
-LDPC_Parity::LDPC_Parity(const GF2mat_sparse_alist& alist)
+ldpc_parity::ldpc_parity(const GF2mat_sparse_alist& alist)
     : init_flag(false) {
     import_alist(alist);
 }
 
-void LDPC_Parity::initialize(int nc, int nv) {
+void ldpc_parity::initialize(int nc, int nv) {
     ncheck = nc;
     nvar = nv;
     H = GF2mat_sparse(ncheck, nvar);
@@ -85,7 +85,7 @@ void LDPC_Parity::initialize(int nc, int nv) {
     init_flag = true;
 }
 
-void LDPC_Parity::set(int i, int j, bin x) {
+void ldpc_parity::set(int i, int j, bin x) {
     it_assert(init_flag, "LDPC_Parity::set(): Object not initialized");
     it_assert_debug((i >= 0) && (i < ncheck), "LDPC_Parity::set(): Wrong index i");
     it_assert_debug((j >= 0) && (j < nvar), "LDPC_Parity::set(): Wrong index j");
@@ -108,7 +108,7 @@ void LDPC_Parity::set(int i, int j, bin x) {
     it_assert_debug(Ht(j, i) == x, "LDPC_Parity::set(): Internal error");
 }
 
-void LDPC_Parity::display_stats() const {
+void ldpc_parity::display_stats() const {
     it_assert(init_flag, "LDPC_Parity::display_stats(): Object not initialized");
     int cmax = max(sumX1);
     int vmax = max(sumX2);
@@ -148,16 +148,16 @@ void LDPC_Parity::display_stats() const {
     it_info("--------------------------------");
 }
 
-void LDPC_Parity::load_alist(const std::string& alist_file) {
+void ldpc_parity::load_alist(const std::string& alist_file) {
     import_alist(GF2mat_sparse_alist(alist_file));
 }
 
-void LDPC_Parity::save_alist(const std::string& alist_file) const {
+void ldpc_parity::save_alist(const std::string& alist_file) const {
     GF2mat_sparse_alist alist = export_alist();
     alist.write(alist_file);
 }
 
-void LDPC_Parity::import_alist(const GF2mat_sparse_alist& alist) {
+void ldpc_parity::import_alist(const GF2mat_sparse_alist& alist) {
     GF2mat_sparse X = alist.to_sparse();
 
     initialize(X.rows(), X.cols());
@@ -169,14 +169,14 @@ void LDPC_Parity::import_alist(const GF2mat_sparse_alist& alist) {
     }
 }
 
-GF2mat_sparse_alist LDPC_Parity::export_alist() const {
+GF2mat_sparse_alist ldpc_parity::export_alist() const {
     it_assert(init_flag, "LDPC_Parity::export_alist(): Object not initialized");
     GF2mat_sparse_alist alist;
     alist.from_sparse(H);
     return alist;
 }
 
-int LDPC_Parity::check_connectivity(int from_i, int from_j, int to_i, int to_j, int godir, int L)
+int ldpc_parity::check_connectivity(int from_i, int from_j, int to_i, int to_j, int godir, int L)
     const {
     it_assert(init_flag, "LDPC_Parity::check_connectivity(): Object not initialized");
     int i, j, result;
@@ -225,7 +225,7 @@ int LDPC_Parity::check_connectivity(int from_i, int from_j, int to_i, int to_j, 
     return (-1);
 };
 
-int LDPC_Parity::check_for_cycles(int L) const {
+int ldpc_parity::check_for_cycles(int L) const {
     it_assert(init_flag, "LDPC_Parity::check_for_cycles(): Object not initialized");
     // looking for odd length cycles does not make sense
     if ((L & 1) == 1) { return (-1); }
@@ -263,7 +263,7 @@ int LDPC_Parity::check_for_cycles(int L) const {
 // LDPC_Parity_Unstructured
 // ----------------------------------------------------------------------
 
-int LDPC_Parity_Unstructured::cycle_removal_MGW(int Maxcyc) {
+int ldpc_parity_unstructured::cycle_removal_mgw(int Maxcyc) {
     it_assert(init_flag, "LDPC_Parity::cycle_removal_MGW(): Object not initialized");
     typedef Sparse_Mat<short> Ssmat;
     typedef Sparse_Vec<short> Ssvec;
@@ -282,7 +282,7 @@ int LDPC_Parity_Unstructured::cycle_removal_MGW(int Maxcyc) {
         }
     }
 
-    Array<Ssmat> Gpow(Maxcyc);
+    array<Ssmat> Gpow(Maxcyc);
     Gpow(0).set_size(ncheck + nvar, ncheck + nvar, 1);
     Gpow(0).clear();
     for (int i = 0; i < ncheck + nvar; i++) { Gpow(0).set(i, i, 1); }
@@ -450,7 +450,7 @@ finished:
     return girth;
 }
 
-void LDPC_Parity_Unstructured::generate_random_H(const ivec& C, const ivec& R, const ivec& cycopt) {
+void ldpc_parity_unstructured::generate_random_h(const ivec& C, const ivec& R, const ivec& cycopt) {
     // Method based on random permutation. Attempts to avoid placing new
     // edges so that cycles are created. More aggressive cycle avoidance
     // for degree-2 nodes. EGL January 2007.
@@ -576,7 +576,7 @@ void LDPC_Parity_Unstructured::generate_random_H(const ivec& C, const ivec& R, c
     }
 }
 
-void LDPC_Parity_Unstructured::compute_CR(
+void ldpc_parity_unstructured::compute_cr(
     const vec& var_deg,
     const vec& chk_deg,
     const int Nvar,
@@ -638,7 +638,7 @@ void LDPC_Parity_Unstructured::compute_CR(
 // LDPC_Parity_Regular
 // ----------------------------------------------------------------------
 
-LDPC_Parity_Regular::LDPC_Parity_Regular(
+ldpc_parity_regular::ldpc_parity_regular(
     int Nvar,
     int k,
     int l,
@@ -648,7 +648,7 @@ LDPC_Parity_Regular::LDPC_Parity_Regular(
     generate(Nvar, k, l, method, options);
 }
 
-void LDPC_Parity_Regular::generate(
+void ldpc_parity_regular::generate(
     int Nvar,
     int k,
     int l,
@@ -661,13 +661,13 @@ void LDPC_Parity_Regular::generate(
     chk_deg(l - 1) = 1;
 
     ivec C, R;
-    compute_CR(var_deg, chk_deg, Nvar, C, R);
+    compute_cr(var_deg, chk_deg, Nvar, C, R);
     it_info_debug("sum(C)=" << sum(C) << "  Nvar=" << Nvar);
     it_info_debug(
         "sum(R)=" << sum(R) << "  approximate target=" << round_i(Nvar * k / static_cast<double>(l))
     );
 
-    if (method == "rand") { generate_random_H(C, R, options); }
+    if (method == "rand") { generate_random_h(C, R, options); }
     else { it_error("not implemented"); };
 }
 
@@ -675,7 +675,7 @@ void LDPC_Parity_Regular::generate(
 // LDPC_Parity_Irregular
 // ----------------------------------------------------------------------
 
-LDPC_Parity_Irregular::LDPC_Parity_Irregular(
+ldpc_parity_irregular::ldpc_parity_irregular(
     int Nvar,
     const vec& var_deg,
     const vec& chk_deg,
@@ -685,7 +685,7 @@ LDPC_Parity_Irregular::LDPC_Parity_Irregular(
     generate(Nvar, var_deg, chk_deg, method, options);
 }
 
-void LDPC_Parity_Irregular::generate(
+void ldpc_parity_irregular::generate(
     int Nvar,
     const vec& var_deg,
     const vec& chk_deg,
@@ -693,9 +693,9 @@ void LDPC_Parity_Irregular::generate(
     const ivec& options
 ) {
     ivec C, R;
-    compute_CR(var_deg, chk_deg, Nvar, C, R);
+    compute_cr(var_deg, chk_deg, Nvar, C, R);
 
-    if (method == "rand") { generate_random_H(C, R, options); }
+    if (method == "rand") { generate_random_h(C, R, options); }
     else { it_error("not implemented"); };
 }
 
@@ -703,16 +703,16 @@ void LDPC_Parity_Irregular::generate(
 // BLDPC_Parity
 // ----------------------------------------------------------------------
 
-BLDPC_Parity::BLDPC_Parity(const imat& base_matrix, int exp_factor) {
+bldpc_parity::bldpc_parity(const imat& base_matrix, int exp_factor) {
     expand_base(base_matrix, exp_factor);
 }
 
-BLDPC_Parity::BLDPC_Parity(const std::string& filename, int exp_factor) {
+bldpc_parity::bldpc_parity(const std::string& filename, int exp_factor) {
     load_base_matrix(filename);
     expand_base(H_b, exp_factor);
 }
 
-void BLDPC_Parity::expand_base(const imat& base_matrix, int exp_factor) {
+void bldpc_parity::expand_base(const imat& base_matrix, int exp_factor) {
     Z = exp_factor;
     H_b = base_matrix;
     H_b_valid = true;
@@ -735,17 +735,17 @@ void BLDPC_Parity::expand_base(const imat& base_matrix, int exp_factor) {
     }
 }
 
-int BLDPC_Parity::get_exp_factor() const { return Z; }
+int bldpc_parity::get_exp_factor() const { return Z; }
 
-imat BLDPC_Parity::get_base_matrix() const { return H_b; }
+imat bldpc_parity::get_base_matrix() const { return H_b; }
 
-void BLDPC_Parity::set_exp_factor(int exp_factor) {
+void bldpc_parity::set_exp_factor(int exp_factor) {
     Z = exp_factor;
     if (H_b_valid) { expand_base(H_b, exp_factor); }
     else { calculate_base_matrix(); }
 }
 
-void BLDPC_Parity::load_base_matrix(const std::string& filename) {
+void bldpc_parity::load_base_matrix(const std::string& filename) {
     std::ifstream bm_file(filename.c_str());
     it_assert(
         bm_file.is_open(),
@@ -787,7 +787,7 @@ void BLDPC_Parity::load_base_matrix(const std::string& filename) {
     init_flag = false;
 }
 
-void BLDPC_Parity::save_base_matrix(const std::string& filename) const {
+void bldpc_parity::save_base_matrix(const std::string& filename) const {
     it_assert(
         H_b_valid,
         "BLDPC_Parity::save_base_matrix(): Base matrix is "
@@ -809,7 +809,7 @@ void BLDPC_Parity::save_base_matrix(const std::string& filename) const {
     bm_file.close();
 }
 
-void BLDPC_Parity::calculate_base_matrix() {
+void bldpc_parity::calculate_base_matrix() {
     std::string error_str
         = "BLDPC_Parity::calculate_base_matrix(): "
           "Invalid BLDPC matrix. Cannot calculate base matrix from it.";
@@ -847,19 +847,19 @@ void BLDPC_Parity::calculate_base_matrix() {
 // LDPC_Generator_Systematic
 // ----------------------------------------------------------------------
 
-LDPC_Generator_Systematic::LDPC_Generator_Systematic(
-    LDPC_Parity* const H,
+ldpc_generator_systematic::ldpc_generator_systematic(
+    ldpc_parity* const H,
     bool natural_ordering,
     const ivec& ind
 )
-    : LDPC_Generator("systematic")
+    : ldpc_generator("systematic")
     , G() {
     ivec tmp;
     tmp = construct(H, natural_ordering, ind);
 }
 
-ivec LDPC_Generator_Systematic::construct(
-    LDPC_Parity* const H,
+ivec ldpc_generator_systematic::construct(
+    ldpc_parity* const H,
     bool natural_ordering,
     const ivec& avoid_cols
 ) {
@@ -867,7 +867,7 @@ ivec LDPC_Generator_Systematic::construct(
     int ncheck = H->get_ncheck();
 
     // create dense representation of parity check matrix
-    GF2mat Hd(H->get_H());
+    GF2mat Hd(H->get_h());
 
     // -- Determine initial column ordering --
     ivec col_order(nvar);
@@ -938,7 +938,7 @@ ivec LDPC_Generator_Systematic::construct(
 
     // -- Permute the columns of the parity check matrix --
     GF2mat P = P1.concatenate_horizontal(P2);
-    *H = LDPC_Parity(ncheck, nvar);
+    *H = ldpc_parity(ncheck, nvar);
     // brute force copy from P to H
     for (int i = 0; i < ncheck; i++) {
         for (int j = 0; j < nvar; j++) {
@@ -948,7 +948,7 @@ ivec LDPC_Generator_Systematic::construct(
 
     // -- Check that the result was correct --
     it_assert_debug(
-        (GF2mat(H->get_H()) * (gf2dense_eye(nvar - ncheck).concatenate_horizontal(G)).transpose())
+        (GF2mat(H->get_h()) * (gf2dense_eye(nvar - ncheck).concatenate_horizontal(G)).transpose())
             .is_zero(),
         "LDPC_Generator_Systematic::construct(): Incorrect generator matrix G"
     );
@@ -961,7 +961,7 @@ ivec LDPC_Generator_Systematic::construct(
     return actual_ordering;
 }
 
-void LDPC_Generator_Systematic::save(const std::string& filename) const {
+void ldpc_generator_systematic::save(const std::string& filename) const {
     it_file f(filename);
     int ver;
     f >> Name("Fileversion") >> ver;
@@ -974,7 +974,7 @@ void LDPC_Generator_Systematic::save(const std::string& filename) const {
     f.close();
 }
 
-void LDPC_Generator_Systematic::load(const std::string& filename) {
+void ldpc_generator_systematic::load(const std::string& filename) {
     it_ifile f(filename);
     int ver;
     f >> Name("Fileversion") >> ver;
@@ -991,7 +991,7 @@ void LDPC_Generator_Systematic::load(const std::string& filename) {
     mark_initialized();
 }
 
-void LDPC_Generator_Systematic::encode(const bvec& input, bvec& output) {
+void ldpc_generator_systematic::encode(const bvec& input, bvec& output) {
     it_assert(
         is_initialized(),
         "LDPC_Generator_Systematic::encode(): Systematic "
@@ -1011,8 +1011,8 @@ void LDPC_Generator_Systematic::encode(const bvec& input, bvec& output) {
 // BLDPC_Generator
 // ----------------------------------------------------------------------
 
-BLDPC_Generator::BLDPC_Generator(const BLDPC_Parity* const H, const std::string type)
-    : LDPC_Generator(type)
+bldpc_generator::bldpc_generator(const bldpc_parity* const H, const std::string type)
+    : ldpc_generator(type)
     , H_enc()
     , N(0)
     , M(0)
@@ -1021,7 +1021,7 @@ BLDPC_Generator::BLDPC_Generator(const BLDPC_Parity* const H, const std::string 
     construct(H);
 }
 
-void BLDPC_Generator::encode(const bvec& input, bvec& output) {
+void bldpc_generator::encode(const bvec& input, bvec& output) {
     it_assert(
         is_initialized(),
         "BLDPC_Generator::encode(): Cannot encode with not "
@@ -1051,9 +1051,9 @@ void BLDPC_Generator::encode(const bvec& input, bvec& output) {
     }
 }
 
-void BLDPC_Generator::construct(const BLDPC_Parity* const H) {
+void bldpc_generator::construct(const bldpc_parity* const H) {
     if (H != 0 && H->is_valid()) {
-        H_enc = H->get_H(); // sparse to dense conversion
+        H_enc = H->get_h(); // sparse to dense conversion
         Z = H->get_exp_factor();
         N = H_enc.cols();
         M = H_enc.rows();
@@ -1100,7 +1100,7 @@ void BLDPC_Generator::construct(const BLDPC_Parity* const H) {
     }
 }
 
-void BLDPC_Generator::save(const std::string& filename) const {
+void bldpc_generator::save(const std::string& filename) const {
     it_assert(is_initialized(), "BLDPC_Generator::save(): Can not save not initialized generator");
     // Every Z-th row of H_enc until M-Z
     GF2mat H_T(M / Z - 1, N);
@@ -1123,7 +1123,7 @@ void BLDPC_Generator::save(const std::string& filename) const {
     f.close();
 }
 
-void BLDPC_Generator::load(const std::string& filename) {
+void bldpc_generator::load(const std::string& filename) {
     GF2mat H_T, H_Z;
 
     it_ifile f(filename);
@@ -1163,20 +1163,20 @@ void BLDPC_Generator::load(const std::string& filename) {
 // LDPC_Code
 // ----------------------------------------------------------------------
 
-LDPC_Code::LDPC_Code()
+ldpc_code::ldpc_code()
     : H_defined(false)
     , G_defined(false)
     , dec_method(new std::string)
     , max_iters(50)
     , psc(true)
     , pisc(false)
-    , llrcalc(LLR_calc_unit()) {
+    , llrcalc(llr_calc_unit()) {
     set_decoding_method("BP");
 }
 
-LDPC_Code::LDPC_Code(
-    const LDPC_Parity* const H,
-    LDPC_Generator* const G_in,
+ldpc_code::ldpc_code(
+    const ldpc_parity* const H,
+    ldpc_generator* const G_in,
     bool perform_integrity_check
 )
     : H_defined(false)
@@ -1185,26 +1185,26 @@ LDPC_Code::LDPC_Code(
     , max_iters(50)
     , psc(true)
     , pisc(false)
-    , llrcalc(LLR_calc_unit()) {
+    , llrcalc(llr_calc_unit()) {
     set_decoding_method("BP");
     set_code(H, G_in, perform_integrity_check);
 }
 
-LDPC_Code::LDPC_Code(const std::string& filename, LDPC_Generator* const G_in)
+ldpc_code::ldpc_code(const std::string& filename, ldpc_generator* const G_in)
     : H_defined(false)
     , G_defined(false)
     , dec_method(new std::string)
     , max_iters(50)
     , psc(true)
     , pisc(false)
-    , llrcalc(LLR_calc_unit()) {
+    , llrcalc(llr_calc_unit()) {
     set_decoding_method("BP");
     load_code(filename, G_in);
 }
 
-void LDPC_Code::set_code(
-    const LDPC_Parity* const H,
-    LDPC_Generator* const G_in,
+void ldpc_code::set_code(
+    const ldpc_parity* const H,
+    ldpc_generator* const G_in,
     bool perform_integrity_check
 ) {
     decoder_parameterization(H);
@@ -1217,7 +1217,7 @@ void LDPC_Code::set_code(
     }
 }
 
-void LDPC_Code::load_code(const std::string& filename, LDPC_Generator* const G_in) {
+void ldpc_code::load_code(const std::string& filename, ldpc_generator* const G_in) {
     it_info_debug("LDPC_Code::load_code(): Loading LDPC codec from " << filename);
 
     it_ifile f(filename);
@@ -1267,7 +1267,7 @@ void LDPC_Code::load_code(const std::string& filename, LDPC_Generator* const G_i
     setup_decoder();
 }
 
-void LDPC_Code::save_code(const std::string& filename) const {
+void ldpc_code::save_code(const std::string& filename) const {
     it_assert(
         H_defined,
         "LDPC_Code::save_to_file(): There is no parity "
@@ -1302,7 +1302,7 @@ void LDPC_Code::save_code(const std::string& filename) const {
     it_info_debug("LDPC_Code::save_code(): Successfully saved LDPC codec to " << filename);
 }
 
-void LDPC_Code::set_decoding_method(const std::string& method_in) {
+void ldpc_code::set_decoding_method(const std::string& method_in) {
     it_assert(
         (method_in == "bp") || (method_in == "BP"),
         "LDPC_Code::set_decoding_method(): Not implemented decoding method"
@@ -1310,7 +1310,7 @@ void LDPC_Code::set_decoding_method(const std::string& method_in) {
     *dec_method = method_in;
 }
 
-void LDPC_Code::set_exit_conditions(
+void ldpc_code::set_exit_conditions(
     int max_iters_in,
     bool syndr_check_each_iter,
     bool syndr_check_at_start
@@ -1325,9 +1325,9 @@ void LDPC_Code::set_exit_conditions(
     pisc = syndr_check_at_start;
 }
 
-void LDPC_Code::set_llrcalc(const LLR_calc_unit& llrcalc_in) { llrcalc = llrcalc_in; }
+void ldpc_code::set_llrcalc(const llr_calc_unit& llrcalc_in) { llrcalc = llrcalc_in; }
 
-void LDPC_Code::encode(const bvec& input, bvec& output) {
+void ldpc_code::encode(const bvec& input, bvec& output) {
     it_assert(
         G_defined,
         "LDPC_Code::encode(): LDPC Generator is required "
@@ -1341,39 +1341,39 @@ void LDPC_Code::encode(const bvec& input, bvec& output) {
     );
 }
 
-bvec LDPC_Code::encode(const bvec& input) {
+bvec ldpc_code::encode(const bvec& input) {
     bvec result;
     encode(input, result);
     return result;
 }
 
-void LDPC_Code::decode(const vec& llr_in, bvec& syst_bits) {
+void ldpc_code::decode(const vec& llr_in, bvec& syst_bits) {
     QLLRvec qllrin = llrcalc.to_qllr(llr_in);
     QLLRvec qllrout;
     bp_decode(qllrin, qllrout);
     syst_bits = (qllrout.left(nvar - ncheck) < 0);
 }
 
-bvec LDPC_Code::decode(const vec& llr_in) {
+bvec ldpc_code::decode(const vec& llr_in) {
     bvec syst_bits;
     decode(llr_in, syst_bits);
     return syst_bits;
 }
 
-void LDPC_Code::decode_soft_out(const vec& llr_in, vec& llr_out) {
+void ldpc_code::decode_soft_out(const vec& llr_in, vec& llr_out) {
     QLLRvec qllrin = llrcalc.to_qllr(llr_in);
     QLLRvec qllrout;
     bp_decode(qllrin, qllrout);
     llr_out = llrcalc.to_double(qllrout);
 }
 
-vec LDPC_Code::decode_soft_out(const vec& llr_in) {
+vec ldpc_code::decode_soft_out(const vec& llr_in) {
     vec llr_out;
     decode_soft_out(llr_in, llr_out);
     return llr_out;
 }
 
-int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
+int ldpc_code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
     // Note the IT++ convention that a sure zero corresponds to
     // LLR=+infinity
     it_assert(
@@ -1435,9 +1435,9 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
                 QLLR m1 = mvc[jind[j1]];
                 int j2 = j1 + ncheck;
                 QLLR m2 = mvc[jind[j2]];
-                mcv[j0] = llrcalc.Boxplus(m1, m2);
-                mcv[j1] = llrcalc.Boxplus(m0, m2);
-                mcv[j2] = llrcalc.Boxplus(m0, m1);
+                mcv[j0] = llrcalc.boxplus(m1, m2);
+                mcv[j1] = llrcalc.boxplus(m0, m2);
+                mcv[j2] = llrcalc.boxplus(m0, m1);
                 break;
             }
             case 4:
@@ -1450,12 +1450,12 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
                 QLLR m2 = mvc[jind[j2]];
                 int j3 = j2 + ncheck;
                 QLLR m3 = mvc[jind[j3]];
-                QLLR m01 = llrcalc.Boxplus(m0, m1);
-                QLLR m23 = llrcalc.Boxplus(m2, m3);
-                mcv[j0] = llrcalc.Boxplus(m1, m23);
-                mcv[j1] = llrcalc.Boxplus(m0, m23);
-                mcv[j2] = llrcalc.Boxplus(m01, m3);
-                mcv[j3] = llrcalc.Boxplus(m01, m2);
+                QLLR m01 = llrcalc.boxplus(m0, m1);
+                QLLR m23 = llrcalc.boxplus(m2, m3);
+                mcv[j0] = llrcalc.boxplus(m1, m23);
+                mcv[j1] = llrcalc.boxplus(m0, m23);
+                mcv[j2] = llrcalc.boxplus(m01, m3);
+                mcv[j3] = llrcalc.boxplus(m01, m2);
                 break;
             }
             case 5:
@@ -1470,15 +1470,15 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
                 QLLR m3 = mvc[jind[j3]];
                 int j4 = j3 + ncheck;
                 QLLR m4 = mvc[jind[j4]];
-                QLLR m01 = llrcalc.Boxplus(m0, m1);
-                QLLR m02 = llrcalc.Boxplus(m01, m2);
-                QLLR m34 = llrcalc.Boxplus(m3, m4);
-                QLLR m24 = llrcalc.Boxplus(m2, m34);
-                mcv[j0] = llrcalc.Boxplus(m1, m24);
-                mcv[j1] = llrcalc.Boxplus(m0, m24);
-                mcv[j2] = llrcalc.Boxplus(m01, m34);
-                mcv[j3] = llrcalc.Boxplus(m02, m4);
-                mcv[j4] = llrcalc.Boxplus(m02, m3);
+                QLLR m01 = llrcalc.boxplus(m0, m1);
+                QLLR m02 = llrcalc.boxplus(m01, m2);
+                QLLR m34 = llrcalc.boxplus(m3, m4);
+                QLLR m24 = llrcalc.boxplus(m2, m34);
+                mcv[j0] = llrcalc.boxplus(m1, m24);
+                mcv[j1] = llrcalc.boxplus(m0, m24);
+                mcv[j2] = llrcalc.boxplus(m01, m34);
+                mcv[j3] = llrcalc.boxplus(m02, m4);
+                mcv[j4] = llrcalc.boxplus(m02, m3);
                 break;
             }
             case 6:
@@ -1495,18 +1495,18 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
                 QLLR m4 = mvc[jind[j4]];
                 int j5 = j4 + ncheck;
                 QLLR m5 = mvc[jind[j5]];
-                QLLR m01 = llrcalc.Boxplus(m0, m1);
-                QLLR m23 = llrcalc.Boxplus(m2, m3);
-                QLLR m45 = llrcalc.Boxplus(m4, m5);
-                QLLR m03 = llrcalc.Boxplus(m01, m23);
-                QLLR m25 = llrcalc.Boxplus(m23, m45);
-                QLLR m0145 = llrcalc.Boxplus(m01, m45);
-                mcv[j0] = llrcalc.Boxplus(m1, m25);
-                mcv[j1] = llrcalc.Boxplus(m0, m25);
-                mcv[j2] = llrcalc.Boxplus(m0145, m3);
-                mcv[j3] = llrcalc.Boxplus(m0145, m2);
-                mcv[j4] = llrcalc.Boxplus(m03, m5);
-                mcv[j5] = llrcalc.Boxplus(m03, m4);
+                QLLR m01 = llrcalc.boxplus(m0, m1);
+                QLLR m23 = llrcalc.boxplus(m2, m3);
+                QLLR m45 = llrcalc.boxplus(m4, m5);
+                QLLR m03 = llrcalc.boxplus(m01, m23);
+                QLLR m25 = llrcalc.boxplus(m23, m45);
+                QLLR m0145 = llrcalc.boxplus(m01, m45);
+                mcv[j0] = llrcalc.boxplus(m1, m25);
+                mcv[j1] = llrcalc.boxplus(m0, m25);
+                mcv[j2] = llrcalc.boxplus(m0145, m3);
+                mcv[j3] = llrcalc.boxplus(m0145, m2);
+                mcv[j4] = llrcalc.boxplus(m03, m5);
+                mcv[j5] = llrcalc.boxplus(m03, m4);
                 break;
             }
             default:
@@ -1530,15 +1530,15 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
                 ml[0] = m[0];
                 mr[0] = m[nodes];
                 for (int i = 1; i < nodes; i++) {
-                    ml[i] = llrcalc.Boxplus(ml[i - 1], m[i]);
-                    mr[i] = llrcalc.Boxplus(mr[i - 1], m[nodes - i]);
+                    ml[i] = llrcalc.boxplus(ml[i - 1], m[i]);
+                    mr[i] = llrcalc.boxplus(mr[i - 1], m[nodes - i]);
                 }
 
                 // merge partial sums
                 mcv[jj[0]] = mr[nodes - 1];
                 mcv[jj[nodes]] = ml[nodes - 1];
                 for (int i = 1; i < nodes; i++) {
-                    mcv[jj[i]] = llrcalc.Boxplus(ml[i - 1], mr[nodes - 1 - i]);
+                    mcv[jj[i]] = llrcalc.boxplus(ml[i - 1], mr[nodes - 1 - i]);
                 }
             }
             } // switch statement
@@ -1629,12 +1629,12 @@ int LDPC_Code::bp_decode(const QLLRvec& LLRin, QLLRvec& LLRout) {
     return (is_valid_codeword ? iter : -iter);
 }
 
-bool LDPC_Code::syndrome_check(const bvec& x) const {
+bool ldpc_code::syndrome_check(const bvec& x) const {
     QLLRvec llr = 1 - 2 * to_ivec(x);
     return syndrome_check(llr);
 }
 
-bool LDPC_Code::syndrome_check(const QLLRvec& LLR) const {
+bool ldpc_code::syndrome_check(const QLLRvec& LLR) const {
     // Please note the IT++ convention that a sure zero corresponds to
     // LLR=+infinity
     int i, j, synd, vi;
@@ -1654,7 +1654,7 @@ bool LDPC_Code::syndrome_check(const QLLRvec& LLR) const {
     return true; // codeword is valid
 };
 
-QLLRvec LDPC_Code::soft_syndrome_check(const QLLRvec& LLR) const {
+QLLRvec ldpc_code::soft_syndrome_check(const QLLRvec& LLR) const {
     QLLRvec result(ncheck);
     int i, j, vi, vind;
 
@@ -1663,7 +1663,7 @@ QLLRvec LDPC_Code::soft_syndrome_check(const QLLRvec& LLR) const {
         vind = j;
         for (i = 0; i < sumX2(j); i++) {
             vi = V(vind);
-            result(j) = llrcalc.Boxplus(LLR(vi), result(j));
+            result(j) = llrcalc.boxplus(LLR(vi), result(j));
             vind += ncheck;
         }
     }
@@ -1675,7 +1675,7 @@ QLLRvec LDPC_Code::soft_syndrome_check(const QLLRvec& LLR) const {
 // LDPC_Code private methods
 // ----------------------------------------------------------------------
 
-void LDPC_Code::decoder_parameterization(const LDPC_Parity* const Hmat) {
+void ldpc_code::decoder_parameterization(const ldpc_parity* const Hmat) {
     // copy basic parameters
     sumX1 = Hmat->sumX1;
     sumX2 = Hmat->sumX2;
@@ -1745,14 +1745,14 @@ void LDPC_Code::decoder_parameterization(const LDPC_Parity* const Hmat) {
     H_defined = true;
 }
 
-void LDPC_Code::setup_decoder() {
+void ldpc_code::setup_decoder() {
     if (H_defined) {
         mcv.set_size(max(sumX2) * ncheck);
         mvc.set_size(max(sumX1) * nvar);
     }
 }
 
-void LDPC_Code::integrity_check() {
+void ldpc_code::integrity_check() {
     if (G_defined) {
         it_info_debug(
             "LDPC_Code::integrity_check(): Checking integrity of "
@@ -1779,7 +1779,7 @@ void LDPC_Code::integrity_check() {
 // Related functions
 // ----------------------------------------------------------------------
 
-std::ostream& operator<<(std::ostream& os, const LDPC_Code& C) {
+std::ostream& operator<<(std::ostream& os, const ldpc_code& C) {
     ivec rdeg = zeros_i(max(C.sumX2) + 1);
     for (int i = 0; i < C.ncheck; i++) { rdeg(C.sumX2(i))++; }
 

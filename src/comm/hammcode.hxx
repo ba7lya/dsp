@@ -40,13 +40,13 @@ namespace ba7lya::dsp {
   \ingroup fec
   \brief Binary Hamming codes
 */
-class ITPP_EXPORT Hamming_Code : public Channel_Code {
+class ITPP_EXPORT hamming_code : public channel_code {
 public:
     //! Constructor for \c hamming(n,k). n = pow(2,m)-1 and k = pow(2,m)-m-1.
-    Hamming_Code(int m);
+    hamming_code(int m);
 
     //! Destructor
-    virtual ~Hamming_Code() {}
+    virtual ~hamming_code() {}
 
     //! Hamming encoder. Will truncate some bits if not \a length = \c integer * \a k.
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits);
@@ -72,16 +72,16 @@ public:
     int get_k() const { return k; };
 
     //! Gets the parity check matrix for the code.
-    bmat get_H() const { return H; };
+    bmat get_h() const { return H; };
 
     //! Gets the generator matrix for the code.
-    bmat get_G() const { return G; };
+    bmat get_g() const { return G; };
 
 private:
     int n, k;
     bmat H, G;
-    void generate_H(void);
-    void generate_G(void);
+    void generate_h(void);
+    void generate_g(void);
 };
 
 } // namespace ba7lya::dsp

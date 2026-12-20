@@ -43,13 +43,13 @@ namespace ChebyshevII {
 // "Chebyshev Filter Properties"
 // http://cnx.org/content/m16906/latest/
 
-AnalogLowPass::AnalogLowPass ()
+analog_low_pass::analog_low_pass ()
   : m_numPoles (-1)
 {
-  setNormal (0, 1);
+  set_normal (0, 1);
 }
 
-void AnalogLowPass::design (int numPoles,
+void analog_low_pass::design (int numPoles,
                             double stopBandDb)
 {
   if (m_numPoles != numPoles ||
@@ -73,7 +73,7 @@ void AnalogLowPass::design (int numPoles,
       const double b = cosh_v0 * sin ((k - numPoles) * fn);
       const double d2 = a * a + b * b;
       const double im = 1 / cos (k * fn);
-      addPoleZeroConjugatePairs (complex_t (a / d2, b / d2),
+      add_pole_zero_conjugate_pairs (complex_t (a / d2, b / d2),
                                        complex_t (0, im));
     }
 
@@ -93,13 +93,13 @@ void AnalogLowPass::design (int numPoles,
 // http://www.ece.rutgers.edu/~orfanidi/ece521/hpeq.pdf
 //
 
-AnalogLowShelf::AnalogLowShelf ()
+analog_low_shelf::analog_low_shelf ()
   : m_numPoles (-1)
 {
-  setNormal (doublePi, 1);
+  set_normal (doublePi, 1);
 }
 
-void AnalogLowShelf::design (int numPoles,
+void analog_low_shelf::design (int numPoles,
                              double gainDb,
                              double stopBandDb)
 {
@@ -146,7 +146,7 @@ void AnalogLowShelf::design (int numPoles,
       const double a = doublePi * (2 * i - 1) / n2;
       const double sn = sin (a);
       const double cs = cos (a);
-      addPoleZeroConjugatePairs (complex_t (-sn * sinh_u, cs * cosh_u),
+      add_pole_zero_conjugate_pairs (complex_t (-sn * sinh_u, cs * cosh_u),
                                        complex_t (-sn * sinh_v, cs * cosh_v));
     }
 
@@ -157,91 +157,91 @@ void AnalogLowShelf::design (int numPoles,
 
 //------------------------------------------------------------------------------
 
-void LowPassBase::setup (int order,
+void low_pass_base::setup (int order,
                          double cutoffFrequency,
                          double stopBandDb)
 {
   m_analogProto.design (order, stopBandDb);
 
-  LowPassTransform (cutoffFrequency,
+  low_pass_transform (cutoffFrequency,
                     m_digitalProto,
                     m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void HighPassBase::setup (int order,
+void high_pass_base::setup (int order,
                           double cutoffFrequency,
                           double stopBandDb)
 {
   m_analogProto.design (order, stopBandDb);
 
-  HighPassTransform (cutoffFrequency,
+  high_pass_transform (cutoffFrequency,
                      m_digitalProto,
                      m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void BandPassBase::setup (int order,
+void band_pass_base::setup (int order,
                           double centerFrequency,
                           double widthFrequency,
                           double stopBandDb)
 {
   m_analogProto.design (order, stopBandDb);
 
-  BandPassTransform (centerFrequency,
+  band_pass_transform (centerFrequency,
                      widthFrequency,
                      m_digitalProto,
                      m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void BandStopBase::setup (int order,
+void band_stop_base::setup (int order,
                           double centerFrequency,
                           double widthFrequency,
                           double stopBandDb)
 {
   m_analogProto.design (order, stopBandDb);
 
-  BandStopTransform (centerFrequency,
+  band_stop_transform (centerFrequency,
                      widthFrequency,
                      m_digitalProto,
                      m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void LowShelfBase::setup (int order,
+void low_shelf_base::setup (int order,
                           double cutoffFrequency,
                           double gainDb,
                           double stopBandDb)
 {
   m_analogProto.design (order, gainDb, stopBandDb);
 
-  LowPassTransform (cutoffFrequency,
+  low_pass_transform (cutoffFrequency,
                     m_digitalProto,
                     m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void HighShelfBase::setup (int order,
+void high_shelf_base::setup (int order,
                            double cutoffFrequency,
                            double gainDb,
                            double stopBandDb)
 {
   m_analogProto.design (order, gainDb, stopBandDb);
 
-  HighPassTransform (cutoffFrequency,
+  high_pass_transform (cutoffFrequency,
                      m_digitalProto,
                      m_analogProto);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
-void BandShelfBase::setup (int order,
+void band_shelf_base::setup (int order,
                            double centerFrequency,
                            double widthFrequency,
                            double gainDb,
@@ -249,14 +249,14 @@ void BandShelfBase::setup (int order,
 {
   m_analogProto.design (order, gainDb, stopBandDb);
 
-  BandPassTransform (centerFrequency,
+  band_pass_transform (centerFrequency,
                      widthFrequency,
                      m_digitalProto,
                      m_analogProto);
 
-  m_digitalProto.setNormal ( (centerFrequency < 0.25) ? doublePi : 0, 1);
+  m_digitalProto.set_normal ( (centerFrequency < 0.25) ? doublePi : 0, 1);
 
-  Cascade::setLayout (m_digitalProto);
+  cascade::set_layout (m_digitalProto);
 }
 
 }

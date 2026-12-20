@@ -30,7 +30,7 @@ namespace Aquila
      * @param x value to add
      * @return updated source
      */
-    SignalSource& SignalSource::operator+=(SampleType x)
+    signal_source& signal_source::operator+=(SampleType x)
     {
         std::transform(
             std::begin(m_data),
@@ -47,7 +47,7 @@ namespace Aquila
      * @param rhs source on the right-hand side of the operator
      * @return sum of two sources
      */
-    SignalSource& SignalSource::operator+=(const SignalSource& rhs)
+    signal_source& signal_source::operator+=(const signal_source& rhs)
     {
         std::transform(
             std::begin(m_data),
@@ -65,7 +65,7 @@ namespace Aquila
      * @param x multiplier
      * @return updated source
      */
-    SignalSource& SignalSource::operator*=(SampleType x)
+    signal_source& signal_source::operator*=(SampleType x)
     {
         std::transform(
             std::begin(m_data),
@@ -82,7 +82,7 @@ namespace Aquila
      * @param rhs source on the right-hand side of the operator
      * @return product of two sources
      */
-    SignalSource& SignalSource::operator*=(const SignalSource& rhs)
+    signal_source& signal_source::operator*=(const signal_source& rhs)
     {
         std::transform(
             std::begin(m_data),
@@ -94,85 +94,85 @@ namespace Aquila
         return *this;
     }
 
-    SignalSource operator+(const SignalSource& lhs, SampleType x)
+    signal_source operator+(const signal_source& lhs, SampleType x)
     {
-        SignalSource result(lhs);
+        signal_source result(lhs);
         return result += x;
     }
 
-    SignalSource operator+(SignalSource&& lhs, SampleType x)
+    signal_source operator+(signal_source&& lhs, SampleType x)
     {
         lhs += x;
         return std::move(lhs);
     }
 
-    SignalSource operator+(SampleType x, const SignalSource& rhs)
+    signal_source operator+(SampleType x, const signal_source& rhs)
     {
-        SignalSource result(rhs);
+        signal_source result(rhs);
         return result += x;
     }
 
-    SignalSource operator+(SampleType x, SignalSource&& rhs)
+    signal_source operator+(SampleType x, signal_source&& rhs)
     {
         rhs += x;
         return std::move(rhs);
     }
 
-    SignalSource operator+(const SignalSource& lhs, const SignalSource& rhs)
+    signal_source operator+(const signal_source& lhs, const signal_source& rhs)
     {
-        SignalSource result(lhs);
+        signal_source result(lhs);
         return result += rhs;
     }
 
-    SignalSource operator+(SignalSource&& lhs, const SignalSource& rhs)
+    signal_source operator+(signal_source&& lhs, const signal_source& rhs)
     {
         lhs += rhs;
         return std::move(lhs);
     }
 
-    SignalSource operator+(const SignalSource& lhs, SignalSource&& rhs)
+    signal_source operator+(const signal_source& lhs, signal_source&& rhs)
     {
         rhs += lhs;
         return std::move(rhs);
     }
 
-    SignalSource operator*(const SignalSource& lhs, SampleType x)
+    signal_source operator*(const signal_source& lhs, SampleType x)
     {
-        SignalSource result(lhs);
+        signal_source result(lhs);
         return result *= x;
     }
 
-    SignalSource operator*(SignalSource&& lhs, SampleType x)
+    signal_source operator*(signal_source&& lhs, SampleType x)
     {
         lhs *= x;
         return std::move(lhs);
     }
 
-    SignalSource operator*(SampleType x, const SignalSource& rhs)
+    signal_source operator*(SampleType x, const signal_source& rhs)
     {
-        SignalSource result(rhs);
+        signal_source result(rhs);
         return result *= x;
     }
 
-    SignalSource operator*(SampleType x, SignalSource&& rhs)
+    signal_source operator*(SampleType x, signal_source&& rhs)
     {
         rhs *= x;
         return std::move(rhs);
     }
 
-    SignalSource operator*(const SignalSource& lhs, const SignalSource& rhs)
+    signal_source operator*(const signal_source& lhs, const signal_source& rhs)
     {
-        SignalSource result(lhs);
+        signal_source result(lhs);
         return result *= rhs;
     }
 
-    SignalSource operator*(SignalSource&& lhs, const SignalSource& rhs)
+    signal_source operator*(signal_source&& lhs, const signal_source& rhs)
     {
         lhs *= rhs;
         return std::move(lhs);
     }
 
-    SignalSource operator*(const SignalSource& lhs, SignalSource&& rhs)
+    signal_source operator*(const signal_source& lhs, signal_source&& rhs)
     {
         rhs *= lhs;
         return std::move(rhs);
@@ -184,10 +184,10 @@ namespace Aquila
      * @param source signal source
      * @return signal mean
      */
-    double mean(const SignalSource& source)
+    double mean(const signal_source& source)
     {
         double sum = std::accumulate(std::begin(source), std::end(source), 0.0);
-        return sum / source.getSamplesCount();
+        return sum / source.get_samples_count();
     }
 
     /**
@@ -196,7 +196,7 @@ namespace Aquila
      * @param source signal source
      * @return signal energy
      */
-    double energy(const SignalSource& source)
+    double energy(const signal_source& source)
     {
         return std::accumulate(
             std::begin(source),
@@ -214,9 +214,9 @@ namespace Aquila
      * @param source signal source
      * @return signal power
      */
-    double power(const SignalSource& source)
+    double power(const signal_source& source)
     {
-        return energy(source) / source.getSamplesCount();
+        return energy(source) / source.get_samples_count();
     }
 
     /**
@@ -225,7 +225,7 @@ namespace Aquila
      * @param source signal source
      * @return norm
      */
-    double norm(const SignalSource& source)
+    double norm(const signal_source& source)
     {
         return std::sqrt(energy(source));
     }
@@ -236,7 +236,7 @@ namespace Aquila
      * @param source signal source
      * @return RMS level
      */
-    double rms(const SignalSource& source)
+    double rms(const signal_source& source)
     {
         return std::sqrt(power(source));
     }

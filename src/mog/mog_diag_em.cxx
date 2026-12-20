@@ -16,7 +16,7 @@
 namespace ba7lya::dsp {
 
 //! update log versions of parameters and any necessary constants
-void inline MOG_diag_EM_sup::update_internals() {
+void inline mog_diag_em_sup::update_internals() {
     double Ddiv2_log_2pi = D / 2.0 * std::log(m_2pi);
 
     for (int k = 0; k < K; k++) { c_log_weights[k] = std::log(c_weights[k]); }
@@ -37,7 +37,7 @@ void inline MOG_diag_EM_sup::update_internals() {
 }
 
 //! for helping to avoid numerical instability
-void inline MOG_diag_EM_sup::sanitise_params() {
+void inline mog_diag_em_sup::sanitise_params() {
     double acc = 0.0;
     for (int k = 0; k < K; k++) {
         if (c_weights[k] < weight_floor) { c_weights[k] = weight_floor; }
@@ -54,7 +54,7 @@ void inline MOG_diag_EM_sup::sanitise_params() {
 }
 
 //! update parameters using the Maximum Likelihood version of the EM algorithm
-double MOG_diag_EM_sup::ml_update_params() {
+double mog_diag_em_sup::ml_update_params() {
     double acc_loglhood = 0.0;
 
     for (int k = 0; k < K; k++) {
@@ -74,7 +74,7 @@ double MOG_diag_EM_sup::ml_update_params() {
 
         bool danger = paranoid;
         for (int k = 0; k < K; k++) {
-            double tmp = c_log_weights[k] + MOG_diag::log_lhood_single_gaus_internal(c_x, k);
+            double tmp = c_log_weights[k] + mog_diag::log_lhood_single_gaus_internal(c_x, k);
             c_tmpvecK[k] = tmp;
             if (tmp >= log_max_K) { danger = true; }
         }
@@ -144,7 +144,7 @@ double MOG_diag_EM_sup::ml_update_params() {
     return (acc_loglhood / N);
 }
 
-void MOG_diag_EM_sup::ml_iterate() {
+void mog_diag_em_sup::ml_iterate() {
     using std::cout;
     using std::endl;
     using std::fixed;
@@ -194,9 +194,9 @@ void MOG_diag_EM_sup::ml_iterate() {
     }
 }
 
-void MOG_diag_EM_sup::ml(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_em_sup::ml(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in,
     double var_floor_in,
     double weight_floor_in,
@@ -213,8 +213,8 @@ void MOG_diag_EM_sup::ml(
 
     N = X_in.size();
 
-    Array<vec> means_in = model_in.get_means();
-    Array<vec> diag_covs_in = model_in.get_diag_covs();
+    array<vec> means_in = model_in.get_means();
+    array<vec> diag_covs_in = model_in.get_diag_covs();
     vec weights_in = model_in.get_weights();
 
     init(means_in, diag_covs_in, weights_in);
@@ -274,23 +274,23 @@ void MOG_diag_EM_sup::ml(
     cleanup();
 }
 
-void MOG_diag_EM_sup::map(MOG_diag&, MOG_diag&, Array<vec>&, int, double, double, double, bool) {
+void mog_diag_em_sup::map(mog_diag&, mog_diag&, array<vec>&, int, double, double, double, bool) {
     it_error("MOG_diag_EM_sup::map(): not implemented yet");
 }
 
-void MOG_diag_ML(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_ml(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in,
     double var_floor_in,
     double weight_floor_in,
     bool verbose_in
 ) {
-    MOG_diag_EM_sup EM;
+    mog_diag_em_sup EM;
     EM.ml(model_in, X_in, max_iter_in, var_floor_in, weight_floor_in, verbose_in);
 }
 
-void MOG_diag_MAP(MOG_diag&, MOG_diag&, Array<vec>&, int, double, double, double, bool) {
+void mog_diag_map(mog_diag&, mog_diag&, array<vec>&, int, double, double, double, bool) {
     it_error("MOG_diag_MAP(): not implemented yet");
 }
 

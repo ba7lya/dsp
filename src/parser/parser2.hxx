@@ -76,28 +76,28 @@ namespace ba7lya::dsp {
 /// in the \ref parser module.
 ///
 
-class Parser {
+class parser2 {
 public:
-    Parser();
+    parser2();
 
     /// @brief Sets input file name.
     /// @param filename
-    Parser(const std::string& filename);
+    parser2(const std::string& filename);
 
     /// @brief Uses argc and argv (command line arguments)
     /// @param argc
     /// @param argv
-    Parser(int argc, char* argv[]);
+    parser2(int argc, char* argv[]);
 
     /// @brief Sets input file name and uses argc and argv (command line arguments)
     /// @param filename
     /// @param argc
     /// @param argv
-    Parser(const std::string& filename, int argc, char* argv[]);
+    parser2(const std::string& filename, int argc, char* argv[]);
 
     /// @brief Sets and Array of strings
     /// @param setup
-    Parser(const Array<std::string>& setup);
+    parser2(const array<std::string>& setup);
 
     /// @brief Initialization function. Sets input file name.
     /// @param filename
@@ -117,7 +117,7 @@ public:
 
     /// @brief Initialization function. Sets and Array of strings
     /// @param setup
-    void init(const Array<std::string>& setup);
+    void init(const array<std::string>& setup);
 
     /// @brief Sets silent mode if true, or verbose mode if false
     /// @param v
@@ -164,13 +164,13 @@ private:
 
     void pre_parsing(void);
 
-    Array<std::string> SetupStrings;
+    array<std::string> SetupStrings;
 
     bool VERBOSE;
 };
 
 template<class T>
-bool Parser::get(T& var, const std::string& name, int num) {
+bool parser2::get(T& var, const std::string& name, int num) {
     bool error_flag, print_flag;
     std::string str = findname(name, error_flag, print_flag, num, true);
     std::istringstream buffer(str);
@@ -186,12 +186,12 @@ bool Parser::get(T& var, const std::string& name, int num) {
 }
 
 template<>
-bool Parser::get(std::string& var, const std::string& name, int num);
+bool parser2::get(std::string& var, const std::string& name, int num);
 
 template<>
-bool Parser::get(int& var, const std::string& name, int num);
+bool parser2::get(int& var, const std::string& name, int num);
 
 template<>
-bool Parser::get(bool& var, const std::string& name, int num);
+bool parser2::get(bool& var, const std::string& name, int num);
 
 } // namespace ba7lya::dsp

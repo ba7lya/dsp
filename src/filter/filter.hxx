@@ -147,7 +147,7 @@ struct filter_stats {
 ///
 /// @brief 阶次分析参数
 ///
-struct OrderAnalysisParams {
+struct order_analysis_params {
     int samples_per_revolution = 1024; ///< 每转采样点数
     int max_analysis_order = 100;      ///< 最大分析阶次
     double safety_margin = 0.8;        ///< 安全系数
@@ -168,8 +168,8 @@ public:
     virtual T3 operator()(const T1 sample) { return filter(sample); }
 
     // Filter a vector.
-    virtual Vec<T3> operator()(const Vec<T1>& v) {
-        Vec<T3> y(x.length());
+    virtual vec<T3> operator()(const vec<T1>& v) {
+        vec<T3> y(x.length());
         for (int i = 0; i < x.length(); i++) { y[i] = filter(x[i]); }
         return y;
     }
@@ -338,7 +338,7 @@ private:
     std::atomic<uint64_t> async_counter_ { 0 };
 
     // 平滑过渡
-    struct SmoothTransition {
+    struct smooth_transition {
         double target_cutoff = 0.0;
         double current_cutoff = 0.0;
         double step_size = 0.0;
@@ -351,21 +351,21 @@ private:
 ///
 /// @brief 滤波器性能评估
 ///
-class FilterPerformanceEvaluator {
+class filter_performance_evaluator {
 public:
-    struct FilterMetrics {
+    struct filter_metrics {
         double attenuation_at_stopband; // 阻带衰减
         double ripple_in_passband;      // 通带纹波
         double group_delay_variation;   // 群延迟变化
         double transition_width;        // 过渡带宽度
     };
 
-    FilterMetrics evaluateAntiAliasFilter(
+    filter_metrics evaluate_anti_alias_filter(
         const std::vector<double>& coeffs,
         double fs,
         double f_cutoff
     ) {
-        FilterMetrics metrics;
+        filter_metrics metrics;
 
         // 计算频率响应
         int nfft = 4096;
@@ -388,7 +388,7 @@ public:
         return metrics;
     }
 
-    bool isAntiAliasFilterAdequate(const FilterMetrics& metrics, double target_attenuation = 60.0) {
+    bool is_anti_alias_filter_adequate(const filter_metrics& metrics, double target_attenuation = 60.0) {
         return metrics.attenuation_at_stopband >= target_attenuation
             && metrics.ripple_in_passband <= 0.1; // 0.1dB纹波
     }

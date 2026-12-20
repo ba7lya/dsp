@@ -37,12 +37,12 @@ int main() {
     double dt = 0.1;
 
     Eigen::Matrix5d F = Eigen::Matrix5d::Identity();        // 状态转移矩阵 (非线性模型的线性化近似)
-    Eigen::Matrix5d Q = Eigen::Matrix5d::Identity() * 0.01; // 过程噪声协方差
+    Eigen::Matrix5d q = Eigen::Matrix5d::Identity() * 0.01; // 过程噪声协方差
     Eigen::Matrix<double, 3, 5> H;                          // 观测矩阵
     H << 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0;
     Eigen::Matrix3d R = Eigen::Matrix3d::Identity() * 0.05; // 观测噪声协方差
 
-    kf.set_model(F, Q, H, R);
+    kf.set_model(F, q, H, R);
 
     // 设置控制输入矩阵
     Eigen::Matrix<double, 5, 2> B;

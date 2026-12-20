@@ -45,23 +45,23 @@ namespace ba7lya::dsp {
 // Instantiations
 // ----------------------------------------------------------------------
 
-template class ITPP_EXPORT Block_Interleaver<double>;
-template class ITPP_EXPORT Block_Interleaver<short>;
-template class ITPP_EXPORT Block_Interleaver<int>;
-template class ITPP_EXPORT Block_Interleaver<std::complex<double>>;
-template class ITPP_EXPORT Block_Interleaver<bin>;
+template class ITPP_EXPORT block_interleaver<double>;
+template class ITPP_EXPORT block_interleaver<short>;
+template class ITPP_EXPORT block_interleaver<int>;
+template class ITPP_EXPORT block_interleaver<std::complex<double>>;
+template class ITPP_EXPORT block_interleaver<bin>;
 
-template class ITPP_EXPORT Cross_Interleaver<double>;
-template class ITPP_EXPORT Cross_Interleaver<short>;
-template class ITPP_EXPORT Cross_Interleaver<int>;
-template class ITPP_EXPORT Cross_Interleaver<std::complex<double>>;
-template class ITPP_EXPORT Cross_Interleaver<bin>;
+template class ITPP_EXPORT cross_interleaver<double>;
+template class ITPP_EXPORT cross_interleaver<short>;
+template class ITPP_EXPORT cross_interleaver<int>;
+template class ITPP_EXPORT cross_interleaver<std::complex<double>>;
+template class ITPP_EXPORT cross_interleaver<bin>;
 
-template class ITPP_EXPORT Sequence_Interleaver<double>;
-template class ITPP_EXPORT Sequence_Interleaver<short>;
-template class ITPP_EXPORT Sequence_Interleaver<int>;
-template class ITPP_EXPORT Sequence_Interleaver<std::complex<double>>;
-template class ITPP_EXPORT Sequence_Interleaver<bin>;
+template class ITPP_EXPORT sequence_interleaver<double>;
+template class ITPP_EXPORT sequence_interleaver<short>;
+template class ITPP_EXPORT sequence_interleaver<int>;
+template class ITPP_EXPORT sequence_interleaver<std::complex<double>>;
+template class ITPP_EXPORT sequence_interleaver<bin>;
 
 //! \endcond
 

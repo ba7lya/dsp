@@ -22,93 +22,93 @@ int main(int argc, char** argv)
                  " (c) Zbigniew Siciarz 2010 \n" << std::endl;
 
     const Aquila::FrequencyType SAMPLE_FREQUENCY = 44100;
-    Aquila::SineSynthesizer synth(SAMPLE_FREQUENCY);
+    Aquila::sine_synthesizer synth(SAMPLE_FREQUENCY);
 
-    synth.playNote("A4", 500);
-    synth.playNote("A4", 500);
-    synth.playNote("A4", 500);
-    synth.playNote("F4", 350);
-    synth.playNote("C5", 150);
-    synth.playNote("A4", 500);
-    synth.playNote("F4", 350);
-    synth.playNote("C5", 150);
-    synth.playNote("A4", 650);
+    synth.play_note("A4", 500);
+    synth.play_note("A4", 500);
+    synth.play_note("A4", 500);
+    synth.play_note("F4", 350);
+    synth.play_note("C5", 150);
+    synth.play_note("A4", 500);
+    synth.play_note("F4", 350);
+    synth.play_note("C5", 150);
+    synth.play_note("A4", 650);
 
-    synth.playNote("pause", 150);
+    synth.play_note("pause", 150);
 
-    synth.playNote("E5", 500);
-    synth.playNote("E5", 500);
-    synth.playNote("E5", 500);
-    synth.playNote("F5", 350);
-    synth.playNote("C5", 150);
-    synth.playNote("G4S", 500);
-    synth.playNote("F4", 350);
-    synth.playNote("C5", 150);
-    synth.playNote("A4", 650);
+    synth.play_note("E5", 500);
+    synth.play_note("E5", 500);
+    synth.play_note("E5", 500);
+    synth.play_note("F5", 350);
+    synth.play_note("C5", 150);
+    synth.play_note("G4S", 500);
+    synth.play_note("F4", 350);
+    synth.play_note("C5", 150);
+    synth.play_note("A4", 650);
 
-    synth.playNote("pause", 150);
+    synth.play_note("pause", 150);
 
-    synth.playNote("A5", 500);
-    synth.playNote("A4", 300);
-    synth.playNote("A4", 150);
-    synth.playNote("A5", 400);
-    synth.playNote("G5S", 200);
-    synth.playNote("G5", 200);
-    synth.playNote("F5S", 125);
-    synth.playNote("F5", 125);
-    synth.playNote("F5S", 250);
+    synth.play_note("A5", 500);
+    synth.play_note("A4", 300);
+    synth.play_note("A4", 150);
+    synth.play_note("A5", 400);
+    synth.play_note("G5S", 200);
+    synth.play_note("G5", 200);
+    synth.play_note("F5S", 125);
+    synth.play_note("F5", 125);
+    synth.play_note("F5S", 250);
 
-    synth.playNote("pause", 250);
+    synth.play_note("pause", 250);
 
-    synth.playNote("A4S", 250);
-    synth.playNote("D5S", 400);
-    synth.playNote("D5", 200);
-    synth.playNote("C5S", 200);
-    synth.playNote("C5", 125);
-    synth.playNote("B4", 125);
-    synth.playNote("C5", 250);
+    synth.play_note("A4S", 250);
+    synth.play_note("D5S", 400);
+    synth.play_note("D5", 200);
+    synth.play_note("C5S", 200);
+    synth.play_note("C5", 125);
+    synth.play_note("B4", 125);
+    synth.play_note("C5", 250);
 
-    synth.playNote("pause", 250);
+    synth.play_note("pause", 250);
 
-    synth.playNote("F4", 125);
-    synth.playNote("G4S", 500);
-    synth.playNote("F4", 375);
-    synth.playNote("A4", 125);
-    synth.playNote("C5", 500);
-    synth.playNote("A4", 375);
-    synth.playNote("C5", 125);
-    synth.playNote("E5", 650);
+    synth.play_note("F4", 125);
+    synth.play_note("G4S", 500);
+    synth.play_note("F4", 375);
+    synth.play_note("A4", 125);
+    synth.play_note("C5", 500);
+    synth.play_note("A4", 375);
+    synth.play_note("C5", 125);
+    synth.play_note("E5", 650);
 
-    synth.playNote("A5", 500);
-    synth.playNote("A4", 300);
-    synth.playNote("A4", 150);
-    synth.playNote("A5", 400);
-    synth.playNote("G5S", 200);
-    synth.playNote("G5", 200);
-    synth.playNote("F5S", 125);
-    synth.playNote("F5", 125);
-    synth.playNote("F5S", 250);
+    synth.play_note("A5", 500);
+    synth.play_note("A4", 300);
+    synth.play_note("A4", 150);
+    synth.play_note("A5", 400);
+    synth.play_note("G5S", 200);
+    synth.play_note("G5", 200);
+    synth.play_note("F5S", 125);
+    synth.play_note("F5", 125);
+    synth.play_note("F5S", 250);
 
-    synth.playNote("pause", 250);
+    synth.play_note("pause", 250);
 
-    synth.playNote("A4S", 250);
-    synth.playNote("D5S", 400);
-    synth.playNote("D5", 200);
-    synth.playNote("C5S", 200);
-    synth.playNote("C5", 125);
-    synth.playNote("B4", 125);
-    synth.playNote("C5", 250);
+    synth.play_note("A4S", 250);
+    synth.play_note("D5S", 400);
+    synth.play_note("D5", 200);
+    synth.play_note("C5S", 200);
+    synth.play_note("C5", 125);
+    synth.play_note("B4", 125);
+    synth.play_note("C5", 250);
 
-    synth.playNote("pause", 250);
+    synth.play_note("pause", 250);
 
-    synth.playNote("F4", 250);
-    synth.playNote("G4S", 500);
-    synth.playNote("F4", 375);
-    synth.playNote("C5", 125);
-    synth.playNote("A4", 500);
-    synth.playNote("F4", 375);
-    synth.playNote("C5", 125);
-    synth.playNote("A4", 650);
+    synth.play_note("F4", 250);
+    synth.play_note("G4S", 500);
+    synth.play_note("F4", 375);
+    synth.play_note("C5", 125);
+    synth.play_note("A4", 500);
+    synth.play_note("F4", 375);
+    synth.play_note("C5", 125);
+    synth.play_note("A4", 650);
 
     return 0;
 }

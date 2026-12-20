@@ -60,51 +60,51 @@ namespace ba7lya::dsp {
 /*! ADD DOCUMENTATION HERE
 
  */
-class TCP_Server_Application {
+class tcp_server_application {
 public:
     //! Default constructor
-    TCP_Server_Application() {
+    tcp_server_application() {
         write.set_name("TcpServerApplicationWriteSignal");
         write.set_debug();
     }
 
     //! Destructor
-    ~TCP_Server_Application() {}
+    ~tcp_server_application() {}
 
     //! ADD DOCUMENTATION HERE
-    Signal<itpp::Packet*> write;
+    signal<itpp::packet*> write;
 
     //! ADD DOCUMENTATION HERE
     void write_to_net(unsigned byte_size, double delta_time) {
-        itpp::Packet* packet = new Packet(8 * byte_size);
+        itpp::packet* packet = new packet(8 * byte_size);
         write(packet, delta_time);
 
         std::cout << "TcpServerApplication::write_to_net,"
                   << " byte_size=" << packet->bit_size() / 8 << " ptr=" << packet
-                  << " time=" << Event_Queue::now() << std::endl;
+                  << " time=" << event_queue::now() << std::endl;
     }
 };
 
 /*! ADD DOCUMENTATION HERE
 
  */
-class TCP_Client_Application {
+class tcp_client_application {
 public:
     //! Default constructor
-    TCP_Client_Application(TCP_Sender* tcp_snd_p, TCP_Receiver* tcp_recv_p) {
+    tcp_client_application(tcp_sender* tcp_snd_p, tcp_receiver* tcp_recv_p) {
         tcp_receiver_p = tcp_recv_p;
         tcp_sender_p = tcp_snd_p;
         nbr_bytes_received = 0;
-        select.forward(this, &TCP_Client_Application::received_packet_indication);
+        select.forward(this, &tcp_client_application::received_packet_indication);
         select.set_name("TcpClientApplicationSelectSlot");
         seq_num_index = 0;
     }
 
     //! Destructor
-    ~TCP_Client_Application() {}
+    ~tcp_client_application() {}
 
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Client_Application, int> select;
+    slot<tcp_client_application, int> select;
 
     //! ADD DOCUMENTATION HERE
     void read_from_net(unsigned byte_size) {
@@ -119,8 +119,8 @@ public:
     };
 
 private:
-    TCP_Receiver* tcp_receiver_p;
-    TCP_Sender* tcp_sender_p;
+    tcp_receiver* tcp_receiver_p;
+    tcp_sender* tcp_sender_p;
     unsigned nbr_bytes_received;
     unsigned nbr_bytes_to_receive;
 
@@ -128,8 +128,8 @@ private:
     vec seq_num_time;
     int seq_num_index;
 
-    void TCP_Client_Application::received_packet_indication(int label) {
-        itpp::Packet& packet = tcp_receiver_p->get_user_message();
+    void tcp_client_application::received_packet_indication(int label) {
+        itpp::packet& packet = tcp_receiver_p->get_user_message();
         nbr_bytes_received = nbr_bytes_received + packet.bit_size() / 8;
         delete &packet;
 
@@ -139,11 +139,11 @@ private:
         }
 
         seq_num_val(seq_num_index) = nbr_bytes_received;
-        seq_num_time(seq_num_index) = Event_Queue::now();
+        seq_num_time(seq_num_index) = event_queue::now();
         seq_num_index++;
 
         std::cout << "### sequence number: " << nbr_bytes_received
-                  << " ### time:" << Event_Queue::now() << std::endl;
+                  << " ### time:" << event_queue::now() << std::endl;
 
         if (nbr_bytes_received >= nbr_bytes_to_receive) {
             std::cout << "###### Stop sender and receiver" << std::endl;
@@ -156,7 +156,7 @@ private:
         }
     }
 
-    void TCP_Client_Application::save_to_file(string file) {
+    void tcp_client_application::save_to_file(string file) {
         it_file ff2(file);
         ff2 << Name("seq_num_val") << seq_num_val;
         ff2 << Name("seq_num_time") << seq_num_time;

@@ -11,7 +11,7 @@ int main (int,char**)
 	const float bw = 5;
 
 	try {
-		Iir::Butterworth::LowPass<3> f;
+		Iir::Butterworth::low_pass<3> f;
 		f.setup (samplingrate, samplingrate / 2);
 		assert_print(0,"No exception thrown by LowPass.");
 	} catch ( const std::invalid_argument& e ) {
@@ -19,7 +19,7 @@ int main (int,char**)
 	}
 	
 	try {
-		Iir::Butterworth::HighPass<3> f;
+		Iir::Butterworth::high_pass<3> f;
 		f.setup (samplingrate, samplingrate / 2);
 		assert_print(0,"No exception thrown by HighPass.");
 	} catch ( const std::invalid_argument& e ) {
@@ -27,7 +27,7 @@ int main (int,char**)
 	}
 	
 	try {
-		Iir::Butterworth::BandStop<3> f;
+		Iir::Butterworth::band_stop<3> f;
 		f.setup (samplingrate, samplingrate / 2, bw);
 		assert_print(0,"No exception thrown by BandStop.");
 	} catch ( const std::invalid_argument& e ) {
@@ -35,7 +35,7 @@ int main (int,char**)
 	}
 	
 	try {
-		Iir::Butterworth::BandPass<3> f;
+		Iir::Butterworth::band_pass<3> f;
 		f.setup (samplingrate, samplingrate / 2, bw);
 		assert_print(0,"No exception thrown by BandPass.");
 	} catch ( const std::invalid_argument& e ) {

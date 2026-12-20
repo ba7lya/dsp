@@ -46,21 +46,21 @@ namespace Aquila
      * frame:                          |xxxxxxxxxxxx|
      * sample number in frame:         0             M              @endverbatim
      */
-    class AQUILA_EXPORT Frame : public SignalSource
+    class AQUILA_EXPORT frame : public signal_source
     {
     public:
-        Frame(const SignalSource& source, unsigned int indexBegin,
+        frame(const signal_source& source, unsigned int indexBegin,
                 unsigned int indexEnd);
-        Frame(const Frame& other);
-        Frame(Frame&& other);
-        Frame& operator=(const Frame& other);
+        frame(const frame& other);
+        frame(frame&& other);
+        frame& operator=(const frame& other);
 
         /**
          * Returns the frame length.
          *
          * @return frame length as a number of samples
          */
-        virtual std::size_t getSamplesCount() const
+        virtual std::size_t get_samples_count() const
         {
             return m_end - m_begin;
         }
@@ -70,9 +70,9 @@ namespace Aquila
          *
          * @return sample size in bits
          */
-        virtual unsigned short getBitsPerSample() const
+        virtual unsigned short get_bits_per_sample() const
         {
-            return m_source->getBitsPerSample();
+            return m_source->get_bits_per_sample();
         }
 
         /**
@@ -94,16 +94,16 @@ namespace Aquila
          *
          * @return C-style array containing sample data
          */
-        virtual const SampleType* toArray() const
+        virtual const SampleType* to_array() const
         {
-            return m_source->toArray() + static_cast<std::ptrdiff_t>(m_begin);
+            return m_source->to_array() + static_cast<std::ptrdiff_t>(m_begin);
         }
 
     private:
         /**
          * A non-owning pointer to constant original source (eg. a WAVE file).
          */
-        const SignalSource* m_source;
+        const signal_source* m_source;
 
         /**
          * First and last sample of this frame in the data array/vector.
@@ -115,7 +115,7 @@ namespace Aquila
          *
          * @param other reference to swapped frame
          */
-        void swap(Frame& other)
+        void swap(frame& other)
         {
             std::swap(m_begin, other.m_begin);
             std::swap(m_end, other.m_end);

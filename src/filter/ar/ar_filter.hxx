@@ -44,7 +44,7 @@ public:
 
     /// @brief constructor
     /// @param a the coefficients in the filter
-    explicit ar_filter(const Vec<T2>& a)
+    explicit ar_filter(const vec<T2>& a)
         : Filter<T1, T2, T3>() {
         set_coeffs(a);
     }
@@ -52,7 +52,7 @@ public:
     virtual ~ar_filter() {}
 
     // Set the filter coefficients (and order)
-    void set_coeffs(const Vec<T2>& a) {
+    void set_coeffs(const vec<T2>& a) {
         it_assert(a.size() > 0, "ar_filter: size of filter is 0!");
         it_assert(a(0) != T2(0), "ar_filter: a(0) cannot be 0!");
 
@@ -67,17 +67,17 @@ public:
     }
 
     // Filter coefficient access function
-    Vec<T2> get_coeffs() const { return coeffs; }
+    vec<T2> get_coeffs() const { return coeffs; }
 
     // Clears the filter memory
     void clear() { mem.clear(); }
 
     // Get state of filter
-    Vec<T3> get_state() const {
+    vec<T3> get_state() const {
         it_assert(init == true, "ar_filter: filter coefficients are not set!");
 
         int offset = inptr;
-        Vec<T3> state(mem.size());
+        vec<T3> state(mem.size());
 
         for (int n = 0; n < mem.size(); n++) {
             state(n) = mem(offset);
@@ -88,7 +88,7 @@ public:
     }
 
     // Set state of filter
-    void set_state(const Vec<T3>& state) {
+    void set_state(const vec<T3>& state) {
         it_assert(init == true, "ar_filter: filter coefficients are not set!");
         it_assert(state.size() == mem.size(), "ar_filter: Invalid state vector!");
 
@@ -118,9 +118,9 @@ private:
         return (s / a0(0));
     }
 
-    Vec<T3> mem;
-    Vec<T2> coeffs;
-    Vec<T2> a0;
+    vec<T3> mem;
+    vec<T2> coeffs;
+    vec<T2> a0;
     int inptr;
     bool init;
 };

@@ -34,10 +34,10 @@ namespace ba7lya::dsp {
 ///
 /// For detailed info see: http://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf
 ///
-class EKF : public KF {
+class ekf : public kf {
 public:
-    EKF(uint64_t _N, uint64_t _M, uint64_t _L)
-        : KF(_N, _M, _L) {
+    ekf(uint64_t _N, uint64_t _M, uint64_t _L)
+        : kf(_N, _M, _L) {
         dx = 1e-7; // default diff step size
     }
 
@@ -124,7 +124,7 @@ public:
             x = eval_fcn(f, x, u); // Predict state   x+ = f(x,u,0)
         }
         else { x = A * x + B * u; } // Linear process
-        P = A * P * A.t() + Q;      // Project error covariance
+        P = A * P * A.t() + q;      // Project error covariance
     }
 
     ///
@@ -184,7 +184,7 @@ public:
             }
             // Linear process
             else { X_pred = A * Xf.col(n); }      // Project state
-            P_pred = A * Pf.slice(n) * A.t() + Q; // Project error covariance
+            P_pred = A * Pf.slice(n) * A.t() + q; // Project error covariance
 
             // Update
             C = Pf.slice(n) * A.t() * inv(P_pred);

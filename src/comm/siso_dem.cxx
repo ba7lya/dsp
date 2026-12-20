@@ -44,7 +44,7 @@
 #endif
 
 namespace ba7lya::dsp {
-void SISO::find_half_const(
+void siso::find_half_const(
     int& select_half,
     itpp::vec& re_part,
     itpp::bmat& re_bin_part,
@@ -129,7 +129,7 @@ void SISO::find_half_const(
     }
 }
 
-void SISO::EquivRecSig(itpp::vec& x_eq, const itpp::cmat& rec_sig)
+void siso::equiv_rec_sig(itpp::vec& x_eq, const itpp::cmat& rec_sig)
 // finds equivalent received signal with real coefficients
 // the equivalent received signal follows the model of Hassibi's paper
 // ouput:
@@ -143,7 +143,7 @@ void SISO::EquivRecSig(itpp::vec& x_eq, const itpp::cmat& rec_sig)
     }
 }
 
-void SISO::EquivCh(itpp::mat& H_eq, const itpp::cvec& H)
+void siso::equiv_ch(itpp::mat& H_eq, const itpp::cvec& H)
 // finds equivalent channel with real coefficients following the model of Hassibi's paper
 // output:
 // H_eq - equivalent channel
@@ -187,7 +187,7 @@ void SISO::EquivCh(itpp::mat& H_eq, const itpp::cvec& H)
     }
 }
 
-void SISO::compute_symb_stats(
+void siso::compute_symb_stats(
     itpp::vec& Es,
     itpp::vec& Vs,
     int ns,
@@ -262,7 +262,7 @@ void SISO::compute_symb_stats(
     }
 }
 
-void SISO::Hassibi_maxlogMAP(
+void siso::hassibi_maxlog_map(
     itpp::vec& extrinsic_data,
     const itpp::cmat& rec_sig,
     const itpp::vec& apriori_data
@@ -290,9 +290,9 @@ void SISO::Hassibi_maxlogMAP(
     for (ns = 0; ns < nb_subblocks; ns++) // for each subblock
     {
         // find equivalent channel matrix
-        EquivCh(H_eq, c_impulse_response.get_col(ns));
+        equiv_ch(H_eq, c_impulse_response.get_col(ns));
         // find equivalent received signal
-        EquivRecSig(
+        equiv_rec_sig(
             x_eq,
             rec_sig(ns * block_duration, (ns + 1) * block_duration - 1, 0, nb_rec_ant - 1)
         );
@@ -330,7 +330,7 @@ void SISO::Hassibi_maxlogMAP(
     } // subblocks
 }
 
-void SISO::GA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data)
+void siso::ga(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data)
 // Gaussian Approximation algorithm for ST codes using Hassibi's model
 {
     // general parameters
@@ -377,7 +377,7 @@ void SISO::GA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::
         );
 
         // find equivalent channel
-        EquivCh(H_eq, c_impulse_response.get_col(ns));
+        equiv_ch(H_eq, c_impulse_response.get_col(ns));
 
         // compute E[y] and Cov[y]
         Ey.zeros();
@@ -397,7 +397,7 @@ void SISO::GA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::
         Cy_inv = itpp::inv(Cy);
 
         // find equivalent received signal
-        EquivRecSig(
+        equiv_rec_sig(
             x_eq,
             rec_sig(ns * block_duration, (ns + 1) * block_duration - 1, 0, nb_rec_ant - 1)
         );
@@ -465,7 +465,7 @@ void SISO::GA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::
     } // subblock by subblock
 }
 
-void SISO::sGA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data)
+void siso::s_ga(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data)
 // simplified Gaussian Approximation algorithm for ST codes using Hassibi's model
 {
     // general parameters
@@ -512,7 +512,7 @@ void SISO::sGA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp:
         );
 
         // find equivalent channel
-        EquivCh(H_eq, c_impulse_response.get_col(ns));
+        equiv_ch(H_eq, c_impulse_response.get_col(ns));
 
         // compute E[y] and Cov[y]
         Ey.zeros();
@@ -529,7 +529,7 @@ void SISO::sGA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp:
         }
 
         // find equivalent received signal
-        EquivRecSig(
+        equiv_rec_sig(
             x_eq,
             rec_sig(ns * block_duration, (ns + 1) * block_duration - 1, 0, nb_rec_ant - 1)
         );
@@ -590,7 +590,7 @@ void SISO::sGA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp:
     } // subblock by subblock
 }
 
-void SISO::mmsePIC(
+void siso::mmse_pic(
     itpp::vec& extrinsic_data,
     const itpp::cmat& rec_sig,
     const itpp::vec& apriori_data
@@ -645,13 +645,13 @@ void SISO::mmsePIC(
         );
 
         // find equivalent channel matrix
-        EquivCh(H_eq, c_impulse_response.get_col(ns));
+        equiv_ch(H_eq, c_impulse_response.get_col(ns));
         // compute invariant inverse
         K = H_eq * diag(Vs) * H_eq.transpose()
           + sigma2 * itpp::eye(2 * block_duration * nb_rec_ant);
         K_inv = itpp::inv(K);
         // find equivalent received signal
-        EquivRecSig(
+        equiv_rec_sig(
             x_eq,
             rec_sig(ns * block_duration, (ns + 1) * block_duration - 1, 0, nb_rec_ant - 1)
         );
@@ -743,7 +743,7 @@ void SISO::mmsePIC(
     } // block by block
 }
 
-void SISO::zfPIC(
+void siso::zf_pic(
     itpp::vec& extrinsic_data,
     const itpp::cmat& rec_sig,
     const itpp::vec& apriori_data
@@ -796,12 +796,12 @@ void SISO::zfPIC(
         );
 
         // find equivalent channel matrix
-        EquivCh(H_eq, c_impulse_response.get_col(ns));
+        equiv_ch(H_eq, c_impulse_response.get_col(ns));
         // compute invariant inverse
         K = H_eq * itpp::diag(Vs) * H_eq.transpose()
           + sigma2 * itpp::eye(2 * block_duration * nb_rec_ant);
         // find equivalent received signal
-        EquivRecSig(
+        equiv_rec_sig(
             x_eq,
             rec_sig(ns * block_duration, (ns + 1) * block_duration - 1, 0, nb_rec_ant - 1)
         );
@@ -873,7 +873,7 @@ void SISO::zfPIC(
     } // block by block
 }
 
-void SISO::Alamouti_maxlogMAP(
+void siso::alamouti_maxlog_map(
     itpp::vec& extrinsic_data,
     const itpp::cmat& rec_sig,
     const itpp::vec& apriori_data
@@ -924,7 +924,7 @@ void SISO::Alamouti_maxlogMAP(
     }
 }
 
-void SISO::demodulator_logMAP(
+void siso::demodulator_log_map(
     itpp::vec& extrinsic_data,
     const itpp::cvec& rec_sig,
     const itpp::vec& apriori_data
@@ -956,7 +956,7 @@ void SISO::demodulator_logMAP(
     }
 }
 
-void SISO::demodulator_maxlogMAP(
+void siso::demodulator_maxlog_map(
     itpp::vec& extrinsic_data,
     const itpp::cvec& rec_sig,
     const itpp::vec& apriori_data

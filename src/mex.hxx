@@ -65,126 +65,126 @@ namespace ba7lya::dsp {
 //
 
 // Convert the matlab-format mxArray to bin
-bin mxArray2bin(const mxArray* in);
+bin mx_array2bin(const mxArray* in);
 // Convert the matlab-format mxArray to short
-short mxArray2short(const mxArray* in);
+short mx_array2short(const mxArray* in);
 // Convert the matlab-format mxArray to int
-int mxArray2int(const mxArray* in);
+int mx_array2int(const mxArray* in);
 // Convert the matlab-format mxArray to double
-double mxArray2double(const mxArray* in);
+double mx_array2double(const mxArray* in);
 // Convert the matlab-format mxArray to complex<double>
-std::complex<double> mxArray2double_complex(const mxArray* in);
+std::complex<double> mx_array2double_complex(const mxArray* in);
 // Convert the matlab-format mxArray to string
-std::string mxArray2string(const mxArray* in);
+std::string mx_array2string(const mxArray* in);
 
 // Convert the matlab-format mxArray to bvec
-bvec mxArray2bvec(const mxArray* in);
+bvec mx_array2bvec(const mxArray* in);
 // Convert the matlab-format mxArray to svec
-svec mxArray2svec(const mxArray* in);
+svec mx_array2svec(const mxArray* in);
 // Convert the matlab-format mxArray to ivec
-ivec mxArray2ivec(const mxArray* in);
+ivec mx_array2ivec(const mxArray* in);
 // Convert the matlab-format mxArray to vec
-vec mxArray2vec(const mxArray* in);
+vec mx_array2vec(const mxArray* in);
 // Convert the matlab-format mxArray to cvec
-cvec mxArray2cvec(const mxArray* in);
+cvec mx_array2cvec(const mxArray* in);
 
 // Convert the matlab-format mxArray to bmat
-bmat mxArray2bmat(const mxArray* in);
+bmat mx_array2bmat(const mxArray* in);
 // Convert the matlab-format mxArray to smat
-smat mxArray2smat(const mxArray* in);
+smat mx_array2smat(const mxArray* in);
 // Convert the matlab-format mxArray to imat
-imat mxArray2imat(const mxArray* in);
+imat mx_array2imat(const mxArray* in);
 // Convert the matlab-format mxArray to mat
-mat mxArray2mat(const mxArray* in);
+mat mx_array2mat(const mxArray* in);
 // Convert the matlab-format mxArray to cmat
-cmat mxArray2cmat(const mxArray* in);
+cmat mx_array2cmat(const mxArray* in);
 
 //
 // IT++ -> mex
 //
 
 // Convert bin to the matlab-format mxArray
-void bin2mxArray(const bin& in, mxArray* out);
+void bin2mx_array(const bin& in, mxArray* out);
 // Convert short to the matlab-format mxArray
-void short2mxArray(const short& in, mxArray* out);
+void short2mx_array(const short& in, mxArray* out);
 // Convert int to the matlab-format mxArray
-void int2mxArray(const int& in, mxArray* out);
+void int2mx_array(const int& in, mxArray* out);
 // Convert double to the matlab-format mxArray
-void double2mxArray(const double& in, mxArray* out);
+void double2mx_array(const double& in, mxArray* out);
 // Convert complex<double> to the matlab-format mxArray
-void double_complex2mxArray(const std::complex<double>& in, mxArray* out);
+void double_complex2mx_array(const std::complex<double>& in, mxArray* out);
 // Convert string to the matlab-format mxArray
-void string2mxArray(const std::string& in, mxArray*& out);
+void string2mx_array(const std::string& in, mxArray*& out);
 
 // Convert bvec to the matlab-format mxArray
-void bvec2mxArray(const bvec& in, mxArray* out);
+void bvec2mx_array(const bvec& in, mxArray* out);
 // Convert svec to the matlab-format mxArray
-void svec2mxArray(const svec& in, mxArray* out);
+void svec2mx_array(const svec& in, mxArray* out);
 // Convert ivec to the matlab-format mxArray
-void ivec2mxArray(const ivec& in, mxArray* out);
+void ivec2mx_array(const ivec& in, mxArray* out);
 // Convert vec to the matlab-format mxArray
-void vec2mxArray(const vec& in, mxArray* out);
+void vec2mx_array(const vec& in, mxArray* out);
 // Convert cvec to the matlab-format mxArray
-void cvec2mxArray(const cvec& in, mxArray* out);
+void cvec2mx_array(const cvec& in, mxArray* out);
 
 // Convert bmat to the matlab-format mxArray
-void bmat2mxArray(const bmat& in, mxArray* out);
+void bmat2mx_array(const bmat& in, mxArray* out);
 // Convert smat to the matlab-format mxArray
-void smat2mxArray(const smat& in, mxArray* out);
+void smat2mx_array(const smat& in, mxArray* out);
 // Convert imat to the matlab-format mxArray
-void imat2mxArray(const imat& in, mxArray* out);
+void imat2mx_array(const imat& in, mxArray* out);
 // Convert mat to the matlab-format mxArray
-void mat2mxArray(const mat& in, mxArray* out);
+void mat2mx_array(const mat& in, mxArray* out);
 // Convert cmat to the matlab-format mxArray
-void cmat2mxArray(const cmat& in, mxArray* out);
+void cmat2mx_array(const cmat& in, mxArray* out);
 
 //
 // mex -> C
 //
 
 // Convert the matlab-format mxArray to C-format pointer to short
-void mxArray2Csvec(const mxArray* in, short* out);
+void mx_array2_csvec(const mxArray* in, short* out);
 // Convert the matlab-format mxArray to C-format pointer to int
-void mxArray2Civec(const mxArray* in, int* out);
+void mx_array2_civec(const mxArray* in, int* out);
 // Convert the matlab-format mxArray to C-format pointer to double
-void mxArray2Cvec(const mxArray* in, double* out);
+void mx_array2_cvec(const mxArray* in, double* out);
 // Convert the matlab-format mxArray to C-format pointers to double (real and imaginary parts)
-void mxArray2Ccvec(const mxArray* in, double* out_real, double* out_imag);
+void mx_array2_ccvec(const mxArray* in, double* out_real, double* out_imag);
 
 // Convert the matlab-format mxArray to C-format pointer to pointer to short
-void mxArray2Csmat(const mxArray* in, short** out);
+void mx_array2_csmat(const mxArray* in, short** out);
 // Convert the matlab-format mxArray to C-format pointer to pointer to int
-void mxArray2Cimat(const mxArray* in, int** out);
+void mx_array2_cimat(const mxArray* in, int** out);
 // Convert the matlab-format mxArray to C-format pointer to pointer to double
-void mxArray2Cmat(const mxArray* in, double** out);
+void mx_array2_cmat(const mxArray* in, double** out);
 // Convert the matlab-format mxArray to C-format pointer to pointer to double (real and imaginary
 // parts)
-void mxArray2Ccmat(const mxArray* in, double** out_real, double** out_imag);
+void mx_array2_ccmat(const mxArray* in, double** out_real, double** out_imag);
 
 //
 // C -> mex
 //
 
 // Convert C-format pointer to short to matlab-format mxArray
-void Csvec2mxArray(short* in, mxArray* out);
+void csvec2mx_array(short* in, mxArray* out);
 // Convert C-format pointer to int to matlab-format mxArray
-void Civec2mxArray(int* in, mxArray* out);
+void civec2mx_array(int* in, mxArray* out);
 // Convert C-format pointer to double to matlab-format mxArray
-void Cvec2mxArray(double* in, mxArray* out);
+void cvec_ptr2mx_array(double* in, mxArray* out);
 // Convert C-format pointers to double (real and imaginary parts) to matlab-format mxArray
-void Ccvec2mxArray(double* in_real, double* in_imag, mxArray* out);
+void ccvec2mx_array(double* in_real, double* in_imag, mxArray* out);
 
 // Convert C-format pointer to pointer to short to matlab-format mxArray
-void Csmat2mxArray(short** in, mxArray* out);
+void csmat2mx_array(short** in, mxArray* out);
 // Convert C-format pointer to pointer to int to matlab-format mxArray
-void Cimat2mxArray(int** in, mxArray* out);
+void cimat2mx_array(int** in, mxArray* out);
 // Convert C-format pointer to pointer to double to matlab-format mxArray
-void Cmat2mxArray(double** in, mxArray* out);
+void cmat_ptr2mx_array(double** in, mxArray* out);
 // Convert C-format pointer to pointer to double (real and imaginary parts) to matlab-format
 // mxArray
-void Ccmat2mxArray(double** in_real, double** in_imag, mxArray* out);
+void ccmat2mx_array(double** in_real, double** in_imag, mxArray* out);
 
-bin mxArray2bin(const mxArray* in) {
+bin mx_array2bin(const mxArray* in) {
     int size;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2bin: Pointer to data is NULL"); }
@@ -193,7 +193,7 @@ bin mxArray2bin(const mxArray* in) {
     return (((*temp) > 0.0) ? bin(1) : bin(0));
 }
 
-short mxArray2short(const mxArray* in) {
+short mx_array2short(const mxArray* in) {
     int size;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2short: Pointer to data is NULL"); }
@@ -202,7 +202,7 @@ short mxArray2short(const mxArray* in) {
     return (short)(*temp);
 }
 
-int mxArray2int(const mxArray* in) {
+int mx_array2int(const mxArray* in) {
     int size;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2int: Pointer to data is NULL"); }
@@ -211,7 +211,7 @@ int mxArray2int(const mxArray* in) {
     return (int)(*temp);
 }
 
-double mxArray2double(const mxArray* in) {
+double mx_array2double(const mxArray* in) {
     int size;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2double: Pointer to data is NULL"); }
@@ -220,7 +220,7 @@ double mxArray2double(const mxArray* in) {
     return (*temp);
 }
 
-std::complex<double> mxArray2double_complex(const mxArray* in) {
+std::complex<double> mx_array2double_complex(const mxArray* in) {
     int size;
     double* tempR = (double*)mxGetPr(in);
     double* tempI = (double*)mxGetPi(in);
@@ -237,14 +237,14 @@ std::complex<double> mxArray2double_complex(const mxArray* in) {
     else { return std::complex<double>((*tempR), (*tempI)); }
 }
 
-std::string mxArray2string(const mxArray* in) {
+std::string mx_array2string(const mxArray* in) {
     if (in == 0) { mexErrMsgTxt("mxArray2string: Pointer to data is NULL"); }
     std::string str = mxArrayToString(in);
     if (str.data() == 0) { mexErrMsgTxt("mxArray2string: Could not convert mxArray to string"); }
     return str;
 }
 
-bvec mxArray2bvec(const mxArray* in) {
+bvec mx_array2bvec(const mxArray* in) {
     bvec out;
     int i, size;
     double* temp = (double*)mxGetPr(in);
@@ -260,7 +260,7 @@ bvec mxArray2bvec(const mxArray* in) {
     return out;
 }
 
-svec mxArray2svec(const mxArray* in) {
+svec mx_array2svec(const mxArray* in) {
     svec out;
     int i, size;
     double* temp = (double*)mxGetPr(in);
@@ -276,7 +276,7 @@ svec mxArray2svec(const mxArray* in) {
     return out;
 }
 
-ivec mxArray2ivec(const mxArray* in) {
+ivec mx_array2ivec(const mxArray* in) {
     ivec out;
     int i, size;
     double* temp = (double*)mxGetPr(in);
@@ -292,7 +292,7 @@ ivec mxArray2ivec(const mxArray* in) {
     return out;
 }
 
-vec mxArray2vec(const mxArray* in) {
+vec mx_array2vec(const mxArray* in) {
     vec out;
     int i, size;
     double* temp = (double*)mxGetPr(in);
@@ -308,7 +308,7 @@ vec mxArray2vec(const mxArray* in) {
     return out;
 }
 
-cvec mxArray2cvec(const mxArray* in) {
+cvec mx_array2cvec(const mxArray* in) {
     cvec out;
     int i, size;
     double* tempR = (double*)mxGetPr(in);
@@ -334,7 +334,7 @@ cvec mxArray2cvec(const mxArray* in) {
     return out;
 }
 
-bmat mxArray2bmat(const mxArray* in) {
+bmat mx_array2bmat(const mxArray* in) {
     bmat out;
     int r, c, rows, cols;
     double* temp = (double*)mxGetPr(in);
@@ -354,7 +354,7 @@ bmat mxArray2bmat(const mxArray* in) {
     return out;
 }
 
-smat mxArray2smat(const mxArray* in) {
+smat mx_array2smat(const mxArray* in) {
     smat out;
     int r, c, rows, cols;
     double* temp = (double*)mxGetPr(in);
@@ -374,7 +374,7 @@ smat mxArray2smat(const mxArray* in) {
     return out;
 }
 
-imat mxArray2imat(const mxArray* in) {
+imat mx_array2imat(const mxArray* in) {
     imat out;
     int r, c, rows, cols;
     double* temp = (double*)mxGetPr(in);
@@ -393,7 +393,7 @@ imat mxArray2imat(const mxArray* in) {
     return out;
 }
 
-mat mxArray2mat(const mxArray* in) {
+mat mx_array2mat(const mxArray* in) {
     mat out;
     int r, c, rows, cols;
     double* temp = (double*)mxGetPr(in);
@@ -412,7 +412,7 @@ mat mxArray2mat(const mxArray* in) {
     return out;
 }
 
-cmat mxArray2cmat(const mxArray* in) {
+cmat mx_array2cmat(const mxArray* in) {
     cmat out;
     int r, c, rows, cols;
     double* tempR = (double*)mxGetPr(in);
@@ -445,14 +445,14 @@ cmat mxArray2cmat(const mxArray* in) {
     return out;
 }
 
-void double2mxArray(const double& in, mxArray* out) {
+void double2mx_array(const double& in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("double2mxArray: Pointer to data is NULL"); }
 
     *temp = (double)in;
 }
 
-void double_complex2mxArray(const std::complex<double>& in, mxArray* out) {
+void double_complex2mx_array(const std::complex<double>& in, mxArray* out) {
     double* tempR = (double*)mxGetPr(out);
     double* tempI = (double*)mxGetPi(out);
     if (tempR == 0) { mexErrMsgTxt("double_complex2mxArray: Pointer to real valued part is NULL"); }
@@ -464,13 +464,13 @@ void double_complex2mxArray(const std::complex<double>& in, mxArray* out) {
     *tempI = (double)in.imag();
 }
 
-void string2mxArray(const std::string& in, mxArray*& out) {
+void string2mx_array(const std::string& in, mxArray*& out) {
     if (in.data() == 0) { mexErrMsgTxt("string2mxArray: Pointer to string is NULL"); }
     out = mxCreateString(in.data());
     if (out == 0) { mexErrMsgTxt("string2mxArray: Could not convert string to mxArray"); }
 }
 
-void bvec2mxArray(const bvec& in, mxArray* out) {
+void bvec2mx_array(const bvec& in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("bvec2mxArray: Pointer to data is NULL"); }
     if (in.size() == 0) { mexErrMsgTxt("bvec2mxArray: Size of data is zero"); }
@@ -480,7 +480,7 @@ void bvec2mxArray(const bvec& in, mxArray* out) {
     }
 }
 
-void ivec2mxArray(const ivec& in, mxArray* out) {
+void ivec2mx_array(const ivec& in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("ivec2mxArray: Pointer to data is NULL"); }
     if (in.size() == 0) { mexErrMsgTxt("ivec2mxArray: Size of data is zero"); }
@@ -488,7 +488,7 @@ void ivec2mxArray(const ivec& in, mxArray* out) {
     for (int i = 0; i < in.size(); i++) { *temp++ = (double)in(i); }
 }
 
-void vec2mxArray(const vec& in, mxArray* out) {
+void vec2mx_array(const vec& in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("vec2mxArray: Pointer to data is NULL"); }
     if (in.size() == 0) { mexErrMsgTxt("vec2mxArray: Size of data is zero"); }
@@ -496,7 +496,7 @@ void vec2mxArray(const vec& in, mxArray* out) {
     for (int i = 0; i < in.size(); i++) { *temp++ = (double)in(i); }
 }
 
-void cvec2mxArray(const cvec& in, mxArray* out) {
+void cvec2mx_array(const cvec& in, mxArray* out) {
     double* tempR = (double*)mxGetPr(out);
     double* tempI = (double*)mxGetPi(out);
     if (tempR == 0) { mexErrMsgTxt("cvec2mxArray: Pointer to real valued part is NULL"); }
@@ -509,7 +509,7 @@ void cvec2mxArray(const cvec& in, mxArray* out) {
     }
 }
 
-void bmat2mxArray(const bmat& in, mxArray* out) {
+void bmat2mx_array(const bmat& in, mxArray* out) {
     int rows, cols, r, c;
 
     double* temp = (double*)mxGetPr(out);
@@ -528,7 +528,7 @@ void bmat2mxArray(const bmat& in, mxArray* out) {
     }
 }
 
-void smat2mxArray(const smat& in, mxArray* out) {
+void smat2mx_array(const smat& in, mxArray* out) {
     int rows, cols, r, c;
 
     double* temp = (double*)mxGetPr(out);
@@ -544,7 +544,7 @@ void smat2mxArray(const smat& in, mxArray* out) {
     }
 }
 
-void imat2mxArray(const imat& in, mxArray* out) {
+void imat2mx_array(const imat& in, mxArray* out) {
     int rows, cols, r, c;
 
     double* temp = (double*)mxGetPr(out);
@@ -560,7 +560,7 @@ void imat2mxArray(const imat& in, mxArray* out) {
     }
 }
 
-void mat2mxArray(const mat& in, mxArray* out) {
+void mat2mx_array(const mat& in, mxArray* out) {
     int rows, cols, r, c;
 
     double* temp = (double*)mxGetPr(out);
@@ -576,7 +576,7 @@ void mat2mxArray(const mat& in, mxArray* out) {
     }
 }
 
-void cmat2mxArray(const cmat& in, mxArray* out) {
+void cmat2mx_array(const cmat& in, mxArray* out) {
     int rows, cols, r, c;
 
     double* tempR = (double*)mxGetPr(out);
@@ -597,7 +597,7 @@ void cmat2mxArray(const cmat& in, mxArray* out) {
     }
 }
 
-void mxArray2Csvec(const mxArray* in, short* out) {
+void mx_array2_csvec(const mxArray* in, short* out) {
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Csvec: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(in);
@@ -605,7 +605,7 @@ void mxArray2Csvec(const mxArray* in, short* out) {
     for (int i = 0; i < size; i++) { out[i] = (short)(*temp++); }
 }
 
-void mxArray2Civec(const mxArray* in, int* out) {
+void mx_array2_civec(const mxArray* in, int* out) {
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Civec: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(in);
@@ -613,7 +613,7 @@ void mxArray2Civec(const mxArray* in, int* out) {
     for (int i = 0; i < size; i++) { out[i] = (int)(*temp++); }
 }
 
-void mxArray2Cvec(const mxArray* in, double* out) {
+void mx_array2_cvec(const mxArray* in, double* out) {
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Cvec: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(in);
@@ -621,7 +621,7 @@ void mxArray2Cvec(const mxArray* in, double* out) {
     for (int i = 0; i < size; i++) { out[i] = (*temp++); }
 }
 
-void mxArray2Ccvec(const mxArray* in, double* out_real, double* out_imag) {
+void mx_array2_ccvec(const mxArray* in, double* out_real, double* out_imag) {
     double* tempR = (double*)mxGetPr(in);
     double* tempI = (double*)mxGetPi(in);
     if (tempR == 0) { mexErrMsgTxt("mxArray2Ccvec: Pointer to real valued part is NULL"); }
@@ -634,7 +634,7 @@ void mxArray2Ccvec(const mxArray* in, double* out_real, double* out_imag) {
     }
 }
 
-void mxArray2Csmat(const mxArray* in, short** out) {
+void mx_array2_csmat(const mxArray* in, short** out) {
     int r, c;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Csmat: Pointer to data is NULL"); }
@@ -647,7 +647,7 @@ void mxArray2Csmat(const mxArray* in, short** out) {
     }
 }
 
-void mxArray2Cimat(const mxArray* in, int** out) {
+void mx_array2_cimat(const mxArray* in, int** out) {
     int r, c;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Cimat: Pointer to data is NULL"); }
@@ -660,7 +660,7 @@ void mxArray2Cimat(const mxArray* in, int** out) {
     }
 }
 
-void mxArray2Cmat(const mxArray* in, double** out) {
+void mx_array2_cmat(const mxArray* in, double** out) {
     int r, c;
     double* temp = (double*)mxGetPr(in);
     if (temp == 0) { mexErrMsgTxt("mxArray2Cmat: Pointer to data is NULL"); }
@@ -673,7 +673,7 @@ void mxArray2Cmat(const mxArray* in, double** out) {
     }
 }
 
-void mxArray2Ccmat(const mxArray* in, double** out_real, double** out_imag) {
+void mx_array2_ccmat(const mxArray* in, double** out_real, double** out_imag) {
     int r, c;
     double* tempR = (double*)mxGetPr(in);
     double* tempI = (double*)mxGetPi(in);
@@ -691,7 +691,7 @@ void mxArray2Ccmat(const mxArray* in, double** out_real, double** out_imag) {
     }
 }
 
-void Csvec2mxArray(short* in, mxArray* out) {
+void csvec2mx_array(short* in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Csvec2mxArray: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(out);
@@ -699,7 +699,7 @@ void Csvec2mxArray(short* in, mxArray* out) {
     for (int i = 0; i < size; i++) { *temp++ = (double)in[i]; }
 }
 
-void Civec2mxArray(int* in, mxArray* out) {
+void civec2mx_array(int* in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Civec2mxArray: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(out);
@@ -707,7 +707,7 @@ void Civec2mxArray(int* in, mxArray* out) {
     for (int i = 0; i < size; i++) { *temp++ = (double)in[i]; }
 }
 
-void Cvec2mxArray(double* in, mxArray* out) {
+void cvec_ptr2mx_array(double* in, mxArray* out) {
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Cvec2mxArray: Pointer to data is NULL"); }
     int size = mxGetNumberOfElements(out);
@@ -715,7 +715,7 @@ void Cvec2mxArray(double* in, mxArray* out) {
     for (int i = 0; i < size; i++) { *temp++ = in[i]; }
 }
 
-void Ccvec2mxArray(double* in_real, double* in_imag, mxArray* out) {
+void ccvec2mx_array(double* in_real, double* in_imag, mxArray* out) {
     double* tempR = (double*)mxGetPr(out);
     double* tempI = (double*)mxGetPi(out);
     if (tempR == 0) { mexErrMsgTxt("Ccvec2mxArray: Pointer to real valued part is NULL"); }
@@ -728,7 +728,7 @@ void Ccvec2mxArray(double* in_real, double* in_imag, mxArray* out) {
     }
 }
 
-void Csmat2mxArray(short** in, mxArray* out) {
+void csmat2mx_array(short** in, mxArray* out) {
     int r, c;
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Csmat2mxArray: Pointer to data is NULL"); }
@@ -741,7 +741,7 @@ void Csmat2mxArray(short** in, mxArray* out) {
     }
 }
 
-void Cimat2mxArray(int** in, mxArray* out) {
+void cimat2mx_array(int** in, mxArray* out) {
     int r, c;
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Cimat2mxArray: Pointer to data is NULL"); }
@@ -754,7 +754,7 @@ void Cimat2mxArray(int** in, mxArray* out) {
     }
 }
 
-void Cmat2mxArray(double** in, mxArray* out) {
+void cmat_ptr2mx_array(double** in, mxArray* out) {
     int r, c;
     double* temp = (double*)mxGetPr(out);
     if (temp == 0) { mexErrMsgTxt("Cmat2mxArray: Pointer to data is NULL"); }
@@ -767,7 +767,7 @@ void Cmat2mxArray(double** in, mxArray* out) {
     }
 }
 
-void Ccmat2mxArray(double** in_real, double** in_imag, mxArray* out) {
+void ccmat2mx_array(double** in_real, double** in_imag, mxArray* out) {
     int r, c;
     double* tempR = (double*)mxGetPr(out);
     double* tempI = (double*)mxGetPi(out);

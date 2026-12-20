@@ -19,7 +19,7 @@ public:
     noise_generator(double amp = 0.5)
         : wave_generator(0, amp, 0) {}
 
-    double generateSample(double time) override {
+    double generate_sample(double time) override {
         // 线性同余生成器
         seed = (seed * 1103515245 + 12345) & 0x7fffffff;
         double random = (seed / 2147483647.0) * 2.0 - 1.0;

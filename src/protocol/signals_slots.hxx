@@ -61,13 +61,13 @@ namespace ba7lya::dsp {
 //! \addtogroup protocol
 //@{
 
-class Base_Signal;
+class base_signal;
 template<class DataType>
-class Signal;
+class signal;
 template<class DataType>
-class Base_Slot;
+class base_slot;
 template<class ObjectType, class DataType>
-class Slot;
+class slot;
 
 /*!
   \brief Signals and slots
@@ -149,12 +149,12 @@ class Slot;
 
 */
 template<class DataType>
-class Signal {
+class signal {
 public:
-    friend class Base_Slot<DataType>;
+    friend class base_slot<DataType>;
 
     //! Default constructor
-    Signal(
+    signal(
         const std::string signal_name = "Unamed Signal",
         const bool single_shot = false,
         const bool enable_debug = false
@@ -164,19 +164,19 @@ public:
     // bool enable_debug = true);
 
     //! Destructor
-    ~Signal();
+    ~signal();
 
     //! Connect a slot to the signal
-    void connect(Base_Slot<DataType>* slot);
+    void connect(base_slot<DataType>* slot);
 
     //! Disconnect the slot from the signal
-    void disconnect(Base_Slot<DataType>* slot = NULL);
+    void disconnect(base_slot<DataType>* slot = NULL);
 
     // Base_Event* arm(const Ttype delta_time, DataType signal); // Signal will trigger in
     // 'delta_time' time units carrying data signal.
 
     //! Issue a signal
-    Base_Event* operator()(DataType signal, const Ttype delta_time = 0);
+    base_event* operator()(DataType signal, const Ttype delta_time = 0);
 
     //! cancel signal
     void cancel();
@@ -192,12 +192,12 @@ public:
 
 protected:
     //! ADD DOCUMENTATION HERE
-    typedef typename std::list<Base_Slot<DataType>*, std::allocator<Base_Slot<DataType>*>>::iterator
+    typedef typename std::list<base_slot<DataType>*, std::allocator<base_slot<DataType>*>>::iterator
         Base_Slot_Iterator;
     //! ADD DOCUMENTATION HERE
-    void _disconnect(Base_Slot<DataType>* slot);
+    void _disconnect(base_slot<DataType>* slot);
     //! ADD DOCUMENTATION HERE
-    std::list<Base_Slot<DataType>*, std::allocator<Base_Slot<DataType>*>> connected_slots;
+    std::list<base_slot<DataType>*, std::allocator<base_slot<DataType>*>> connected_slots;
     //! ADD DOCUMENTATION HERE
     std::string name;
 
@@ -205,7 +205,7 @@ private:
     bool armed;
     bool debug;
     bool single;
-    Data_Event<Signal, DataType>* e;
+    data_event<signal, DataType>* e;
 };
 
 /*!
@@ -213,15 +213,15 @@ private:
 
 */
 template<class DataType>
-class Base_Slot {
+class base_slot {
 public:
-    friend class Signal<DataType>;
+    friend class signal<DataType>;
 
     //! Default Constructor
-    Base_Slot(const std::string slot_name = "Unamed Base_Slot");
+    base_slot(const std::string slot_name = "Unamed Base_Slot");
 
     //! Desctuctor
-    virtual ~Base_Slot();
+    virtual ~base_slot();
 
     //! set slot name
     void set_name(const std::string& slot_name);
@@ -232,16 +232,16 @@ public:
 protected:
     // virtual void exec(DataType signal) = 0;
     //! ADD DOCUMENTATION HERE
-    typedef typename std::list<Signal<DataType>*, std::allocator<Signal<DataType>*>>::iterator
+    typedef typename std::list<signal<DataType>*, std::allocator<signal<DataType>*>>::iterator
         Signal_Iterator;
     //! ADD DOCUMENTATION HERE
     std::string name;
     //! ADD DOCUMENTATION HERE
-    void _connect(Signal<DataType>* signal);
+    void _connect(signal<DataType>* signal);
     //! ADD DOCUMENTATION HERE
-    void _disconnect(Signal<DataType>* signal);
+    void _disconnect(signal<DataType>* signal);
     //! ADD DOCUMENTATION HERE
-    std::list<Signal<DataType>*, std::allocator<Signal<DataType>*>> connected_signals;
+    std::list<signal<DataType>*, std::allocator<signal<DataType>*>> connected_signals;
 };
 
 /*!
@@ -249,10 +249,10 @@ protected:
 
 */
 template<class ObjectType, class DataType>
-class Slot : public Base_Slot<DataType> {
+class slot : public base_slot<DataType> {
 public:
     //! Default constructor
-    Slot(const std::string _name = "Unamed Slot");
+    slot(const std::string _name = "Unamed Slot");
 
     //! ADD DOCUMENTATION HERE
     void forward(
@@ -261,7 +261,7 @@ public:
     );
 
     //! Destructor
-    ~Slot();
+    ~slot();
 
     //! ADD DOCUMENTATION HERE
     void operator()(DataType u);
@@ -277,12 +277,12 @@ private:
 
  */
 template<class ObjectType, class DataType>
-class ATimer {
+class a_timer {
 public:
     //! Default constructor
-    ATimer(const std::string Name = "Unamed ATimer") {
-        time_out_signal = new Signal<DataType>(Name, true);
-        time_out_slot = new Slot<ObjectType, DataType>(Name);
+    a_timer(const std::string Name = "Unamed ATimer") {
+        time_out_signal = new signal<DataType>(Name, true);
+        time_out_slot = new slot<ObjectType, DataType>(Name);
         time_out_signal->connect(time_out_slot);
         set_name(Name);
     }
@@ -310,8 +310,8 @@ protected:
     std::string name;
 
 private:
-    Signal<DataType>* time_out_signal;
-    Slot<ObjectType, DataType>* time_out_slot;
+    signal<DataType>* time_out_signal;
+    slot<ObjectType, DataType>* time_out_slot;
 };
 
 /*!
@@ -325,10 +325,10 @@ private:
   @ingroup EventHandling
 */
 template<class THandler>
-class TTimer {
+class t_timer {
 public:
     //! Default constructor
-    TTimer(THandler& handler, void (THandler::*handlerFunction)(Ttype time))
+    t_timer(THandler& handler, void (THandler::*handlerFunction)(Ttype time))
         : signal("timer_signal", true) {
         fPending = false;
         fExpirationTime = 0;
@@ -336,23 +336,23 @@ public:
         registered_handler = &handler;
         registered_handler_function = handlerFunction;
 
-        slot.forward(this, &TTimer<THandler>::HandleProcessEvent);
+        slot.forward(this, &t_timer<THandler>::handle_process_event);
         slot.set_name("timer_slot");
         signal.set_debug(false);
         signal.connect(&slot);
     }
 
     //! Destructor
-    virtual ~TTimer() {
+    virtual ~t_timer() {
         if (fPending) { signal.cancel(); }
     }
 
     //! ADD DOCUMENTATION HERE
-    void Set(Ttype time, bool relative = true) {
+    void set(Ttype time, bool relative = true) {
         if (fPending) { signal.cancel(); }
 
         fPending = true;
-        double current_time = Event_Queue::now();
+        double current_time = event_queue::now();
         double delta_time;
         if (relative) {
             fExpirationTime = current_time + time;
@@ -366,7 +366,7 @@ public:
     }
 
     //! ADD DOCUMENTATION HERE
-    void Reset() {
+    void reset() {
         if (fPending) {
             signal.cancel();
             fPending = false; // TODO: Added this myself. Didn't work otherwise.
@@ -374,23 +374,23 @@ public:
     }
 
     //! ADD DOCUMENTATION HERE
-    Ttype ExpirationTime() const {
+    Ttype expiration_time() const {
         it_assert(fPending, "TTimer<>::ExpirationTime: timer not set");
         return fExpirationTime;
     }
 
     //! ADD DOCUMENTATION HERE
-    bool IsPending() const { return fPending; }
+    bool is_pending() const { return fPending; }
 
 protected:
     //! ADD DOCUMENTATION HERE
-    virtual void HandleProcessEvent(Ttype currentTime) {
+    virtual void handle_process_event(Ttype currentTime) {
         fPending = false;
         (*registered_handler.*registered_handler_function)(currentTime);
     }
 
     //! ADD DOCUMENTATION HERE
-    virtual void HandleCancelEvent(Ttype) {
+    virtual void handle_cancel_event(Ttype) {
         if (fPending) { signal.cancel(); }
 
         fPending = false;
@@ -405,14 +405,14 @@ private:
     THandler* registered_handler;
     void (THandler::*registered_handler_function)(Ttype expiry_time);
 
-    Signal<double> signal;     // Used internally
-    Slot<TTimer, double> slot; // Used internally
+    signal<double> signal;     // Used internally
+    slot<t_timer, double> slot; // Used internally
 };
 
 // -----------------------------------------------------------------------------------------------
 
 template<class DataType>
-Signal<DataType>::Signal(
+signal<DataType>::signal(
     const std::string signal_name,
     const bool single_shot,
     const bool enable_debug
@@ -425,7 +425,7 @@ Signal<DataType>::Signal(
 }
 
 template<class DataType>
-Signal<DataType>::~Signal() {
+signal<DataType>::~signal() {
     Base_Slot_Iterator begin = connected_slots.begin(), end = connected_slots.end(), i;
 
     for (i = begin; i != end; i++) { (*i)->_disconnect(this); }
@@ -438,17 +438,17 @@ Signal<DataType>::~Signal() {
 }
 
 template<class DataType>
-void Signal<DataType>::set_name(const std::string& signal_name) {
+void signal<DataType>::set_name(const std::string& signal_name) {
     name = signal_name;
 }
 
 template<class DataType>
-void Signal<DataType>::set_debug(const bool enable_debug) {
+void signal<DataType>::set_debug(const bool enable_debug) {
     debug = enable_debug;
 }
 
 template<class DataType>
-void Signal<DataType>::connect(Base_Slot<DataType>* slot) {
+void signal<DataType>::connect(base_slot<DataType>* slot) {
     Base_Slot_Iterator begin = connected_slots.begin(), end = connected_slots.end(), i;
 
     bool is_already_connected = false;
@@ -468,7 +468,7 @@ void Signal<DataType>::connect(Base_Slot<DataType>* slot) {
 }
 
 template<class DataType>
-void Signal<DataType>::disconnect(Base_Slot<DataType>* slot) {
+void signal<DataType>::disconnect(base_slot<DataType>* slot) {
     Base_Slot_Iterator begin = connected_slots.begin(), end = connected_slots.end(), i;
 
     for (i = begin; i != end; i++) {
@@ -481,7 +481,7 @@ void Signal<DataType>::disconnect(Base_Slot<DataType>* slot) {
 }
 
 template<class DataType>
-Base_Event* Signal<DataType>::operator()(DataType signal, const Ttype delta_time) {
+base_event* signal<DataType>::operator()(DataType signal, const Ttype delta_time) {
     // Signal will trigger in 'delta_time' time units.
     if (single) {    // We are operating in single-shot mode.
         if (armed) { // Cancel and schedule again with the new 'delta_time'.
@@ -492,26 +492,26 @@ Base_Event* Signal<DataType>::operator()(DataType signal, const Ttype delta_time
             operator()(signal, delta_time);
         }
         else {
-            e = new Data_Event<Signal, DataType>(
+            e = new data_event<signal, DataType>(
                 this,
-                &Signal<DataType>::trigger,
+                &signal<DataType>::trigger,
                 signal,
                 delta_time
             );
             armed = true;
-            Event_Queue::add(e);
+            event_queue::add(e);
         }
     }
     else { // Continious mode (cancel() has no effect).
-        e = new Data_Event<Signal, DataType>(this, &Signal<DataType>::trigger, signal, delta_time);
+        e = new data_event<signal, DataType>(this, &signal<DataType>::trigger, signal, delta_time);
         armed = true;
-        Event_Queue::add(e);
+        event_queue::add(e);
     }
     return e;
 }
 
 template<class DataType>
-void Signal<DataType>::cancel() {
+void signal<DataType>::cancel() {
     if (armed && single) {
         e->cancel();
         e = NULL;
@@ -520,14 +520,14 @@ void Signal<DataType>::cancel() {
 }
 
 template<class DataType>
-void Signal<DataType>::trigger(DataType u) {
+void signal<DataType>::trigger(DataType u) {
     armed = false;
     e = NULL;
     Base_Slot_Iterator begin = connected_slots.begin(), end = connected_slots.end(), i;
 
     for (i = begin; i != end; i++) { // Execute all the functions of the connected slots.
         if (debug) {
-            std::cout << "Time = " << Event_Queue::now() << ". Signal '" << name
+            std::cout << "Time = " << event_queue::now() << ". Signal '" << name
                       << "' was sent to Slot '" << (*i)->name << "'." << std::endl;
         }
         (*i)->operator()(u);
@@ -535,7 +535,7 @@ void Signal<DataType>::trigger(DataType u) {
 }
 
 template<class DataType>
-void Signal<DataType>::_disconnect(Base_Slot<DataType>* slot) {
+void signal<DataType>::_disconnect(base_slot<DataType>* slot) {
     Base_Slot_Iterator begin = connected_slots.begin(), end = connected_slots.end(), i;
 
     for (i = begin; i != end; i++) {
@@ -547,17 +547,17 @@ void Signal<DataType>::_disconnect(Base_Slot<DataType>* slot) {
 }
 
 template<class DataType>
-Base_Slot<DataType>::Base_Slot(const std::string slot_name) {
+base_slot<DataType>::base_slot(const std::string slot_name) {
     set_name(slot_name);
 }
 
 template<class DataType>
-void Base_Slot<DataType>::set_name(const std::string& slot_name) {
+void base_slot<DataType>::set_name(const std::string& slot_name) {
     name = slot_name;
 }
 
 template<class DataType>
-Base_Slot<DataType>::~Base_Slot() { // Notify all signals connect that we are being deleted ...
+base_slot<DataType>::~base_slot() { // Notify all signals connect that we are being deleted ...
 
     Signal_Iterator begin = connected_signals.begin(), end = connected_signals.end(), i;
 
@@ -567,12 +567,12 @@ Base_Slot<DataType>::~Base_Slot() { // Notify all signals connect that we are be
 }
 
 template<class DataType>
-void Base_Slot<DataType>::_connect(Signal<DataType>* signal) { // A signal is being connected to us.
+void base_slot<DataType>::_connect(signal<DataType>* signal) { // A signal is being connected to us.
     connected_signals.push_back(signal);
 }
 
 template<class DataType>
-void Base_Slot<DataType>::_disconnect(Signal<DataType>* signal
+void base_slot<DataType>::_disconnect(signal<DataType>* signal
 ) { // A signal is being disconnected from us.
 
     Signal_Iterator begin = connected_signals.begin(), end = connected_signals.end(), i;
@@ -586,17 +586,17 @@ void Base_Slot<DataType>::_disconnect(Signal<DataType>* signal
 }
 
 template<class ObjectType, class DataType>
-Slot<ObjectType, DataType>::Slot(const std::string slot_name)
-    : Base_Slot<DataType>(slot_name) {
+slot<ObjectType, DataType>::slot(const std::string slot_name)
+    : base_slot<DataType>(slot_name) {
     pm = NULL;
     po = NULL;
 }
 
 template<class ObjectType, class DataType>
-Slot<ObjectType, DataType>::~Slot() {}
+slot<ObjectType, DataType>::~slot() {}
 
 template<class ObjectType, class DataType>
-void Slot<ObjectType, DataType>::forward(
+void slot<ObjectType, DataType>::forward(
     ObjectType* object_pointer,
     void (ObjectType::*object_function_pointer)(DataType u)
 ) {
@@ -611,7 +611,7 @@ void Slot<ObjectType, DataType>::forward(
 // }
 
 template<class ObjectType, class DataType>
-void Slot<ObjectType, DataType>::operator()(DataType signal) {
+void slot<ObjectType, DataType>::operator()(DataType signal) {
     if (pm && po) { (*po.*pm)(signal); }
 }
 

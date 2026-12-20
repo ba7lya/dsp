@@ -55,10 +55,10 @@ int main() {
     int perm_len = pow2i(6); // permutation length
 
     // QAM modulator class
-    QAM mod(const_size);
+    qam mod(const_size);
 
     // Space-Time code parameters
-    STC st_block_code(
+    stc st_block_code(
         code_name,
         const_size,
         em_antennas,
@@ -66,7 +66,7 @@ int main() {
     ); // generate matrices for LD code (following Hassibi's approach)
 
     // SISO blocks
-    SISO siso;
+    siso siso;
     siso.set_constellation(mod.bits_per_symbol(), mod.get_symbols(), mod.get_bits2symbols());
     siso.set_st_block_code(
         st_block_code.get_nb_symbols_per_block(),
@@ -112,7 +112,7 @@ int main() {
     cmat ch_att(em_antennas * rec_antennas, tx_duration);
     ch_att = kron(reshape(mimo_channel, em_antennas * rec_antennas, 1), ones_c(1, tx_duration));
     siso.set_impulse_response(ch_att);
-    BERC ber;
+    berc ber;
     for (unsigned int n = 0; n < sizeof(demapper_method) / sizeof(demapper_method[0]); ++n) {
         siso.set_demapper_method(demapper_method[n]);
         siso.demapper(demapper_extrinsic_data, rec, demapper_apriori_data);

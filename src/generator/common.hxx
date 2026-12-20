@@ -25,11 +25,11 @@ constexpr double pi2 = 2.0 * pi;
 
 // 音频格式定义
 struct audio_format {
-    int getTotalSamples() const { return sample_rate * duration; }
+    int get_total_samples() const { return sample_rate * duration; }
 
-    int getByteRate() const { return sample_rate * channels * (bits_per_sample / 8); }
+    int get_byte_rate() const { return sample_rate * channels * (bits_per_sample / 8); }
 
-    int getBlockAlign() const { return channels * (bits_per_sample / 8); }
+    int get_block_align() const { return channels * (bits_per_sample / 8); }
 
     int sample_rate = 44100;  // 采样率 (Hz)
     int bits_per_sample = 16; // 位深度

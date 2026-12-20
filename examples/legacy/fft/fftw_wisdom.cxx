@@ -19,7 +19,7 @@ int main() {
     mat x(r, c);
     cx_mat X(r, c);
     clock_t tic;
-    FFTW X_2d(r, c, FFTW_MEASURE);
+    fftw X_2d(r, c, FFTW_MEASURE);
 
     x.randn();
 

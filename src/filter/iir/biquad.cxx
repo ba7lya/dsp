@@ -14,13 +14,13 @@
 
 namespace Iir {
 
-BiquadPoleState::BiquadPoleState(const Biquad& s) {
-    const double a0 = s.getA0();
-    const double a1 = s.getA1();
-    const double a2 = s.getA2();
-    const double b0 = s.getB0();
-    const double b1 = s.getB1();
-    const double b2 = s.getB2();
+biquad_pole_state::biquad_pole_state(const biquad& s) {
+    const double a0 = s.get_a0();
+    const double a1 = s.get_a1();
+    const double a2 = s.get_a2();
+    const double b0 = s.get_b0();
+    const double b1 = s.get_b1();
+    const double b2 = s.get_b2();
 
     if (a2 == 0 && b2 == 0) {
         // single pole
@@ -54,13 +54,13 @@ BiquadPoleState::BiquadPoleState(const Biquad& s) {
 /// @brief Gets the frequency response of the Biquad
 /// @param normalizedFrequency Normalised frequency (0 to 0.5)
 ///
-complex_t Biquad::response(double normalizedFrequency) const {
-    const double a0 = getA0();
-    const double a1 = getA1();
-    const double a2 = getA2();
-    const double b0 = getB0();
-    const double b1 = getB1();
-    const double b2 = getB2();
+complex_t biquad::response(double normalizedFrequency) const {
+    const double a0 = get_a0();
+    const double a1 = get_a1();
+    const double a2 = get_a2();
+    const double b0 = get_b0();
+    const double b1 = get_b1();
+    const double b2 = get_b2();
 
     const double w = 2 * doublePi * normalizedFrequency;
     const complex_t czn1 = std::polar(1., -w);
@@ -80,14 +80,14 @@ complex_t Biquad::response(double normalizedFrequency) const {
     return ch / cbot;
 }
 
-std::vector<PoleZeroPair> Biquad::getPoleZeros() const {
-    std::vector<PoleZeroPair> vpz;
-    BiquadPoleState bps(*this);
+std::vector<pole_zero_pair> biquad::get_pole_zeros() const {
+    std::vector<pole_zero_pair> vpz;
+    biquad_pole_state bps(*this);
     vpz.push_back(bps);
     return vpz;
 }
 
-void Biquad::setCoefficients(double a0, double a1, double a2, double b0, double b1, double b2) {
+void biquad::set_coefficients(double a0, double a1, double a2, double b0, double b1, double b2) {
     if (Iir::is_nan(a0)) { throw_invalid_argument("a0 is NaN"); }
     if (Iir::is_nan(a1)) { throw_invalid_argument("a1 is NaN"); }
     if (Iir::is_nan(a2)) { throw_invalid_argument("a2 is NaN"); }
@@ -103,7 +103,7 @@ void Biquad::setCoefficients(double a0, double a1, double a2, double b0, double 
     m_b2 = b2 / a0;
 }
 
-void Biquad::setOnePole(complex_t pole, complex_t zero) {
+void biquad::set_one_pole(complex_t pole, complex_t zero) {
     if (pole.imag() != 0) { throw_invalid_argument("Imaginary part of pole is non-zero."); }
     if (zero.imag() != 0) { throw_invalid_argument("Imaginary part of zero is non-zero."); }
 
@@ -114,10 +114,10 @@ void Biquad::setOnePole(complex_t pole, complex_t zero) {
     const double b1 = -zero.real();
     const double b2 = 0;
 
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void Biquad::setTwoPole(complex_t pole1, complex_t zero1, complex_t pole2, complex_t zero2) {
+void biquad::set_two_pole(complex_t pole1, complex_t zero1, complex_t pole2, complex_t zero2) {
     const double a0 = 1;
     double a1;
     double a2;
@@ -151,17 +151,17 @@ void Biquad::setTwoPole(complex_t pole1, complex_t zero1, complex_t pole2, compl
         b2 = zero1.real() * zero2.real();
     }
 
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void Biquad::setPoleZeroForm(const BiquadPoleState& bps) {
-    setPoleZeroPair(bps);
-    applyScale(bps.gain);
+void biquad::set_pole_zero_form(const biquad_pole_state& bps) {
+    set_pole_zero_pair(bps);
+    apply_scale(bps.gain);
 }
 
-void Biquad::setIdentity() { setCoefficients(1, 0, 0, 1, 0, 0); }
+void biquad::set_identity() { set_coefficients(1, 0, 0, 1, 0, 0); }
 
-void Biquad::applyScale(double scale) {
+void biquad::apply_scale(double scale) {
     m_b0 *= scale;
     m_b1 *= scale;
     m_b2 *= scale;

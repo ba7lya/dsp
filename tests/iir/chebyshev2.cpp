@@ -12,7 +12,7 @@ int main(int, char**)
 	// underutilised filter deals with it.
 	const int order = 3;
 
-	Iir::ChebyshevII::BandPass<order> f;
+	Iir::ChebyshevII::band_pass<order> f;
 
 	const float samplingrate = 1000; // Hz
 	f.setup(samplingrate, 100, 10, 20);
@@ -28,7 +28,7 @@ int main(int, char**)
 	//fprintf(stderr,"%e\n",b);
 	assert_print(fabs(b) < 1E-15, "Lowpass value for t->inf to high!");
 
-	Iir::ChebyshevII::BandStop<4, Iir::DirectFormI> bs;
+	Iir::ChebyshevII::band_stop<4, Iir::direct_form_i> bs;
 	const float center_frequency = 50;
 	const float frequency_width = 5;
 	bs.setup(samplingrate, center_frequency, frequency_width, 20);
@@ -45,11 +45,11 @@ int main(int, char**)
 	//fprintf(stderr,"%e\n",b);
 
 
-	Iir::ChebyshevII::HighPass<8> hp_cheby2;
+	Iir::ChebyshevII::high_pass<8> hp_cheby2;
 	double stop_ripple_dB = 80;
 	// Setting cutoff to normalised f=0.1
 	double normalised_cutoff_freq = 0.1;
-	hp_cheby2.setupN(normalised_cutoff_freq,
+	hp_cheby2.setup_n(normalised_cutoff_freq,
 		stop_ripple_dB);
 	double norm_signal_frequency = 0.0507;
 	for (int i = 0; i < 10000; i++)

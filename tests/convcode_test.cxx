@@ -47,16 +47,16 @@ int main() {
     cout << "    Test of convolutional coders    " << endl;
     cout << "====================================" << endl;
 
-    Array<ivec> spectrum, spectrum_fast, spectrum_punct, spectrum_punct_fast;
+    array<ivec> spectrum, spectrum_fast, spectrum_punct, spectrum_punct_fast;
     spectrum.set_size(2);
     spectrum_fast.set_size(2);
     spectrum_punct.set_size(2);
     spectrum_punct_fast.set_size(2);
 
-    Convolutional_Code code;
-    Punctured_Convolutional_Code code_punct;
-    BPSK bpsk;
-    BERC berc;
+    convolutional_code code;
+    punctured_convolutional_code code_punct;
+    bpsk bpsk;
+    berc berc;
 
     const int no_bits = 2500;
     const int packet_size = 500;

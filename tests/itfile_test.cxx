@@ -78,15 +78,15 @@ int main() {
     mat m, m_ref = "1e-9 0.2 0.7; -1.0 0.0 3e10";
     cmat cm, cm_ref = "(0,2) (-1.5,7.2); (1.1,2) (7,-4e-5)";
 
-    Array<bvec> abv, abv_ref = "{[0 1] [0 0 0] [1 0] [1 1 0]}";
-    Array<ivec> aiv, aiv_ref = "{[1 2 3] [4 5 6] [7 8 9]}";
-    Array<vec> av, av_ref = "{[1 2e4 -3.0] [-0.5 6e-9] [7e-3]}";
-    Array<cvec> acv, acv_ref = "{[(0,2) (0.5,-0.5)] [(2,1)] [(0,0) (-4.6,2)]}";
+    array<bvec> abv, abv_ref = "{[0 1] [0 0 0] [1 0] [1 1 0]}";
+    array<ivec> aiv, aiv_ref = "{[1 2 3] [4 5 6] [7 8 9]}";
+    array<vec> av, av_ref = "{[1 2e4 -3.0] [-0.5 6e-9] [7e-3]}";
+    array<cvec> acv, acv_ref = "{[(0,2) (0.5,-0.5)] [(2,1)] [(0,0) (-4.6,2)]}";
 
-    Array<bmat> abm, abm_ref = "{[0 1 0; 0 0 1] [1 1; 0 0; 1 0] [1; 1; 0]}";
-    Array<imat> aim, aim_ref = "{[0 2 3; 0 -1 9; 2 3 -1] [1 10 100] [0 4; -2 3]}";
-    Array<mat> am, am_ref = "{[0.5 2e7; 0.5 -0.5] [1e-4 3 4; 0.1 0.2 .3]}";
-    Array<cmat> acm, acm_ref
+    array<bmat> abm, abm_ref = "{[0 1 0; 0 0 1] [1 1; 0 0; 1 0] [1; 1; 0]}";
+    array<imat> aim, aim_ref = "{[0 2 3; 0 -1 9; 2 3 -1] [1 10 100] [0 4; -2 3]}";
+    array<mat> am, am_ref = "{[0.5 2e7; 0.5 -0.5] [1e-4 3 4; 0.1 0.2 .3]}";
+    array<cmat> acm, acm_ref
                      = "{[(0,2) (0.5,-0.5); (2,1) (0,0)] "
                        "[(1.1,2) (7,-4e-5); (0,2) (1.5,7.2)]}";
 

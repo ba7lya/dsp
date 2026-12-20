@@ -100,7 +100,7 @@ public:
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
     template<typename T>
-    T getParam(const std::string key, const T def_val) {
+    T get_param(const std::string key, const T def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default " << def_val << std::endl;
             return def_val;
@@ -118,7 +118,7 @@ public:
     /// @param key Parameter name
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
-    std::string getString(const std::string key, const std::string def_val) {
+    std::string get_string(const std::string key, const std::string def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default " << def_val << std::endl;
             return def_val;
@@ -133,7 +133,7 @@ public:
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
     template<typename T>
-    arma::Col<T> getCol(const std::string key, const arma::Col<T> def_val) {
+    arma::Col<T> get_col(const std::string key, const arma::Col<T> def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;
@@ -158,7 +158,7 @@ public:
     /// @param key Parameter name
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
-    arma::cx_vec getCxCol(const std::string key, const arma::cx_vec def_val) {
+    arma::cx_vec get_cx_col(const std::string key, const arma::cx_vec def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;
@@ -182,7 +182,7 @@ public:
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
     template<typename T>
-    arma::Row<T> getRow(const std::string key, const arma::Row<T> def_val) {
+    arma::Row<T> get_row(const std::string key, const arma::Row<T> def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;
@@ -207,7 +207,7 @@ public:
     /// @param key Parameter name
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
-    arma::cx_rowvec getCxRow(const std::string key, const arma::cx_rowvec def_val) {
+    arma::cx_rowvec get_cx_row(const std::string key, const arma::cx_rowvec def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;
@@ -231,7 +231,7 @@ public:
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
     template<typename T>
-    arma::Mat<T> getMat(const std::string key, const arma::Mat<T> def_val) {
+    arma::Mat<T> get_mat(const std::string key, const arma::Mat<T> def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;
@@ -268,7 +268,7 @@ public:
     /// @param key Parameter name
     /// @param def_val Default value if key was not found in file
     ////////////////////////////////////////////////////////////////////////////////////////////
-    arma::cx_mat getCxMat(const std::string key, const arma::cx_mat def_val) {
+    arma::cx_mat get_cx_mat(const std::string key, const arma::cx_mat def_val) {
         if (!valid_key(key)) {
             std::cout << "Setting default \n" << def_val << std::endl;
             return def_val;

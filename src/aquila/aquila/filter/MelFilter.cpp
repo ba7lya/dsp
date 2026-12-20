@@ -26,7 +26,7 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency in Hz
      */
-    MelFilter::MelFilter(FrequencyType sampleFrequency):
+    mel_filter::mel_filter(FrequencyType sampleFrequency):
         m_sampleFrequency(sampleFrequency), m_spectrum()
     {
     }
@@ -36,7 +36,7 @@ namespace Aquila
      *
      * @param other other filter to be moved from
      */
-    MelFilter::MelFilter(MelFilter&& other):
+    mel_filter::mel_filter(mel_filter&& other):
         m_sampleFrequency(other.m_sampleFrequency),
         m_spectrum(std::move(other.m_spectrum))
     {
@@ -48,7 +48,7 @@ namespace Aquila
      * @param other filter to be copied from
      * @return reference to assigned value
      */
-    MelFilter& MelFilter::operator=(const MelFilter& other)
+    mel_filter& mel_filter::operator=(const mel_filter& other)
     {
         m_sampleFrequency = other.m_sampleFrequency;
         m_spectrum = other.m_spectrum;
@@ -62,7 +62,7 @@ namespace Aquila
      * @param melFilterWidth filter width in Mel scale (eg. 200)
      * @param N filter spectrum size (must be the same as filtered spectrum)
      */
-    void MelFilter::createFilter(std::size_t filterNum,
+    void mel_filter::create_filter(std::size_t filterNum,
                                  FrequencyType melFilterWidth, std::size_t N)
     {
         // calculate frequencies in Mel scale
@@ -71,12 +71,12 @@ namespace Aquila
         FrequencyType melMaxFreq = melMinFreq + melFilterWidth;
 
         // convert frequencies to linear scale
-        FrequencyType minFreq = melToLinear(melMinFreq);
-        FrequencyType centerFreq = melToLinear(melCenterFreq);
-        FrequencyType maxFreq = melToLinear(melMaxFreq);
+        FrequencyType minFreq = mel_to_linear(melMinFreq);
+        FrequencyType centerFreq = mel_to_linear(melCenterFreq);
+        FrequencyType maxFreq = mel_to_linear(melMaxFreq);
 
         // generate filter spectrum in linear scale
-        generateFilterSpectrum(minFreq, centerFreq, maxFreq, N);
+        generate_filter_spectrum(minFreq, centerFreq, maxFreq, N);
     }
 
     /**
@@ -86,7 +86,7 @@ namespace Aquila
      * @param dataSpectrum complex signal spectrum
      * @return dot product of the spectra
      */
-    double MelFilter::apply(const SpectrumType& dataSpectrum) const
+    double mel_filter::apply(const spectrum_type& dataSpectrum) const
     {
         double value = 0.0;
         const std::size_t N = dataSpectrum.size();
@@ -112,7 +112,7 @@ namespace Aquila
      * @param maxFreq frequency at [3] in linear scale
      * @param N length of the spectrum
      */
-    void MelFilter::generateFilterSpectrum(FrequencyType minFreq,
+    void mel_filter::generate_filter_spectrum(FrequencyType minFreq,
                                            FrequencyType centerFreq,
                                            FrequencyType maxFreq, std::size_t N)
     {

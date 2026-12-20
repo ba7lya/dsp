@@ -41,47 +41,47 @@ This class holds information about the stream of audio samples. Information incl
 samples encoding, number of channels and sampling rate. Stream can be annotated
 via set_description() method.
 */
-class Audio_Stream_Description {
+class audio_stream_description {
 public:
     //! Default ctor - creates uninitialized description
-    Audio_Stream_Description()
+    audio_stream_description()
         : _encoding(enc_unknown)
         , _sampling_rate(0)
         , _num_channels(0) {}
 
     //! Construct with stream parameters: encoding \a e, sampling rate \a sr and number of audio
     //! channels \a nc
-    Audio_Stream_Description(Audio_Encoding e, int sr, int nc = 1)
+    audio_stream_description(audio_encoding e, int sr, int nc = 1)
         : _encoding(e)
         , _sampling_rate(sr)
         , _num_channels(nc) {}
 
     //! Set encoding of audio samples
-    Audio_Stream_Description& set_encoding(Audio_Encoding e) {
+    audio_stream_description& set_encoding(audio_encoding e) {
         _encoding = e;
         return *this;
     }
 
     //! Set sampling rate (samples per second)
-    Audio_Stream_Description& set_sampling_rate(int sr) {
+    audio_stream_description& set_sampling_rate(int sr) {
         _sampling_rate = sr;
         return *this;
     }
 
     //! Set number of audio channels
-    Audio_Stream_Description& set_num_channels(int nc) {
+    audio_stream_description& set_num_channels(int nc) {
         _num_channels = nc;
         return *this;
     }
 
     //! Set stream annotation
-    Audio_Stream_Description& set_description(const std::string& d) {
+    audio_stream_description& set_description(const std::string& d) {
         _description = d;
         return *this;
     }
 
     //! Get encoding of audio samples
-    Audio_Encoding get_encoding() const { return _encoding; }
+    audio_encoding get_encoding() const { return _encoding; }
 
     //! Get sampling rate (samples per second)
     int get_sampling_rate() const { return _sampling_rate; }
@@ -94,7 +94,7 @@ public:
 
 private:
     //! Encoding of audio samples
-    Audio_Encoding _encoding;
+    audio_encoding _encoding;
     //! Sampling rate
     int _sampling_rate;
     //! Number of audio channels
@@ -104,7 +104,7 @@ private:
 };
 
 //! validity check for stream description \a d
-inline bool is_valid(const Audio_Stream_Description& d) {
+inline bool is_valid(const audio_stream_description& d) {
     if (!encoded_sample_size(d.get_encoding())) { return false; }
     if (!d.get_num_channels()) { return false; }
     return true;
@@ -114,7 +114,7 @@ namespace audiofile_details {
 
 // abstract interfaces to read and write audio samples to streams
 
-class Audio_Samples_Reader_If {
+class audio_samples_reader_if {
 public:
     virtual bool read_sample(double& s, int ch) = 0;
     virtual vec read_channel(int n, int ch) = 0;
@@ -123,10 +123,10 @@ public:
     virtual bool seek(std::streamoff n) = 0;
     virtual std::streamoff num_samples() = 0;
 
-    virtual ~Audio_Samples_Reader_If() {}
+    virtual ~audio_samples_reader_if() {}
 };
 
-class Audio_Samples_Writer_If {
+class audio_samples_writer_if {
 public:
     virtual bool write_sample(const double& s, int ch) = 0;
     virtual bool write_channel(const vec& s, int ch) = 0;
@@ -136,7 +136,7 @@ public:
     virtual bool seek(std::streamoff n) = 0;
     virtual std::streamoff num_samples() = 0;
 
-    virtual ~Audio_Samples_Writer_If() {}
+    virtual ~audio_samples_writer_if() {}
 };
 } // namespace audiofile_details
 
@@ -183,21 +183,21 @@ int main() {
 \endcode
 
 */
-class  SND_In_File {
+class  snd_in_file {
 public:
     //! Default constructor - creates uninitialized stream
-    SND_In_File();
+    snd_in_file();
     //! Constructor from file name \a fname
-    SND_In_File(const char* fname);
+    snd_in_file(const char* fname);
     //! Stream destructor
-    ~SND_In_File();
+    ~snd_in_file();
     //! Open the file \a fname
     bool open(const char* fname);
     //! Close the file.
     void close();
 
     //! Get stream description
-    Audio_Stream_Description get_description() const { return *_description; }
+    audio_stream_description get_description() const { return *_description; }
 
     //! Go to sample number \a pos
     bool seek_read(std::streamoff pos) {
@@ -240,9 +240,9 @@ private:
     //! Number of samples
     std::streamoff _num_samples;
     //! Samples Reader
-    audiofile_details::Audio_Samples_Reader_If* _samples_reader;
+    audiofile_details::audio_samples_reader_if* _samples_reader;
     //! Stream Description
-    Audio_Stream_Description* _description;
+    audio_stream_description* _description;
 };
 
 /*!
@@ -283,21 +283,21 @@ int main() {
 }
 \endcode
 */
-class  SND_Out_File {
+class  snd_out_file {
 public:
     //! Default constructor - creates uninitialized stream
-    SND_Out_File();
+    snd_out_file();
     //! Constructor from file name \a fname and stream description \a d
-    SND_Out_File(const char* fname, const Audio_Stream_Description& d);
+    snd_out_file(const char* fname, const audio_stream_description& d);
     //! Stream destructor
-    ~SND_Out_File();
+    ~snd_out_file();
     //! Open the file \a fname with stream description \a d
-    bool open(const char* fname, const Audio_Stream_Description& d);
+    bool open(const char* fname, const audio_stream_description& d);
     //! Close the file.
     void close();
 
     //! Get stream description
-    Audio_Stream_Description get_description() const { return *_description; }
+    audio_stream_description get_description() const { return *_description; }
 
     //! Set current position to write to \a pos (samples).
     bool seek_write(std::streamoff pos) {
@@ -352,9 +352,9 @@ private:
     //! Number of samples
     std::streamoff _num_samples;
     //! Samples Writer
-    audiofile_details::Audio_Samples_Writer_If* _samples_writer;
+    audiofile_details::audio_samples_writer_if* _samples_writer;
     //! Stream Description
-    Audio_Stream_Description* _description;
+    audio_stream_description* _description;
 };
 
 /*!
@@ -363,25 +363,25 @@ private:
 
 SND_IO_File provides facilities for doing both input and output of audio samples.
 */
-class  SND_IO_File {
+class  snd_io_file {
 public:
     //! Constructor - creates uninitialized stream
-    SND_IO_File();
+    snd_io_file();
     //! Open the file \a fname, check file header.
-    SND_IO_File(const char* fname);
+    snd_io_file(const char* fname);
     //! Open the file \a fname, truncate and overwrite header with description \a d.
-    SND_IO_File(const char* fname, const Audio_Stream_Description& d);
+    snd_io_file(const char* fname, const audio_stream_description& d);
     //! Stream destructor
-    ~SND_IO_File();
+    ~snd_io_file();
     //! Open the file \a fname, check file header.
     bool open(const char* fname);
     //! Open the file \a fname, truncate and overwrite header with description \a d.
-    bool open(const char* fname, const Audio_Stream_Description& d);
+    bool open(const char* fname, const audio_stream_description& d);
     //! Close the file.
     void close();
 
     //! Get stream description
-    Audio_Stream_Description get_description() const { return *_description; }
+    audio_stream_description get_description() const { return *_description; }
 
     //! Set current position to read from \a pos (samples).
     bool seek_read(std::streamoff pos) {
@@ -468,11 +468,11 @@ private:
     //! Number of samples
     std::streamoff _num_samples;
     //! Samples Reader
-    audiofile_details::Audio_Samples_Reader_If* _samples_reader;
+    audiofile_details::audio_samples_reader_if* _samples_reader;
     //! Samples Writer
-    audiofile_details::Audio_Samples_Writer_If* _samples_writer;
+    audiofile_details::audio_samples_writer_if* _samples_writer;
     //! Stream Description
-    Audio_Stream_Description* _description;
+    audio_stream_description* _description;
 };
 
 //! \cond
@@ -600,7 +600,7 @@ private:
 
 //! Read audio channel
 inline vec snd_read_channel(const char* fname, int ch = 0) {
-    SND_In_File f(fname);
+    snd_in_file f(fname);
     int ns = (int)std::min(f.num_samples(), (std::streamoff)std::numeric_limits<int>::max());
     return f.read_channel(ns, ch);
 }
@@ -608,14 +608,14 @@ inline vec snd_read_channel(const char* fname, int ch = 0) {
 //! Read \a len audio channel samples starting at position \a beg
 inline vec snd_read_channel(const char* fname, int ch, int len, std::streamoff beg = 0) {
     vec ret;
-    SND_In_File f(fname);
+    snd_in_file f(fname);
     if (f.seek_read(beg)) { ret = f.read_channel(len, ch); }
     return ret;
 }
 
 //! Read audio data
 inline mat snd_read(const char* fname) {
-    SND_In_File f(fname);
+    snd_in_file f(fname);
     int ns = (int)std::min(f.num_samples(), (std::streamoff)std::numeric_limits<int>::max());
     return f.read(ns);
 }
@@ -623,7 +623,7 @@ inline mat snd_read(const char* fname) {
 //! Read \a len audio samples starting at position \a beg
 inline mat snd_read(const char* fname, int len, std::streamoff beg = 0) {
     mat ret;
-    SND_In_File f(fname);
+    snd_in_file f(fname);
     if (f.seek_read(beg)) { ret = f.read(len); }
     return ret;
 }
@@ -631,17 +631,17 @@ inline mat snd_read(const char* fname, int len, std::streamoff beg = 0) {
 //! Write audio channel from vector \a s using stream description \a descr
 inline bool snd_write_channel(
     const char* fname,
-    const Audio_Stream_Description& descr,
+    const audio_stream_description& descr,
     const vec& s,
     int ch = 0
 ) {
-    SND_Out_File f(fname, descr);
+    snd_out_file f(fname, descr);
     return f.write_channel(s, ch);
 }
 
 //! Write audio data
-inline bool snd_write(const char* fname, const Audio_Stream_Description& descr, const mat& s) {
-    SND_Out_File f(fname, descr);
+inline bool snd_write(const char* fname, const audio_stream_description& descr, const mat& s) {
+    snd_out_file f(fname, descr);
     return f.write(s);
 }
 

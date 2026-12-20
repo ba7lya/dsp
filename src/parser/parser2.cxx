@@ -49,35 +49,35 @@ using std::endl;
 
 namespace ba7lya::dsp {
 
-Parser::Parser() { VERBOSE = true; }
+parser2::parser2() { VERBOSE = true; }
 
-Parser::Parser(const std::string& filename) {
+parser2::parser2(const std::string& filename) {
     VERBOSE = true;
     init(filename);
 }
 
-Parser::Parser(int argc, char* argv[]) {
+parser2::parser2(int argc, char* argv[]) {
     VERBOSE = true;
     init(argc, argv);
 }
 
-Parser::Parser(const std::string& filename, int argc, char* argv[]) {
+parser2::parser2(const std::string& filename, int argc, char* argv[]) {
     VERBOSE = true;
     init(filename, argc, argv);
 }
 
-Parser::Parser(const Array<std::string>& setup) {
+parser2::parser2(const array<std::string>& setup) {
     VERBOSE = true;
     init(setup);
 }
 
-void Parser::pre_parsing(void) {
+void parser2::pre_parsing(void) {
     int i, j, n, k;
     int count = 0;
     int size = SetupStrings.size();
     bool cont_line;
     std::string Line, NewLine;
-    Array<std::string> TempSetupStrings;
+    array<std::string> TempSetupStrings;
 
     // Remove lines starting with '%' or have zero length:
     for (i = 0; i < size; i++) {
@@ -312,7 +312,7 @@ void Parser::pre_parsing(void) {
     SetupStrings = TempSetupStrings;
 }
 
-void Parser::init(const std::string& filename) {
+void parser2::init(const std::string& filename) {
     std::string Line;
     SetupStrings.set_size(0, false);
     std::ifstream SetupFile(filename.c_str());
@@ -327,7 +327,7 @@ void Parser::init(const std::string& filename) {
     pre_parsing();
 }
 
-void Parser::init(int argc, char* argv[]) {
+void parser2::init(int argc, char* argv[]) {
     SetupStrings.set_size(argc);
     int i;
 
@@ -335,7 +335,7 @@ void Parser::init(int argc, char* argv[]) {
     pre_parsing();
 }
 
-void Parser::init(const std::string& filename, int argc, char* argv[]) {
+void parser2::init(const std::string& filename, int argc, char* argv[]) {
     std::string Line;
     int i;
     std::ifstream SetupFile(filename.c_str());
@@ -355,14 +355,14 @@ void Parser::init(const std::string& filename, int argc, char* argv[]) {
     pre_parsing();
 }
 
-void Parser::init(const Array<std::string>& setup) {
+void parser2::init(const array<std::string>& setup) {
     SetupStrings = setup;
     pre_parsing();
 }
 
-void Parser::set_silentmode(bool v) { VERBOSE = !v; }
+void parser2::set_silentmode(bool v) { VERBOSE = !v; }
 
-bool Parser::exist(const std::string& name) {
+bool parser2::exist(const std::string& name) {
     bool error_flag, print_flag;
     std::string temp = findname(name, error_flag, print_flag);
     if (error_flag) { return false; }
@@ -370,7 +370,7 @@ bool Parser::exist(const std::string& name) {
 }
 
 template<>
-bool Parser::get(std::string& var, const std::string& name, int num) {
+bool parser2::get(std::string& var, const std::string& name, int num) {
     bool error_flag, print_flag;
     std::string str = findname(name, error_flag, print_flag, num);
     if (error_flag) {
@@ -385,7 +385,7 @@ bool Parser::get(std::string& var, const std::string& name, int num) {
 }
 
 template<>
-bool Parser::get(int& var, const std::string& name, int num) {
+bool parser2::get(int& var, const std::string& name, int num) {
     ivec out;
     bool error_flag, print_flag;
     out = ivec(findname(name, error_flag, print_flag, num));
@@ -402,7 +402,7 @@ bool Parser::get(int& var, const std::string& name, int num) {
 }
 
 template<>
-bool Parser::get(bool& var, const std::string& name, int num) {
+bool parser2::get(bool& var, const std::string& name, int num) {
     std::string ss;
     bool error_flag, print_flag;
     ss = findname(name, error_flag, print_flag, num);
@@ -419,7 +419,7 @@ bool Parser::get(bool& var, const std::string& name, int num) {
     return !error_flag;
 }
 
-bool Parser::get_bool(const std::string& name, int num) {
+bool parser2::get_bool(const std::string& name, int num) {
     std::string ss;
     bool out = false;
     bool error_flag, print_flag;
@@ -432,7 +432,7 @@ bool Parser::get_bool(const std::string& name, int num) {
     return out;
 }
 
-int Parser::get_int(const std::string& name, int num) {
+int parser2::get_int(const std::string& name, int num) {
     ivec out;
     bool error_flag, print_flag;
     out = ivec(findname(name, error_flag, print_flag, num));
@@ -442,7 +442,7 @@ int Parser::get_int(const std::string& name, int num) {
     return out(0);
 }
 
-double Parser::get_double(const std::string& name, int num) {
+double parser2::get_double(const std::string& name, int num) {
     double out;
     bool error_flag, print_flag;
     std::istringstream ss(findname(name, error_flag, print_flag, num));
@@ -452,7 +452,7 @@ double Parser::get_double(const std::string& name, int num) {
     return out;
 }
 
-std::string Parser::get_string(const std::string& name, int num) {
+std::string parser2::get_string(const std::string& name, int num) {
     std::string out;
     bool error_flag, print_flag;
     out = findname(name, error_flag, print_flag, num);
@@ -461,7 +461,7 @@ std::string Parser::get_string(const std::string& name, int num) {
     return out;
 }
 
-vec Parser::get_vec(const std::string& name, int num) {
+vec parser2::get_vec(const std::string& name, int num) {
     vec out;
     bool error_flag, print_flag;
     out = vec(findname(name, error_flag, print_flag, num));
@@ -470,7 +470,7 @@ vec Parser::get_vec(const std::string& name, int num) {
     return out;
 }
 
-ivec Parser::get_ivec(const std::string& name, int num) {
+ivec parser2::get_ivec(const std::string& name, int num) {
     ivec out;
     bool error_flag, print_flag;
     out = ivec(findname(name, error_flag, print_flag, num));
@@ -479,7 +479,7 @@ ivec Parser::get_ivec(const std::string& name, int num) {
     return out;
 }
 
-svec Parser::get_svec(const std::string& name, int num) {
+svec parser2::get_svec(const std::string& name, int num) {
     svec out;
     bool error_flag, print_flag;
     out = svec(findname(name, error_flag, print_flag, num));
@@ -488,7 +488,7 @@ svec Parser::get_svec(const std::string& name, int num) {
     return out;
 }
 
-bvec Parser::get_bvec(const std::string& name, int num) {
+bvec parser2::get_bvec(const std::string& name, int num) {
     bvec out;
     bool error_flag, print_flag;
     out = bvec(findname(name, error_flag, print_flag, num));
@@ -497,7 +497,7 @@ bvec Parser::get_bvec(const std::string& name, int num) {
     return out;
 }
 
-mat Parser::get_mat(const std::string& name, int num) {
+mat parser2::get_mat(const std::string& name, int num) {
     mat out;
     bool error_flag, print_flag;
     out = mat(findname(name, error_flag, print_flag, num));
@@ -506,7 +506,7 @@ mat Parser::get_mat(const std::string& name, int num) {
     return out;
 }
 
-imat Parser::get_imat(const std::string& name, int num) {
+imat parser2::get_imat(const std::string& name, int num) {
     imat out;
     bool error_flag, print_flag;
     out = imat(findname(name, error_flag, print_flag, num));
@@ -515,7 +515,7 @@ imat Parser::get_imat(const std::string& name, int num) {
     return out;
 }
 
-smat Parser::get_smat(const std::string& name, int num) {
+smat parser2::get_smat(const std::string& name, int num) {
     smat out;
     bool error_flag, print_flag;
     out = smat(findname(name, error_flag, print_flag, num));
@@ -524,7 +524,7 @@ smat Parser::get_smat(const std::string& name, int num) {
     return out;
 }
 
-bmat Parser::get_bmat(const std::string& name, int num) {
+bmat parser2::get_bmat(const std::string& name, int num) {
     bmat out;
     bool error_flag, print_flag;
     out = bmat(findname(name, error_flag, print_flag, num));
@@ -533,7 +533,7 @@ bmat Parser::get_bmat(const std::string& name, int num) {
     return out;
 }
 
-std::string Parser::findname(
+std::string parser2::findname(
     const std::string& name,
     bool& error_flag,
     bool& print_flag,

@@ -45,23 +45,23 @@ namespace ba7lya::dsp {
 
 //------------- Spread1d -------------------
 
-Spread_1d::Spread_1d(const vec& incode) { set_code(incode); }
+spread_1d::spread_1d(const vec& incode) { set_code(incode); }
 
-void Spread_1d::set_code(const vec& incode) {
+void spread_1d::set_code(const vec& incode) {
     N = incode.size();
     code = incode;
     code /= norm(code);
 }
 
-vec Spread_1d::get_code() { return code; }
+vec spread_1d::get_code() { return code; }
 
-void Spread_1d::spread(const vec& symbols, vec& out) {
+void spread_1d::spread(const vec& symbols, vec& out) {
     out.set_size(symbols.length() * N, false);
 
     for (int i = 0; i < symbols.length(); i++) { out.replace_mid(i * N, symbols(i) * code); }
 }
 
-void Spread_1d::despread(const vec& rec_signal, vec& out, int timing) {
+void spread_1d::despread(const vec& rec_signal, vec& out, int timing) {
     int nosymbols = (int)std::floor(double((rec_signal.length() - timing)) / N);
     out.set_size(nosymbols);
 
@@ -70,23 +70,23 @@ void Spread_1d::despread(const vec& rec_signal, vec& out, int timing) {
 
 //---------------- Spread2d ----------------------
 
-vec Spread_2d::get_codeI() { return spreadI.get_code(); }
+vec spread_2d::get_code_i() { return spreadI.get_code(); }
 
-vec Spread_2d::get_codeQ() { return spreadQ.get_code(); }
+vec spread_2d::get_code_q() { return spreadQ.get_code(); }
 
-Spread_2d::Spread_2d(const vec& incodeI, const vec& incodeQ) { set_code(incodeI, incodeQ); }
+spread_2d::spread_2d(const vec& incodeI, const vec& incodeQ) { set_code(incodeI, incodeQ); }
 
-void Spread_2d::set_code(const vec& incodeI, const vec& incodeQ) {
+void spread_2d::set_code(const vec& incodeI, const vec& incodeQ) {
     it_assert(incodeI.length() == incodeQ.length(), "Size of I and Q codes doesn't match");
     spreadI.set_code(incodeI);
     spreadQ.set_code(incodeQ);
 }
 
-void Spread_2d::spread(const cvec& symbols, cvec& out) {
+void spread_2d::spread(const cvec& symbols, cvec& out) {
     out = to_cvec(spreadI.spread(real(symbols)), spreadQ.spread(imag(symbols)));
 }
 
-void Spread_2d::despread(const cvec& rec_signal, cvec& out, int timing) {
+void spread_2d::despread(const cvec& rec_signal, cvec& out, int timing) {
     out = to_cvec(
         spreadI.despread(real(rec_signal), timing),
         spreadQ.despread(imag(rec_signal), timing)
@@ -95,18 +95,18 @@ void Spread_2d::despread(const cvec& rec_signal, cvec& out, int timing) {
 
 //------------- Multicode_Spread_1d ----------------
 
-Multicode_Spread_1d::Multicode_Spread_1d(const mat& incodes) { set_codes(incodes); }
+multicode_spread_1d::multicode_spread_1d(const mat& incodes) { set_codes(incodes); }
 
-void Multicode_Spread_1d::set_codes(const mat& incodes) {
+void multicode_spread_1d::set_codes(const mat& incodes) {
     codes = incodes;
     N = incodes.cols();
     L = incodes.rows();
     for (int i = 0; i < L; i++) { codes.set_row(i, codes.get_row(i) / norm(codes.get_row(i))); }
 }
 
-mat Multicode_Spread_1d::get_codes() { return codes; }
+mat multicode_spread_1d::get_codes() { return codes; }
 
-vec Multicode_Spread_1d::spread(const vec& symbols) {
+vec multicode_spread_1d::spread(const vec& symbols) {
     int i;
     int nomcsymbols = (int)std::floor(double(symbols.length() / L));
     vec temp(nomcsymbols * N);
@@ -118,7 +118,7 @@ vec Multicode_Spread_1d::spread(const vec& symbols) {
     return temp;
 }
 
-vec Multicode_Spread_1d::despread(const vec& receivedsignal, int timing) {
+vec multicode_spread_1d::despread(const vec& receivedsignal, int timing) {
     int i;
     int nosymbols = (int)std::floor(double((receivedsignal.length() - timing)) / N);
     vec temp(nosymbols * L);
@@ -131,15 +131,15 @@ vec Multicode_Spread_1d::despread(const vec& receivedsignal, int timing) {
 
 //----------------- Multicode_Spread_2d -------------------
 
-Multicode_Spread_2d::Multicode_Spread_2d(const mat& incodesI, const mat& incodesQ) {
+multicode_spread_2d::multicode_spread_2d(const mat& incodesI, const mat& incodesQ) {
     set_codes(incodesI, incodesQ);
 }
 
-mat Multicode_Spread_2d::get_codesI() { return mcspreadI.get_codes(); }
+mat multicode_spread_2d::get_codes_i() { return mcspreadI.get_codes(); }
 
-mat Multicode_Spread_2d::get_codesQ() { return mcspreadQ.get_codes(); }
+mat multicode_spread_2d::get_codes_q() { return mcspreadQ.get_codes(); }
 
-void Multicode_Spread_2d::set_codes(const mat& incodesI, const mat& incodesQ) {
+void multicode_spread_2d::set_codes(const mat& incodesI, const mat& incodesQ) {
     it_assert(
         incodesI.rows() == incodesQ.rows() && incodesI.cols() == incodesQ.cols(),
         "Multicode_Spread_2d::set_codes(): dimension mismatch"
@@ -148,11 +148,11 @@ void Multicode_Spread_2d::set_codes(const mat& incodesI, const mat& incodesQ) {
     mcspreadQ.set_codes(incodesQ);
 }
 
-cvec Multicode_Spread_2d::spread(const cvec& symbols) {
+cvec multicode_spread_2d::spread(const cvec& symbols) {
     return to_cvec(mcspreadI.spread(real(symbols)), mcspreadQ.spread(imag(symbols)));
 }
 
-cvec Multicode_Spread_2d::despread(const cvec& receivedsignal, int timing) {
+cvec multicode_spread_2d::despread(const cvec& receivedsignal, int timing) {
     return to_cvec(
         mcspreadI.despread(real(receivedsignal), timing),
         mcspreadQ.despread(imag(receivedsignal), timing)

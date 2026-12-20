@@ -9,14 +9,14 @@ int main(int argc, char *argv[])
     // seed the random number generator
     std::srand(std::time(0));
 
-    Aquila::WhiteNoiseGenerator white(1000);
-    white.setAmplitude(1024).generate(64);
-    Aquila::TextPlot plot("White noise");
+    Aquila::white_noise_generator white(1000);
+    white.set_amplitude(1024).generate(64);
+    Aquila::text_plot plot("White noise");
     plot.plot(white);
 
-    Aquila::PinkNoiseGenerator pink(1000);
-    pink.setAmplitude(1024).generate(64);
-    plot.setTitle("Pink noise");
+    Aquila::pink_noise_generator pink(1000);
+    pink.set_amplitude(1024).generate(64);
+    plot.set_title("Pink noise");
     plot.plot(pink);
 
     return 0;

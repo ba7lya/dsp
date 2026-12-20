@@ -25,10 +25,10 @@ namespace Aquila
     /**
      * Square wave generator.
      */
-    class AQUILA_EXPORT SquareGenerator : public Generator
+    class AQUILA_EXPORT square_generator : public generator
     {
     public:
-        SquareGenerator(FrequencyType sampleFrequency);
+        square_generator(FrequencyType sampleFrequency);
 
         virtual void generate(std::size_t samplesCount);
 
@@ -40,7 +40,7 @@ namespace Aquila
          * @param duty duty cycle (0 < duty <= 1)
          * @return the current object for fluent interface
          */
-        SquareGenerator& setDuty(double duty)
+        square_generator& set_duty(double duty)
         {
             m_duty = duty;
 

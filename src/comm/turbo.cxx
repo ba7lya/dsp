@@ -44,15 +44,15 @@ namespace ba7lya::dsp {
 // -------------------------------------------------------------------------------------
 // Turbo Codec
 // -------------------------------------------------------------------------------------
-std::string Turbo_Codec::string_from_metric(const Turbo_Codec::Metric& in_metric) {
-    if (in_metric == Metric::LOGMAX) { return std::string("LOGMAX"); }
-    else if (in_metric == Metric::LOGMAP) { return std::string("LOGMAP"); }
-    else if (in_metric == Metric::MAP) { return std::string("MAP"); }
-    else if (in_metric == Metric::TABLE) { return std::string("TABLE"); }
+std::string turbo_codec::string_from_metric(const turbo_codec::turbo_metric& in_metric) {
+    if (in_metric == turbo_metric::LOGMAX) { return std::string("LOGMAX"); }
+    else if (in_metric == turbo_metric::LOGMAP) { return std::string("LOGMAP"); }
+    else if (in_metric == turbo_metric::MAP) { return std::string("MAP"); }
+    else if (in_metric == turbo_metric::TABLE) { return std::string("TABLE"); }
     else { return std::string("UNKNOWN"); }
 }
 
-void Turbo_Codec::set_parameters(
+void turbo_codec::set_parameters(
     ivec gen1,
     ivec gen2,
     int constraint_length,
@@ -61,7 +61,7 @@ void Turbo_Codec::set_parameters(
     const std::string& in_metric,
     double in_logmax_scale_factor,
     bool in_adaptive_stop,
-    LLR_calc_unit in_llrcalc
+    llr_calc_unit in_llrcalc
 ) {
     // Set the input parameters:
     iterations = in_iterations;
@@ -71,10 +71,10 @@ void Turbo_Codec::set_parameters(
     adaptive_stop = in_adaptive_stop;
 
     // Check the decoding metric
-    if (in_metric == "LOGMAX") { metric = Metric::LOGMAX; }
-    else if (in_metric == "LOGMAP") { metric = Metric::LOGMAP; }
-    else if (in_metric == "MAP") { metric = Metric::MAP; }
-    else if (in_metric == "TABLE") { metric = Metric::TABLE; }
+    if (in_metric == "LOGMAX") { metric = turbo_metric::LOGMAX; }
+    else if (in_metric == "LOGMAP") { metric = turbo_metric::LOGMAP; }
+    else if (in_metric == "MAP") { metric = turbo_metric::MAP; }
+    else if (in_metric == "TABLE") { metric = turbo_metric::TABLE; }
     else {
         it_error(
             "Turbo_Codec::set_parameters: The decoder metric must be either MAP, LOGMAP, LOGMAX or "
@@ -84,7 +84,7 @@ void Turbo_Codec::set_parameters(
 
     if (logmax_scale_factor != 1.0) {
         it_assert(
-            metric == Metric::LOGMAX,
+            metric == turbo_metric::LOGMAX,
             "Turbo_Codec::set_parameters: logmax_scale_factor can only be used together with "
             "LOGMAX decoding"
         );
@@ -117,7 +117,7 @@ void Turbo_Codec::set_parameters(
     rscc2.set_llrcalc(in_llrcalc);
 }
 
-void Turbo_Codec::set_interleaver(const ivec& interleaver_sequence) {
+void turbo_codec::set_interleaver(const ivec& interleaver_sequence) {
     interleaver_size = interleaver_sequence.size();
     Nuncoded = interleaver_size;
 
@@ -131,18 +131,18 @@ void Turbo_Codec::set_interleaver(const ivec& interleaver_sequence) {
     float_interleaver.set_interleaver_sequence(interleaver_sequence);
 }
 
-void Turbo_Codec::set_metric(
+void turbo_codec::set_metric(
     std::string in_metric,
     double in_logmax_scale_factor,
-    LLR_calc_unit in_llrcalc
+    llr_calc_unit in_llrcalc
 ) {
     logmax_scale_factor = in_logmax_scale_factor;
 
     // Check the decoding metric
-    if (in_metric == "LOGMAX") { metric = Metric::LOGMAX; }
-    else if (in_metric == "LOGMAP") { metric = Metric::LOGMAP; }
-    else if (in_metric == "MAP") { metric = Metric::MAP; }
-    else if (in_metric == "TABLE") { metric = Metric::TABLE; }
+    if (in_metric == "LOGMAX") { metric = turbo_metric::LOGMAX; }
+    else if (in_metric == "LOGMAP") { metric = turbo_metric::LOGMAP; }
+    else if (in_metric == "MAP") { metric = turbo_metric::MAP; }
+    else if (in_metric == "TABLE") { metric = turbo_metric::TABLE; }
     else {
         it_error(
             "Turbo_Codec::set_metric: The decoder metric must be either MAP, LOGMAP, LOGMAX or "
@@ -154,19 +154,19 @@ void Turbo_Codec::set_metric(
     rscc2.set_llrcalc(in_llrcalc);
 }
 
-void Turbo_Codec::set_iterations(int in_iterations) { iterations = in_iterations; }
+void turbo_codec::set_iterations(int in_iterations) { iterations = in_iterations; }
 
-void Turbo_Codec::set_adaptive_stop(bool in_adaptive_stop) { adaptive_stop = in_adaptive_stop; }
+void turbo_codec::set_adaptive_stop(bool in_adaptive_stop) { adaptive_stop = in_adaptive_stop; }
 
-void Turbo_Codec::set_awgn_channel_parameters(double in_Ec, double in_N0) {
+void turbo_codec::set_awgn_channel_parameters(double in_Ec, double in_N0) {
     Ec = in_Ec;
     N0 = in_N0;
     Lc = 4.0 * std::sqrt(Ec) / N0;
 }
 
-void Turbo_Codec::set_scaling_factor(double in_Lc) { Lc = in_Lc; }
+void turbo_codec::set_scaling_factor(double in_Lc) { Lc = in_Lc; }
 
-void Turbo_Codec::encode(const bvec& input, bvec& output) {
+void turbo_codec::encode(const bvec& input, bvec& output) {
     // Local variables:
     int i, k, j, no_blocks;
     int count;
@@ -222,18 +222,18 @@ void Turbo_Codec::encode(const bvec& input, bvec& output) {
     }
 }
 
-void Turbo_Codec::decode(const vec& received_signal, bvec& decoded_bits, const bvec& true_bits) {
+void turbo_codec::decode(const vec& received_signal, bvec& decoded_bits, const bvec& true_bits) {
     ivec nrof_used_iterations;
     decode(received_signal, decoded_bits, nrof_used_iterations, true_bits);
 }
 
-void Turbo_Codec::decode(
+void turbo_codec::decode(
     const vec& received_signal,
     bvec& decoded_bits,
     ivec& nrof_used_iterations,
     const bvec& true_bits
 ) {
-    if ((n1 == 1) && (n2 == 1) && (metric != Metric::MAP)) {
+    if ((n1 == 1) && (n2 == 1) && (metric != turbo_metric::MAP)) {
         // This is a speed optimized decoder for R=1/3 (log domain metrics only)
         decode_n3(received_signal, decoded_bits, nrof_used_iterations, true_bits);
     }
@@ -345,7 +345,7 @@ void Turbo_Codec::decode(
     }
 }
 
-void Turbo_Codec::encode_block(
+void turbo_codec::encode_block(
     const bvec& input,
     bvec& in1,
     bvec& in2,
@@ -387,7 +387,7 @@ void Turbo_Codec::encode_block(
     in2 = concat(interleaved_input, tail2);
 }
 
-void Turbo_Codec::decode_block(
+void turbo_codec::decode_block(
     const vec& rec_syst1,
     const vec& rec_syst2,
     const mat& rec_parity1,
@@ -448,9 +448,9 @@ void Turbo_Codec::decode_block(
     nrof_used_iterations_i = iterations;
     for (i = 0; i < iterations; i++) {
         // Decode Code 1
-        if (metric == Metric::MAP) { rscc1.map_decode(rec_syst, rec_parity1, Le21, Le12, true); }
-        else if ((metric == Metric::LOGMAX) || (metric == Metric::LOGMAP)
-                 || (metric == Metric::TABLE)) {
+        if (metric == turbo_metric::MAP) { rscc1.map_decode(rec_syst, rec_parity1, Le21, Le12, true); }
+        else if ((metric == turbo_metric::LOGMAX) || (metric == turbo_metric::LOGMAP)
+                 || (metric == turbo_metric::TABLE)) {
             rscc1.log_decode(rec_syst, rec_parity1, Le21, Le12, true, string_from_metric(metric));
             if (logmax_scale_factor != 1.0) { Le12 *= logmax_scale_factor; }
         }
@@ -461,11 +461,11 @@ void Turbo_Codec::decode_block(
         Le12_int = concat(tmp, zeros(Le12.size() - interleaver_size));
 
         // Decode Code 2
-        if (metric == Metric::MAP) {
+        if (metric == turbo_metric::MAP) {
             rscc2.map_decode(int_rec_syst, rec_parity2, Le12_int, Le21_int, true);
         }
-        else if ((metric == Metric::LOGMAX) || (metric == Metric::LOGMAP)
-                 || (metric == Metric::TABLE)) {
+        else if ((metric == turbo_metric::LOGMAX) || (metric == turbo_metric::LOGMAP)
+                 || (metric == turbo_metric::TABLE)) {
             rscc2.log_decode(
                 int_rec_syst,
                 rec_parity2,
@@ -527,7 +527,7 @@ void Turbo_Codec::decode_block(
     }
 }
 
-void Turbo_Codec::decode_n3(
+void turbo_codec::decode_n3(
     const vec& received_signal,
     bvec& decoded_bits,
     ivec& nrof_used_iterations,
@@ -695,7 +695,7 @@ void Turbo_Codec::decode_n3(
 // Punctured Turbo Codec
 // -------------------------------------------------------------------------------------
 
-void Punctured_Turbo_Codec::set_parameters(
+void punctured_turbo_codec::set_parameters(
     ivec gen1,
     ivec gen2,
     int constraint_length,
@@ -705,9 +705,9 @@ void Punctured_Turbo_Codec::set_parameters(
     std::string in_metric,
     double in_logmax_scale_factor,
     bool in_adaptive_stop,
-    itpp::LLR_calc_unit lcalc
+    itpp::llr_calc_unit lcalc
 ) {
-    Turbo_Codec::set_parameters(
+    turbo_codec::set_parameters(
         gen1,
         gen2,
         constraint_length,
@@ -721,7 +721,7 @@ void Punctured_Turbo_Codec::set_parameters(
     set_puncture_matrix(pmatrix);
 }
 
-void Punctured_Turbo_Codec::set_puncture_matrix(const bmat& pmatrix) {
+void punctured_turbo_codec::set_puncture_matrix(const bmat& pmatrix) {
     int p, j;
 
     punct_total = 0;
@@ -752,7 +752,7 @@ void Punctured_Turbo_Codec::set_puncture_matrix(const bmat& pmatrix) {
     calculate_punctured_size();
 }
 
-double Punctured_Turbo_Codec::get_rate(bool nominal) {
+double punctured_turbo_codec::get_rate(bool nominal) {
     if (nominal) { return rate; }
     else {
         if (Period == 0) { return static_cast<double>(Nuncoded) / Ncoded; }
@@ -760,24 +760,24 @@ double Punctured_Turbo_Codec::get_rate(bool nominal) {
     }
 }
 
-bvec Punctured_Turbo_Codec::encode(const bvec& input) {
+bvec punctured_turbo_codec::encode(const bvec& input) {
     bvec coded_bits;
 
     encode(input, coded_bits);
     return coded_bits;
 }
 
-bvec Punctured_Turbo_Codec::decode(const vec& received_signal) {
+bvec punctured_turbo_codec::decode(const vec& received_signal) {
     bvec decoded_bits;
 
     decode(received_signal, decoded_bits);
     return decoded_bits;
 }
 
-void Punctured_Turbo_Codec::encode(const bvec& input, bvec& output) {
+void punctured_turbo_codec::encode(const bvec& input, bvec& output) {
     it_assert(Period != 0, "Punctured_Turbo_Codec: puncture matrix is not set");
 
-    Turbo_Codec::encode(input, output);
+    turbo_codec::encode(input, output);
 
     int i, k, p, j, p1;
     int no_blocks = output.size() / Ncoded;
@@ -832,7 +832,7 @@ void Punctured_Turbo_Codec::encode(const bvec& input, bvec& output) {
     output.set_size(count_p, true);
 }
 
-void Punctured_Turbo_Codec::decode(
+void punctured_turbo_codec::decode(
     const vec& received_signal,
     bvec& decoded_bits,
     ivec& nrof_used_iterations,
@@ -906,10 +906,10 @@ void Punctured_Turbo_Codec::decode(
         } // 2nd tail
     } // for
 
-    Turbo_Codec::decode(temp, decoded_bits, nrof_used_iterations, true_bits);
+    turbo_codec::decode(temp, decoded_bits, nrof_used_iterations, true_bits);
 }
 
-void Punctured_Turbo_Codec::decode(
+void punctured_turbo_codec::decode(
     const vec& received_signal,
     bvec& decoded_bits,
     const bvec& true_bits
@@ -918,7 +918,7 @@ void Punctured_Turbo_Codec::decode(
     decode(received_signal, decoded_bits, nrof_used_iterations, true_bits);
 }
 
-void Punctured_Turbo_Codec::calculate_punctured_size(void) {
+void punctured_turbo_codec::calculate_punctured_size(void) {
     int i, j, ii, p = 0, p1;
 
     if (Period == 0) { pNcoded = Ncoded; }
@@ -954,7 +954,7 @@ void Punctured_Turbo_Codec::calculate_punctured_size(void) {
     }
 }
 
-int calculate_uncoded_size(Punctured_Turbo_Codec& tc, int punctured_size, int& fill_bits) {
+int calculate_uncoded_size(punctured_turbo_codec& tc, int punctured_size, int& fill_bits) {
     // fill_bits - number of bits that must be added at the end of encoded block (in order to obtain
     // punctured_size length vector)
 

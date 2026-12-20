@@ -44,7 +44,7 @@ using namespace ba7lya::dsp;
 using namespace std;
 
 template<typename T>
-void common_operators(const Vec<T>& a, const Vec<T>& b, T c) {
+void common_operators(const vec<T>& a, const vec<T>& b, T c) {
     cout.setf(ios::fixed);
     cout.precision(4);
 
@@ -55,7 +55,7 @@ void common_operators(const Vec<T>& a, const Vec<T>& b, T c) {
     cout << "a+b = " << a + b << endl;
     cout << "a+c = " << a + c << endl;
     cout << "c+a = " << c + a << endl;
-    Vec<T> a2 = a;
+    vec<T> a2 = a;
     a2 += b;
     cout << "a+=b; a = " << a2 << endl;
     a2 = a;
@@ -82,10 +82,10 @@ void common_operators(const Vec<T>& a, const Vec<T>& b, T c) {
     a2 *= c;
     cout << "a*=c; a = " << a2 << endl;
     cout << "elem_mult(a,b) = " << elem_mult(a, b) << endl;
-    Vec<T> x1;
+    vec<T> x1;
     elem_mult_out(a, b, x1);
     cout << "elem_mult_out(a,b,x); x = " << x1 << endl;
-    Vec<T> b2 = b;
+    vec<T> b2 = b;
     elem_mult_inplace(a, b2);
     cout << "elem_mult_inplace(a,b); b = " << b2 << endl;
     cout << "elem_mult_sum(a,b) = " << elem_mult_sum(a, b) << endl;
@@ -99,7 +99,7 @@ void common_operators(const Vec<T>& a, const Vec<T>& b, T c) {
     a2 /= b;
     cout << "a/=b; a = " << a2 << endl;
     cout << "elem_div(a,b) = " << elem_div(a, b) << endl;
-    Vec<T> x2;
+    vec<T> x2;
     elem_div_out(a, b, x2);
     cout << "elem_div_out(a,b,x); x = " << x2 << endl;
     cout << "elem_div_sum(a,b) = " << elem_div_sum(a, b) << endl;
@@ -208,7 +208,7 @@ void common_operators(const Vec<T>& a, const Vec<T>& b, T c) {
 }
 
 template<typename T>
-void logical_operators(const Vec<T>& a, const Vec<T>& b, T c) {
+void logical_operators(const vec<T>& a, const vec<T>& b, T c) {
     cout << "(a == c) = " << (a == c) << endl;
     cout << "(a != c) = " << (a != c) << endl;
     cout << "(a <= c) = " << (a <= c) << endl;
@@ -217,7 +217,7 @@ void logical_operators(const Vec<T>& a, const Vec<T>& b, T c) {
     cout << "(a > c) = " << (a > c) << endl;
     cout << "(a == b) = " << (a == b) << endl;
     cout << "(a != b) = " << (a != b) << endl;
-    Vec<T> a2 = a;
+    vec<T> a2 = a;
     cout << "a2 = a; (a2 == a) = " << (a2 == a) << endl;
     cout << "a2 = a; (a2 != a) = " << (a2 != a) << endl << endl;
 }

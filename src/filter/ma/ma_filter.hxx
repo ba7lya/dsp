@@ -39,29 +39,29 @@ class ma_filter : public Filter<T1, T2, T3> {
 public:
     explicit ma_filter();
     //! Class constructor setting the coefficients in the filter
-    explicit ma_filter(const Vec<T2>& b);
+    explicit ma_filter(const vec<T2>& b);
 
     virtual ~ma_filter() {}
 
     //! Filter coefficient access function
-    Vec<T2> get_coeffs() const { return coeffs; }
+    vec<T2> get_coeffs() const { return coeffs; }
 
     //! Set the filter coefficients
-    void set_coeffs(const Vec<T2>& b);
+    void set_coeffs(const vec<T2>& b);
 
     //! Clears the filter memory
     void clear() { mem.clear(); }
 
     //! Get state of filter
-    Vec<T3> get_state() const;
+    vec<T3> get_state() const;
     //! Set state of filter
-    void set_state(const Vec<T3>& state);
+    void set_state(const vec<T3>& state);
 
 private:
     virtual T3 filter(const T1 Sample);
 
-    Vec<T3> mem;
-    Vec<T2> coeffs;
+    vec<T3> mem;
+    vec<T2> coeffs;
     int inptr;
     bool init;
 };
@@ -74,13 +74,13 @@ ma_filter<T1, T2, T3>::ma_filter()
 }
 
 template<class T1, class T2, class T3>
-ma_filter<T1, T2, T3>::ma_filter(const Vec<T2>& b)
+ma_filter<T1, T2, T3>::ma_filter(const vec<T2>& b)
     : Filter<T1, T2, T3>() {
     set_coeffs(b);
 }
 
 template<class T1, class T2, class T3>
-void ma_filter<T1, T2, T3>::set_coeffs(const Vec<T2>& b) {
+void ma_filter<T1, T2, T3>::set_coeffs(const vec<T2>& b) {
     it_assert(b.size() > 0, "ma_filter: size of filter is 0!");
 
     coeffs = b;
@@ -91,11 +91,11 @@ void ma_filter<T1, T2, T3>::set_coeffs(const Vec<T2>& b) {
 }
 
 template<class T1, class T2, class T3>
-Vec<T3> ma_filter<T1, T2, T3>::get_state() const {
+vec<T3> ma_filter<T1, T2, T3>::get_state() const {
     it_assert(init == true, "ma_filter: filter coefficients are not set!");
 
     int offset = inptr;
-    Vec<T3> state(mem.size());
+    vec<T3> state(mem.size());
 
     for (int n = 0; n < mem.size(); n++) {
         state(n) = mem(offset);
@@ -106,7 +106,7 @@ Vec<T3> ma_filter<T1, T2, T3>::get_state() const {
 }
 
 template<class T1, class T2, class T3>
-void ma_filter<T1, T2, T3>::set_state(const Vec<T3>& state) {
+void ma_filter<T1, T2, T3>::set_state(const vec<T3>& state) {
     it_assert(init == true, "ma_filter: filter coefficients are not set!");
     it_assert(state.size() == mem.size(), "ma_filter: Invalid state vector!");
 

@@ -45,7 +45,7 @@
 #endif
 
 namespace ba7lya::dsp {
-void SISO::gen_nsctrellis(void)
+void siso::gen_nsctrellis(void)
 /*
  generate trellis for non systematic non recursive convolutional codes
  r - number of outputs of
@@ -107,7 +107,7 @@ void SISO::gen_nsctrellis(void)
     }
 }
 
-void SISO::nsc_logMAP(
+void siso::nsc_log_map(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -299,7 +299,7 @@ void SISO::nsc_logMAP(
     delete[] sum1;
 }
 
-void SISO::nsc_maxlogMAP(
+void siso::nsc_maxlog_map(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,

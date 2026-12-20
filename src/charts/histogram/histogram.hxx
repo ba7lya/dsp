@@ -31,7 +31,7 @@ public:
     void setup(T from, T to, int n_bins);
 
     void update(T value);
-    void update(Vec<T> values);
+    void update(vec<T> values);
     void update(Mat<T> values);
 
     /// @brief Bins reset, so accumulation can be restarted
@@ -47,19 +47,19 @@ public:
     ivec get_bins() const { return bins; };
 
     /// @brief Access to bin center values (all bins)
-    Vec<T> get_bin_centers() const { return center_vals; };
+    vec<T> get_bin_centers() const { return center_vals; };
 
     /// @brief Access to bin center (single bin)
     T get_bin_center(int ix) const { return center_vals(ix); };
 
     /// @brief Access to left boundary of bin intervals (all bins)
-    Vec<T> get_bin_lefts() const { return lo_vals; };
+    vec<T> get_bin_lefts() const { return lo_vals; };
 
     /// @brief Access to left boundary of single bin
     T get_bin_left(int ix) const { return lo_vals(ix); };
 
     /// @brief Access to right boundary of bin intervals (all bins)
-    Vec<T> get_bin_rights() const { return hi_vals; };
+    vec<T> get_bin_rights() const { return hi_vals; };
 
     /// @brief Access to right boundary of single bin
     T get_bin_right(int ix) const { return hi_vals(ix); };
@@ -78,9 +78,9 @@ public:
 private:
     int num_bins;       // Number of bins
     T step;             // Step between bins
-    Vec<T> lo_vals;     // Low boundaries of histogram bins
-    Vec<T> hi_vals;     // Upper boundaries of histogram bins
-    Vec<T> center_vals; // Bin centers
+    vec<T> lo_vals;     // Low boundaries of histogram bins
+    vec<T> hi_vals;     // Upper boundaries of histogram bins
+    vec<T> center_vals; // Bin centers
     ivec bins;          // Bins storage
     int trials_cnt;     // Number of processed samples
 };
@@ -124,7 +124,7 @@ inline void histogram<T>::update(T value) {
 }
 
 template<class T>
-inline void histogram<T>::update(Vec<T> values) {
+inline void histogram<T>::update(vec<T> values) {
     for (int i = 0; i < values.length(); i++) { update(values(i)); }
 }
 

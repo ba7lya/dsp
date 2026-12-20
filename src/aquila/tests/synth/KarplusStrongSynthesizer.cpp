@@ -2,17 +2,17 @@
 #include "UnitTest++/UnitTest++.h"
 
 
-SUITE(KarplusStrongSynthesizer)
+SUITE(karplus_strong_synthesizer)
 {
     TEST(PlayNote)
     {
-        Aquila::KarplusStrongSynthesizer synthesizer(44100);
-        synthesizer.playNote("A4", 100);
+        Aquila::karplus_strong_synthesizer synthesizer(44100);
+        synthesizer.play_note("A4", 100);
     }
 
     TEST(PlayUnknownNote)
     {
-        Aquila::KarplusStrongSynthesizer synthesizer(44100);
-        synthesizer.playNote("XX", 100);
+        Aquila::karplus_strong_synthesizer synthesizer(44100);
+        synthesizer.play_note("XX", 100);
     }
 }

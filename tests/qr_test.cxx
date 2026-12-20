@@ -49,22 +49,22 @@ int main() {
 
     {
         cout << "QR of Real matrix" << endl;
-        mat Q, R, e;
+        mat q, R, e;
         mat A = randn(5, 5);
-        qr(A, Q, R);
+        qr(A, q, R);
         cout << "A = " << round_to_zero(A) << endl;
-        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - Q * R)) << endl << endl;
+        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - q * R)) << endl << endl;
 
         // This does not give same sizes as matlab. Why???!!!!!
         A = randn(4, 2);
-        qr(A, Q, R);
+        qr(A, q, R);
         cout << "A = " << round_to_zero(A) << endl;
-        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - Q * R)) << endl << endl;
+        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - q * R)) << endl << endl;
 
         A = randn(2, 4);
-        qr(A, Q, R);
+        qr(A, q, R);
         cout << "A = " << round_to_zero(A) << endl;
-        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - Q * R)) << endl << endl;
+        cout << "norm(A - Q*R) = " << round_to_zero(norm(A - q * R)) << endl << endl;
     }
 
     {
@@ -91,24 +91,24 @@ int main() {
 
     {
         cout << "QR of Real matrix with pivoting" << endl;
-        mat Q, R, e;
+        mat q, R, e;
         bmat P;
         mat A = randn(5, 5);
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         // This does not give same sizes as matlab. Why???!!!!!
         A = randn(4, 2);
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         A = randn(2, 4);
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
     }
@@ -116,23 +116,23 @@ int main() {
     {
         cout << "QR of Complex matrix" << endl;
         cmat A = randn_c(5, 5);
-        cmat Q, R, e;
+        cmat q, R, e;
 
-        qr(A, Q, R);
-        e = A - Q * R;
+        qr(A, q, R);
+        e = A - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         // This does not give same sizes as matlab. Why???!!!!!
         A = randn_c(4, 2);
-        qr(A, Q, R);
-        e = A - Q * R;
+        qr(A, q, R);
+        e = A - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         A = randn_c(2, 4);
-        qr(A, Q, R);
-        e = A - Q * R;
+        qr(A, q, R);
+        e = A - q * R;
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
     }
@@ -163,26 +163,26 @@ int main() {
     {
         cout << "QR of Complex matrix with pivoting" << endl;
         cmat A = randn_c(5, 5);
-        cmat Q, R, e;
+        cmat q, R, e;
         bmat P;
 
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
 
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         // This does not give same sizes as matlab. Why???!!!!!
         A = randn_c(4, 2);
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
 
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;
 
         A = randn_c(2, 4);
-        qr(A, Q, R, P);
-        e = A * to_mat(P) - Q * R;
+        qr(A, q, R, P);
+        e = A * to_mat(P) - q * R;
 
         cout << "A = " << round_to_zero(A) << endl;
         cout << "norm(A*mat(P) - Q*R) = " << round_to_zero(norm(e)) << endl << endl;

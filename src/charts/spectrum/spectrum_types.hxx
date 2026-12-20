@@ -11,7 +11,7 @@
 namespace ba7lya::dsp {
 
 /// @brief 频谱类型
-enum class SpectrumType {
+enum class spectrum_type {
     LINEAR,        ///< 线性谱
     POWER,         ///< 功率谱
     POWER_DENSITY, ///< 功率谱密度
@@ -27,7 +27,7 @@ enum class SpectrumType {
 };
 
 /// @brief 平均方法
-enum class AveragingMethod {
+enum class averaging_method {
     NONE,        ///< 无平均
     LINEAR,      ///< 线性平均
     EXPONENTIAL, ///< 指数平均
@@ -40,7 +40,7 @@ enum class AveragingMethod {
 ///
 /// @brief 轴承故障频带定义
 ///
-class BearingFreqBands {
+class bearing_freq_bands {
 public:
     /// @brief 验证频带有效性
     bool validate() const;
@@ -62,7 +62,7 @@ public:
 ///
 /// @brief 频谱配置
 ///
-class SpectrumConfig {
+class spectrum_config {
 public:
     /// @brief 验证配置
     bool validate() const;
@@ -84,7 +84,7 @@ private:
     uint32_t fft_size = 4096;       ///< FFT长度
     double sampling_rate = 51200.0; ///< 采样率 (Hz)
     uint32_t num_averages = 1;      ///< 平均次数
-    AveragingMethod averaging = AveragingMethod::NONE;
+    averaging_method averaging = averaging_method::NONE;
     double overlap_ratio = 0.5; ///< 重叠比例 (0-1)
 
     // 窗函数
@@ -100,14 +100,14 @@ private:
     bool conjugate_symmetric = true; ///< 共轭对称输出
 
     // 轴承诊断专用
-    BearingFreqBands bearing_bands;      ///< 轴承故障频带
+    bearing_freq_bands bearing_bands;      ///< 轴承故障频带
     bool enable_envelope = true;         ///< 启用包络分析
     double envelope_freq_low = 1000.0;   ///< 包络分析低通频率
     double envelope_freq_high = 20000.0; ///< 包络分析高通频率
     uint32_t envelope_fft_size = 1024;   ///< 包络谱FFT长度
 
     // 输出控制
-    SpectrumType output_type = SpectrumType::POWER;
+    spectrum_type output_type = spectrum_type::POWER;
     bool return_one_sided = true; ///< 只返回单边谱
     bool return_nyquist = true;   ///< 包含奈奎斯特频率
     double db_reference = 1.0;    ///< 分贝参考值
@@ -119,7 +119,7 @@ private:
 };
 
 /// @brief 频谱对比结果
-struct SpectrumComparison {
+struct spectrum_comparison {
 public:
     /// @brief 判断是否通过阈值
     bool passed(double threshold) const;

@@ -43,13 +43,13 @@ namespace ba7lya::dsp {
   \brief Type of Convolutional Code
   \ingroup fec
 */
-enum CONVOLUTIONAL_CODE_TYPE { MFD, ODS };
+enum convolutional_code_type { MFD, ODS };
 
 /*!
   \brief Encoding and decoding methods for Convolutional codes
   \ingroup fec
 */
-enum CONVOLUTIONAL_CODE_METHOD { Trunc, Tail, Tailbite };
+enum convolutional_code_method { Trunc, Tail, Tailbite };
 
 /*!
   \ingroup fec
@@ -99,10 +99,10 @@ enum CONVOLUTIONAL_CODE_METHOD { Trunc, Tail, Tailbite };
   Codes of rates R=1/2 through R=1/8 and Optimum Distance Spectrum
   (ODS) Codes of rates R=1/2 through R=1/4.
 */
-class ITPP_EXPORT Convolutional_Code : public Channel_Code {
+class ITPP_EXPORT convolutional_code : public channel_code {
 public:
     //! Default constructor - sets (0133,0171) code with tail
-    Convolutional_Code(void)
+    convolutional_code(void)
         : K(0)
         , start_state(0)
         , cc_method(Tail) {
@@ -111,10 +111,10 @@ public:
     }
 
     //! Destructor
-    virtual ~Convolutional_Code(void) {}
+    virtual ~convolutional_code(void) {}
 
     //! Set encoding and decoding method (Trunc, Tail, or Tailbite)
-    void set_method(const CONVOLUTIONAL_CODE_METHOD method) { cc_method = method; }
+    void set_method(const convolutional_code_method method) { cc_method = method; }
 
     /*!
       \brief Set the code according to built-in tables
@@ -124,7 +124,7 @@ public:
       Spectrum Codes according to Frenger, Orten and Ottosson.
     */
     void set_code(
-        const CONVOLUTIONAL_CODE_TYPE type_of_code,
+        const convolutional_code_type type_of_code,
         int inverse_rate,
         int constraint_length
     );
@@ -359,7 +359,7 @@ public:
       Observe that there is a risk that some of the integers are
       overflow if many terms are calculated in the spectrum.
     */
-    void calculate_spectrum(Array<ivec>& spectrum, int dmax, int no_terms);
+    void calculate_spectrum(array<ivec>& spectrum, int dmax, int no_terms);
 
     /*!
       \brief Cederwall's fast algorithm
@@ -384,7 +384,7 @@ public:
       See IT No. 6, pp. 1146-1159, Nov. 1989 for details.
     */
     int fast(
-        Array<ivec>& spectrum,
+        array<ivec>& spectrum,
         const int dfree,
         const int no_terms,
         const int Cdfree = 1000000,
@@ -462,11 +462,11 @@ protected:
     //! output in int format for a given state and input
     imat output_reverse_int;
     //! encoding and decoding method
-    CONVOLUTIONAL_CODE_METHOD cc_method;
+    convolutional_code_method cc_method;
     //! Path memory (trellis)
     imat path_memory;
     //! Visited states
-    Array<bool> visited_state;
+    array<bool> visited_state;
     //! Metrics accumulator
     vec sum_metric;
     //! Truncated path memory pointer

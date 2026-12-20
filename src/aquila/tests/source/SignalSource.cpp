@@ -6,22 +6,22 @@
 #include <vector>
 
 
-SUITE(SignalSource)
+SUITE(signal_source)
 {
     const std::size_t SIZE = 10;
     Aquila::SampleType testArray[SIZE] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-    Aquila::SignalSource data(testArray, SIZE, 22050);
+    Aquila::signal_source data(testArray, SIZE, 22050);
 
     TEST(InitializeFromVector)
     {
         std::vector<Aquila::SampleType> vec(testArray, testArray + SIZE);
-        Aquila::SignalSource source(vec, 22050);
+        Aquila::signal_source source(vec, 22050);
         CHECK_EQUAL(SIZE, source.length());
     }
 
     TEST(InitializeFromTempVector)
     {
-        Aquila::SignalSource source(
+        Aquila::signal_source source(
             std::vector<Aquila::SampleType>(testArray, testArray + SIZE),
             22050
         );
@@ -30,20 +30,20 @@ SUITE(SignalSource)
 
     TEST(SampleFrequency)
     {
-        CHECK_EQUAL(22050, data.getSampleFrequency());
+        CHECK_EQUAL(22050, data.get_sample_frequency());
     }
 
     TEST(DefaultSampleFrequency)
     {
-        Aquila::SignalSource data2(testArray, SIZE);
-        CHECK_EQUAL(0, data2.getSampleFrequency());
-        data2.setSampleFrequency(22050);
-        CHECK_EQUAL(22050, data2.getSampleFrequency());
+        Aquila::signal_source data2(testArray, SIZE);
+        CHECK_EQUAL(0, data2.get_sample_frequency());
+        data2.set_sample_frequency(22050);
+        CHECK_EQUAL(22050, data2.get_sample_frequency());
     }
 
     TEST(LengthAlias)
     {
-        CHECK_EQUAL(data.getSamplesCount(), data.length());
+        CHECK_EQUAL(data.get_samples_count(), data.length());
     }
 
     TEST(Iteration)
@@ -58,9 +58,9 @@ SUITE(SignalSource)
     TEST(IteratorPosition)
     {
         auto it = data.begin();
-        CHECK_EQUAL(0u, it.getPosition());
+        CHECK_EQUAL(0u, it.get_position());
         it++;
-        CHECK_EQUAL(1u, it.getPosition());
+        CHECK_EQUAL(1u, it.get_position());
     }
 
     TEST(IteratorAssignment)
@@ -68,7 +68,7 @@ SUITE(SignalSource)
         auto it1 = data.begin(), it2 = data.begin();
         it1++;
         it2 = it1;
-        CHECK_EQUAL(1u, it2.getPosition());
+        CHECK_EQUAL(1u, it2.get_position());
     }
 
     TEST(IteratorsEqual)
@@ -88,7 +88,7 @@ SUITE(SignalSource)
 
     TEST(IteratorsToDifferentSources)
     {
-        Aquila::SignalSource data2(testArray, SIZE, 22050);
+        Aquila::signal_source data2(testArray, SIZE, 22050);
         auto it1 = data.begin(), it2 = data2.begin();
         CHECK(it1 != it2);
     }
@@ -139,7 +139,7 @@ SUITE(SignalSource)
 
     TEST(SimpleSum)
     {
-        Aquila::SignalSource data2(testArray, SIZE, 22050);
+        Aquila::signal_source data2(testArray, SIZE, 22050);
         auto result = data + data2;
         std::size_t i = 0;
         for (auto it = result.begin(); it != result.end(); it++, i++)
@@ -150,7 +150,7 @@ SUITE(SignalSource)
 
     TEST(SimpleMultiplication)
     {
-        Aquila::SignalSource data2(testArray, SIZE, 22050);
+        Aquila::signal_source data2(testArray, SIZE, 22050);
         auto result = data * data2;
         std::size_t i = 0;
         for (auto it = result.begin(); it != result.end(); it++, i++)
@@ -161,7 +161,7 @@ SUITE(SignalSource)
 
     TEST(ComplexExpression)
     {
-        Aquila::SignalSource data2(testArray, SIZE, 22050);
+        Aquila::signal_source data2(testArray, SIZE, 22050);
         auto result = data2 + data2 * (3.0 + 2.0 * (1.0 + data + 5.0)) * 2.0 * data2;
         std::size_t i = 0;
         for (auto it = result.begin(); it != result.end(); it++, i++)

@@ -18,28 +18,28 @@ namespace ba7lya::dsp {
 
 // ==================== FFTW智能指针包装 ====================
 
-struct FFTWPlanDeleter {
+struct fftw_plan_deleter {
     void operator()(fftw_plan plan) const {
         if (plan) { fftw_destroy_plan(plan); }
     }
 };
 
-using FFTWPlanPtr = std::unique_ptr<fftw_plan_s, FFTWPlanDeleter>;
+using FFTWPlanPtr = std::unique_ptr<fftw_plan_s, fftw_plan_deleter>;
 
-struct FFTWComplexDeleter {
+struct fftw_complex_deleter {
     void operator()(void* ptr) const {
         if (ptr) { fftw_free(ptr); }
     }
 };
 
-using FFTWComplexPtr = std::unique_ptr<fftw_complex, FFTWComplexDeleter>;
+using FFTWComplexPtr = std::unique_ptr<fftw_complex, fftw_complex_deleter>;
 
 ///
 /// @brief 频谱分析器接口
 ///
 class spectrum_analyzer {
 public:
-    explicit spectrum_analyzer(const SpectrumConfig& config);
+    explicit spectrum_analyzer(const spectrum_config& config);
     virtual ~spectrum_analyzer();
 
     // 禁止拷贝
@@ -49,10 +49,10 @@ public:
     // ==================== 配置管理 ====================
 
     /// @brief 重新配置分析器
-    void reconfigure(const SpectrumConfig& new_config);
+    void reconfigure(const spectrum_config& new_config);
 
     /// @brief 获取当前配置
-    const SpectrumConfig& get_config() const { return config_; }
+    const spectrum_config& get_config() const { return config_; }
 
     /// @brief 预热FFTW
     void warmup(size_t num_iterations = 10);
@@ -60,13 +60,13 @@ public:
     // ==================== 核心频谱计算 ====================
 
     /// @brief 计算FFT
-    SpectrumData compute_fft(const std::vector<double>& time_data, const std::string& label = "");
+    chart_spectrum_data compute_fft(const std::vector<double>& time_data, const std::string& label = "");
 
     /// @brief 计算功率谱
-    SpectrumData compute_power_spectrum(const std::vector<double>& time_data);
+    chart_spectrum_data compute_power_spectrum(const std::vector<double>& time_data);
 
     /// @brief 计算功率谱密度
-    SpectrumData compute_psd(const std::vector<double>& time_data);
+    chart_spectrum_data compute_psd(const std::vector<double>& time_data);
 
     /// @brief 计算自相关函数
     std::vector<double> compute_autocorrelation(const std::vector<double>& time_data);
@@ -78,13 +78,13 @@ public:
     );
 
     /// @brief 计算传递函数
-    SpectrumData compute_transfer_function(
+    chart_spectrum_data compute_transfer_function(
         const std::vector<double>& input,
         const std::vector<double>& output
     );
 
     /// @brief 计算相干函数
-    SpectrumData compute_coherence(
+    chart_spectrum_data compute_coherence(
         const std::vector<double>& input,
         const std::vector<double>& output
     );
@@ -92,28 +92,28 @@ public:
     // ==================== 轴承诊断专用 ====================
 
     /// @brief 计算包络谱（轴承故障诊断核心）
-    SpectrumData compute_envelope_spectrum(
+    chart_spectrum_data compute_envelope_spectrum(
         const std::vector<double>& vibration,
         const Bearing& bearing,
         double rpm
     );
 
     /// @brief 计算共振解调谱
-    SpectrumData compute_resonance_demodulation(
+    chart_spectrum_data compute_resonance_demodulation(
         const std::vector<double>& vibration,
         double center_freq,
         double bandwidth
     );
 
     /// @brief 计算阶次谱
-    SpectrumData compute_order_spectrum(
+    chart_spectrum_data compute_order_spectrum(
         const std::vector<double>& vibration,
         const std::vector<double>& tacho_signal,
         uint32_t samples_per_rev = 1024
     );
 
     /// @brief 计算倒谱
-    SpectrumData compute_cepstrum(const std::vector<double>& time_data);
+    chart_spectrum_data compute_cepstrum(const std::vector<double>& time_data);
 
     BearingDiagnosis diagnose_bearing(
         const std::vector<double>& vibration,
@@ -130,7 +130,7 @@ public:
     void add_to_average(const std::vector<double>& time_data);
 
     /// @brief 获取平均结果
-    SpectrumData get_average_result();
+    chart_spectrum_data get_average_result();
 
     /// @brief 重置平均
     void reset_averaging();
@@ -138,7 +138,7 @@ public:
     // ==================== 实时处理 ====================
 
     /// @brief 设置实时处理回调
-    using RealtimeCallback = std::function<void(const SpectrumData&, uint64_t)>;
+    using RealtimeCallback = std::function<void(const chart_spectrum_data&, uint64_t)>;
     void set_realtime_callback(RealtimeCallback callback);
 
     /// @brief 启动实时处理
@@ -172,7 +172,7 @@ public:
 
     // ==================== 性能与状态 ====================
 
-    struct PerformanceStats {
+    struct performance_stats {
         uint64_t ffts_computed = 0;
         double avg_fft_time_us = 0.0;
         double max_fft_time_us = 0.0;
@@ -180,7 +180,7 @@ public:
         uint32_t average_count = 0;
     };
 
-    PerformanceStats get_performance_stats() const;
+    performance_stats get_performance_stats() const;
 
     /// @brief 性能测试
     double benchmark(size_t data_size, uint32_t iterations = 1000);
@@ -213,14 +213,14 @@ private:
     void realtime_worker();
 
     // 平均处理
-    struct AverageBuffer {
+    struct average_buffer {
         std::vector<std::complex<double>> sum;
         std::vector<std::complex<double>> sum_squares;
         uint32_t count = 0;
     };
 
     // 成员变量
-    SpectrumConfig config_;
+    spectrum_config config_;
 
     // FFTW相关
     FFTWPlanPtr fft_plan_;
@@ -235,7 +235,7 @@ private:
     double overlap_correction_factor_ = 1.0;
 
     // 平均处理
-    AverageBuffer average_buffer_;
+    average_buffer average_buffer_;
     std::mutex average_mutex_;
 
     // 实时处理
@@ -244,17 +244,17 @@ private:
     std::mutex realtime_mutex_;
     std::condition_variable realtime_cv_;
 
-    struct RealtimeData {
+    struct realtime_data {
         std::vector<double> data;
         uint64_t timestamp;
     };
 
-    std::queue<RealtimeData> realtime_queue_;
+    std::queue<realtime_data> realtime_queue_;
     RealtimeCallback realtime_callback_;
 
     // 性能统计
     mutable std::mutex stats_mutex_;
-    PerformanceStats stats_;
+    performance_stats stats_;
     std::chrono::high_resolution_clock::time_point last_stats_update_;
 
     // 滤波器系数（用于包络分析）

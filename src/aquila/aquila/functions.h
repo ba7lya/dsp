@@ -33,7 +33,7 @@ namespace Aquila
      * @return value in dB
      */
     template<typename Numeric>
-    AQUILA_EXPORT inline Numeric dB(Numeric value)
+    AQUILA_EXPORT inline Numeric db(Numeric value)
     {
         return 20.0 * std::log10(value);
     }
@@ -44,9 +44,9 @@ namespace Aquila
      * @param value input value (complex number)
      * @return magnitude in dB
      */
-    AQUILA_EXPORT inline double dB(ComplexType value)
+    AQUILA_EXPORT inline double db(ComplexType value)
     {
-        return dB(std::abs(value));
+        return db(std::abs(value));
     }
 
     /**
@@ -57,7 +57,7 @@ namespace Aquila
      * @return value in dB, relative to reference value
      */
     template<typename Numeric>
-    AQUILA_EXPORT inline Numeric dB(Numeric value, Numeric refValue)
+    AQUILA_EXPORT inline Numeric db(Numeric value, Numeric refValue)
     {
         return 20.0 * std::log10(value / refValue);
     }
@@ -91,7 +91,7 @@ namespace Aquila
     /**
      * Returns a pseudorandom double number from 0 to 1.
      */
-    AQUILA_EXPORT inline double randomDouble()
+    AQUILA_EXPORT inline double random_double()
     {
         return std::rand() / static_cast<double>(RAND_MAX);
     }
@@ -100,7 +100,7 @@ namespace Aquila
      * Checks if n is an exact power of 2.
      */
     template<typename Integer>
-    AQUILA_EXPORT inline bool isPowerOf2(Integer n)
+    AQUILA_EXPORT inline bool is_power_of2(Integer n)
     {
         return (n > 0) && ((n & (n - 1)) == 0);
     }
@@ -109,9 +109,9 @@ namespace Aquila
      * Returns the smallest power of 2 greater than n.
      */
     template<typename Integer>
-    AQUILA_EXPORT inline Integer nextPowerOf2(Integer n)
+    AQUILA_EXPORT inline Integer next_power_of2(Integer n)
     {
-        if (isPowerOf2(n))
+        if (is_power_of2(n))
         {
             return 2 * n;
         }
@@ -142,7 +142,7 @@ namespace Aquila
      * @param v2 second vector
      * @return Euclidean distance
      */
-    AQUILA_EXPORT inline double euclideanDistance(const std::vector<double>& v1,
+    AQUILA_EXPORT inline double euclidean_distance(const std::vector<double>& v1,
                                                   const std::vector<double>& v2)
     {
         double distance = 0.0;
@@ -161,7 +161,7 @@ namespace Aquila
      * @param v2 second vector
      * @return Manhattan distance
      */
-    AQUILA_EXPORT inline double manhattanDistance(const std::vector<double>& v1,
+    AQUILA_EXPORT inline double manhattan_distance(const std::vector<double>& v1,
                                                   const std::vector<double>& v2)
     {
         double distance = 0.0;
@@ -180,7 +180,7 @@ namespace Aquila
      * @param v2 second vector
      * @return Chebyshev distance
      */
-    AQUILA_EXPORT inline double chebyshevDistance(const std::vector<double>& v1,
+    AQUILA_EXPORT inline double chebyshev_distance(const std::vector<double>& v1,
                                                   const std::vector<double>& v2)
     {
         double distance = 0.0, max = 0.0;

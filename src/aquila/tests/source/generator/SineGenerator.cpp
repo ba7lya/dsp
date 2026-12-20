@@ -5,20 +5,20 @@
 #include <cstddef>
 #include <numeric>
 
-SUITE(SineGenerator)
+SUITE(sine_generator)
 {
     // sample frequency is fixed at 1 kHz
-    Aquila::SineGenerator gen(1000);
+    Aquila::sine_generator gen(1000);
 
     TEST(ExactlyOnePeriod)
     {
-        gen.setAmplitude(1).setFrequency(10).generate(100);
+        gen.set_amplitude(1).set_frequency(10).generate(100);
         CHECK_CLOSE(0.0, Aquila::mean(gen), 0.000001);
     }
 
     TEST(ExactlyTenPeriods)
     {
-        gen.setAmplitude(1).setFrequency(100).generate(100);
+        gen.set_amplitude(1).set_frequency(100).generate(100);
         CHECK_CLOSE(0.0, Aquila::mean(gen), 0.000001);
     }
 }

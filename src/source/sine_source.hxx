@@ -71,12 +71,12 @@ public:
     sine_source(double freq = 440.0, double amp = 0.5, double ph = 0.0)
         : wave_generator(freq, amp, ph) {}
 
-    void setModulation(double depth, double modFreq) {
+    void set_modulation(double depth, double modFreq) {
         modulationDepth = depth;
         modulationFreq = modFreq;
     }
 
-    double generateSample(double time) override {
+    double generate_sample(double time) override {
         // 计算基波相位
         double basePhase = pi2 * freq * time + phase;
 
@@ -89,11 +89,11 @@ public:
     }
 
     // 生成带谐波的正弦波
-    std::vector<double> generateWithHarmonics(const std::vector<double>& harmonicAmps) {
-        std::vector<double> samples(format.getTotalSamples());
+    std::vector<double> generate_with_harmonics(const std::vector<double>& harmonicAmps) {
+        std::vector<double> samples(format.get_total_samples());
         double dt = 1.0 / format.sample_rate;
 
-        for (int i = 0; i < format.getTotalSamples(); ++i) {
+        for (int i = 0; i < format.get_total_samples(); ++i) {
             double t = i * dt;
             double sample = 0.0;
 

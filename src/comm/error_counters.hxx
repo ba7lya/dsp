@@ -80,7 +80,7 @@ namespace ba7lya::dsp {
   }
   \endcode
 */
-class ITPP_EXPORT BERC {
+class ITPP_EXPORT berc {
 public:
     /*!
     \brief Constructor for the berc class.
@@ -95,7 +95,7 @@ public:
      * ignored.</li>
     </ul>
   */
-    BERC(int indelay = 0, int inignorefirst = 0, int inignorelast = 0);
+    berc(int indelay = 0, int inignorefirst = 0, int inignorelast = 0);
     //! Cumulative error counter
     void count(const bvec& in1, const bvec& in2);
     /*! \brief Variant of the cumulative error counter. Counts a bit error if
@@ -164,12 +164,12 @@ private:
   Use this class to count block errors in binary
  * vectors.
 */
-class ITPP_EXPORT BLERC {
+class ITPP_EXPORT blerc {
 public:
     //! Class constructor
-    BLERC(void);
+    blerc(void);
     //! Specialised constructor
-    BLERC(int blocksize);
+    blerc(int blocksize);
     //! Set the block size
     void set_blocksize(int inblocksize, bool clear = true);
     //! Calculate the number of block errors between \a in1 and \a in2

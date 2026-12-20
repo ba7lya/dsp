@@ -274,7 +274,7 @@ int input[255] =
         -613.161,
         -1618.03};
 
-IIR iir1;
+iir iir1;
 
 int main()
 {

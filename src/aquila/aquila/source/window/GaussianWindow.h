@@ -28,10 +28,10 @@ namespace Aquila
     /**
      * Creates Gaussian window of given size, with optional sigma parameter.
      */
-    class AQUILA_EXPORT GaussianWindow : public SignalSource
+    class AQUILA_EXPORT gaussian_window : public signal_source
     {
     public:
-        GaussianWindow(std::size_t size, double sigma = 0.5);
+        gaussian_window(std::size_t size, double sigma = 0.5);
     };
 }
 

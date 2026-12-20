@@ -18,7 +18,7 @@ static double sinc(const double x) {
     return sin(M_PI * x) / (M_PI * x);
 }
 
-FIR_filter::FIR_filter(int taps, double f1, double f2, char* type, char* window)
+fir_filter::fir_filter(int taps, double f1, double f2, char* type, char* window)
     : h(taps, 0)
     , samples(taps, 0) {
     this->idx = 0;
@@ -28,10 +28,10 @@ FIR_filter::FIR_filter(int taps, double f1, double f2, char* type, char* window)
     std::vector<double> w; // Buffer window coefficients
 
     // Calculate the coefficient corresponding to the filter type
-    if (!strcmp(type, "lp")) { h = lowPass_coefficient(taps, f1); }
-    else if (!strcmp(type, "hp")) { h = highPass_coefficient(taps, f1); }
-    else if (!strcmp(type, "bp")) { h = bandPass_coefficient(taps, f1, f2); }
-    else if (!strcmp(type, "sb")) { h = bandStop_coefficient(taps, f1, f2); }
+    if (!strcmp(type, "lp")) { h = low_pass_coefficient(taps, f1); }
+    else if (!strcmp(type, "hp")) { h = high_pass_coefficient(taps, f1); }
+    else if (!strcmp(type, "bp")) { h = band_pass_coefficient(taps, f1, f2); }
+    else if (!strcmp(type, "sb")) { h = band_stop_coefficient(taps, f1, f2); }
 
     // Calculate the window to improve the FIR filter
     if (!strcmp(window, "hamming")) { w = window_hammig(taps); }
@@ -45,11 +45,11 @@ FIR_filter::FIR_filter(int taps, double f1, double f2, char* type, char* window)
     }
 }
 
-FIR_filter::~FIR_filter() {}
+fir_filter::~fir_filter() {}
 
-std::vector<double> FIR_filter::getCoefficients() { return this->h; }
+std::vector<double> fir_filter::get_coefficients() { return this->h; }
 
-std::vector<double> FIR_filter::lowPass_coefficient(int taps, double f) {
+std::vector<double> fir_filter::low_pass_coefficient(int taps, double f) {
     std::vector<int> n(taps, 0);
     std::vector<double> h(taps, 0);
     for (int i = 0; i < taps; i++) { n[i] = i - int(taps / 2); }
@@ -57,7 +57,7 @@ std::vector<double> FIR_filter::lowPass_coefficient(int taps, double f) {
     return h;
 }
 
-std::vector<double> FIR_filter::highPass_coefficient(int taps, double f) {
+std::vector<double> fir_filter::high_pass_coefficient(int taps, double f) {
     std::vector<int> n(taps, 0);
     std::vector<double> h(taps, 0);
     for (int i = 0; i < taps; i++) { n[i] = i - int(taps / 2); }
@@ -65,7 +65,7 @@ std::vector<double> FIR_filter::highPass_coefficient(int taps, double f) {
     return h;
 }
 
-std::vector<double> FIR_filter::bandPass_coefficient(int taps, double f1, double f2) {
+std::vector<double> fir_filter::band_pass_coefficient(int taps, double f1, double f2) {
     std::vector<int> n(taps, 0);
     std::vector<double> h(taps, 0);
     for (int i = 0; i < taps; i++) { n[i] = i - int(taps / 2); }
@@ -75,7 +75,7 @@ std::vector<double> FIR_filter::bandPass_coefficient(int taps, double f1, double
     return h;
 }
 
-std::vector<double> FIR_filter::bandStop_coefficient(int taps, double f1, double f2) {
+std::vector<double> fir_filter::band_stop_coefficient(int taps, double f1, double f2) {
     std::vector<int> n(taps, 0);
     std::vector<double> h(taps, 0);
     for (int i = 0; i < taps; i++) { n[i] = i - int(taps / 2); }
@@ -85,7 +85,7 @@ std::vector<double> FIR_filter::bandStop_coefficient(int taps, double f1, double
     return h;
 }
 
-std::vector<double> FIR_filter::window_hammig(int taps) {
+std::vector<double> fir_filter::window_hammig(int taps) {
     std::vector<int> n(taps, 0);
     std::vector<double> w(taps, 0);
     double alpha = 0.54;
@@ -94,7 +94,7 @@ std::vector<double> FIR_filter::window_hammig(int taps) {
     return w;
 }
 
-std::vector<double> FIR_filter::window_hanning(int taps) {
+std::vector<double> fir_filter::window_hanning(int taps) {
     std::vector<double> w(taps, 0);
     for (int i = 0; i < taps; i++) {
         w[i] = sin(((double)M_PI * i) / (taps - 1)) * sin(((double)M_PI * i) / (taps - 1));
@@ -102,7 +102,7 @@ std::vector<double> FIR_filter::window_hanning(int taps) {
     return w;
 }
 
-std::vector<double> FIR_filter::window_triangle(int taps) {
+std::vector<double> fir_filter::window_triangle(int taps) {
     std::vector<double> w(taps, 0);
     double l = taps;
     for (int i = 0; i < taps; i++) {
@@ -111,7 +111,7 @@ std::vector<double> FIR_filter::window_triangle(int taps) {
     return w;
 }
 
-std::vector<double> FIR_filter::window_blackman(int taps) {
+std::vector<double> fir_filter::window_blackman(int taps) {
     std::vector<double> w(taps, 0);
     double alpha0 = 0.42;
     double alpha1 = 0.5;
@@ -123,7 +123,7 @@ std::vector<double> FIR_filter::window_blackman(int taps) {
     return w;
 }
 
-double FIR_filter::filter(double new_sample) {
+double fir_filter::filter(double new_sample) {
     double result = 0;
 
     // Save the new sample

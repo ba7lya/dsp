@@ -33,13 +33,13 @@ int main() {
     double dt = 1.0;
     Eigen::Matrix2d F;
     F << 1, dt, 0, 1;
-    Eigen::Matrix2d Q;
-    Q << 0.1, 0.0, 0.0, 0.1;
+    Eigen::Matrix2d q;
+    q << 0.1, 0.0, 0.0, 0.1;
     Eigen::Matrix<double, 1, 2> H;
     H << 1, 0;
     Eigen::Matrix<double, 1, 1> R;
     R << 0.1;
-    kf.set_model(F, Q, H, R);
+    kf.set_model(F, q, H, R);
 
     // 模拟几个时间步
     std::cout << "1D Constant Velocity Model:\n";

@@ -26,38 +26,38 @@ public:
     virtual ~wave_generator() = default;
 
     // 设置参数
-    void setFrequency(double freq) { this->freq = freq; }
+    void set_frequency(double freq) { this->freq = freq; }
 
-    void setAmplitude(double amp) { amplitude = std::clamp(amp, 0.0, 1.0); }
+    void set_amplitude(double amp) { amplitude = std::clamp(amp, 0.0, 1.0); }
 
-    void setPhase(double ph) { phase = std::fmod(ph, pi2); }
+    void set_phase(double ph) { phase = std::fmod(ph, pi2); }
 
-    void setFormat(const audio_format& fmt) { format = fmt; }
+    void set_format(const audio_format& fmt) { format = fmt; }
 
     // 生成单个样本
-    virtual double generateSample(double time) = 0;
+    virtual double generate_sample(double time) = 0;
 
     // 生成完整波形
-    std::vector<double> generateWave() {
-        std::vector<double> samples(format.getTotalSamples());
+    std::vector<double> generate_wave() {
+        std::vector<double> samples(format.get_total_samples());
         double dt = 1.0 / format.sample_rate;
 
-        for (int i = 0; i < format.getTotalSamples(); ++i) {
+        for (int i = 0; i < format.get_total_samples(); ++i) {
             double t = i * dt;
-            samples[i] = generateSample(t);
+            samples[i] = generate_sample(t);
         }
 
         return samples;
     }
 
     // 生成立体声波形
-    std::vector<std::pair<double, double>> generateStereoWave() {
-        std::vector<std::pair<double, double>> samples(format.getTotalSamples());
+    std::vector<std::pair<double, double>> generate_stereo_wave() {
+        std::vector<std::pair<double, double>> samples(format.get_total_samples());
         double dt = 1.0 / format.sample_rate;
 
-        for (int i = 0; i < format.getTotalSamples(); ++i) {
+        for (int i = 0; i < format.get_total_samples(); ++i) {
             double t = i * dt;
-            double sample = generateSample(t);
+            double sample = generate_sample(t);
             samples[i] = std::make_pair(sample, sample); // 左右声道相同
         }
 

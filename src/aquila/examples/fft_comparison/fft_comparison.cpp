@@ -9,7 +9,7 @@
 #include <iomanip>
 #include <iostream>
 
-double difference(Aquila::SpectrumType correct, Aquila::SpectrumType checked)
+double difference(Aquila::spectrum_type correct, Aquila::spectrum_type checked)
 {
     double val = 0.0;
     for (std::size_t i = 0; i < correct.size(); ++i)
@@ -29,20 +29,20 @@ int main()
     for (int power = 1; power <= 10; ++power)
     {
         std::size_t N = 1 << power;
-        Aquila::WhiteNoiseGenerator source(sampleFrequency);
-        source.setAmplitude(1024).generate(N);
+        Aquila::white_noise_generator source(sampleFrequency);
+        source.set_amplitude(1024).generate(N);
 
         // reference spectrum calculated using DFT
-        Aquila::Dft dft(N);
-        Aquila::SpectrumType dftSpectrum = dft.fft(source.toArray());
+        Aquila::dft dft(N);
+        Aquila::spectrum_type dftSpectrum = dft.fft(source.to_array());
 
         // Aquila custom algorithm
-        Aquila::AquilaFft myFft(N);
-        Aquila::SpectrumType aquilaSpectrum = myFft.fft(source.toArray());
+        Aquila::aquila_fft myFft(N);
+        Aquila::spectrum_type aquilaSpectrum = myFft.fft(source.to_array());
 
         // Ooura algorithm
-        Aquila::OouraFft oouraFft(N);
-        Aquila::SpectrumType oouraSpectrum = oouraFft.fft(source.toArray());
+        Aquila::ooura_fft oouraFft(N);
+        Aquila::spectrum_type oouraSpectrum = oouraFft.fft(source.to_array());
 
         std::cout << "  " << std::left << std::setw(7) << N <<
                      "|  " << std::setw(16) <<

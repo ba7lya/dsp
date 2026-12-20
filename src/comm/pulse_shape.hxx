@@ -88,15 +88,15 @@ namespace ba7lya::dsp {
   \endcode
 */
 template<class T1, class T2, class T3>
-class Pulse_Shape {
+class pulse_shape {
 public:
     //! Constructor
-    Pulse_Shape();
+    pulse_shape();
     //! Constructor
-    Pulse_Shape(const Vec<T2>& impulse_response, int upsampling_factor);
+    pulse_shape(const vec<T2>& impulse_response, int upsampling_factor);
 
     //! Destructor
-    virtual ~Pulse_Shape() {}
+    virtual ~pulse_shape() {}
 
     /*!
     \brief Set the general impulse response of the FIR filter
@@ -107,9 +107,9 @@ public:
      * impulse response-1
     modulo over sampling is an integer.
   */
-    void set_pulse_shape(const Vec<T2>& impulse_response, int upsampling_factor);
+    void set_pulse_shape(const vec<T2>& impulse_response, int upsampling_factor);
     //! Get the pulse shape
-    Vec<T2> get_pulse_shape(void) const;
+    vec<T2> get_pulse_shape(void) const;
     //! Get the over sampling factor
     int get_upsampling_factor() const;
     //! Get the length of the pulse in number of symbols
@@ -118,21 +118,21 @@ public:
     int get_filter_length() const;
 
     //! Shape the input symbols performing upsampling
-    void shape_symbols(const Vec<T1>& input, Vec<T3>& output);
+    void shape_symbols(const vec<T1>& input, vec<T3>& output);
     //! Shape the input symbols performing upsampling
-    Vec<T3> shape_symbols(const Vec<T1>& input);
+    vec<T3> shape_symbols(const vec<T1>& input);
 
     //! Shape the input samples already upsampled
-    void shape_samples(const Vec<T1>& input, Vec<T3>& output);
+    void shape_samples(const vec<T1>& input, vec<T3>& output);
     //! Shape the input symbols already upsampled
-    Vec<T3> shape_samples(const Vec<T1>& input);
+    vec<T3> shape_samples(const vec<T1>& input);
 
     //! Clear internal states
     void clear(void);
 
 protected:
     //! The impulse resounse of the pulse shaping filter
-    Vec<T2> impulse_response;
+    vec<T2> impulse_response;
     //! The pulse shaping filter
     MA_Filter<T1, T2, T3> shaping_filter;
     //! Length in symbols
@@ -192,16 +192,16 @@ protected:
   \endcode
 */
 template<class T1>
-class Raised_Cosine : public Pulse_Shape<T1, double, T1> {
+class raised_cosine : public pulse_shape<T1, double, T1> {
 public:
     //! Constructor
-    Raised_Cosine() {}
+    raised_cosine() {}
 
     //! Constructor
-    Raised_Cosine(double roll_off, int filter_length = 6, int upsampling_factor = 8);
+    raised_cosine(double roll_off, int filter_length = 6, int upsampling_factor = 8);
 
     //! Destructor
-    virtual ~Raised_Cosine() {}
+    virtual ~raised_cosine() {}
 
     //! Set pulse shape (roll_off_factor between 0 and 1, filter_length even)
     void set_pulse_shape(double roll_off_factor, int filter_length = 6, int upsampling_factor = 8);
@@ -274,16 +274,16 @@ protected:
   \endcode
 */
 template<class T1>
-class Root_Raised_Cosine : public Pulse_Shape<T1, double, T1> {
+class root_raised_cosine : public pulse_shape<T1, double, T1> {
 public:
     //! Constructor
-    Root_Raised_Cosine() {}
+    root_raised_cosine() {}
 
     //! Constructor
-    Root_Raised_Cosine(double roll_off_factor, int filter_length = 6, int upsampling_factor = 8);
+    root_raised_cosine(double roll_off_factor, int filter_length = 6, int upsampling_factor = 8);
 
     //! Destructor
-    virtual ~Root_Raised_Cosine() {}
+    virtual ~root_raised_cosine() {}
 
     //! Set pulse_shape, roll_off_factor between 0 and 1, filter_length even
     void set_pulse_shape(double roll_off_factor, int filter_length = 6, int upsampling_factor = 8);
@@ -302,20 +302,20 @@ protected:
 //---------------------------- Pulse_Shape --------------------------------
 
 template<class T1, class T2, class T3>
-Pulse_Shape<T1, T2, T3>::Pulse_Shape() {
+pulse_shape<T1, T2, T3>::pulse_shape() {
     setup_done = false;
     pulse_length = 0;
     upsampling_factor = 0;
 }
 
 template<class T1, class T2, class T3>
-Pulse_Shape<T1, T2, T3>::Pulse_Shape(const Vec<T2>& impulse_response, int upsampling_factor) {
+pulse_shape<T1, T2, T3>::pulse_shape(const vec<T2>& impulse_response, int upsampling_factor) {
     set_pulse_shape(impulse_response, upsampling_factor);
 }
 
 template<class T1, class T2, class T3>
-void Pulse_Shape<T1, T2, T3>::set_pulse_shape(
-    const Vec<T2>& impulse_response_in,
+void pulse_shape<T1, T2, T3>::set_pulse_shape(
+    const vec<T2>& impulse_response_in,
     int upsampling_factor_in
 ) {
     it_error_if(impulse_response_in.size() == 0, "Pulse_Shape: impulse response is zero length");
@@ -331,27 +331,27 @@ void Pulse_Shape<T1, T2, T3>::set_pulse_shape(
 }
 
 template<class T1, class T2, class T3>
-Vec<T2> Pulse_Shape<T1, T2, T3>::get_pulse_shape(void) const {
+vec<T2> pulse_shape<T1, T2, T3>::get_pulse_shape(void) const {
     return impulse_response;
 }
 
 template<class T1, class T2, class T3>
-int Pulse_Shape<T1, T2, T3>::get_upsampling_factor(void) const {
+int pulse_shape<T1, T2, T3>::get_upsampling_factor(void) const {
     return upsampling_factor;
 }
 
 template<class T1, class T2, class T3>
-int Pulse_Shape<T1, T2, T3>::get_pulse_length(void) const {
+int pulse_shape<T1, T2, T3>::get_pulse_length(void) const {
     return pulse_length;
 }
 
 template<class T1, class T2, class T3>
-int Pulse_Shape<T1, T2, T3>::get_filter_length(void) const {
+int pulse_shape<T1, T2, T3>::get_filter_length(void) const {
     return impulse_response.size();
 }
 
 template<class T1, class T2, class T3>
-void Pulse_Shape<T1, T2, T3>::shape_symbols(const Vec<T1>& input, Vec<T3>& output) {
+void pulse_shape<T1, T2, T3>::shape_symbols(const vec<T1>& input, vec<T3>& output) {
     it_assert(setup_done, "Pulse_Shape must be set up before using");
     it_error_if(pulse_length == 0, "Pulse_Shape: impulse response is zero length");
     it_error_if(input.size() == 0, "Pulse_Shape: input is zero length");
@@ -361,15 +361,15 @@ void Pulse_Shape<T1, T2, T3>::shape_symbols(const Vec<T1>& input, Vec<T3>& outpu
 }
 
 template<class T1, class T2, class T3>
-Vec<T3> Pulse_Shape<T1, T2, T3>::shape_symbols(const Vec<T1>& input) {
+vec<T3> pulse_shape<T1, T2, T3>::shape_symbols(const vec<T1>& input) {
     it_assert(setup_done, "Pulse_Shape must be set up before using");
-    Vec<T3> temp;
+    vec<T3> temp;
     shape_symbols(input, temp);
     return temp;
 }
 
 template<class T1, class T2, class T3>
-void Pulse_Shape<T1, T2, T3>::shape_samples(const Vec<T1>& input, Vec<T3>& output) {
+void pulse_shape<T1, T2, T3>::shape_samples(const vec<T1>& input, vec<T3>& output) {
     it_assert(setup_done, "Pulse_Shape must be set up before using");
     it_error_if(pulse_length == 0, "Pulse_Shape: impulse response is zero length");
     it_error_if(input.size() == 0, "Pulse_Shape: input is zero length");
@@ -379,15 +379,15 @@ void Pulse_Shape<T1, T2, T3>::shape_samples(const Vec<T1>& input, Vec<T3>& outpu
 }
 
 template<class T1, class T2, class T3>
-Vec<T3> Pulse_Shape<T1, T2, T3>::shape_samples(const Vec<T1>& input) {
+vec<T3> pulse_shape<T1, T2, T3>::shape_samples(const vec<T1>& input) {
     it_assert(setup_done, "Pulse_Shape must be set up before using");
-    Vec<T3> temp;
+    vec<T3> temp;
     shape_samples(input, temp);
     return temp;
 }
 
 template<class T1, class T2, class T3>
-void Pulse_Shape<T1, T2, T3>::clear(void) {
+void pulse_shape<T1, T2, T3>::clear(void) {
     it_assert(setup_done, "Pulse_Shape must be set up before using");
     shaping_filter.clear();
 }
@@ -395,12 +395,12 @@ void Pulse_Shape<T1, T2, T3>::clear(void) {
 //-------------------- Raised_Cosine -----------------------------------
 
 template<class T1>
-Raised_Cosine<T1>::Raised_Cosine(double roll_off_factor, int filter_length, int upsampling_factor) {
+raised_cosine<T1>::raised_cosine(double roll_off_factor, int filter_length, int upsampling_factor) {
     set_pulse_shape(roll_off_factor, filter_length, upsampling_factor);
 }
 
 template<class T1>
-void Raised_Cosine<T1>::set_pulse_shape(
+void raised_cosine<T1>::set_pulse_shape(
     double roll_off_factor_in,
     int filter_length,
     int upsampling_factor_in
@@ -444,7 +444,7 @@ void Raised_Cosine<T1>::set_pulse_shape(
 }
 
 template<class T1>
-double Raised_Cosine<T1>::get_roll_off(void) const {
+double raised_cosine<T1>::get_roll_off(void) const {
     it_assert(this->setup_done, "Pulse_Shape must be set up before using");
     return roll_off_factor;
 }
@@ -452,7 +452,7 @@ double Raised_Cosine<T1>::get_roll_off(void) const {
 //-------------------- Root_Raised_Cosine -----------------------------------
 
 template<class T1>
-Root_Raised_Cosine<T1>::Root_Raised_Cosine(
+root_raised_cosine<T1>::root_raised_cosine(
     double roll_off_factor,
     int filter_length,
     int upsampling_factor
@@ -461,7 +461,7 @@ Root_Raised_Cosine<T1>::Root_Raised_Cosine(
 }
 
 template<class T1>
-void Root_Raised_Cosine<T1>::set_pulse_shape(
+void root_raised_cosine<T1>::set_pulse_shape(
     double roll_off_factor_in,
     int filter_length,
     int upsampling_factor_in
@@ -507,7 +507,7 @@ void Root_Raised_Cosine<T1>::set_pulse_shape(
 }
 
 template<class T1>
-double Root_Raised_Cosine<T1>::get_roll_off(void) const {
+double root_raised_cosine<T1>::get_roll_off(void) const {
     it_assert(this->setup_done, "Pulse_Shape must be set up before using");
     return roll_off_factor;
 }
@@ -518,17 +518,17 @@ double Root_Raised_Cosine<T1>::get_roll_off(void) const {
 // Instantiations
 // ----------------------------------------------------------------------
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Pulse_Shape<double, double, double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT pulse_shape<double, double, double>;
 ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT
-    Pulse_Shape<std::complex<double>, double, std::complex<double>>;
+    pulse_shape<std::complex<double>, double, std::complex<double>>;
 ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT
-    Pulse_Shape<std::complex<double>, std::complex<double>, std::complex<double>>;
+    pulse_shape<std::complex<double>, std::complex<double>, std::complex<double>>;
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Root_Raised_Cosine<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Root_Raised_Cosine<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT root_raised_cosine<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT root_raised_cosine<std::complex<double>>;
 
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Raised_Cosine<double>;
-ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT Raised_Cosine<std::complex<double>>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT raised_cosine<double>;
+ITPP_EXPORT_TEMPLATE template class ITPP_EXPORT raised_cosine<std::complex<double>>;
 
 //! \endcond
 

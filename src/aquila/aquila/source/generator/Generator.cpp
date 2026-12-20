@@ -24,8 +24,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    Generator::Generator(FrequencyType sampleFrequency):
-        SignalSource(sampleFrequency), m_frequency(0), m_amplitude(0),
+    generator::generator(FrequencyType sampleFrequency):
+        signal_source(sampleFrequency), m_frequency(0), m_amplitude(0),
         m_phase(0.0)
     {
     }

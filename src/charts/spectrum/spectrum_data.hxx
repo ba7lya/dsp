@@ -5,12 +5,12 @@
 
 
 /// @brief 频谱数据容器
-class SpectrumData {
+class chart_spectrum_data {
 public:
-    SpectrumData() = default;
+    chart_spectrum_data() = default;
     
     /// @brief 构造函数
-    SpectrumData(const std::vector<std::complex<double>>& data,
+    chart_spectrum_data(const std::vector<std::complex<double>>& data,
                  double sampling_rate, 
                  uint32_t fft_size,
                  const std::string& label = "");
@@ -51,7 +51,7 @@ public:
                                   uint32_t num_peaks = 5) const;
     
     // 轴承诊断专用
-    struct BearingFeatures {
+    struct bearing_features {
         double overall_level = 0.0;
         double bpfo_level = 0.0;
         double bpfi_level = 0.0;
@@ -61,13 +61,13 @@ public:
         double sideband_index = 0.0;   ///< 边带指数
         std::vector<double> harmonic_ratios;
     };
-    BearingFeatures extract_bearing_features(const BearingFreqBands& bands) const;
+    bearing_features extract_bearing_features(const bearing_freq_bands& bands) const;
     
     // 数据操作
-    SpectrumData apply_window(WindowType window, double param = 0.0) const;
-    SpectrumData filter(double f_low, double f_high, bool bandpass = true) const;
-    SpectrumData resample(double new_sampling_rate) const;
-    SpectrumData smooth(uint32_t window_size = 3) const;
+    chart_spectrum_data apply_window(WindowType window, double param = 0.0) const;
+    chart_spectrum_data filter(double f_low, double f_high, bool bandpass = true) const;
+    chart_spectrum_data resample(double new_sampling_rate) const;
+    chart_spectrum_data smooth(uint32_t window_size = 3) const;
     
     // 文件I/O
     bool save_to_csv(const std::string& filename, 

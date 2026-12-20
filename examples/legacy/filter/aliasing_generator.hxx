@@ -60,7 +60,7 @@ public:
 
         // 下采样2倍(有抗混叠滤波)
         anti_alias_filter filter(fs, fs / 2);
-        std::vector<double> filtered = filter.apply(signal, filter.designFilter(64));
+        std::vector<double> filtered = filter.apply(signal, filter.design_filter(64));
         std::vector<double> downsampled_filtered = downsample(filtered, 2);
         // 8kHz信号被滤除，无混叠
     }
@@ -88,7 +88,7 @@ public:
         std::cout << "采样率: " << fs << " Hz\n";
         std::cout << "奈奎斯特频率: " << f_nyquist << " Hz\n";
         std::cout << "混叠频率: " << f_alias << " Hz\n";
-        std::cout << "k值: " << calculateK(f_signal, fs) << "\n";
+        std::cout << "k值: " << calculate_k(f_signal, fs) << "\n";
 
         // 生成信号
         for (size_t n = 0; n < num_samples; ++n) {
@@ -148,7 +148,7 @@ public:
     /// @param f 信号频率
     /// @param fs 采样频率
     /// @return
-    static int calculateK(const float f, const float fs) {
+    static int calculate_k(const float f, const float fs) {
         return static_cast<int>(std::floor(2.0f * f / fs));
     }
 };

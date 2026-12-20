@@ -49,7 +49,7 @@ int main() {
 }
 #else
 int main(int argc, char* argv[]) {
-    Parser p;
+    parser2 p;
     int a;
     double b;
     string c;
@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
     bmat k;
     bool l, m;
     string n;
-    Array<Array<cvec>> o, q;
+    array<array<cvec>> o, q;
 
     cout << "Use the Parser class on a parameter file:" << boolalpha << endl;
     p.init(string(PARSER_TEST_FILE));
@@ -141,7 +141,7 @@ int main(int argc, char* argv[]) {
     cout << "------------------------------------------------------------" << endl;
 
     cout << "Use the Parser class on an Array of strings:" << endl;
-    Array<string> parser_data(4);
+    array<string> parser_data(4);
     parser_data(0) = "a=-11";
     parser_data(1) = "b=3.14";
     parser_data(2) = "c=\"Hello Nerd\"";

@@ -59,7 +59,7 @@ namespace ba7lya::dsp {
 // Modulator_ND
 // ----------------------------------------------------------------------
 
-QLLRvec Modulator_ND::probabilities(QLLR l) {
+QLLRvec modulator_nd::probabilities(QLLR l) {
     QLLRvec result(2);
 
     if (l < 0) { // this can be done more efficiently
@@ -73,8 +73,8 @@ QLLRvec Modulator_ND::probabilities(QLLR l) {
     return result;
 }
 
-void Modulator_ND::update_LLR(
-    const Array<QLLRvec>& logP_apriori,
+void modulator_nd::update_llr(
+    const array<QLLRvec>& logP_apriori,
     int s,
     QLLR scaled_norm,
     int j,
@@ -99,8 +99,8 @@ void Modulator_ND::update_LLR(
     }
 }
 
-void Modulator_ND::update_LLR(
-    const Array<QLLRvec>& logP_apriori,
+void modulator_nd::update_llr(
+    const array<QLLRvec>& logP_apriori,
     const ivec& s,
     QLLR scaled_norm,
     QLLRvec& p1,
@@ -128,7 +128,7 @@ void Modulator_ND::update_LLR(
     }
 }
 
-void Modulator_ND::marginalize_bits(itpp::QLLRvec& llr, Soft_Demod_Method method) const {
+void modulator_nd::marginalize_bits(itpp::QLLRvec& llr, soft_demod_method method) const {
     if (method == FULL_ENUM_LOGMAP) {
         // -- Demodulate the last 3 bits. The demodulation is hardcoded
         // -- to avoid initialization of many but tiny inner-loops
@@ -210,7 +210,7 @@ void Modulator_ND::marginalize_bits(itpp::QLLRvec& llr, Soft_Demod_Method method
     else { it_error("Improper soft demodulation method\n."); }
 }
 
-void Modulator_ND::demodllrbit0(itpp::QLLR& llr) const {
+void modulator_nd::demodllrbit0(itpp::QLLR& llr) const {
     using namespace ba7lya::dsp;
     QLLR logsum0 = -QLLR_MAX, logsum1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 1;
@@ -228,7 +228,7 @@ void Modulator_ND::demodllrbit0(itpp::QLLR& llr) const {
     llr = logsum0 - logsum1;
 }
 
-void Modulator_ND::demodllrbit1(itpp::QLLR& llr) const {
+void modulator_nd::demodllrbit1(itpp::QLLR& llr) const {
     using namespace ba7lya::dsp;
     QLLR logsum0 = -QLLR_MAX, logsum1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 2;
@@ -255,7 +255,7 @@ void Modulator_ND::demodllrbit1(itpp::QLLR& llr) const {
     llr = logsum0 - logsum1;
 }
 
-void Modulator_ND::demodllrbit2(itpp::QLLR& llr) const {
+void modulator_nd::demodllrbit2(itpp::QLLR& llr) const {
     using namespace ba7lya::dsp;
     QLLR logsum0 = -QLLR_MAX, logsum1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 4;
@@ -298,7 +298,7 @@ void Modulator_ND::demodllrbit2(itpp::QLLR& llr) const {
     llr = logsum0 - logsum1;
 }
 
-void Modulator_ND::demodmaxbit0(itpp::QLLR& maxllr) const {
+void modulator_nd::demodmaxbit0(itpp::QLLR& maxllr) const {
     using namespace ba7lya::dsp;
     QLLR logmax0 = -QLLR_MAX, logmax1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 1;
@@ -323,7 +323,7 @@ void Modulator_ND::demodmaxbit0(itpp::QLLR& maxllr) const {
     maxllr = logmax0 - logmax1;
 }
 
-void Modulator_ND::demodmaxbit1(itpp::QLLR& maxllr) const {
+void modulator_nd::demodmaxbit1(itpp::QLLR& maxllr) const {
     using namespace ba7lya::dsp;
     QLLR logmax0 = -QLLR_MAX, logmax1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 2;
@@ -364,7 +364,7 @@ void Modulator_ND::demodmaxbit1(itpp::QLLR& maxllr) const {
     maxllr = logmax0 - logmax1;
 }
 
-void Modulator_ND::demodmaxbit2(itpp::QLLR& maxllr) const {
+void modulator_nd::demodmaxbit2(itpp::QLLR& maxllr) const {
     using namespace ba7lya::dsp;
     QLLR logmax0 = -QLLR_MAX, logmax1 = -QLLR_MAX;
     const QLLR *const addrfirst = Qnorms._data(), *const addr3 = addrfirst + (1 << nb) - 4;
@@ -437,8 +437,8 @@ void Modulator_ND::demodmaxbit2(itpp::QLLR& maxllr) const {
     maxllr = logmax0 - logmax1;
 }
 
-Array<QLLRvec> Modulator_ND::probabilities(const QLLRvec& l) {
-    Array<QLLRvec> result(length(l));
+array<QLLRvec> modulator_nd::probabilities(const QLLRvec& l) {
+    array<QLLRvec> result(length(l));
     for (int i = 0; i < length(l); i++) { result(i) = probabilities(l(i)); }
     return result;
 }
@@ -447,8 +447,8 @@ Array<QLLRvec> Modulator_ND::probabilities(const QLLRvec& l) {
 // Modulator_NRD
 // ----------------------------------------------------------------------
 
-Array<vec> Modulator_NRD::get_symbols() const {
-    Array<vec> retvec(nt);
+array<vec> modulator_nrd::get_symbols() const {
+    array<vec> retvec(nt);
     for (int i = 0; i < nt; ++i) {
         it_assert(
             M.length() == symbols.length(),
@@ -460,7 +460,7 @@ Array<vec> Modulator_NRD::get_symbols() const {
     return retvec;
 }
 
-void Modulator_NRD::modulate_bits(const bvec& bits, vec& out_symbols) const {
+void modulator_nrd::modulate_bits(const bvec& bits, vec& out_symbols) const {
     it_assert(
         length(bits) == sum(k),
         "Modulator_NRD::modulate_bits(): "
@@ -477,13 +477,13 @@ void Modulator_NRD::modulate_bits(const bvec& bits, vec& out_symbols) const {
     }
 }
 
-vec Modulator_NRD::modulate_bits(const bvec& bits) const {
+vec modulator_nrd::modulate_bits(const bvec& bits) const {
     vec result(nt);
     modulate_bits(bits, result);
     return result;
 }
 
-void Modulator_NRD::init_soft_demodulator(const itpp::mat& H_in, const double& sigma2) {
+void modulator_nrd::init_soft_demodulator(const itpp::mat& H_in, const double& sigma2) {
     using namespace ba7lya::dsp;
     it_assert(H_in.cols() == nt, "Number of Tx antennas is wrong.\n");
     it_assert(sum(k) < 32, "Number of total bits per transmission can not be larger than 32.\n");
@@ -522,11 +522,11 @@ void Modulator_NRD::init_soft_demodulator(const itpp::mat& H_in, const double& s
     demod_initialized = true;
 }
 
-void Modulator_NRD::demodulate_soft_bits(
+void modulator_nrd::demodulate_soft_bits(
     const itpp::vec& y,
     const itpp::QLLRvec& llr_apr,
     itpp::QLLRvec& llr,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     using namespace ba7lya::dsp;
 
@@ -562,13 +562,13 @@ void Modulator_NRD::demodulate_soft_bits(
     llr = reverse(llr);
 }
 
-void Modulator_NRD::demodulate_soft_bits(
+void modulator_nrd::demodulate_soft_bits(
     const vec& y,
     const mat& H,
     double sigma2,
     const QLLRvec& LLR_apriori,
     QLLRvec& LLR_aposteriori,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     switch (method) {
     case ZF_LOGMAP:
@@ -599,19 +599,19 @@ void Modulator_NRD::demodulate_soft_bits(
     }
 }
 
-QLLRvec Modulator_NRD::demodulate_soft_bits(
+QLLRvec modulator_nrd::demodulate_soft_bits(
     const vec& y,
     const mat& H,
     double sigma2,
     const QLLRvec& LLR_apriori,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     QLLRvec result;
     demodulate_soft_bits(y, H, sigma2, LLR_apriori, result, method);
     return result;
 }
 
-void Modulator_NRD::demodulate_soft_bits(
+void modulator_nrd::demodulate_soft_bits(
     const vec& y,
     const vec& h,
     double sigma2,
@@ -634,18 +634,18 @@ void Modulator_NRD::demodulate_soft_bits(
     for (int i = 0; i < nt; ++i) {
         QLLRvec bnum = -QLLR_MAX * ones_i(k(i));
         QLLRvec bdenom = bnum;
-        Array<QLLRvec> logP_apriori = probabilities(LLR_apriori(b, b + k(i) - 1));
+        array<QLLRvec> logP_apriori = probabilities(LLR_apriori(b, b + k(i) - 1));
         for (int j = 0; j < M(i); ++j) {
             double norm2 = moo2s2 * sqr(y(i) - h(i) * symbols(i)(j));
             QLLR scaled_norm = llrcalc.to_qllr(norm2);
-            update_LLR(logP_apriori, j, scaled_norm, i, bnum, bdenom);
+            update_llr(logP_apriori, j, scaled_norm, i, bnum, bdenom);
         }
         LLR_aposteriori.set_subvector(b, bnum - bdenom);
         b += k(i);
     }
 }
 
-void Modulator_NRD::hxnormupdate(itpp::vec& Hx, unsigned& bitstring, unsigned& ind, unsigned bit) {
+void modulator_nrd::hxnormupdate(itpp::vec& Hx, unsigned& bitstring, unsigned& ind, unsigned bit) {
     using namespace ba7lya::dsp;
     const unsigned col = bpos2cpos[bit];
     if (bit < 1) {
@@ -665,7 +665,7 @@ void Modulator_NRD::hxnormupdate(itpp::vec& Hx, unsigned& bitstring, unsigned& i
     hxnormupdate(Hx, bitstring, ind, bit - 1);
 }
 
-void Modulator_NRD::yxnormupdate(
+void modulator_nrd::yxnormupdate(
     double& yx,
     itpp::QLLR& lapr,
     unsigned& bitstring,
@@ -695,7 +695,7 @@ void Modulator_NRD::yxnormupdate(
     yxnormupdate(yx, lapr, bitstring, ind, bit - 1);
 }
 
-std::ostream& operator<<(std::ostream& os, const Modulator_NRD& mod) {
+std::ostream& operator<<(std::ostream& os, const modulator_nrd& mod) {
     os << "--- REAL MIMO (NRD) CHANNEL ---------" << std::endl;
     os << "Dimension (nt):           " << mod.nt << std::endl;
     os << "Bits per dimension (k):   " << mod.k << std::endl;
@@ -714,8 +714,8 @@ std::ostream& operator<<(std::ostream& os, const Modulator_NRD& mod) {
 // Modulator_NCD
 // ----------------------------------------------------------------------
 
-Array<cvec> Modulator_NCD::get_symbols() const {
-    Array<cvec> retvec(nt);
+array<cvec> modulator_ncd::get_symbols() const {
+    array<cvec> retvec(nt);
     for (int i = 0; i < nt; ++i) {
         it_assert(
             M.length() == symbols.length(),
@@ -727,7 +727,7 @@ Array<cvec> Modulator_NCD::get_symbols() const {
     return retvec;
 }
 
-void Modulator_NCD::modulate_bits(const bvec& bits, cvec& out_symbols) const {
+void modulator_ncd::modulate_bits(const bvec& bits, cvec& out_symbols) const {
     it_assert(
         length(bits) == sum(k),
         "Modulator_NCD::modulate_bits(): "
@@ -744,13 +744,13 @@ void Modulator_NCD::modulate_bits(const bvec& bits, cvec& out_symbols) const {
     }
 }
 
-cvec Modulator_NCD::modulate_bits(const bvec& bits) const {
+cvec modulator_ncd::modulate_bits(const bvec& bits) const {
     cvec result(nt);
     modulate_bits(bits, result);
     return result;
 }
 
-void Modulator_NCD::init_soft_demodulator(const itpp::cmat& H_in, const double& sigma2) {
+void modulator_ncd::init_soft_demodulator(const itpp::cmat& H_in, const double& sigma2) {
     using namespace ba7lya::dsp;
     it_assert_debug(H_in.cols() == nt, "The number of Tx antennas is wrong.\n");
     it_assert_debug(
@@ -793,11 +793,11 @@ void Modulator_NCD::init_soft_demodulator(const itpp::cmat& H_in, const double& 
     demod_initialized = true;
 }
 
-void Modulator_NCD::demodulate_soft_bits(
+void modulator_ncd::demodulate_soft_bits(
     const itpp::cvec& y,
     const itpp::QLLRvec& llr_apr,
     itpp::QLLRvec& llr,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     using namespace ba7lya::dsp;
 
@@ -832,13 +832,13 @@ void Modulator_NCD::demodulate_soft_bits(
     llr = reverse(llr);
 }
 
-void Modulator_NCD::demodulate_soft_bits(
+void modulator_ncd::demodulate_soft_bits(
     const cvec& y,
     const cmat& H,
     double sigma2,
     const QLLRvec& LLR_apriori,
     QLLRvec& LLR_aposteriori,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     switch (method) {
     case ZF_LOGMAP:
@@ -868,19 +868,19 @@ void Modulator_NCD::demodulate_soft_bits(
     }
 }
 
-QLLRvec Modulator_NCD::demodulate_soft_bits(
+QLLRvec modulator_ncd::demodulate_soft_bits(
     const cvec& y,
     const cmat& H,
     double sigma2,
     const QLLRvec& LLR_apriori,
-    Soft_Demod_Method method
+    soft_demod_method method
 ) {
     QLLRvec result;
     demodulate_soft_bits(y, H, sigma2, LLR_apriori, result, method);
     return result;
 }
 
-void Modulator_NCD::demodulate_soft_bits(
+void modulator_ncd::demodulate_soft_bits(
     const cvec& y,
     const cvec& h,
     double sigma2,
@@ -903,18 +903,18 @@ void Modulator_NCD::demodulate_soft_bits(
     for (int i = 0; i < nt; ++i) {
         QLLRvec bnum = -QLLR_MAX * ones_i(k(i));
         QLLRvec bdenom = -QLLR_MAX * ones_i(k(i));
-        Array<QLLRvec> logP_apriori = probabilities(LLR_apriori(b, b + k(i) - 1));
+        array<QLLRvec> logP_apriori = probabilities(LLR_apriori(b, b + k(i) - 1));
         for (int j = 0; j < M(i); ++j) {
             double norm2 = moos2 * sqr(y(i) - h(i) * symbols(i)(j));
             QLLR scaled_norm = llrcalc.to_qllr(norm2);
-            update_LLR(logP_apriori, j, scaled_norm, i, bnum, bdenom);
+            update_llr(logP_apriori, j, scaled_norm, i, bnum, bdenom);
         }
         LLR_aposteriori.set_subvector(b, bnum - bdenom);
         b += k(i);
     }
 }
 
-void Modulator_NCD::hxnormupdate(itpp::cvec& Hx, unsigned& bitstring, unsigned& ind, unsigned bit) {
+void modulator_ncd::hxnormupdate(itpp::cvec& Hx, unsigned& bitstring, unsigned& ind, unsigned bit) {
     using namespace ba7lya::dsp;
     const unsigned col = bpos2cpos[bit];
     if (bit < 1) {
@@ -934,7 +934,7 @@ void Modulator_NCD::hxnormupdate(itpp::cvec& Hx, unsigned& bitstring, unsigned& 
     hxnormupdate(Hx, bitstring, ind, bit - 1);
 }
 
-void Modulator_NCD::yxnormupdate(
+void modulator_ncd::yxnormupdate(
     double& yx,
     itpp::QLLR& lapr,
     unsigned& bitstring,
@@ -968,7 +968,7 @@ void Modulator_NCD::yxnormupdate(
     yxnormupdate(yx, lapr, bitstring, ind, bit - 1);
 }
 
-std::ostream& operator<<(std::ostream& os, const Modulator_NCD& mod) {
+std::ostream& operator<<(std::ostream& os, const modulator_ncd& mod) {
     os << "--- COMPLEX MIMO (NCD) CHANNEL --------" << std::endl;
     os << "Dimension (nt):           " << mod.nt << std::endl;
     os << "Bits per dimension (k):   " << mod.k << std::endl;
@@ -986,16 +986,16 @@ std::ostream& operator<<(std::ostream& os, const Modulator_NCD& mod) {
 // ND_UPAM
 // ----------------------------------------------------------------------
 
-ND_UPAM::ND_UPAM(int nt, int Mary) { set_M(nt, Mary); }
+nd_upam::nd_upam(int nt, int Mary) { set_m(nt, Mary); }
 
-void ND_UPAM::set_M(int nt_in, int Mary) {
+void nd_upam::set_m(int nt_in, int Mary) {
     nt = nt_in;
     ivec Mary_temp(nt);
     Mary_temp = Mary;
-    set_M(nt, Mary_temp);
+    set_m(nt, Mary_temp);
 }
 
-void ND_UPAM::set_M(int nt_in, ivec Mary) {
+void nd_upam::set_m(int nt_in, ivec Mary) {
     nt = nt_in;
     it_assert(length(Mary) == nt, "ND_UPAM::set_M(): Mary has wrong length");
     k.set_size(nt);
@@ -1028,7 +1028,7 @@ void ND_UPAM::set_M(int nt_in, ivec Mary) {
     }
 }
 
-int ND_UPAM::sphere_search_SE(
+int nd_upam::sphere_search_se(
     const vec& y_in,
     const mat& H,
     const imat& zrange,
@@ -1046,8 +1046,8 @@ int ND_UPAM::sphere_search_SE(
 
     mat R = chol(H.transpose() * H);
     mat Ri = inv(R);
-    mat Q = H * Ri;
-    vec y = Q.transpose() * y_in;
+    mat q = H * Ri;
+    vec y = q.transpose() * y_in;
     mat Vi = Ri.transpose();
 
     int n = H.cols();
@@ -1117,7 +1117,7 @@ exit_point:
     return status;
 }
 
-int ND_UPAM::sphere_decoding(
+int nd_upam::sphere_decoding(
     const vec& y,
     const mat& H,
     double rstart,
@@ -1149,7 +1149,7 @@ int ND_UPAM::sphere_decoding(
     double r = rstart;
     ivec s(sum(M));
     while (r <= rmax) {
-        status = sphere_search_SE(ytemp, Htemp, crange, r, s);
+        status = sphere_search_se(ytemp, Htemp, crange, r, s);
 
         if (status == 0) { // search successful
             detected_bits.set_size(sum(k));
@@ -1179,16 +1179,16 @@ int ND_UPAM::sphere_decoding(
 // dimension, but this does not fit as elegantly into the class
 // structure
 
-ND_UQAM::ND_UQAM(int nt, int Mary) { set_M(nt, Mary); }
+nd_uqam::nd_uqam(int nt, int Mary) { set_m(nt, Mary); }
 
-void ND_UQAM::set_M(int nt_in, int Mary) {
+void nd_uqam::set_m(int nt_in, int Mary) {
     nt = nt_in;
     ivec Mary_temp(nt);
     Mary_temp = Mary;
-    set_M(nt, Mary_temp);
+    set_m(nt, Mary_temp);
 }
 
-void ND_UQAM::set_M(int nt_in, ivec Mary) {
+void nd_uqam::set_m(int nt_in, ivec Mary) {
     nt = nt_in;
     it_assert(length(Mary) == nt, "ND_UQAM::set_M(): Mary has wrong length");
     k.set_size(nt);
@@ -1232,7 +1232,7 @@ void ND_UQAM::set_M(int nt_in, ivec Mary) {
     }
 }
 
-void ND_UQAM::set_constellation_points(
+void nd_uqam::set_constellation_points(
     const int nth,
     const cvec& inConstellation,
     const ivec& in_bit2symbols
@@ -1268,16 +1268,16 @@ void ND_UQAM::set_constellation_points(
 // ND_UPSK
 // ----------------------------------------------------------------------
 
-ND_UPSK::ND_UPSK(int nt, int Mary) { set_M(nt, Mary); }
+nd_upsk::nd_upsk(int nt, int Mary) { set_m(nt, Mary); }
 
-void ND_UPSK::set_M(int nt_in, int Mary) {
+void nd_upsk::set_m(int nt_in, int Mary) {
     nt = nt_in;
     ivec Mary_temp(nt);
     Mary_temp = Mary;
-    set_M(nt, Mary_temp);
+    set_m(nt, Mary_temp);
 }
 
-void ND_UPSK::set_M(int nt_in, ivec Mary) {
+void nd_upsk::set_m(int nt_in, ivec Mary) {
     nt = nt_in;
     it_assert(length(Mary) == nt, "ND_UPSK::set_M() Mary has wrong length");
     k.set_size(nt);

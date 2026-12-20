@@ -29,7 +29,7 @@ namespace Aquila
     /**
      * Complex unit.
      */
-    const ComplexType Dft::j(0, 1);
+    const ComplexType dft::j(0, 1);
 
     /**
      * Applies the transformation to the signal.
@@ -37,9 +37,9 @@ namespace Aquila
      * @param x input signal
      * @return calculated spectrum
      */
-    SpectrumType Dft::fft(const SampleType x[])
+    spectrum_type dft::fft(const SampleType x[])
     {
-        SpectrumType spectrum(N);
+        spectrum_type spectrum(N);
         ComplexType WN = std::exp((-j) * 2.0 * M_PI / static_cast<double>(N));
 
         for (unsigned int k = 0; k < N; ++k)
@@ -61,7 +61,7 @@ namespace Aquila
      * @param spectrum input spectrum
      * @param x output signal
      */
-    void Dft::ifft(SpectrumType spectrum, double x[])
+    void dft::ifft(spectrum_type spectrum, double x[])
     {
         ComplexType WN = std::exp((-j) * 2.0 * M_PI / static_cast<double>(N));
         for (unsigned int k = 0; k < N; ++k)

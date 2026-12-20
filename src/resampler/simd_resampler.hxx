@@ -15,10 +15,10 @@
 
 namespace ba7lya::dsp {
 
-class SIMDResampler {
+class simd_resampler {
 public:
     // AVX2优化的滤波器应用
-    vector<double> applyFilterAVX2(const vector<double>& input, const vector<double>& coeffs) {
+    vector<double> apply_filter_avx2(const vector<double>& input, const vector<double>& coeffs) {
         int n = input.size();
         int m = coeffs.size();
         vector<double> output(n, 0.0);

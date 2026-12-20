@@ -53,7 +53,7 @@ inline double max(double x, double y) { return std::max(x, y); }
 
 // ----------------- Protected functions -----------------------------
 
-int Rec_Syst_Conv_Code::calc_state_transition(const int instate, const int input, ivec& parity) {
+int rec_syst_conv_code::calc_state_transition(const int instate, const int input, ivec& parity) {
     int i, j, in = 0, temp = (gen_pol_rev(0) & (instate << 1)), parity_temp, parity_bit;
 
     for (i = 0; i < K; i++) {
@@ -76,7 +76,7 @@ int Rec_Syst_Conv_Code::calc_state_transition(const int instate, const int input
 }
 
 // --------------- Public functions -------------------------
-void Rec_Syst_Conv_Code::set_generator_polynomials(const ivec& gen, int constraint_length) {
+void rec_syst_conv_code::set_generator_polynomials(const ivec& gen, int constraint_length) {
     int j;
     gen_pol = gen;
     n = gen.size();
@@ -118,13 +118,13 @@ void Rec_Syst_Conv_Code::set_generator_polynomials(const ivec& gen, int constrai
     Lc = 1.0;
 }
 
-void Rec_Syst_Conv_Code::set_awgn_channel_parameters(double Ec, double N0) {
+void rec_syst_conv_code::set_awgn_channel_parameters(double Ec, double N0) {
     Lc = 4.0 * std::sqrt(Ec) / N0;
 }
 
-void Rec_Syst_Conv_Code::set_scaling_factor(double in_Lc) { Lc = in_Lc; }
+void rec_syst_conv_code::set_scaling_factor(double in_Lc) { Lc = in_Lc; }
 
-void Rec_Syst_Conv_Code::encode_tail(const bvec& input, bvec& tail, bmat& parity_bits) {
+void rec_syst_conv_code::encode_tail(const bvec& input, bvec& tail, bmat& parity_bits) {
     int i, j, length = input.size(), target_state;
     parity_bits.set_size(length + m, n - 1, false);
     tail.set_size(m, false);
@@ -150,7 +150,7 @@ void Rec_Syst_Conv_Code::encode_tail(const bvec& input, bvec& tail, bmat& parity
     terminated = true;
 }
 
-void Rec_Syst_Conv_Code::encode(const bvec& input, bmat& parity_bits) {
+void rec_syst_conv_code::encode(const bvec& input, bmat& parity_bits) {
     int i, j, length = input.size();
     parity_bits.set_size(length, n - 1, false);
 
@@ -164,7 +164,7 @@ void Rec_Syst_Conv_Code::encode(const bvec& input, bmat& parity_bits) {
     terminated = false;
 }
 
-void Rec_Syst_Conv_Code::map_decode(
+void rec_syst_conv_code::map_decode(
     const vec& rec_systematic,
     const mat& rec_parity,
     const vec& extrinsic_input,
@@ -301,7 +301,7 @@ void Rec_Syst_Conv_Code::map_decode(
     }
 }
 
-void Rec_Syst_Conv_Code::log_decode(
+void rec_syst_conv_code::log_decode(
     const vec& rec_systematic,
     const mat& rec_parity,
     const vec& extrinsic_input,
@@ -438,7 +438,7 @@ void Rec_Syst_Conv_Code::log_decode(
     }
 }
 
-void Rec_Syst_Conv_Code::log_decode_n2(
+void rec_syst_conv_code::log_decode_n2(
     const vec& rec_systematic,
     const vec& rec_parity,
     const vec& extrinsic_input,
@@ -561,7 +561,7 @@ void Rec_Syst_Conv_Code::log_decode_n2(
 
 // === Below new decoder functions by EGL, using QLLR arithmetics ===========
 
-void Rec_Syst_Conv_Code::log_decode(
+void rec_syst_conv_code::log_decode(
     const QLLRvec& rec_systematic,
     const QLLRmat& rec_parity,
     const QLLRvec& extrinsic_input,
@@ -678,7 +678,7 @@ void Rec_Syst_Conv_Code::log_decode(
     }
 }
 
-void Rec_Syst_Conv_Code::log_decode_n2(
+void rec_syst_conv_code::log_decode_n2(
     const QLLRvec& rec_systematic,
     const QLLRvec& rec_parity,
     const QLLRvec& extrinsic_input,
@@ -782,6 +782,6 @@ void Rec_Syst_Conv_Code::log_decode_n2(
     }
 }
 
-void Rec_Syst_Conv_Code::set_llrcalc(LLR_calc_unit in_llrcalc) { llrcalc = in_llrcalc; }
+void rec_syst_conv_code::set_llrcalc(llr_calc_unit in_llrcalc) { llrcalc = in_llrcalc; }
 
 } // namespace ba7lya::dsp

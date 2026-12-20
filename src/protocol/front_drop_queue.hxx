@@ -63,10 +63,10 @@ namespace ba7lya::dsp {
 #define DEFAULT_MAX_BYTES_IN_QUEUE 24000
 
 //! ADD DOCUMENTATION HERE
-class Front_Drop_Queue : public virtual std::queue<Packet*> {
+class front_drop_queue : public virtual std::queue<packet*> {
 public:
     //! ADD DOCUMENTATION HERE
-    Front_Drop_Queue(const int max_bytes = DEFAULT_MAX_BYTES_IN_QUEUE) {
+    front_drop_queue(const int max_bytes = DEFAULT_MAX_BYTES_IN_QUEUE) {
         max_bytes_in_queue = max_bytes;
         bytes_in_queue = 0;
         debug = false;
@@ -79,7 +79,7 @@ public:
     void set_debug(const bool enable_debug = true) { debug = enable_debug; }
 
     //! ADD DOCUMENTATION HERE
-    void push(Packet* packet);
+    void push(packet* packet);
     //! ADD DOCUMENTATION HERE
     void pop();
 

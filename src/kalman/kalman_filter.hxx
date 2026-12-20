@@ -181,7 +181,7 @@ public:
     /// @param R 观测噪声协方差矩阵
     void set_model(
         const Eigen::Matrix<T, StatDim, StatDim>& F,
-        const Eigen::Matrix<T, StatDim, StatDim>& Q,
+        const Eigen::Matrix<T, StatDim, StatDim>& q,
         const Eigen::Matrix<T, MeasDim, StatDim>& H,
         const Eigen::Matrix<T, MeasDim, MeasDim>& R
     );
@@ -233,12 +233,12 @@ void kalman_filter<T, StatDim, MeasDim, CtrlDim>::init(
 template<typename T, int StatDim, int MeasDim, int CtrlDim>
 void kalman_filter<T, StatDim, MeasDim, CtrlDim>::set_model(
     const Eigen::Matrix<T, StatDim, StatDim>& F,
-    const Eigen::Matrix<T, StatDim, StatDim>& Q,
+    const Eigen::Matrix<T, StatDim, StatDim>& q,
     const Eigen::Matrix<T, MeasDim, StatDim>& H,
     const Eigen::Matrix<T, MeasDim, MeasDim>& R
 ) {
     F_ = F;
-    Q_ = Q;
+    Q_ = q;
     H_ = H;
     R_ = R;
 }

@@ -47,10 +47,10 @@ int main() {
     // This is a hack for improper rounding under MinGW
     cout.precision(13);
 
-    LLR_calc_unit lcu1;           // standard table resolution
-    LLR_calc_unit lcu2(10, 7, 9); // low table resolution
-    LLR_calc_unit lcu3(2, 15, 0); // low table resolution and low LLR granuality
-    LLR_calc_unit lcu4(10, 0, 0); // this gives logexp=logmax
+    llr_calc_unit lcu1;           // standard table resolution
+    llr_calc_unit lcu2(10, 7, 9); // low table resolution
+    llr_calc_unit lcu3(2, 15, 0); // low table resolution and low LLR granuality
+    llr_calc_unit lcu4(10, 0, 0); // this gives logexp=logmax
     cout << lcu1 << endl;
     cout << lcu2 << endl;
     cout << lcu3 << endl;
@@ -66,20 +66,20 @@ int main() {
 
     cout << "-------------------" << endl;
     cout << "Some special cases:" << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(100.0), lcu1.to_qllr(0.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(100.0), lcu1.to_qllr(-0.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(-100.0), lcu1.to_qllr(0.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(-100.0), lcu1.to_qllr(-0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(100.0), lcu1.to_qllr(0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(100.0), lcu1.to_qllr(-0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(-100.0), lcu1.to_qllr(0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(-100.0), lcu1.to_qllr(-0.75))) << endl;
 
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(0.0), lcu1.to_qllr(0.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(0.0), lcu1.to_qllr(-0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(0.0), lcu1.to_qllr(0.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(0.0), lcu1.to_qllr(-0.75))) << endl;
 
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(3.75), lcu1.to_qllr(-1.25))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(-1.25), lcu1.to_qllr(3.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(-3.75), lcu1.to_qllr(1.25))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(1.25), lcu1.to_qllr(-3.75))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(3.75), lcu1.to_qllr(1.25))) << endl;
-    cout << lcu1.to_double(lcu1.Boxplus(lcu1.to_qllr(1.25), lcu1.to_qllr(3.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(3.75), lcu1.to_qllr(-1.25))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(-1.25), lcu1.to_qllr(3.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(-3.75), lcu1.to_qllr(1.25))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(1.25), lcu1.to_qllr(-3.75))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(3.75), lcu1.to_qllr(1.25))) << endl;
+    cout << lcu1.to_double(lcu1.boxplus(lcu1.to_qllr(1.25), lcu1.to_qllr(3.75))) << endl;
 
     return 0;
 }

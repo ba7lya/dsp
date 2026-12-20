@@ -8,21 +8,21 @@ int main(int argc, char *argv[])
 {
     const std::size_t SIZE = 64;
     const Aquila::FrequencyType sampleFrequency = 10000;
-    Aquila::TextPlot plot;
+    Aquila::text_plot plot;
 
-    Aquila::SineGenerator input(sampleFrequency);
-    input.setAmplitude(3).setFrequency(160).generate(SIZE);
-    plot.setTitle("Input signal - a \"slow\" sine wave");
+    Aquila::sine_generator input(sampleFrequency);
+    input.set_amplitude(3).set_frequency(160).generate(SIZE);
+    plot.set_title("Input signal - a \"slow\" sine wave");
     plot.plot(input);
 
-    Aquila::SineGenerator carrier(sampleFrequency);
-    carrier.setFrequency(1000).setAmplitude(10).generate(SIZE);
-    plot.setTitle("Carrier wave");
+    Aquila::sine_generator carrier(sampleFrequency);
+    carrier.set_frequency(1000).set_amplitude(10).generate(SIZE);
+    plot.set_title("Carrier wave");
     plot.plot(carrier);
 
     // double-sideband, suppressed carrier AM modulation
     auto modulated = carrier * input;
-    plot.setTitle("Modulated signal");
+    plot.set_title("Modulated signal");
     plot.plot(modulated);
 
     return 0;

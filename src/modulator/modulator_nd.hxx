@@ -27,28 +27,28 @@ namespace ba7lya::dsp {
 /// @note For issues relating to the accuracy of LLR computations, please see the documentation of
 /// \c LLR_calc_unit
 ///
-class Modulator_ND {
+class modulator_nd {
 public:
     ///
     /// @brief Soft demodulation method
     ///
-    enum Soft_Demod_Method {
+    enum soft_demod_method {
         FULL_ENUM_LOGMAP, //! Log-MAP demodulation by "brute-force" enumeration of all points
         FULL_ENUM_MAXLOG, //! Max-Log demodulation by "brute-force" enumeration of all points
         ZF_LOGMAP         //! Zero-Forcing Log-MAP approximated demodulation
     };
 
-    Modulator_ND(LLR_calc_unit llrcalc_in = LLR_calc_unit())
+    modulator_nd(llr_calc_unit llrcalc_in = llr_calc_unit())
         : llrcalc(llrcalc_in)
         , demod_initialized(false) {}
 
-    virtual ~Modulator_ND() {}
+    virtual ~modulator_nd() {}
 
     //! Set LLR calculation unit
-    void set_llrcalc(LLR_calc_unit llrcalc_in) { llrcalc = llrcalc_in; };
+    void set_llrcalc(llr_calc_unit llrcalc_in) { llrcalc = llrcalc_in; };
 
     //! Get LLR calculation unit
-    LLR_calc_unit get_llrcalc() const { return llrcalc; }
+    llr_calc_unit get_llrcalc() const { return llrcalc; }
 
     //! Get number of dimensions
     int get_dim() const { return nt; }
@@ -60,13 +60,13 @@ public:
     ivec bits_per_symbol() const { return k; }
 
     //! Get number of modulation symbols per dimension
-    ivec get_M() const { return M; }
+    ivec get_m() const { return M; }
 
     //! Get bit pattern in decimal
-    Array<ivec> get_bits2symbols() const { return bits2symbols; }
+    array<ivec> get_bits2symbols() const { return bits2symbols; }
 
     //! Get Bit mapping table
-    Array<bmat> get_bitmap() const { return bitmap; }
+    array<bmat> get_bitmap() const { return bitmap; }
 
 protected:
     //! Number of dimensions
@@ -74,7 +74,7 @@ protected:
     //! Number of bits in the symbol vector
     int nb;
     //! LLR calculation unit
-    LLR_calc_unit llrcalc;
+    llr_calc_unit llrcalc;
     //! Number of bits per modulation symbol
     ivec k;
     //! Number of modulation symbols along each dimension
@@ -82,10 +82,10 @@ protected:
     //! Flag indicating whether the demodulator has been initialized
     bool demod_initialized;
     //! Bit mapping table (one table per dimension)
-    Array<bmat> bitmap;
+    array<bmat> bitmap;
     //! Bit pattern in decimal form ordered and the corresponding symbols (one pattern per
     //! dimension)
-    Array<ivec> bits2symbols;
+    array<ivec> bits2symbols;
     //! The normalization factor in the exponent (in front of the square norm) in the Gaussian
     //! distribution
     double gaussnorm;
@@ -100,13 +100,13 @@ protected:
     //! The cumulative sum of bits in the symbol vector
     itpp::ivec bitcumsum;
     //! The Gray to decimal mapping
-    itpp::Array<itpp::Vec<unsigned>> gray2dec;
+    itpp::array<itpp::vec<unsigned>> gray2dec;
     //! Convert LLR to log-probabilities
     QLLRvec probabilities(QLLR l); // some abuse of what QLLR stands for...
     //! Convert LLR to log-probabilities, vector version
-    Array<QLLRvec> probabilities(const QLLRvec& l);
+    array<QLLRvec> probabilities(const QLLRvec& l);
     //! Marginalize (sum) over the bits
-    void marginalize_bits(itpp::QLLRvec& llr, Soft_Demod_Method method) const;
+    void marginalize_bits(itpp::QLLRvec& llr, soft_demod_method method) const;
     //! Hardcoded implementation of 1:st bit demodulation
     void demodllrbit0(itpp::QLLR& llr) const;
     //! Hardcoded implementation of 2:nd bit demodulation
@@ -135,8 +135,8 @@ protected:
     /// @param[out]  num           Logarithm of the numerator in the above expression
     /// @param[out]  denom         Logarithm of the denominator in the above expression
     ///
-    void update_LLR(
-        const Array<QLLRvec>& logP_apriori,
+    void update_llr(
+        const array<QLLRvec>& logP_apriori,
         const ivec& s,
         QLLR scaled_norm,
         QLLRvec& num,
@@ -162,8 +162,8 @@ protected:
     /// @param[out]  denom         Logarithm of the denominator in the above
     ///                            expression
     ///
-    void update_LLR(
-        const Array<QLLRvec>& logP_apriori,
+    void update_llr(
+        const array<QLLRvec>& logP_apriori,
         int s,
         QLLR scaled_norm,
         int j,
@@ -198,16 +198,16 @@ protected:
 /// \note For issues relating to the accuracy of LLR computations,
 /// please see the documentation of \c LLR_calc_unit
 ///
-class Modulator_NRD : public Modulator_ND {
+class modulator_nrd : public modulator_nd {
 public:
     //! Constructor
-    Modulator_NRD() {}
+    modulator_nrd() {}
 
     //! Destructor
-    virtual ~Modulator_NRD() {}
+    virtual ~modulator_nrd() {}
 
     //! Get modulation symbols per dimension
-    Array<vec> get_symbols() const;
+    array<vec> get_symbols() const;
 
     //! Modulate \c bits into \c symbols
     void modulate_bits(const bvec& bits, vec& symbols) const;
@@ -272,7 +272,7 @@ public:
         const vec& y,
         const QLLRvec& LLR_apriori,
         QLLRvec& LLR_aposteriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     ///
@@ -302,7 +302,7 @@ public:
         double sigma2,
         const QLLRvec& LLR_apriori,
         QLLRvec& LLR_aposteriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     ///
@@ -328,7 +328,7 @@ public:
         const mat& H,
         double sigma2,
         const QLLRvec& LLR_apriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     ///
@@ -347,11 +347,11 @@ public:
     );
 
     //! Output some properties of the MIMO modulator (mainly to aid debugging)
-    friend std::ostream& operator<<(std::ostream& os, const Modulator_NRD& m);
+    friend std::ostream& operator<<(std::ostream& os, const modulator_nrd& m);
 
 protected:
     //! Vectors of modulation symbols (along each dimension)
-    Array<vec> symbols;
+    array<vec> symbols;
 
     ///
     /// \brief Update residual norm (for internal use).
@@ -392,16 +392,16 @@ protected:
     //! Real channel matrix
     itpp::mat H;
     //! The spacing between different constellation points multiplied by the different H columns
-    itpp::Array<itpp::Array<itpp::vec>> hspacings;
+    itpp::array<itpp::array<itpp::vec>> hspacings;
     //! The spacing between different constellation points scaled by different y elements
-    itpp::Array<itpp::vec> yspacings;
+    itpp::array<itpp::vec> yspacings;
 };
 
 ///
 /// \relatesalso Modulator_NRD
 /// \brief Print some properties of the MIMO modulator (mainly to aid debugging)
 ///
-std::ostream& operator<<(std::ostream& os, const Modulator_NRD& m);
+std::ostream& operator<<(std::ostream& os, const modulator_nrd& m);
 
 ///
 /// \ingroup modulators
@@ -416,16 +416,16 @@ std::ostream& operator<<(std::ostream& os, const Modulator_NRD& m);
 /// \note For issues relating to the accuracy of LLR computations,
 /// please see the documentation of \c LLR_calc_unit
 ///
-class Modulator_NCD : public Modulator_ND {
+class modulator_ncd : public modulator_nd {
 public:
     //! Constructor
-    Modulator_NCD() {}
+    modulator_ncd() {}
 
     //! Destructor
-    virtual ~Modulator_NCD() {}
+    virtual ~modulator_ncd() {}
 
     //! Get modulation symbols per dimension
-    Array<cvec> get_symbols() const;
+    array<cvec> get_symbols() const;
 
     //! Modulate \c bits into \c symbols
     void modulate_bits(const bvec& bits, cvec& symbols) const;
@@ -488,7 +488,7 @@ public:
         const cvec& y,
         const QLLRvec& LLR_apriori,
         QLLRvec& LLR_aposteriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     //! Soft demodulation wrapper function for various methods
@@ -520,7 +520,7 @@ public:
         double sigma2,
         const QLLRvec& LLR_apriori,
         QLLRvec& LLR_aposteriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     ///
@@ -550,7 +550,7 @@ public:
         const cmat& H,
         double sigma2,
         const QLLRvec& LLR_apriori,
-        Soft_Demod_Method method = FULL_ENUM_LOGMAP
+        soft_demod_method method = FULL_ENUM_LOGMAP
     );
 
     ///
@@ -569,17 +569,17 @@ public:
     );
 
     //! Print some properties of the MIMO modulator (mainly to aid debugging)
-    friend std::ostream& operator<<(std::ostream& os, const Modulator_NCD& m);
+    friend std::ostream& operator<<(std::ostream& os, const modulator_ncd& m);
 
 protected:
     //! Vectors of modulation symbols (along each dimension)
-    Array<cvec> symbols;
+    array<cvec> symbols;
     //! Complex-valued channel matrix
     itpp::cmat H;
     //! The spacing between different constellation points multiplied by the different H columns
-    itpp::Array<itpp::Array<itpp::cvec>> hspacings;
+    itpp::array<itpp::array<itpp::cvec>> hspacings;
     //! The spacing between different constellation points scaled by different y elements
-    itpp::Array<itpp::vec> yspacings;
+    itpp::array<itpp::vec> yspacings;
     void hxnormupdate(itpp::cvec& Hx, unsigned& bitstring, unsigned& ind, unsigned bit);
     void yxnormupdate(
         double& yx,
@@ -594,7 +594,7 @@ protected:
 /// \relatesalso Modulator_NCD
 /// \brief Print some properties of the MIMO modulator (mainly to aid debugging)
 ///
-std::ostream& operator<<(std::ostream& os, const Modulator_NCD& m);
+std::ostream& operator<<(std::ostream& os, const modulator_ncd& m);
 
 // ----------------------------------------------------------------------
 // ND_UPAM
@@ -641,19 +641,19 @@ std::ostream& operator<<(std::ostream& os, const Modulator_NCD& m);
 /// \note For issues relating to the accuracy of LLR computations,
 /// please see the documentation of \c LLR_calc_unit
 ///
-class ND_UPAM : public Modulator_NRD {
+class nd_upam : public modulator_nrd {
 public:
     //! Constructor
-    ND_UPAM(int nt = 1, int Mary = 2);
+    nd_upam(int nt = 1, int Mary = 2);
 
     //! Destructor
-    virtual ~ND_UPAM() {}
+    virtual ~nd_upam() {}
 
     //! Set component modulators to M-PAM with Gray mapping
-    void set_M(int nt = 1, int Mary = 2);
+    void set_m(int nt = 1, int Mary = 2);
 
     //! Set component modulators to M-PAM with Gray mapping, different M per component
-    void set_M(int nt = 1, ivec Mary = "2");
+    void set_m(int nt = 1, ivec Mary = "2");
 
     ///
     /// \brief Sphere decoding
@@ -689,7 +689,7 @@ public:
 
 private:
     // Sphere decoding search with Schnorr Eucner strategy.
-    int sphere_search_SE(const vec& y, const mat& H, const imat& zrange, double r, ivec& zhat);
+    int sphere_search_se(const vec& y, const mat& H, const imat& zrange, double r, ivec& zhat);
 
     vec spacing; // spacing between the constellation points
 
@@ -704,19 +704,19 @@ private:
 /// \note For issues relating to the accuracy of LLR computations,
 /// please see the documentation of \c LLR_calc_unit
 ///
-class ND_UQAM : public Modulator_NCD {
+class nd_uqam : public modulator_ncd {
 public:
     //! Constructor
-    ND_UQAM(int nt = 1, int Mary = 4);
+    nd_uqam(int nt = 1, int Mary = 4);
 
     //! Destructor
-    virtual ~ND_UQAM() {}
+    virtual ~nd_uqam() {}
 
     //! Set component modulators to M-QAM with Gray mapping
-    void set_M(int nt = 1, int Mary = 4);
+    void set_m(int nt = 1, int Mary = 4);
 
     //! Set component modulators to M-QAM with Gray mapping, different M per component
-    void set_M(int nt = 1, ivec Mary = "4");
+    void set_m(int nt = 1, ivec Mary = "4");
 
     ///
     /// \brief Set the constellation points
@@ -754,19 +754,19 @@ protected:
 /// \note For issues relating to the accuracy of LLR computations,
 /// please see the documentation of \c LLR_calc_unit
 ///
-class ND_UPSK : public Modulator_NCD {
+class nd_upsk : public modulator_ncd {
 public:
     //! Constructor
-    ND_UPSK(int nt = 1, int Mary = 4);
+    nd_upsk(int nt = 1, int Mary = 4);
 
     //! Destructor
-    virtual ~ND_UPSK() {}
+    virtual ~nd_upsk() {}
 
     //! Set component modulators to M-QAM with Gray mapping
-    void set_M(int nt = 1, int Mary = 4);
+    void set_m(int nt = 1, int Mary = 4);
 
     //! Set component modulators to M-QAM with Gray mapping, different M per component
-    void set_M(int nt = 1, ivec Mary = "4");
+    void set_m(int nt = 1, ivec Mary = "4");
 };
 
 } // namespace ba7lya::dsp

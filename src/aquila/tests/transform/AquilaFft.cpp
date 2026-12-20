@@ -4,29 +4,29 @@
 #include "UnitTest++/UnitTest++.h"
 
 
-SUITE(AquilaFft)
+SUITE(aquila_fft)
 {
     TEST(Delta)
     {
-        deltaSpectrumTest<Aquila::AquilaFft, 8>();
-        deltaSpectrumTest<Aquila::AquilaFft, 16>();
-        deltaSpectrumTest<Aquila::AquilaFft, 128>();
-        deltaSpectrumTest<Aquila::AquilaFft, 1024>();
+        delta_spectrum_test<Aquila::aquila_fft, 8>();
+        delta_spectrum_test<Aquila::aquila_fft, 16>();
+        delta_spectrum_test<Aquila::aquila_fft, 128>();
+        delta_spectrum_test<Aquila::aquila_fft, 1024>();
     }
 
     TEST(ConstSignal)
     {
-        constSpectrumTest<Aquila::AquilaFft, 8>();
-        constSpectrumTest<Aquila::AquilaFft, 16>();
-        constSpectrumTest<Aquila::AquilaFft, 128>();
-        constSpectrumTest<Aquila::AquilaFft, 1024>();
+        const_spectrum_test<Aquila::aquila_fft, 8>();
+        const_spectrum_test<Aquila::aquila_fft, 16>();
+        const_spectrum_test<Aquila::aquila_fft, 128>();
+        const_spectrum_test<Aquila::aquila_fft, 1024>();
     }
 
     TEST(Identity)
     {
-        identityTest<Aquila::AquilaFft, 8>();
-        identityTest<Aquila::AquilaFft, 16>();
-        identityTest<Aquila::AquilaFft, 128>();
-        identityTest<Aquila::AquilaFft, 1024>();
+        identity_test<Aquila::aquila_fft, 8>();
+        identity_test<Aquila::aquila_fft, 16>();
+        identity_test<Aquila::aquila_fft, 128>();
+        identity_test<Aquila::aquila_fft, 1024>();
     }
 }

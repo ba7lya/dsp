@@ -64,9 +64,9 @@ namespace ba7lya::dsp {
 typedef double Ttype; //!< 64-bit floating point time
 // typedef long unsigned int Ttype; //!< 64-bit unsigned integer time
 
-class Event_Queue;
-class Base_Event;
-class Base_Signal;
+class event_queue;
+class base_event;
+class base_signal;
 
 /*!
   \brief Base Event Class
@@ -77,16 +77,16 @@ class Base_Signal;
  * expires. An event has an
   execution time and an id.
 */
-class Base_Event {
+class base_event {
 public:
-    friend class Base_Signal;
+    friend class base_signal;
 
-    friend class Event_Queue;
+    friend class event_queue;
 
-    friend struct Compare_Base_Event_Times;
+    friend struct compare_base_event_times;
 
     //! Schedule an event at time \c delta_time from now
-    Base_Event(const Ttype delta_time
+    base_event(const Ttype delta_time
     ) { // The event will occur in 'delta_time' time units from now!
         it_assert(delta_time >= 0, "Only causal simulations are possible");
         active = true;
@@ -96,7 +96,7 @@ public:
     }
 
     //! Destructor
-    virtual ~Base_Event() {}
+    virtual ~base_event() {}
 
     //! Cancel an event
     void cancel() { active = false; }
@@ -118,9 +118,9 @@ protected:
 
 //! Compare to events, Returns true if expire time of event1 is larger than the expire time of
 //! event2
-struct Compare_Base_Event_Times {
+struct compare_base_event_times {
     //! ADD DOCUMENTATION HERE
-    bool operator()(Base_Event* event1, Base_Event* event2) {
+    bool operator()(base_event* event1, base_event* event2) {
         if (event1->expire_t == event2->expire_t) { // Equal expire times.
             return (event1->id > event2->id);       // Base comparison on the event id.
         }
@@ -143,18 +143,18 @@ struct Compare_Base_Event_Times {
  * However, expired events are destroyed automatically (the destructor is called).
 
 */
-class Event_Queue {
+class event_queue {
 public:
-    friend class Base_Signal;
+    friend class base_signal;
 
     //! Constructor
-    Event_Queue() {}
+    event_queue() {}
 
     //! Destructor
-    ~Event_Queue() {}
+    ~event_queue() {}
 
     //! Add event to Queue
-    static void add(Base_Event* e);
+    static void add(base_event* e);
 
     //! Return current time
     static Ttype now() { return t; }
@@ -170,14 +170,14 @@ protected:
     // static void cancel_all(Base_Signal *s);
 
 private:
-    typedef std::deque<Base_Event*, std::allocator<Base_Event*>>::iterator Base_Event_Iterator;
+    typedef std::deque<base_event*, std::allocator<base_event*>>::iterator Base_Event_Iterator;
     static void _run();
     static bool keep_running;
     static Ttype t; // Current time.
     static std::priority_queue<
-        Base_Event*,
-        std::deque<Base_Event*, std::allocator<Base_Event*>>,
-        Compare_Base_Event_Times>
+        base_event*,
+        std::deque<base_event*, std::allocator<base_event*>>,
+        compare_base_event_times>
         event_queue; // Queue for the Events.
 };
 
@@ -189,22 +189,22 @@ private:
  * Event
 */
 template<class ObjectType>
-class Event : public Base_Event {
+class event : public base_event {
 public:
     //! Construct an Event to expire delta_time from now by calling the function
     //! (*object_pointer.*object_function_pointer)()
-    Event(
+    event(
         ObjectType* object_pointer,
         void (ObjectType::*object_function_pointer)(),
         const Ttype delta_time
     )
-        : Base_Event(delta_time) {
+        : base_event(delta_time) {
         po = object_pointer;
         pm = object_function_pointer;
     }
 
     //! Destructor
-    virtual ~Event() {}
+    virtual ~event() {}
 
     //! Execute (call) the assigned function
     virtual void exec(void) { (*po.*pm)(); }
@@ -222,24 +222,24 @@ private:
  * function pointer to create the Event
 */
 template<class ObjectType, class DataType>
-class Data_Event : public Base_Event {
+class data_event : public base_event {
 public:
     //! Construct an Event to expire delta_time from now by calling the function
     //! (*object_pointer.*object_function_pointer)(data)
-    Data_Event(
+    data_event(
         ObjectType* object_pointer,
         void (ObjectType::*object_function_pointer)(DataType data),
         DataType data,
         const Ttype delta_time
     )
-        : Base_Event(delta_time) {
+        : base_event(delta_time) {
         po = object_pointer;
         pm = object_function_pointer;
         u = data;
     }
 
     //! Destructor
-    virtual ~Data_Event() {}
+    virtual ~data_event() {}
 
     //! Execute (call) the assigned function with user data.
     virtual void exec(void) { (*po.*pm)(u); }

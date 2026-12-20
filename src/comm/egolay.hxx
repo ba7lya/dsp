@@ -47,13 +47,13 @@ namespace ba7lya::dsp {
   Wicker "Error Control Systems for Digital Communication and
   Storage", Prentice Hall, 1995 (page 143).
 */
-class ITPP_EXPORT Extended_Golay : public Channel_Code {
+class ITPP_EXPORT extended_golay : public channel_code {
 public:
     //! Constructor
-    Extended_Golay();
+    extended_golay();
 
     //! Destructor
-    virtual ~Extended_Golay() {}
+    virtual ~extended_golay() {}
 
     //! Encoder. Will truncate some bits if not \a length = \c integer * 12
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits);
@@ -73,7 +73,7 @@ public:
     virtual double get_rate() const { return 0.5; };
 
     //! Gets the generator matrix for the code (also the parity check matrix)
-    bmat get_G() const { return G; }
+    bmat get_g() const { return G; }
 
 private:
     bmat B, G;

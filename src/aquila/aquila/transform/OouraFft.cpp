@@ -29,8 +29,8 @@ namespace Aquila
      *
      * @param length input signal size (usually a power of 2)
      */
-    OouraFft::OouraFft(std::size_t length):
-        Fft(length),
+    ooura_fft::ooura_fft(std::size_t length):
+        fft_transform(length),
         // according to the description: "length of ip >= 2+sqrt(n)"
         ip(new int[static_cast<std::size_t>(2 + std::sqrt(static_cast<double>(N)))]),
         w(new double[N / 2])
@@ -41,7 +41,7 @@ namespace Aquila
     /**
      * Destroys the transform object and cleans up working area.
      */
-    OouraFft::~OouraFft()
+    ooura_fft::~ooura_fft()
     {
         delete [] w;
         delete [] ip;
@@ -53,7 +53,7 @@ namespace Aquila
      * @param x input signal
      * @return calculated spectrum
      */
-    SpectrumType OouraFft::fft(const SampleType x[])
+    spectrum_type ooura_fft::fft(const SampleType x[])
     {
         static_assert(
             sizeof(ComplexType[2]) == sizeof(double[4]),
@@ -73,7 +73,7 @@ namespace Aquila
 
         // convert the array back to complex values and return as vector
         ComplexType* tmpPtr = reinterpret_cast<ComplexType*>(a);
-        SpectrumType spectrum(tmpPtr, tmpPtr + N);
+        spectrum_type spectrum(tmpPtr, tmpPtr + N);
         delete [] a;
 
         return spectrum;
@@ -85,7 +85,7 @@ namespace Aquila
      * @param spectrum input spectrum
      * @param x output signal
      */
-    void OouraFft::ifft(SpectrumType spectrum, double x[])
+    void ooura_fft::ifft(spectrum_type spectrum, double x[])
     {
         static_assert(
             sizeof(ComplexType[2]) == sizeof(double[4]),

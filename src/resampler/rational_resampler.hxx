@@ -30,7 +30,7 @@ public:
     rational_resampler(const int up_factor, const int down_factor)
         : L(up_factor)
         , M(down_factor) {
-        designResamplingFilter(); // 设计抗混叠/抗镜像滤波器
+        design_resampling_filter(); // 设计抗混叠/抗镜像滤波器
     }
 
     /// @brief 构造函数
@@ -45,7 +45,7 @@ public:
     }
 
     // 设计重采样滤波器
-    void designResamplingFilter() {
+    void design_resampling_filter() {
         // 确定滤波器参数
         double normalized_cutoff = 1.0 / std::max(L, M);
         filter_order = calculateOptimalFilterOrder(normalized_cutoff);
@@ -72,7 +72,7 @@ public:
     std::vector<double> resample(const std::vector<double>& input) {
         std::vector<double> upsampled = upsample(input, L);                   // 1. 上采样(插值)
         std::vector<double> filtered = applyAntiImagingFilter(upsampled);     // 2. 抗镜像滤波
-        std::vector<double> filtered = applyFilter(upsampled, filter_coeffs); // 3. 抗混叠滤波
+        std::vector<double> filtered = apply_filter(upsampled, filter_coeffs); // 3. 抗混叠滤波
         std::vector<double> downsampled = downsample(filtered, M);            // 4. 下采样(抽取)
         return downsampled;
     }
@@ -96,7 +96,7 @@ public:
     }
 
     // 应用 FIR 滤波器
-    std::vector<double> applyFilter(
+    std::vector<double> apply_filter(
         const std::vector<double>& input,
         const std::vector<double>& coeffs
     ) {
@@ -117,9 +117,9 @@ public:
     }
 
     // 计算新采样率
-    double calculateNewSamplingRate(double original_fs) { return original_fs * L / M; }
+    double calculate_new_sampling_rate(double original_fs) { return original_fs * L / M; }
 
-    double calculateNewRate(double original_fs) { return original_fs * L / M; }
+    double calculate_new_rate(double original_fs) { return original_fs * L / M; }
 
 private:
     int L; // 上采样因子

@@ -27,8 +27,8 @@ namespace Aquila
      * @param size window length
      * @param sigma standard deviation
      */
-    GaussianWindow::GaussianWindow(std::size_t size, double sigma/* = 0.5*/):
-        SignalSource()
+    gaussian_window::gaussian_window(std::size_t size, double sigma/* = 0.5*/):
+        signal_source()
     {
         m_data.reserve(size);
         for (std::size_t n = 0; n < size; ++n)

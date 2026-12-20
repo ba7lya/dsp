@@ -15,7 +15,7 @@ int main() {
     vec b = randn(8);
     vec out_vec;
     double out;
-    Array<double> out_array;
+    array<double> out_array;
 
     Circular_Buffer<double> cb1(10);
 

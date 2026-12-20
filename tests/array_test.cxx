@@ -43,7 +43,7 @@ using namespace std;
 using namespace ba7lya::dsp;
 
 int main() {
-    Array<int> A1(10), A2(15);
+    array<int> A1(10), A2(15);
 
     A1 = 1;
     A1(2) = 42;
@@ -55,12 +55,12 @@ int main() {
          << endl;
 
     // Test of Array initialisation by string:
-    Array<bvec> A3 = "{[1 1] [1 0 1 0] [0 0 1]}";
+    array<bvec> A3 = "{[1 1] [1 0 1 0] [0 0 1]}";
     cout << "Testing Array initialisation with: \"{[1 1] [1 0 1 0] [0 0 1]}\":" << endl
          << "A3 = " << A3 << endl
          << endl;
 
-    Array<Array<imat>> A4 = "{{[5 3; 020 4] [1 0; 3 9]} {[0 -3; 1 0xa]}}";
+    array<array<imat>> A4 = "{{[5 3; 020 4] [1 0; 3 9]} {[0 -3; 1 0xa]}}";
     cout << "Testing Array initialisation with: \"{{[5 3; 020 4] [1 0; 3 9]} {[0 -3; 1 0xa]}}\":"
          << endl
          << "A4 = " << A4 << endl

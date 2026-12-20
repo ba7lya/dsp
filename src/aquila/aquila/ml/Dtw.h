@@ -35,23 +35,23 @@ namespace Aquila
     /**
      * Type of DTW point array.
      */
-    typedef std::vector<std::vector<DtwPoint>> DtwPointsArrayType;
+    typedef std::vector<std::vector<dtw_point>> DtwPointsArrayType;
 
     /**
      * Lowest-cost path is a vector of points.
      */
-    typedef std::vector<DtwPoint> DtwPathType;
+    typedef std::vector<dtw_point> DtwPathType;
 
     /**
      * Dynamic Time Warping implementation.
      */
-    class AQUILA_EXPORT Dtw
+    class AQUILA_EXPORT dtw
     {
     public:
         /**
          * Type of lowest-cost passes between points.
          */
-        enum PassType {Neighbors, Diagonals};
+        enum pass_type {Neighbors, Diagonals};
 
         /**
          * Creates the DTW algorithm wrapper object.
@@ -59,21 +59,21 @@ namespace Aquila
          * @param distanceFunction which function to use for calculating distance
          * @param passType pass type - how to move through distance array
          */
-        Dtw(DistanceFunctionType distanceFunction = euclideanDistance,
-            PassType passType = Neighbors):
+        dtw(DistanceFunctionType distanceFunction = euclidean_distance,
+            pass_type passType = Neighbors):
             m_distanceFunction(distanceFunction), m_passType(passType),
             m_points()
         {
         }
 
-        double getDistance(const DtwDataType& from, const DtwDataType& to);
+        double get_distance(const DtwDataType& from, const DtwDataType& to);
 
         /**
          * Returns a const reference to the point array.
          *
          * @return DTW points
          */
-        const DtwPointsArrayType& getPoints() const
+        const DtwPointsArrayType& get_points() const
         {
             return m_points;
         }
@@ -83,12 +83,12 @@ namespace Aquila
          *
          * @return a DTW point
          */
-        DtwPoint getFinalPoint() const
+        dtw_point get_final_point() const
         {
             return m_points[m_fromSize - 1][m_toSize - 1];
         }
 
-        DtwPathType getPath() const;
+        DtwPathType get_path() const;
 
     private:
         /**
@@ -99,7 +99,7 @@ namespace Aquila
         /**
          * Type of passes between points.
          */
-        PassType m_passType;
+        pass_type m_passType;
 
         /**
          * Array of DTW points.

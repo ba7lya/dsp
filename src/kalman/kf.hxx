@@ -85,7 +85,7 @@ inline void lti2discr(
     const arma::mat& Qc,
     const double dT,
     arma::mat& A,
-    arma::mat& Q
+    arma::mat& q
 ) {
     uint64_t M = F.n_rows;
 
@@ -103,7 +103,7 @@ inline void lti2discr(
 
     AB = arma::expmat(CD * dT) * EF;
 
-    Q = AB.rows(0, M - 1) * arma::inv(AB.rows(M, 2 * M - 1));
+    q = AB.rows(0, M - 1) * arma::inv(AB.rows(M, 2 * M - 1));
 }
 
 ///
@@ -123,12 +123,12 @@ inline void lti2discr(
 ///
 /// @link For detailed info see: http://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf
 ///
-class KF {
+class kf {
 public:
     ///
     /// @brief Constructor.
     ///
-    KF(uint64_t _N, uint64_t _M, uint64_t _L) {
+    kf(uint64_t _N, uint64_t _M, uint64_t _L) {
         N = _N; // Nr of states
         M = _M; // Nr of measurements/observations
         L = _L; // Nr of inputs
@@ -146,15 +146,15 @@ public:
         H.zeros();
         P.set_size(N, N);
         P.eye();
-        Q.set_size(N, N);
-        Q.eye();
+        q.set_size(N, N);
+        q.eye();
         R.set_size(M, M);
         R.eye();
         K.set_size(N, M);
         K.zeros();
     }
 
-    ~KF() {}
+    ~kf() {}
 
     ///
     /// @brief Clear the internal states and pointer.
@@ -175,7 +175,7 @@ public:
 
     void set_err_cov(const arma::mat& _P) { P = _P; } // Set error covariance matrix.[NxN]
 
-    void set_proc_noise(const arma::mat& _Q) { Q = _Q; } // Set process noise cov. matrix.
+    void set_proc_noise(const arma::mat& _Q) { q = _Q; } // Set process noise cov. matrix.
 
     void set_meas_noise(const arma::mat& _R) { R = _R; } // Set meas noise cov. matrix.
 
@@ -207,7 +207,7 @@ public:
     ///
     void predict(const arma::mat u) {
         x = A * x + B * u;     // New state
-        P = A * P * A.t() + Q; // New error covariance
+        P = A * P * A.t() + q; // New error covariance
     }
 
     ///
@@ -252,7 +252,7 @@ public:
         for (uint64_t n = Nf - 2; n > 0; n--) {
             // Project state and error covariance
             X_pred = A * Xf.col(n);
-            P_pred = A * Pf.slice(n) * A.t() + Q;
+            P_pred = A * Pf.slice(n) * A.t() + q;
 
             // Update
             C = Pf.slice(n) * A.t() * inv(P_pred);
@@ -273,7 +273,7 @@ protected:
     arma::mat B;     // Input matrix
     arma::mat H;     // Measurement matrix
     arma::mat P;     // Error covariance matrix (estimated accuracy)
-    arma::mat Q;     // Process noise
+    arma::mat q;     // Process noise
     arma::mat R;     // Measurement noise
     arma::mat K;     // Kalman gain vector
     fcn_v f;         // Vector of Kalman state transition functions

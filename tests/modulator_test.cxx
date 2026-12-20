@@ -82,7 +82,7 @@ int main() {
         cout << "  dec_sym_numbers = " << dec_sym_numbers << endl;
 
         cout << endl << "BPSK (real signal)" << endl;
-        BPSK bpsk;
+        bpsk bpsk;
 
         bpsk.modulate_bits(tx_bits, tx_symbols);
         rx_symbols = tx_symbols + noise;
@@ -95,7 +95,7 @@ int main() {
         cout << "  decbits         = " << decbits << endl;
 
         cout << endl << "BPSK (complex signal)" << endl;
-        BPSK_c bpsk_c;
+        bpsk_c bpsk_c;
 
         cvec tx_csymbols = bpsk_c.modulate_bits(tx_bits);
         cvec rx_csymbols = tx_csymbols + to_cvec(noise, -noise);
@@ -144,7 +144,7 @@ int main() {
         cout << "  dec_sym_numbers = " << dec_sym_numbers << endl;
 
         cout << endl << "4-PAM (real signal)" << endl;
-        PAM pam(4);
+        pam pam(4);
 
         pam.modulate_bits(tx_bits, tx_symbols);
         rx_symbols = tx_symbols + noise;
@@ -157,7 +157,7 @@ int main() {
         cout << "  decbits         = " << decbits << endl;
 
         cout << endl << "4-PAM (complex signal)" << endl;
-        PAM_c pam_c(4);
+        pam_c pam_c(4);
 
         cvec tx_csymbols = pam_c.modulate_bits(tx_bits);
         cvec rx_csymbols = tx_csymbols + to_cvec(noise, -noise);
@@ -178,7 +178,7 @@ int main() {
 
     {
         cout << endl << "Modulator_2D (configured as 256-QAM)" << endl;
-        QAM qam(256);
+        qam qam(256);
         Modulator_2D mod(qam.get_symbols(), qam.get_bits2symbols());
         int bps = round_i(mod.bits_per_symbol());
 
@@ -241,7 +241,7 @@ int main() {
 
     {
         cout << endl << "8-PSK" << endl;
-        PSK psk(8);
+        psk psk(8);
         int bps = round_i(psk.bits_per_symbol());
 
         bvec tx_bits = randb(no_symbols * bps);
@@ -277,7 +277,7 @@ int main() {
 
     {
         cout << endl << "16-QAM" << endl;
-        QAM qam(16);
+        qam qam(16);
         int bps = round_i(qam.bits_per_symbol());
 
         bvec tx_bits = randb(no_symbols * bps);

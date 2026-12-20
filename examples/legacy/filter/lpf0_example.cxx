@@ -21,7 +21,7 @@ int main() {
     float fs = 1000.0f;    // 1000 Hz 采样率
 
     // 执行滤波
-    auto filtered = simpleLowPassBatch(data, cutoff, fs);
+    auto filtered = simple_low_pass_batch(data, cutoff, fs);
 
     // 输出结果
     for (size_t i = 0; i < data.size(); i++) {

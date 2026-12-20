@@ -44,7 +44,7 @@ using namespace ba7lya::dsp;
 using namespace std;
 
 int main() {
-    GF a(8), b(8), c(8);
+    gf a(8), b(8), c(8);
 
     a = 4;
     b = 2;

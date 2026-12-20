@@ -32,19 +32,19 @@ static const char pairIndexOutOfBounds[] = "Pair index out of bounds.";
 ///
 /// Base uses pointers to reduce template instantiations
 ///
-class IIR_EXPORT LayoutBase {
+class IIR_EXPORT layout_base {
 public:
-    LayoutBase()
+    layout_base()
         : m_numPoles(0)
         , m_maxPoles(0)
         , m_pair(nullptr) {}
 
-    LayoutBase(int maxPoles, PoleZeroPair* pairs)
+    layout_base(int maxPoles, pole_zero_pair* pairs)
         : m_numPoles(0)
         , m_maxPoles(maxPoles)
         , m_pair(pairs) {}
 
-    void setStorage(const LayoutBase& other) {
+    void set_storage(const layout_base& other) {
         m_numPoles = 0;
         m_maxPoles = other.m_maxPoles;
         m_pair = other.m_pair;
@@ -52,48 +52,48 @@ public:
 
     void reset() { m_numPoles = 0; }
 
-    int getNumPoles() const { return m_numPoles; }
+    int get_num_poles() const { return m_numPoles; }
 
-    int getMaxPoles() const { return m_maxPoles; }
+    int get_max_poles() const { return m_maxPoles; }
 
     void add(const complex_t& pole, const complex_t& zero) {
         if (m_numPoles & 1) { throw_invalid_argument(errCantAdd2ndOrder); }
         if (Iir::is_nan(pole)) { throw_invalid_argument(errPoleisNaN); }
         if (Iir::is_nan(zero)) { throw_invalid_argument(errZeroisNaN); }
-        m_pair[m_numPoles / 2] = PoleZeroPair(pole, zero);
+        m_pair[m_numPoles / 2] = pole_zero_pair(pole, zero);
         ++m_numPoles;
     }
 
-    void addPoleZeroConjugatePairs(const complex_t& pole, const complex_t& zero) {
+    void add_pole_zero_conjugate_pairs(const complex_t& pole, const complex_t& zero) {
         if (m_numPoles & 1) { throw_invalid_argument(errCantAdd2ndOrder); }
         if (Iir::is_nan(pole)) { throw_invalid_argument(errPoleisNaN); }
         if (Iir::is_nan(zero)) { throw_invalid_argument(errZeroisNaN); }
-        m_pair[m_numPoles / 2] = PoleZeroPair(pole, zero, std::conj(pole), std::conj(zero));
+        m_pair[m_numPoles / 2] = pole_zero_pair(pole, zero, std::conj(pole), std::conj(zero));
         m_numPoles += 2;
     }
 
-    void add(const ComplexPair& poles, const ComplexPair& zeros) {
+    void add(const complex_pair& poles, const complex_pair& zeros) {
         if (m_numPoles & 1) { throw_invalid_argument(errCantAdd2ndOrder); }
-        if (!poles.isMatchedPair()) { throw_invalid_argument(errPolesNotComplexConj); }
-        if (!zeros.isMatchedPair()) { throw_invalid_argument(errZerosNotComplexConj); }
-        m_pair[m_numPoles / 2] = PoleZeroPair(poles.first, zeros.first, poles.second, zeros.second);
+        if (!poles.is_matched_pair()) { throw_invalid_argument(errPolesNotComplexConj); }
+        if (!zeros.is_matched_pair()) { throw_invalid_argument(errZerosNotComplexConj); }
+        m_pair[m_numPoles / 2] = pole_zero_pair(poles.first, zeros.first, poles.second, zeros.second);
         m_numPoles += 2;
     }
 
-    const PoleZeroPair& getPair(int pairIndex) const {
+    const pole_zero_pair& get_pair(int pairIndex) const {
         if ((pairIndex < 0) || (pairIndex >= (m_numPoles + 1) / 2)) {
             throw_invalid_argument(pairIndexOutOfBounds);
         }
         return m_pair[pairIndex];
     }
 
-    const PoleZeroPair& operator[](int pairIndex) const { return getPair(pairIndex); }
+    const pole_zero_pair& operator[](int pairIndex) const { return get_pair(pairIndex); }
 
-    double getNormalW() const { return m_normalW; }
+    double get_normal_w() const { return m_normalW; }
 
-    double getNormalGain() const { return m_normalGain; }
+    double get_normal_gain() const { return m_normalGain; }
 
-    void setNormal(double w, double g) {
+    void set_normal(double w, double g) {
         m_normalW = w;
         m_normalGain = g;
     }
@@ -101,7 +101,7 @@ public:
 private:
     int m_numPoles = 0;
     int m_maxPoles = 0;
-    PoleZeroPair* m_pair = nullptr;
+    pole_zero_pair* m_pair = nullptr;
     double m_normalW = 0;
     double m_normalGain = 1;
 };
@@ -110,12 +110,12 @@ private:
 /// Storage for Layout
 ///
 template<int MaxPoles>
-class Layout {
+class layout {
 public:
-    operator LayoutBase() { return LayoutBase(MaxPoles, m_pairs); }
+    operator layout_base() { return layout_base(MaxPoles, m_pairs); }
 
 private:
-    PoleZeroPair m_pairs[(MaxPoles + 1) / 2] = {};
+    pole_zero_pair m_pairs[(MaxPoles + 1) / 2] = {};
 };
 
 } // namespace Iir

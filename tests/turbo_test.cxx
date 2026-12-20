@@ -43,7 +43,7 @@ using namespace ba7lya::dsp;
 using namespace std;
 
 int main() {
-    Turbo_Codec turbo;
+    turbo_codec turbo;
     ivec gen(2);
     gen(0) = 07;
     gen(1) = 05;
@@ -67,7 +67,7 @@ int main() {
     int num_blocks = 50;
 
     bmat puncture_matrix = "1 1;1 1;1 1";
-    Punctured_Turbo_Codec pturbo_ref;
+    punctured_turbo_codec pturbo_ref;
 
     pturbo_ref.set_parameters(
         gen,
@@ -99,8 +99,8 @@ int main() {
     Normal_RNG noise_src;
     RNG_reset(12345);
 
-    BPSK bpsk;
-    BERC berc;
+    bpsk bpsk;
+    berc berc;
 
     cout << "=============================================" << endl;
     cout << "           Starting Simulation               " << endl;
@@ -118,8 +118,8 @@ int main() {
     mat cor = zeros(4, EbN0db.length());
     mat ber = zeros(4, EbN0db.length());
     mat avg_nrof_iterations = zeros(4, EbN0db.length());
-    LLR_calc_unit lowresllrcalc(10, 7, 9); // table with low resolution
-    Array<Real_Timer> timer(4);
+    llr_calc_unit lowresllrcalc(10, 7, 9); // table with low resolution
+    array<Real_Timer> timer(4);
     for (int i = 0; i < 4; i++) { timer(i).reset(); }
 
     for (int i = 0; i < EbN0db.length(); i++) {
@@ -238,7 +238,7 @@ int main() {
    */
 
     puncture_matrix = "1 1;1 0;0 1";
-    Punctured_Turbo_Codec pturbo;
+    punctured_turbo_codec pturbo;
 
     pturbo.set_parameters(
         gen,

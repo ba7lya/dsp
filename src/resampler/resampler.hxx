@@ -27,7 +27,7 @@ namespace ba7lya::dsp {
 ///
 /// @brief 重采样常见错误
 ///
-enum class CommonResamplingMistakes {
+enum class common_resampling_mistakes {
     NO_ANTI_ALIAS_FILTER,      // 下采样前无抗混叠滤波
     NO_ANTI_IMAGING_FILTER,    // 上采样后无抗镜像滤波
     INCORRECT_CUTOFF_FREQ,     // 截止频率设置错误
@@ -40,7 +40,7 @@ enum class CommonResamplingMistakes {
 ///
 /// @brief 重采样最佳实践
 ///
-class ResamplingBestPractices {
+class resampling_best_practices {
 public:
     static std::vector<std::string> practices() {
         return { "1. 始终在下采样前进行抗混叠滤波",
@@ -75,7 +75,7 @@ struct resampler_metrics {
 ///
 /// @brief 重采样质量指标
 ///
-class ResamplingQuality {
+class resampling_quality {
 public:
     // 评估重采样质量
     resampler_metrics evaluate(
@@ -85,7 +85,7 @@ public:
         double new_fs
     ) {
         resampler_metrics metrics;
-        metrics.SNR = calculateSNR(original, resampled);             // 1. 计算信噪比
+        metrics.SNR = calculate_snr(original, resampled);             // 1. 计算信噪比
         metrics.aliasing_power = calc_alias_pwr(resampled, new_fs);  // 2. 检查混叠
         metrics.phase_error = calc_phase_error(original, resampled); // 3. 计算相位失真
         return metrics;
@@ -107,7 +107,7 @@ public:
         return metrics;
     }
 
-    bool isQualityAcceptable(const resampler_metrics& scores) {
+    bool is_quality_acceptable(const resampler_metrics& scores) {
         return scores.SNR > 60.0 &&             // 信噪比 > 60dB
                scores.THD < 0.1 &&              // 谐波失真 < 0.1%
                scores.aliasing_power < 0.001 && // 混叠功率 < 0.1%
@@ -115,7 +115,7 @@ public:
     }
 
 private:
-    double calculateSNR(const std::vector<double>& reference, const std::vector<double>& signal) {
+    double calculate_snr(const std::vector<double>& reference, const std::vector<double>& signal) {
         int n = std::min(reference.size(), signal.size());
         double signal_power = 0.0;
         double noise_power = 0.0;
@@ -133,7 +133,7 @@ private:
         return 10.0 * log10(signal_power / noise_power);
     }
 
-    double calculateTHD(const std::vector<double>& signal, double fs) {
+    double calculate_thd(const std::vector<double>& signal, double fs) {
         // 计算基波和谐波功率
         auto spectrum = compute_spectrum(signal);
 
@@ -157,9 +157,9 @@ private:
 ///
 /// @brief 重采样问题求解器
 ///
-class ResamplingProblemSolver {
+class resampling_problem_solver {
 public:
-    enum class ProblemType {
+    enum class problem_type {
         ALIASING_DETECTED,        // 检测到混叠
         IMAGING_DETECTED,         // 检测到镜像
         PHASE_DISTORTION,         // 相位失真
@@ -168,14 +168,14 @@ public:
         COMPUTATIONAL_OVERLOAD    // 计算过载
     };
 
-    struct Solution {
+    struct solution {
         std::string description;
         std::vector<std::string> steps;
     };
 
-    Solution solve(ProblemType problem, double fs_in, double fs_out) {
+    solution solve(problem_type problem, double fs_in, double fs_out) {
         switch (problem) {
-        case ProblemType::ALIASING_DETECTED:
+        case problem_type::ALIASING_DETECTED:
             return {
                 "混叠问题解决方案",
                 { "1. 增加抗混叠滤波器阶数",
@@ -183,7 +183,7 @@ public:
                   "4. 采用多级下采样", std::format("5. 确保截止频率 <= {:.1f} Hz", fs_out / 2 * 0.9) }
             };
 
-        case ProblemType::IMAGING_DETECTED:
+        case problem_type::IMAGING_DETECTED:
             return {
                 "镜像问题解决方案",
                 { "1. 增加抗镜像滤波器阶数",
@@ -216,14 +216,14 @@ public:
     }
 
     std::vector<double> resample(const std::vector<double>& input) {
-        std::vector<double> upsampled = upsampleWithImagingFilter(input); // 上采样 + 抗镜像滤波
+        std::vector<double> upsampled = upsample_with_imaging_filter(input); // 上采样 + 抗镜像滤波
         std::vector<double> anti_aliased = anti_alias.apply(upsampled);   // 步骤2: 抗混叠滤波
         std::vector<double> downsampled = downsample(anti_aliased, M);    // 步骤3: 下采样
         return downsampled;
     }
 
 private:
-    std::vector<double> upsampleWithImagingFilter(const std::vector<double>& input) {
+    std::vector<double> upsample_with_imaging_filter(const std::vector<double>& input) {
         std::vector<double> upsampled = insert_zeros(input, L);              // 1. 零值插值
         auto polyphase_filters = anti_imaging.design_polyphase_filters(128); // 2. 获取多相滤波器
         return apply_polyphase_filter(upsampled, polyphase_filters, L);      // 3. 进行多相滤波

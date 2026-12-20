@@ -47,10 +47,10 @@ int main() {
     cout << "    Test of pulse shaping routines    " << endl;
     cout << "======================================" << endl << endl;
 
-    BPSK bpsk;
+    bpsk bpsk;
     vec symbols, samples, rsymbols;
-    Root_Raised_Cosine<double> rrc_tx(0.5), rrc_rx(0.5);
-    Raised_Cosine<double> rc_tx(0.5);
+    root_raised_cosine<double> rrc_tx(0.5), rrc_rx(0.5);
+    raised_cosine<double> rc_tx(0.5);
 
     bpsk.modulate_bits(randb(20), symbols);
     samples = rrc_tx.shape_symbols(symbols);
@@ -69,10 +69,10 @@ int main() {
     cout << "symbols = " << fixed << round_to_zero(symbols) << endl << endl;
     cout << "samples = " << fixed << round_to_zero(samples) << endl << endl;
 
-    QPSK qpsk;
+    qpsk qpsk;
     cvec csymbols, csamples, crsymbols;
-    Root_Raised_Cosine<complex<double>> crrc_tx(0.5), crrc_rx(0.5);
-    Raised_Cosine<complex<double>> crc_tx(0.5);
+    root_raised_cosine<complex<double>> crrc_tx(0.5), crrc_rx(0.5);
+    raised_cosine<complex<double>> crc_tx(0.5);
 
     qpsk.modulate_bits(randb(40), csymbols);
     csamples = crrc_tx.shape_symbols(csymbols);

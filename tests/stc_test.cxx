@@ -63,7 +63,7 @@ int main(void)
 	std::string code_name("V-BLAST_MxN");
 
 	//should succeed
-	itpp::STC stc(code_name, const_size, em_antenna, channel_uses);
+	itpp::stc stc(code_name, const_size, em_antenna, channel_uses);
 
 	//check parameters
 	if (2 != stc.get_nb_emission_antenna())

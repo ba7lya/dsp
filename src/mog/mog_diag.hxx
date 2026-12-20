@@ -35,7 +35,7 @@ namespace ba7lya::dsp {
         For speed reasons it uses C
  * style arrays for direct access to memory.
 */
-class ITPP_EXPORT MOG_diag : public MOG_generic {
+class ITPP_EXPORT mog_diag : public mog_generic {
 public:
     /*! \brief Default constructor
       \note An empty model is created.
@@ -43,7 +43,7 @@ public:
      * functions are not useable
             until the model's parameters are set
   */
-    MOG_diag() {
+    mog_diag() {
         zero_all_ptrs();
         init();
     }
@@ -52,7 +52,7 @@ public:
  \param
      * name The model's filename
   */
-    MOG_diag(const std::string& name) {
+    mog_diag(const std::string& name) {
         zero_all_ptrs();
         load(name);
     }
@@ -64,7 +64,7 @@ public:
  \param
      * full_in Ignored.  Present for compatability with the MOG_generic class
   */
-    MOG_diag(const int& K_in, const int& D_in, bool full_in = false) {
+    mog_diag(const int& K_in, const int& D_in, bool full_in = false) {
         zero_all_ptrs();
         init(K_in, D_in, full_in);
     }
@@ -78,7 +78,7 @@ public:
       The weights for all
      * Gaussians are the same, equal to 1/K, where K is the number of Gaussians
   */
-    MOG_diag(Array<vec>& means_in, bool) {
+    mog_diag(array<vec>& means_in, bool) {
         zero_all_ptrs();
         init(means_in, false);
     }
@@ -92,7 +92,7 @@ public:
       \note  The number of
      * mean vectors, covariance vectors and weights must be the same
   */
-    MOG_diag(Array<vec>& means_in, Array<vec>& diag_covs_in, vec& weights_in) {
+    mog_diag(array<vec>& means_in, array<vec>& diag_covs_in, vec& weights_in) {
         zero_all_ptrs();
         init(means_in, diag_covs_in, weights_in);
     }
@@ -108,14 +108,14 @@ public:
              The number of mean vectors, covariance matrices and weights must
      * be the same.
   */
-    MOG_diag(Array<vec>& means_in, Array<mat>& full_covs_in, vec& weights_in) {
+    mog_diag(array<vec>& means_in, array<mat>& full_covs_in, vec& weights_in) {
         zero_all_ptrs();
         init(means_in, full_covs_in, weights_in);
         convert_to_diag();
     }
 
     //! Default destructor
-    ~MOG_diag() { cleanup(); }
+    ~mog_diag() { cleanup(); }
 
     /*! \brief Release memory used by the model. The model will be empty.
       \note The likelihood
@@ -124,7 +124,7 @@ public:
   */
     void cleanup() {
         free_all_ptrs();
-        MOG_generic::cleanup();
+        mog_generic::cleanup();
     }
 
     /*! \brief Initialise the model by loading the parameters from a model file.
@@ -162,7 +162,7 @@ public:
     double avg_log_lhood(const double** c_x_in, int N);
 
     //! calculate the average log likelihood of an array of IT++ vectors ( \c X_in )
-    double avg_log_lhood(const Array<vec>& X_in);
+    double avg_log_lhood(const array<vec>& X_in);
 
 protected:
     void setup_means();
@@ -184,10 +184,10 @@ protected:
     double lhood_internal(const vec& x_in);
 
     //! Enable C style access to an Array of vectors (vec)
-    double** enable_c_access(Array<vec>& A_in);
+    double** enable_c_access(array<vec>& A_in);
 
     //! Enable C style access to an Array of vectors (ivec)
-    int** enable_c_access(Array<ivec>& A_in);
+    int** enable_c_access(array<ivec>& A_in);
 
     //! Enable C style access to a vector (vec)
     double* enable_c_access(vec& v_in);

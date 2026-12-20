@@ -29,7 +29,7 @@ namespace Iir {
 ///
 /// Factored implementations to reduce template instantiations
 ///
-class IIR_EXPORT PoleFilterBase2 : public Cascade {
+class IIR_EXPORT pole_filter_base2 : public cascade {
 public:
     // This gets the poles/zeros directly from the digital prototype. It is used to double check the
     // correctness of the recovery of pole/zeros from biquad coefficients.
@@ -37,27 +37,27 @@ public:
     // It can also be used to accelerate the interpolation of pole/zeros for parameter modulation,
     // since a pole filter already has them calculated
 
-    PoleFilterBase2() = default;
+    pole_filter_base2() = default;
 
-    std::vector<PoleZeroPair> getPoleZeros() const {
-        std::vector<PoleZeroPair> vpz;
-        const int pairs = (m_digitalProto.getNumPoles() + 1) / 2;
+    std::vector<pole_zero_pair> get_pole_zeros() const {
+        std::vector<pole_zero_pair> vpz;
+        const int pairs = (m_digitalProto.get_num_poles() + 1) / 2;
         for (int i = 0; i < pairs; ++i) { vpz.push_back(m_digitalProto[i]); }
         return vpz;
     }
 
 protected:
-    LayoutBase m_digitalProto = {};
+    layout_base m_digitalProto = {};
 };
 
 ///
 /// Serves a container to hold the analog prototype and the digital pole/zero layout.
 ///
 template<class AnalogPrototype>
-class PoleFilterBase : public PoleFilterBase2 {
+class pole_filter_base : public pole_filter_base2 {
 protected:
-    void setPrototypeStorage(const LayoutBase& analogStorage, const LayoutBase& digitalStorage) {
-        m_analogProto.setStorage(analogStorage);
+    void set_prototype_storage(const layout_base& analogStorage, const layout_base& digitalStorage) {
+        m_analogProto.set_storage(analogStorage);
         m_digitalProto = digitalStorage;
     }
 
@@ -69,28 +69,28 @@ protected:
 /// Storage for pole filters
 ///
 template<class BaseClass, class StateType, int MaxAnalogPoles, int MaxDigitalPoles = MaxAnalogPoles>
-struct PoleFilter
+struct pole_filter
     : BaseClass
-    , CascadeStages<(MaxDigitalPoles + 1) / 2, StateType> {
+    , cascade_stages<(MaxDigitalPoles + 1) / 2, StateType> {
 public:
-    PoleFilter() {
+    pole_filter() {
         // This glues together the factored base classes with the templatized storage classes.
-        BaseClass::setCascadeStorage(this->getCascadeStorage());
-        BaseClass::setPrototypeStorage(m_analogStorage, m_digitalStorage);
-        CascadeStages<(MaxDigitalPoles + 1) / 2, StateType>::reset();
+        BaseClass::set_cascade_storage(this->get_cascade_storage());
+        BaseClass::set_prototype_storage(m_analogStorage, m_digitalStorage);
+        cascade_stages<(MaxDigitalPoles + 1) / 2, StateType>::reset();
     }
 
-    PoleFilter(const PoleFilter&) = default;
+    pole_filter(const pole_filter&) = default;
 
-    PoleFilter& operator=(const PoleFilter&) {
+    pole_filter& operator=(const pole_filter&) {
         // Reset the filter state when copied for now
-        CascadeStages<(MaxDigitalPoles + 1) / 2, StateType>::reset();
+        cascade_stages<(MaxDigitalPoles + 1) / 2, StateType>::reset();
         return *this;
     }
 
 private:
-    Layout<MaxAnalogPoles> m_analogStorage = {};
-    Layout<MaxDigitalPoles> m_digitalStorage = {};
+    layout<MaxAnalogPoles> m_analogStorage = {};
+    layout<MaxDigitalPoles> m_digitalStorage = {};
 };
 
 ///
@@ -105,9 +105,9 @@ private:
 ///
 /// low pass to low pass
 ///
-class IIR_EXPORT LowPassTransform {
+class IIR_EXPORT low_pass_transform {
 public:
-    LowPassTransform(double fc, LayoutBase& digital, const LayoutBase& analog);
+    low_pass_transform(double fc, layout_base& digital, const layout_base& analog);
 
 private:
     complex_t transform(complex_t c);
@@ -118,9 +118,9 @@ private:
 ///
 /// low pass to high pass
 ///
-class IIR_EXPORT HighPassTransform {
+class IIR_EXPORT high_pass_transform {
 public:
-    HighPassTransform(double fc, LayoutBase& digital, const LayoutBase& analog);
+    high_pass_transform(double fc, layout_base& digital, const layout_base& analog);
 
 private:
     complex_t transform(complex_t c);
@@ -131,12 +131,12 @@ private:
 ///
 /// low pass to band pass transform
 ///
-class IIR_EXPORT BandPassTransform {
+class IIR_EXPORT band_pass_transform {
 public:
-    BandPassTransform(double fc, double fw, LayoutBase& digital, const LayoutBase& analog);
+    band_pass_transform(double fc, double fw, layout_base& digital, const layout_base& analog);
 
 private:
-    ComplexPair transform(complex_t c);
+    complex_pair transform(complex_t c);
 
     double wc = 0.0;
     double wc2 = 0.0;
@@ -151,12 +151,12 @@ private:
 ///
 /// low pass to band stop transform
 ///
-class IIR_EXPORT BandStopTransform {
+class IIR_EXPORT band_stop_transform {
 public:
-    BandStopTransform(double fc, double fw, LayoutBase& digital, const LayoutBase& analog);
+    band_stop_transform(double fc, double fw, layout_base& digital, const layout_base& analog);
 
 private:
-    ComplexPair transform(complex_t c);
+    complex_pair transform(complex_t c);
 
     double wc = 0.0;
     double wc2 = 0.0;

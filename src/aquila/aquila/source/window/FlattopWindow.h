@@ -27,10 +27,10 @@ namespace Aquila
     /**
      * Flat-top window.
      */
-    class AQUILA_EXPORT FlattopWindow : public SignalSource
+    class AQUILA_EXPORT flattop_window : public signal_source
     {
     public:
-        FlattopWindow(std::size_t size);
+        flattop_window(std::size_t size);
     };
 }
 

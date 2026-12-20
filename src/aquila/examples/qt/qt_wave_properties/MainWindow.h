@@ -5,23 +5,23 @@
 #include "WavePropertiesWidget.h"
 
 namespace Ui {
-    class MainWindow;
+    class main_window;
 }
 
-class MainWindow : public QMainWindow
+class main_window : public QMainWindow
 {
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = 0);
-    ~MainWindow();
+    explicit main_window(QWidget *parent = 0);
+    ~main_window();
 
 public slots:
-    void loadWaveFile();
+    void load_wave_file();
 
 private:
-    Ui::MainWindow *ui;
-    WavePropertiesWidget* waveWidget;
+    Ui::main_window *ui;
+    wave_properties_widget* waveWidget;
 };
 
 #endif // MAINWINDOW_H

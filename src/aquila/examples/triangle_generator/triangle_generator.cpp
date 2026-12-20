@@ -3,17 +3,17 @@
 
 int main(int argc, char *argv[])
 {
-    Aquila::TriangleGenerator generator(1000);
-    generator.setFrequency(25).setAmplitude(255).generate(64);
-    Aquila::TextPlot plot("Sawtooth wave");
+    Aquila::triangle_generator generator(1000);
+    generator.set_frequency(25).set_amplitude(255).generate(64);
+    Aquila::text_plot plot("Sawtooth wave");
     plot.plot(generator);
 
-    generator.setWidth(0.5).generate(64);
-    plot.setTitle("Triangle wave, slope width = 50%");
+    generator.set_width(0.5).generate(64);
+    plot.set_title("Triangle wave, slope width = 50%");
     plot.plot(generator);
 
-    generator.setWidth(0.18).generate(64);
-    plot.setTitle("Triangle wave, slope width = 18%");
+    generator.set_width(0.18).generate(64);
+    plot.set_title("Triangle wave, slope width = 18%");
     plot.plot(generator);
 
     return 0;

@@ -20,11 +20,11 @@ public:
         , fs(samplingFreq)
         , y_prev(0.0)
         , x_prev(0.0) {
-        updateCoefficient();
+        update_coefficient();
     }
 
     // 更新滤波器系数
-    void updateCoefficient() {
+    void update_coefficient() {
         // 方法1: 一阶RC滤波器的离散化
         double RC = 1.0 / (2.0 * PI * cutoff);
         double T = 1.0 / fs;
@@ -35,33 +35,33 @@ public:
     }
 
     // 设置截止频率
-    void setCutoff(double fc) {
+    void set_cutoff(double fc) {
         cutoff = fc;
-        updateCoefficient();
+        update_coefficient();
     }
 
     // 设置采样率
-    void setSamplingRate(double samplingFreq) {
+    void set_sampling_rate(double samplingFreq) {
         fs = samplingFreq;
-        updateCoefficient();
+        update_coefficient();
     }
 
     // 方法1: 递归实现（IIR形式） - 最简单！
-    double filterRecursive(double input) {
+    double filter_recursive(double input) {
         double output = alpha * input + (1.0 - alpha) * y_prev;
         y_prev = output;
         return output;
     }
 
     // 方法2: 非递归实现（差分方程形式）
-    double filterDifference(double input) {
+    double filter_difference(double input) {
         double output = alpha * input + alpha * x_prev;
         x_prev = input;
         return output;
     }
 
     // 批量处理信号
-    std::vector<double> processSignal(const std::vector<double>& input, bool recursive = true) {
+    std::vector<double> process_signal(const std::vector<double>& input, bool recursive = true) {
         std::vector<double> output;
         output.reserve(input.size());
 
@@ -70,18 +70,18 @@ public:
         x_prev = 0.0;
 
         for (double sample : input) {
-            if (recursive) { output.push_back(filterRecursive(sample)); }
-            else { output.push_back(filterDifference(sample)); }
+            if (recursive) { output.push_back(filter_recursive(sample)); }
+            else { output.push_back(filter_difference(sample)); }
         }
 
         return output;
     }
 
     // 获取滤波器系数
-    double getAlpha() const { return alpha; }
+    double get_alpha() const { return alpha; }
 
     // 计算频率响应
-    double frequencyResponse(double freq) {
+    double frequency_response(double freq) {
         double omega = 2.0 * PI * freq / fs;
         double cos_omega = cos(omega);
 
@@ -92,7 +92,7 @@ public:
     }
 
     // 计算-3dB点（实际截止频率）
-    double getActualCutoff() {
+    double get_actual_cutoff() {
         return acos(1.0 - (alpha * alpha) / (2.0 * (1.0 - alpha))) * fs / (2.0 * PI);
     }
 

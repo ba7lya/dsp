@@ -43,39 +43,39 @@ public:
     explicit arma_filter();
 
     // Class constructor setting the coefficients in the filter
-    explicit arma_filter(const Vec<T2>& b, const Vec<T2>& a);
+    explicit arma_filter(const vec<T2>& b, const vec<T2>& a);
 
     virtual ~arma_filter() {}
 
     // Filter a coefficient access function
-    Vec<T2> get_coeffs_a() const { return acoeffs; }
+    vec<T2> get_coeffs_a() const { return acoeffs; }
 
     // Filter b coefficient access function
-    Vec<T2> get_coeffs_b() const { return bcoeffs; }
+    vec<T2> get_coeffs_b() const { return bcoeffs; }
 
     // Filter coefficient access function
-    void get_coeffs(Vec<T2>& b, Vec<T2>& a) const {
+    void get_coeffs(vec<T2>& b, vec<T2>& a) const {
         b = bcoeffs;
         a = acoeffs;
     }
 
     // Set the filter coefficients (and order)
-    void set_coeffs(const Vec<T2>& b, const Vec<T2>& a);
+    void set_coeffs(const vec<T2>& b, const vec<T2>& a);
 
     // Clears the filter memory
     void clear() { mem.clear(); }
 
     // Get state of filter
-    Vec<T3> get_state() const;
+    vec<T3> get_state() const;
 
     // Set state of filter
-    void set_state(const Vec<T3>& state);
+    void set_state(const vec<T3>& state);
 
 private:
     virtual T3 filter(const T1 Sample);
 
-    Vec<T3> mem;
-    Vec<T2> acoeffs, bcoeffs;
+    vec<T3> mem;
+    vec<T2> acoeffs, bcoeffs;
     int inptr;
     bool init;
 };
@@ -88,13 +88,13 @@ arma_filter<T1, T2, T3>::arma_filter()
 }
 
 template<class T1, class T2, class T3>
-arma_filter<T1, T2, T3>::arma_filter(const Vec<T2>& b, const Vec<T2>& a)
+arma_filter<T1, T2, T3>::arma_filter(const vec<T2>& b, const vec<T2>& a)
     : Filter<T1, T2, T3>() {
     set_coeffs(b, a);
 }
 
 template<class T1, class T2, class T3>
-void arma_filter<T1, T2, T3>::set_coeffs(const Vec<T2>& b, const Vec<T2>& a) {
+void arma_filter<T1, T2, T3>::set_coeffs(const vec<T2>& b, const vec<T2>& a) {
     it_assert(a.size() > 0 && b.size() > 0, "arma_filter: size of filter is 0!");
     it_assert(a(0) != T2(0), "arma_filter: a(0) cannot be 0!");
 
@@ -108,11 +108,11 @@ void arma_filter<T1, T2, T3>::set_coeffs(const Vec<T2>& b, const Vec<T2>& a) {
 }
 
 template<class T1, class T2, class T3>
-Vec<T3> arma_filter<T1, T2, T3>::get_state() const {
+vec<T3> arma_filter<T1, T2, T3>::get_state() const {
     it_assert(init == true, "arma_filter: filter coefficients are not set!");
 
     int offset = inptr;
-    Vec<T3> state(mem.size());
+    vec<T3> state(mem.size());
 
     for (int n = 0; n < mem.size(); n++) {
         state(n) = mem(offset);
@@ -123,7 +123,7 @@ Vec<T3> arma_filter<T1, T2, T3>::get_state() const {
 }
 
 template<class T1, class T2, class T3>
-void arma_filter<T1, T2, T3>::set_state(const Vec<T3>& state) {
+void arma_filter<T1, T2, T3>::set_state(const vec<T3>& state) {
     it_assert(init == true, "arma_filter: filter coefficients are not set!");
     it_assert(state.size() == mem.size(), "arma_filter: Invalid state vector!");
 

@@ -12,13 +12,13 @@
 using namespace arma;
 
 int main() {
-    sp::PNM ppm; // Portable Pixel Map
+    sp::pnm ppm; // Portable Pixel Map
 
     int R = 120, C = 160;
     mat x(R, C);
     cx_mat X(R, C);
     mat mag(R, C);
-    sp::FFTW ss(R, C, FFTW_ESTIMATE);
+    sp::fftw ss(R, C, FFTW_ESTIMATE);
 
     sp::gplot gp0, gp1;
     gp0.window("Image", 10, 10, 2 * C + 80, 2 * R + 50);

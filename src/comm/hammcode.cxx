@@ -43,16 +43,16 @@
 
 namespace ba7lya::dsp {
 
-Hamming_Code::Hamming_Code(int m) {
+hamming_code::hamming_code(int m) {
     n = pow2i(m) - 1;
     k = pow2i(m) - m - 1;
     H.set_size(n - k, n);
     G.set_size(k, n);
-    generate_H(); // generate_H must be run before generate_G
-    generate_G();
+    generate_h(); // generate_H must be run before generate_G
+    generate_g();
 }
 
-void Hamming_Code::generate_H(void) {
+void hamming_code::generate_h(void) {
     int i, j, NextPos;
     char NotUsed;
     bvec temp;
@@ -78,7 +78,7 @@ void Hamming_Code::generate_H(void) {
     }
 }
 
-void Hamming_Code::generate_G(void) {
+void hamming_code::generate_g(void) {
     int i, j;
     for (i = 0; i < k; i++) {
         for (j = 0; j < n - k; j++) { G(i, j) = H(j, i + n - k); }
@@ -91,7 +91,7 @@ void Hamming_Code::generate_G(void) {
     for (i = 0; i < k; i++) { G(i, i + n - k) = 1; }
 }
 
-void Hamming_Code::encode(const bvec& uncoded_bits, bvec& coded_bits) {
+void hamming_code::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     int length = uncoded_bits.length();
     int Itterations = floor_i(static_cast<double>(length) / k);
     bmat Gt = G.T();
@@ -104,13 +104,13 @@ void Hamming_Code::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     }
 }
 
-bvec Hamming_Code::encode(const bvec& uncoded_bits) {
+bvec hamming_code::encode(const bvec& uncoded_bits) {
     bvec coded_bits;
     encode(uncoded_bits, coded_bits);
     return coded_bits;
 }
 
-void Hamming_Code::decode(const bvec& coded_bits, bvec& decoded_bits) {
+void hamming_code::decode(const bvec& coded_bits, bvec& decoded_bits) {
     int length = coded_bits.length();
     int Itterations = floor_i(static_cast<double>(length) / n);
     ivec Hindexes(n);
@@ -141,18 +141,18 @@ void Hamming_Code::decode(const bvec& coded_bits, bvec& decoded_bits) {
     }
 }
 
-bvec Hamming_Code::decode(const bvec& coded_bits) {
+bvec hamming_code::decode(const bvec& coded_bits) {
     bvec decoded_bits;
     decode(coded_bits, decoded_bits);
     return decoded_bits;
 }
 
 // -------------- Soft-decision decoding is not implemented ----------------
-void Hamming_Code::decode(const vec&, bvec&) {
+void hamming_code::decode(const vec&, bvec&) {
     it_error("Hamming_Code::decode(vec, bvec); soft-decision decoding is not implemented");
 }
 
-bvec Hamming_Code::decode(const vec&) {
+bvec hamming_code::decode(const vec&) {
     it_error("Hamming_Code::decode(vec, bvec); soft-decision decoding is not implemented");
     return bvec();
 }

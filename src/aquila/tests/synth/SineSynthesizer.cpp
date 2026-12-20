@@ -2,17 +2,17 @@
 #include "UnitTest++/UnitTest++.h"
 
 
-SUITE(SineSynthesizer)
+SUITE(sine_synthesizer)
 {
     TEST(PlayNote)
     {
-        Aquila::SineSynthesizer synthesizer(44100);
-        synthesizer.playNote("A4", 100);
+        Aquila::sine_synthesizer synthesizer(44100);
+        synthesizer.play_note("A4", 100);
     }
 
     TEST(PlayUnknownNote)
     {
-        Aquila::SineSynthesizer synthesizer(44100);
-        synthesizer.playNote("XX", 100);
+        Aquila::sine_synthesizer synthesizer(44100);
+        synthesizer.play_note("XX", 100);
     }
 }

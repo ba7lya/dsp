@@ -90,23 +90,23 @@ int main(void) {
     register int en, n, nb_blocks;
 
     // Recursive Systematic Convolutional Code
-    Rec_Syst_Conv_Code rsc;
+    rec_syst_conv_code rsc;
     rsc.set_generator_polynomials(gen, constraint_length); // initial state should be the zero state
 
     // BPSK modulator
-    BPSK bpsk;
+    bpsk bpsk;
 
     // AWGN channel
-    AWGN_Channel channel;
+    awgn_channel channel;
     channel.set_noise(sigma2);
 
     // SISO module
-    SISO siso;
+    siso siso;
     siso.set_generators(gen, constraint_length);
     siso.set_map_metric(map_metric);
 
     // EXIT chart
-    EXIT exit;
+    exit exit;
 
     // Randomize generators
     // RNG_randomize();
@@ -156,7 +156,7 @@ int main(void) {
             siso.rsc(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data, true);
 
             // threshold
-            extrinsic_data = SISO::threshold(extrinsic_data, threshold_value);
+            extrinsic_data = siso::threshold(extrinsic_data, threshold_value);
 
             // extrinsic mutual info
             extrinsic_mutual_info(en)
@@ -175,7 +175,7 @@ int main(void) {
             siso.rsc(extrinsic_coded, extrinsic_data, intrinsic_coded_p, apriori_data, false);
 
             // threshold
-            extrinsic_data = SISO::threshold(extrinsic_data, threshold_value);
+            extrinsic_data = siso::threshold(extrinsic_data, threshold_value);
 
             // extrinsic mutual info
             extrinsic_mutual_info_p(en) += exit.extrinsic_mutual_info(extrinsic_data, bits);

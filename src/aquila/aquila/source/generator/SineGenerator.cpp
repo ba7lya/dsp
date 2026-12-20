@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    SineGenerator::SineGenerator(FrequencyType sampleFrequency):
-        Generator(sampleFrequency)
+    sine_generator::sine_generator(FrequencyType sampleFrequency):
+        generator(sampleFrequency)
     {
     }
 
@@ -35,7 +35,7 @@ namespace Aquila
      *
      * @param samplesCount how many samples to generate
      */
-    void SineGenerator::generate(std::size_t samplesCount)
+    void sine_generator::generate(std::size_t samplesCount)
     {
         m_data.resize(samplesCount);
         double normalizedFrequency = m_frequency /

@@ -25,7 +25,7 @@ namespace Aquila
      * @param title plot title (optional, default is "Data plot")
      * @param out where to output the plot data (default is std::cout)
      */
-    TextPlot::TextPlot(const std::string &title, std::ostream &out):
+    text_plot::text_plot(const std::string &title, std::ostream &out):
         m_title(title), m_out(out), m_width(64), m_height(16)
     {
     }
@@ -35,7 +35,7 @@ namespace Aquila
      *
      * @param plot internal plot data
      */
-    void TextPlot::drawPlotMatrix(const PlotMatrixType &plotData)
+    void text_plot::draw_plot_matrix(const PlotMatrixType &plotData)
     {
         const std::size_t length = plotData.size();
 
@@ -57,7 +57,7 @@ namespace Aquila
      *
      * @param spectrum a vector of complex numbers
      */
-    void TextPlot::plotSpectrum(Aquila::SpectrumType spectrum)
+    void text_plot::plot_spectrum(Aquila::spectrum_type spectrum)
     {
         std::size_t halfLength = spectrum.size() / 2;
         std::vector<double> absSpectrum(halfLength);

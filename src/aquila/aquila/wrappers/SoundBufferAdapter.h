@@ -23,20 +23,20 @@
 
 namespace Aquila
 {
-    class SignalSource;
+    class signal_source;
 
     /**
      * A wrapper around SignalSource to use as a sound buffer in SFML.
      */
-    class AQUILA_EXPORT SoundBufferAdapter : public sf::SoundBuffer
+    class AQUILA_EXPORT sound_buffer_adapter : public sf::SoundBuffer
     {
     public:
-        SoundBufferAdapter();
-        SoundBufferAdapter(const SoundBufferAdapter& other);
-        SoundBufferAdapter(const SignalSource& source);
-        ~SoundBufferAdapter();
+        sound_buffer_adapter();
+        sound_buffer_adapter(const sound_buffer_adapter& other);
+        sound_buffer_adapter(const signal_source& source);
+        ~sound_buffer_adapter();
 
-        bool loadFromSignalSource(const SignalSource& source);
+        bool load_from_signal_source(const signal_source& source);
     };
 }
 

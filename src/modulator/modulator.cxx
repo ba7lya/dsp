@@ -47,8 +47,8 @@ namespace ba7lya::dsp {
 
 //! \cond
 // MSVC explicitely instantiate required template while building the shared library
-template class ITPP_EXPORT Modulator<double>;
-template class ITPP_EXPORT Modulator<std::complex<double>>;
+template class ITPP_EXPORT modulator<double>;
+template class ITPP_EXPORT modulator<std::complex<double>>;
 
 //! \endcond
 
@@ -56,7 +56,7 @@ template class ITPP_EXPORT Modulator<std::complex<double>>;
 // QAM
 // ----------------------------------------------------------------------
 
-void QAM::set_M(int Mary) {
+void qam::set_m(int Mary) {
     k = levels2bits(Mary);
     M = Mary;
     it_assert(
@@ -90,7 +90,7 @@ void QAM::set_M(int Mary) {
     setup_done = true;
 }
 
-void QAM::demodulate_bits(const cvec& signal, bvec& out) const {
+void qam::demodulate_bits(const cvec& signal, bvec& out) const {
     it_assert_debug(setup_done, "QAM::demodulate_bits(): Modulator not ready.");
     out.set_size(k * signal.size(), false);
 
@@ -107,7 +107,7 @@ void QAM::demodulate_bits(const cvec& signal, bvec& out) const {
     }
 }
 
-bvec QAM::demodulate_bits(const cvec& signal) const {
+bvec qam::demodulate_bits(const cvec& signal) const {
     bvec out;
     demodulate_bits(signal, out);
     return out;
@@ -117,7 +117,7 @@ bvec QAM::demodulate_bits(const cvec& signal) const {
 // PSK
 // ----------------------------------------------------------------------
 
-void PSK::set_M(int Mary) {
+void psk::set_m(int Mary) {
     k = levels2bits(Mary);
     M = Mary;
     it_assert(pow2i(k) == M, "PSK::set_M(): M is not a power of 2");
@@ -147,7 +147,7 @@ void PSK::set_M(int Mary) {
     setup_done = true;
 }
 
-void PSK::demodulate_bits(const cvec& signal, bvec& out) const {
+void psk::demodulate_bits(const cvec& signal, bvec& out) const {
     it_assert_debug(setup_done, "PSK::demodulate_bits(): Modulator not ready.");
     int est_symbol;
     double ang, temp;
@@ -162,7 +162,7 @@ void PSK::demodulate_bits(const cvec& signal, bvec& out) const {
     }
 }
 
-bvec PSK::demodulate_bits(const cvec& signal) const {
+bvec psk::demodulate_bits(const cvec& signal) const {
     bvec out;
     demodulate_bits(signal, out);
     return out;
@@ -172,7 +172,7 @@ bvec PSK::demodulate_bits(const cvec& signal) const {
 // QPSK
 // ----------------------------------------------------------------------
 
-void QPSK::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_bits, Soft_Method)
+void qpsk::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_bits, soft_method)
     const {
     soft_bits.set_size(k * rx_symbols.size());
     std::complex<double> temp;
@@ -185,18 +185,18 @@ void QPSK::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_bit
     }
 }
 
-vec QPSK::demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method) const {
+vec qpsk::demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method) const {
     vec out;
     demodulate_soft_bits(rx_symbols, N0, out, method);
     return out;
 }
 
-void QPSK::demodulate_soft_bits(
+void qpsk::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
     vec& soft_bits,
-    Soft_Method
+    soft_method
 ) const {
     soft_bits.set_size(2 * rx_symbols.size(), false);
     std::complex<double> temp;
@@ -209,11 +209,11 @@ void QPSK::demodulate_soft_bits(
     }
 }
 
-vec QPSK::demodulate_soft_bits(
+vec qpsk::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
-    Soft_Method method
+    soft_method method
 ) const {
     vec out;
     demodulate_soft_bits(rx_symbols, channel, N0, out, method);
@@ -224,31 +224,31 @@ vec QPSK::demodulate_soft_bits(
 // BPSK_c
 // ----------------------------------------------------------------------
 
-void BPSK_c::modulate_bits(const bvec& bits, cvec& out) const {
+void bpsk_c::modulate_bits(const bvec& bits, cvec& out) const {
     out.set_size(bits.size(), false);
     for (int i = 0; i < bits.size(); i++) { out(i) = (bits(i) == 0 ? 1.0 : -1.0); }
 }
 
-cvec BPSK_c::modulate_bits(const bvec& bits) const {
+cvec bpsk_c::modulate_bits(const bvec& bits) const {
     cvec out(bits.size());
     modulate_bits(bits, out);
     return out;
 }
 
-void BPSK_c::demodulate_bits(const cvec& signal, bvec& out) const {
+void bpsk_c::demodulate_bits(const cvec& signal, bvec& out) const {
     out.set_size(signal.size(), false);
     for (int i = 0; i < signal.length(); i++) {
         out(i) = (std::real(signal(i)) > 0) ? bin(0) : bin(1);
     }
 }
 
-bvec BPSK_c::demodulate_bits(const cvec& signal) const {
+bvec bpsk_c::demodulate_bits(const cvec& signal) const {
     bvec out(signal.size());
     demodulate_bits(signal, out);
     return out;
 }
 
-void BPSK_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_bits, Soft_Method)
+void bpsk_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_bits, soft_method)
     const {
     double factor = 4 / N0;
     soft_bits.set_size(rx_symbols.size(), false);
@@ -258,18 +258,18 @@ void BPSK_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, vec& soft_b
     }
 }
 
-vec BPSK_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method) const {
+vec bpsk_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method) const {
     vec out;
     demodulate_soft_bits(rx_symbols, N0, out, method);
     return out;
 }
 
-void BPSK_c::demodulate_soft_bits(
+void bpsk_c::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
     vec& soft_bits,
-    Soft_Method
+    soft_method
 ) const {
     double factor = 4 / N0;
     soft_bits.set_size(rx_symbols.size(), false);
@@ -279,11 +279,11 @@ void BPSK_c::demodulate_soft_bits(
     }
 }
 
-vec BPSK_c::demodulate_soft_bits(
+vec bpsk_c::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
-    Soft_Method method
+    soft_method method
 ) const {
     vec out;
     demodulate_soft_bits(rx_symbols, channel, N0, out, method);
@@ -294,29 +294,29 @@ vec BPSK_c::demodulate_soft_bits(
 // BPSK
 // ----------------------------------------------------------------------
 
-void BPSK::modulate_bits(const bvec& bits, vec& out) const {
+void bpsk::modulate_bits(const bvec& bits, vec& out) const {
     out.set_size(bits.size(), false);
     for (int i = 0; i < bits.size(); i++) { out(i) = (bits(i) == 0 ? 1.0 : -1.0); }
 }
 
-vec BPSK::modulate_bits(const bvec& bits) const {
+vec bpsk::modulate_bits(const bvec& bits) const {
     vec out(bits.size());
     modulate_bits(bits, out);
     return out;
 }
 
-void BPSK::demodulate_bits(const vec& signal, bvec& out) const {
+void bpsk::demodulate_bits(const vec& signal, bvec& out) const {
     out.set_size(signal.size(), false);
     for (int i = 0; i < signal.length(); i++) { out(i) = (signal(i) > 0) ? bin(0) : bin(1); }
 }
 
-bvec BPSK::demodulate_bits(const vec& signal) const {
+bvec bpsk::demodulate_bits(const vec& signal) const {
     bvec out(signal.size());
     demodulate_bits(signal, out);
     return out;
 }
 
-void BPSK::demodulate_soft_bits(const vec& rx_symbols, double N0, vec& soft_bits, Soft_Method)
+void bpsk::demodulate_soft_bits(const vec& rx_symbols, double N0, vec& soft_bits, soft_method)
     const {
     double factor = 4 / N0;
     soft_bits.set_size(rx_symbols.size(), false);
@@ -324,18 +324,18 @@ void BPSK::demodulate_soft_bits(const vec& rx_symbols, double N0, vec& soft_bits
     for (int i = 0; i < rx_symbols.size(); i++) { soft_bits(i) = factor * rx_symbols(i); }
 }
 
-vec BPSK::demodulate_soft_bits(const vec& rx_symbols, double N0, Soft_Method method) const {
+vec bpsk::demodulate_soft_bits(const vec& rx_symbols, double N0, soft_method method) const {
     vec out;
     demodulate_soft_bits(rx_symbols, N0, out, method);
     return out;
 }
 
-void BPSK::demodulate_soft_bits(
+void bpsk::demodulate_soft_bits(
     const vec& rx_symbols,
     const vec& channel,
     double N0,
     vec& soft_bits,
-    Soft_Method
+    soft_method
 ) const {
     double factor = 4 / N0;
     soft_bits.set_size(rx_symbols.size(), false);
@@ -345,11 +345,11 @@ void BPSK::demodulate_soft_bits(
     }
 }
 
-vec BPSK::demodulate_soft_bits(
+vec bpsk::demodulate_soft_bits(
     const vec& rx_symbols,
     const vec& channel,
     double N0,
-    Soft_Method method
+    soft_method method
 ) const {
     vec out;
     demodulate_soft_bits(rx_symbols, channel, N0, out, method);
@@ -360,7 +360,7 @@ vec BPSK::demodulate_soft_bits(
 // PAM_c
 // ----------------------------------------------------------------------
 
-void PAM_c::set_M(int Mary) {
+void pam_c::set_m(int Mary) {
     M = Mary;
     k = levels2bits(M);
     it_assert(pow2i(k) == M, "PAM_c::set_M(): M is not a power of 2");
@@ -381,7 +381,7 @@ void PAM_c::set_M(int Mary) {
     setup_done = true;
 }
 
-void PAM_c::demodulate_bits(const cvec& signal, bvec& out) const {
+void pam_c::demodulate_bits(const cvec& signal, bvec& out) const {
     it_assert_debug(setup_done, "PAM_c::demodulate_bits(): Modulator not ready.");
     int est_symbol;
     out.set_size(k * signal.size(), false);
@@ -394,17 +394,17 @@ void PAM_c::demodulate_bits(const cvec& signal, bvec& out) const {
     }
 }
 
-bvec PAM_c::demodulate_bits(const cvec& signal) const {
+bvec pam_c::demodulate_bits(const cvec& signal) const {
     bvec temp(signal.size());
     demodulate_bits(signal, temp);
     return temp;
 }
 
-void PAM_c::demodulate_soft_bits(
+void pam_c::demodulate_soft_bits(
     const cvec& rx_symbols,
     double N0,
     vec& soft_bits,
-    Soft_Method method
+    soft_method method
 ) const {
     it_assert_debug(setup_done, "PAM_c::demodulate_soft_bits(): Modulator not ready.");
     double P0, P1, d0min, d1min, temp;
@@ -444,18 +444,18 @@ void PAM_c::demodulate_soft_bits(
     }
 }
 
-vec PAM_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, Soft_Method method) const {
+vec pam_c::demodulate_soft_bits(const cvec& rx_symbols, double N0, soft_method method) const {
     vec out;
     demodulate_soft_bits(rx_symbols, N0, out, method);
     return out;
 }
 
-void PAM_c::demodulate_soft_bits(
+void pam_c::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
     vec& soft_bits,
-    Soft_Method method
+    soft_method method
 ) const {
     it_assert_debug(setup_done, "PAM_c::demodulate_soft_bits(): Modulator not ready.");
     double P0, P1, d0min, d1min, temp;
@@ -497,11 +497,11 @@ void PAM_c::demodulate_soft_bits(
     }
 }
 
-vec PAM_c::demodulate_soft_bits(
+vec pam_c::demodulate_soft_bits(
     const cvec& rx_symbols,
     const cvec& channel,
     double N0,
-    Soft_Method method
+    soft_method method
 ) const {
     vec out;
     demodulate_soft_bits(rx_symbols, channel, N0, out, method);
@@ -512,7 +512,7 @@ vec PAM_c::demodulate_soft_bits(
 // PAM
 // ----------------------------------------------------------------------
 
-void PAM::set_M(int Mary) {
+void pam::set_m(int Mary) {
     M = Mary;
     k = levels2bits(M);
     it_assert(pow2i(k) == M, "PAM::set_M(): M is not a power of 2");
@@ -533,7 +533,7 @@ void PAM::set_M(int Mary) {
     setup_done = true;
 }
 
-void PAM::demodulate_bits(const vec& signal, bvec& out) const {
+void pam::demodulate_bits(const vec& signal, bvec& out) const {
     it_assert_debug(setup_done, "PAM::demodulate_bits(): Modulator not ready.");
     int est_symbol;
     out.set_size(k * signal.size(), false);
@@ -546,7 +546,7 @@ void PAM::demodulate_bits(const vec& signal, bvec& out) const {
     }
 }
 
-bvec PAM::demodulate_bits(const vec& signal) const {
+bvec pam::demodulate_bits(const vec& signal) const {
     bvec temp(signal.size());
     demodulate_bits(signal, temp);
     return temp;

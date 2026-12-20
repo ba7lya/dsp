@@ -25,10 +25,10 @@ namespace Aquila
     /**
      * Sine wave generator.
      */
-    class AQUILA_EXPORT SineGenerator : public Generator
+    class AQUILA_EXPORT sine_generator : public generator
     {
     public:
-        SineGenerator(FrequencyType sampleFrequency);
+        sine_generator(FrequencyType sampleFrequency);
 
         virtual void generate(std::size_t samplesCount);
     };

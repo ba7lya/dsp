@@ -15,8 +15,8 @@ namespace ba7lya::dsp {
 
 // Repeat each element in the vector \a norepeats times in sequence
 template<class T>
-Vec<T> repeat(const Vec<T>& v, int norepeats) {
-    Vec<T> temp(v.length() * norepeats);
+vec<T> repeat(const vec<T>& v, int norepeats) {
+    vec<T> temp(v.length() * norepeats);
     for (int i = 0; i < v.length(); i++) {
         for (int j = 0; j < norepeats; j++) { temp(i * norepeats + j) = v(i); }
     }
@@ -36,7 +36,7 @@ Mat<T> repeat(const Mat<T>& m, int norepeats) {
 
 // Upsample a vector by inserting \a (usf-1) zeros after each sample
 template<class T>
-void upsample(const Vec<T>& v, int usf, Vec<T>& u) {
+void upsample(const vec<T>& v, int usf, vec<T>& u) {
     it_assert_debug(usf >= 1, "upsample: upsampling factor must be equal or greater than one");
     u.set_size(v.length() * usf);
     u.clear();
@@ -45,8 +45,8 @@ void upsample(const Vec<T>& v, int usf, Vec<T>& u) {
 
 // Upsample a vector by inserting \a (usf-1) zeros after each sample
 template<class T>
-Vec<T> upsample(const Vec<T>& v, int usf) {
-    Vec<T> u;
+vec<T> upsample(const vec<T>& v, int usf) {
+    vec<T> u;
     upsample(v, usf, u);
     return u;
 }
@@ -148,7 +148,7 @@ Mat<T> lininterp(const Mat<T>& m, int usf) {
 
 // Upsample by a factor of  \a (usf-1) by linear interpolation
 template<class T>
-void lininterp(const Vec<T>& v, int usf, Vec<T>& u) {
+void lininterp(const vec<T>& v, int usf, vec<T>& u) {
     it_assert_debug(usf >= 1, "lininterp(): upsampling factor must be equal or greater than one");
     int L = (v.length() - 1) * usf + 1;
     u.set_size(L);
@@ -160,8 +160,8 @@ void lininterp(const Vec<T>& v, int usf, Vec<T>& u) {
 
 // Upsample by a factor of  \a (usf-1) by linear interpolation
 template<class T>
-Vec<T> lininterp(const Vec<T>& v, int usf) {
-    Vec<T> u;
+vec<T> lininterp(const vec<T>& v, int usf) {
+    vec<T> u;
     lininterp(v, usf, u);
     return u;
 }
@@ -176,8 +176,8 @@ Vec<T> lininterp(const Vec<T>& v, int usf) {
 /// \a v is defined by the \a f_base parameter.
 ///
 template<class T>
-Vec<T> lininterp(
-    const Vec<T>& v,
+vec<T> lininterp(
+    const vec<T>& v,
     double f_base,
     double f_ups,
     int nrof_samples,
@@ -198,7 +198,7 @@ Vec<T> lininterp(
         (nrof_samples * t_ups + t_start) <= (len * t_base),
         "lininterp(): too many samples required or input data to short"
     );
-    Vec<T> u(nrof_samples);
+    vec<T> u(nrof_samples);
     double curr_time = t_start;
 
     int i = 0;

@@ -29,16 +29,16 @@ namespace Aquila
      *
      * @param frames input frames
      */
-    Spectrogram::Spectrogram(FramesCollection& frames):
+    spectrogram::spectrogram(frames_collection& frames):
         m_frameCount(frames.count()),
-        m_spectrumSize(frames.getSamplesPerFrame()),
-        m_fft(FftFactory::getFft(m_spectrumSize)),
+        m_spectrumSize(frames.get_samples_per_frame()),
+        m_fft(fft_factory::get_fft(m_spectrumSize)),
         m_data(new SpectrogramDataType(m_frameCount))
     {
         std::size_t i = 0;
         for (auto it = frames.begin(); it != frames.end(); ++it, ++i)
         {
-            (*m_data)[i] = m_fft->fft(it->toArray());
+            (*m_data)[i] = m_fft->fft(it->to_array());
         }
     }
 }

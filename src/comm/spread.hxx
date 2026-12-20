@@ -96,13 +96,13 @@ namespace ba7lya::dsp {
   \endcode
 
 */
-class ITPP_EXPORT Spread_1d {
+class ITPP_EXPORT spread_1d {
 public:
     //! Constructor
-    Spread_1d() {}
+    spread_1d() {}
 
     //! Constructor
-    Spread_1d(const vec& incode);
+    spread_1d(const vec& incode);
     //! Spreading of signal return i out.
     void spread(const vec& symbols, vec& out);
 
@@ -164,13 +164,13 @@ protected:
 
   Example: See Spread_1d
 */
-class ITPP_EXPORT Spread_2d {
+class ITPP_EXPORT spread_2d {
 public:
     //! Constructor
-    Spread_2d() {}
+    spread_2d() {}
 
     //! Constructor
-    Spread_2d(const vec& incodeI, const vec& incodeQ);
+    spread_2d(const vec& incodeI, const vec& incodeQ);
     //! Spreading of signal
     void spread(const cvec& symbols, cvec& out);
 
@@ -200,9 +200,9 @@ public:
     //! Set the in-phase and the quadrature-phase spreading codes
     void set_code(const vec& incodeI, const vec& incodeQ);
     //! Returns the in-phase spreading code
-    vec get_codeI();
+    vec get_code_i();
     //! Returns the quadrature-phase spreading code
-    vec get_codeQ();
+    vec get_code_q();
 
     //! Get the period of the code (length of code vector).
     int get_period() { return spreadI.get_period(); }
@@ -210,7 +210,7 @@ public:
 protected:
     /*! The spreaders for the I and Q channels respectively
      * @{ */
-    Spread_1d spreadI, spreadQ;
+    spread_1d spreadI, spreadQ;
     /*! @} */
 };
 
@@ -226,13 +226,13 @@ protected:
 
   Example: See Spread_1d
 */
-class ITPP_EXPORT Multicode_Spread_1d {
+class ITPP_EXPORT multicode_spread_1d {
 public:
     //! Constructor
-    Multicode_Spread_1d() {}
+    multicode_spread_1d() {}
 
     //! Constructor
-    Multicode_Spread_1d(const mat& incodes);
+    multicode_spread_1d(const mat& incodes);
     //! Spreading function
     vec spread(const vec& symbols);
     //! Despreading of signal. \a timing is the start position of the first symbol, given in number
@@ -279,13 +279,13 @@ protected:
 
   Example: See Spread_1d
 */
-class ITPP_EXPORT Multicode_Spread_2d {
+class ITPP_EXPORT multicode_spread_2d {
 public:
     //! Constructor
-    Multicode_Spread_2d() {}
+    multicode_spread_2d() {}
 
     //! Constructor
-    Multicode_Spread_2d(const mat& incodesI, const mat& incodesQ);
+    multicode_spread_2d(const mat& incodesI, const mat& incodesQ);
     //! Spreading of signal
     cvec spread(const cvec& symbols);
     //! Despreading of signal. \a timing is the start position of the first symbol, given in number
@@ -299,9 +299,9 @@ public:
     */
     void set_codes(const mat& incodesI, const mat& incodesQ);
     //! Return the matrix containing the in-phase codes (as rows)
-    mat get_codesI();
+    mat get_codes_i();
     //! Return the matrix containing the quadrature-phase codes (as rows)
-    mat get_codesQ();
+    mat get_codes_q();
 
     //! Returns the spreading factor
     int get_period() { return mcspreadI.get_period(); }
@@ -309,7 +309,7 @@ public:
 protected:
     /*! The multicode spreaders for the I and Q channels respectively
      * @{ */
-    Multicode_Spread_1d mcspreadI, mcspreadQ;
+    multicode_spread_1d mcspreadI, mcspreadQ;
     /*! @} */
 };
 

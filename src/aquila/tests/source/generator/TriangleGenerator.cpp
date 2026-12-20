@@ -4,28 +4,28 @@
 #include <algorithm>
 #include <cstddef>
 
-SUITE(TriangleGenerator)
+SUITE(triangle_generator)
 {
     // sample frequency is fixed at 1 kHz
-    Aquila::TriangleGenerator gen(1000);
+    Aquila::triangle_generator gen(1000);
 
     TEST(Amplitude)
     {
-        gen.setAmplitude(250).setFrequency(10).generate(100);
+        gen.set_amplitude(250).set_frequency(10).generate(100);
         auto min = *std::min_element(gen.begin(), gen.end());
         CHECK_EQUAL(-250, min);
     }
 
     TEST(SymmetricTriangle)
     {
-        gen.setWidth(0.5).setAmplitude(250).setFrequency(10).generate(100);
+        gen.set_width(0.5).set_amplitude(250).set_frequency(10).generate(100);
         auto min = *std::min_element(gen.begin(), gen.end());
         CHECK_EQUAL(-250, min);
     }
 
     TEST(UnevenPeriod)
     {
-        gen.setWidth(0.5).setAmplitude(250).setFrequency(13).generate(100);
+        gen.set_width(0.5).set_amplitude(250).set_frequency(13).generate(100);
         auto min = *std::min_element(gen.begin(), gen.end());
         CHECK_EQUAL(-250, min);
     }

@@ -29,37 +29,37 @@ namespace Aquila
     /**
      * Forward declaration to avoid including WaveFile.h header.
      */
-    struct WaveHeader;
+    struct wave_header;
 
     /**
      * A utility class to handle loading and saving of .wav files.
      */
-    class AQUILA_EXPORT WaveFileHandler
+    class AQUILA_EXPORT wave_file_handler
     {
     public:
-        WaveFileHandler(const std::string& filename);
+        wave_file_handler(const std::string& filename);
 
-        void readHeaderAndChannels(WaveHeader& header,
-            WaveFile::ChannelType& leftChannel, WaveFile::ChannelType& rightChannel);
+        void read_header_and_channels(wave_header& header,
+            wave_file::ChannelType& leftChannel, wave_file::ChannelType& rightChannel);
 
-        void save(const SignalSource& source);
+        void save(const signal_source& source);
 
-        static void decode16bit(WaveFile::ChannelType& channel,
+        static void decode16bit(wave_file::ChannelType& channel,
             short* data, std::size_t channelSize);
-        static void decode16bitStereo(WaveFile::ChannelType& leftChannel,
-            WaveFile::ChannelType& rightChannel, short* data, std::size_t channelSize);
+        static void decode16bit_stereo(wave_file::ChannelType& leftChannel,
+            wave_file::ChannelType& rightChannel, short* data, std::size_t channelSize);
 
-        static void decode8bit(WaveFile::ChannelType& channel,
+        static void decode8bit(wave_file::ChannelType& channel,
             short* data, std::size_t channelSize);
-        static void decode8bitStereo(WaveFile::ChannelType& leftChannel,
-            WaveFile::ChannelType& rightChannel, short* data, std::size_t channelSize);
+        static void decode8bit_stereo(wave_file::ChannelType& leftChannel,
+            wave_file::ChannelType& rightChannel, short* data, std::size_t channelSize);
 
-        static void encode16bit(const SignalSource& source, short* data, std::size_t dataSize);
-        static void encode8bit(const SignalSource& source, short* data, std::size_t dataSize);
+        static void encode16bit(const signal_source& source, short* data, std::size_t dataSize);
+        static void encode8bit(const signal_source& source, short* data, std::size_t dataSize);
 
     private:
-        void createHeader(const SignalSource& source, WaveHeader& header);
-        static void splitBytes(short twoBytes, unsigned char& lb, unsigned char& hb);
+        void create_header(const signal_source& source, wave_header& header);
+        static void split_bytes(short twoBytes, unsigned char& lb, unsigned char& hb);
 
         /**
          * Destination or source file.

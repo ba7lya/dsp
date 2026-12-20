@@ -67,16 +67,16 @@ namespace ba7lya::dsp {
 
   \author Erik G. Larsson, Mattias Andersson and Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Parity {
-    friend class LDPC_Code;
+class ITPP_EXPORT ldpc_parity {
+    friend class ldpc_code;
 
 public:
     //! Default constructor
-    LDPC_Parity()
+    ldpc_parity()
         : init_flag(false) {}
 
     //! Constructor that gives an empty matrix of size ncheck x nvar
-    LDPC_Parity(int ncheck, int nvar);
+    ldpc_parity(int ncheck, int nvar);
 
     /*!
       \brief Load an LDPC parity check matrix from a file
@@ -89,19 +89,19 @@ public:
 
       \sa \c load_alist() and \c save_alist()
     */
-    LDPC_Parity(const std::string& filename, const std::string& format);
+    ldpc_parity(const std::string& filename, const std::string& format);
 
     //! Constructor, from a \c GF2mat_sparse_alist object
-    LDPC_Parity(const GF2mat_sparse_alist& alist);
+    ldpc_parity(const GF2mat_sparse_alist& alist);
 
     //! Virtual destructor
-    virtual ~LDPC_Parity() {}
+    virtual ~ldpc_parity() {}
 
     //! Initialize an empty matrix of size ncheck x nvar
     void initialize(int ncheck, int nvar);
 
     //! Get the parity check matrix, optionally its transposed form
-    GF2mat_sparse get_H(bool transpose = false) const { return (transpose ? Ht : H); }
+    GF2mat_sparse get_h(bool transpose = false) const { return (transpose ? Ht : H); }
 
     //! Get a specific column from the matrix
     Sparse_Vec<bin> get_col(int c) const { return H.get_col(c); }
@@ -261,7 +261,7 @@ protected:
 
   \author Erik G. Larsson, Mattias Andersson and Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Parity_Unstructured : public LDPC_Parity {
+class ITPP_EXPORT ldpc_parity_unstructured : public ldpc_parity {
 public:
     //! Display some information about the matrix
     virtual void display_stats() const = 0;
@@ -284,11 +284,11 @@ public:
       \note This algorithm can take a long time to run for large L or large
       graphs.
     */
-    int cycle_removal_MGW(int L);
+    int cycle_removal_mgw(int L);
 
 protected:
     //! Generate a random parity check matrix
-    void generate_random_H(const ivec& C, const ivec& R, const ivec& cycopt);
+    void generate_random_h(const ivec& C, const ivec& R, const ivec& cycopt);
 
     /*! \brief Compute target number of columns (C) and rows (R) with
         a specific number of ones.
@@ -303,7 +303,7 @@ protected:
 
       The result is passed by reference and saved in C and R.
     */
-    void compute_CR(const vec& var_deg, const vec& chk_deg, const int Nvar, ivec& C, ivec& R);
+    void compute_cr(const vec& var_deg, const vec& chk_deg, const int Nvar, ivec& C, ivec& R);
 };
 
 // ----------------------------------------------------------------------
@@ -314,13 +314,13 @@ protected:
   \brief Irregular LDPC code generator class
   \author Erik G. Larsson, Mattias Andersson and Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Parity_Irregular : public LDPC_Parity_Unstructured {
+class ITPP_EXPORT ldpc_parity_irregular : public ldpc_parity_unstructured {
 public:
     //! Default constructor
-    LDPC_Parity_Irregular() {}
+    ldpc_parity_irregular() {}
 
     //! Constructor that invokes \c generate() method
-    LDPC_Parity_Irregular(
+    ldpc_parity_irregular(
         int Nvar,
         const vec& var_deg,
         const vec& chk_deg,
@@ -375,7 +375,7 @@ public:
     );
 
     //! Display some information about the matrix
-    void display_stats() const { LDPC_Parity::display_stats(); }
+    void display_stats() const { ldpc_parity::display_stats(); }
 };
 
 // ----------------------------------------------------------------------
@@ -386,13 +386,13 @@ public:
   \brief Regular LDPC code generator class
   \author Erik G. Larsson, Mattias Andersson and Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Parity_Regular : public LDPC_Parity_Unstructured {
+class ITPP_EXPORT ldpc_parity_regular : public ldpc_parity_unstructured {
 public:
     //! Default constructor
-    LDPC_Parity_Regular() {}
+    ldpc_parity_regular() {}
 
     //! Constructor that invokes \c generate() method
-    LDPC_Parity_Regular(
+    ldpc_parity_regular(
         int Nvar,
         int k,
         int l,
@@ -427,7 +427,7 @@ public:
     );
 
     //! Display some information about the matrix
-    void display_stats() const { LDPC_Parity::display_stats(); }
+    void display_stats() const { ldpc_parity::display_stats(); }
 };
 
 // ----------------------------------------------------------------------
@@ -458,20 +458,20 @@ public:
   [MYK05] S. Myung, K. Yang, J. Kim, "Quasi-Cyclic LDPC Codes for Fast
   Encoding", IEEE Trans. on Inform. Theory, vol. 51, no. 8, August 2005
 */
-class ITPP_EXPORT BLDPC_Parity : public LDPC_Parity {
+class ITPP_EXPORT bldpc_parity : public ldpc_parity {
 public:
     //! Default constructor
-    BLDPC_Parity()
-        : LDPC_Parity()
+    bldpc_parity()
+        : ldpc_parity()
         , Z(0)
         , H_b()
         , H_b_valid(false) {}
 
     //! Construct BLDPC matrix from base matrix
-    BLDPC_Parity(const imat& base_matrix, int exp_factor);
+    bldpc_parity(const imat& base_matrix, int exp_factor);
 
     //! Construct BLDPC matrix parsing base matrix from a text file
-    BLDPC_Parity(const std::string& filename, int exp_factor);
+    bldpc_parity(const std::string& filename, int exp_factor);
 
     //! Create BLDPC matrix from base matrix by expansion
     void expand_base(const imat& base_matrix, int exp_factor);
@@ -522,17 +522,17 @@ private:
 
   \author Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Generator {
-    friend class LDPC_Code;
+class ITPP_EXPORT ldpc_generator {
+    friend class ldpc_code;
 
 public:
     //! Default constructor
-    LDPC_Generator(const std::string& type_in = "")
+    ldpc_generator(const std::string& type_in = "")
         : init_flag(false)
         , type(new std::string(type_in)) {}
 
     //! Virtual destructor
-    virtual ~LDPC_Generator() { delete type; }
+    virtual ~ldpc_generator() { delete type; }
 
     //! Generator specific encode function
     virtual void encode(const bvec& input, bvec& output) = 0;
@@ -572,22 +572,22 @@ protected:
 
   \author Erik G. Larsson and Adam Piatyszek
 */
-class ITPP_EXPORT LDPC_Generator_Systematic : public LDPC_Generator {
+class ITPP_EXPORT ldpc_generator_systematic : public ldpc_generator {
 public:
     //! Default constructor
-    LDPC_Generator_Systematic()
-        : LDPC_Generator("systematic")
+    ldpc_generator_systematic()
+        : ldpc_generator("systematic")
         , G() {}
 
     //! Parametrized constructor
-    LDPC_Generator_Systematic(
-        LDPC_Parity* const H,
+    ldpc_generator_systematic(
+        ldpc_parity* const H,
         bool natural_ordering = false,
         const ivec& ind = ""
     );
 
     //! Virtual destructor
-    virtual ~LDPC_Generator_Systematic() {}
+    virtual ~ldpc_generator_systematic() {}
 
     //! Generator specific encode function
     virtual void encode(const bvec& input, bvec& output);
@@ -625,7 +625,7 @@ public:
       where \f$ H_{2} \f$ is square and invertible. The computed generator
       then satisfies \f$ [H_{1} H_{2}][I; G'] = 0 \f$.
     */
-    ivec construct(LDPC_Parity* const H, bool natural_ordering = false, const ivec& ind = "");
+    ivec construct(ldpc_parity* const H, bool natural_ordering = false, const ivec& ind = "");
 
 protected:
     //! Save generator data to a file
@@ -648,11 +648,11 @@ private:
   \note Please refer to the BLDPC_Parity class description for
   information on B-LDPC codes
 */
-class ITPP_EXPORT BLDPC_Generator : public LDPC_Generator {
+class ITPP_EXPORT bldpc_generator : public ldpc_generator {
 public:
     //! Default constructor
-    BLDPC_Generator(const std::string type = "BLDPC")
-        : LDPC_Generator(type)
+    bldpc_generator(const std::string type = "BLDPC")
+        : ldpc_generator(type)
         , H_enc()
         , N(0)
         , M(0)
@@ -660,7 +660,7 @@ public:
         , Z(0) {}
 
     //! Parametrized constructor
-    BLDPC_Generator(const BLDPC_Parity* const H, const std::string type = "BLDPC");
+    bldpc_generator(const bldpc_parity* const H, const std::string type = "BLDPC");
 
     //! Get expansion factor
     int get_exp_factor() const { return Z; }
@@ -669,7 +669,7 @@ public:
     void encode(const bvec& input, bvec& output);
 
     //! Construct the BLDPC generator
-    void construct(const BLDPC_Parity* const H);
+    void construct(const bldpc_parity* const H);
 
 protected:
     //! Save generator data to a file
@@ -738,10 +738,10 @@ protected:
 
   \author Erik G. Larsson, Adam Piatyszek and Gorka Prieto (decoder improvements)
 */
-class ITPP_EXPORT LDPC_Code : public Channel_Code {
+class ITPP_EXPORT ldpc_code : public channel_code {
 public:
     //! Default constructor
-    LDPC_Code();
+    ldpc_code();
 
     /*!
       \brief Constructor, from a parity check matrix and optionally a
@@ -754,9 +754,9 @@ public:
       \param perform_integrity_check if true, then check that the parity and generator matrices are
       consistent
     */
-    LDPC_Code(
-        const LDPC_Parity* const H,
-        LDPC_Generator* const G = 0,
+    ldpc_code(
+        const ldpc_parity* const H,
+        ldpc_generator* const G = 0,
         bool perform_integrity_check = true
     );
 
@@ -765,10 +765,10 @@ public:
 
       This constructor simply calls \c load_code().
     */
-    LDPC_Code(const std::string& filename, LDPC_Generator* const G = 0);
+    ldpc_code(const std::string& filename, ldpc_generator* const G = 0);
 
     //! Destructor
-    virtual ~LDPC_Code() { delete dec_method; }
+    virtual ~ldpc_code() { delete dec_method; }
 
     /*!
       \brief Set the codec, from a parity check matrix and optionally a
@@ -780,8 +780,8 @@ public:
       consistent
     */
     void set_code(
-        const LDPC_Parity* const H,
-        LDPC_Generator* const G = 0,
+        const ldpc_parity* const H,
+        ldpc_generator* const G = 0,
         bool perform_integrity_check = true
     );
 
@@ -798,7 +798,7 @@ public:
       read from the saved file. This means that the encoding can not be
       performed.
     */
-    void load_code(const std::string& filename, LDPC_Generator* const G = 0);
+    void load_code(const std::string& filename, ldpc_generator* const G = 0);
 
     /*!
       \brief Save the codec to a file
@@ -840,7 +840,7 @@ public:
     );
 
     //! Set LLR calculation unit
-    void set_llrcalc(const LLR_calc_unit& llrcalc);
+    void set_llrcalc(const llr_calc_unit& llrcalc);
 
     // ------------ Encoding  ---------------------
 
@@ -948,14 +948,14 @@ public:
     int get_nrof_iterations() const { return max_iters; }
 
     //! Get LLR calculation unit used in decoder
-    LLR_calc_unit get_llrcalc() const { return llrcalc; }
+    llr_calc_unit get_llrcalc() const { return llrcalc; }
 
     //! Print some properties of the codec in plain text
-    friend ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const LDPC_Code& C);
+    friend ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const ldpc_code& C);
 
 protected:
     //! Function to compute decoder parameterization
-    void decoder_parameterization(const LDPC_Parity* const H);
+    void decoder_parameterization(const ldpc_parity* const H);
 
     //! Function to check the integrity of the parity check matrix and generator
     void integrity_check();
@@ -968,14 +968,14 @@ private:
     bool G_defined;    //!< true if generator is defined
     int nvar;          //!< Number of variable nodes
     int ncheck;        //!< Number of check nodes
-    LDPC_Generator* G; //!< Generator object pointer
+    ldpc_generator* G; //!< Generator object pointer
 
     // decoder parameters
     std::string* dec_method; //!< Decoding method
     int max_iters;           //!< Maximum number of iterations
     bool psc;                //!< check syndrom after each iteration
     bool pisc;               //!< check syndrom before first iteration
-    LLR_calc_unit llrcalc;   //!< LLR calculation unit
+    llr_calc_unit llrcalc;   //!< LLR calculation unit
     // Parity check matrix parameterization
     ivec C, V, sumX1, sumX2, iind, jind;
 
@@ -990,7 +990,7 @@ private:
   \relatesalso LDPC_Code
   \brief Print some properties of the LDPC codec in plain text.
 */
-ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const LDPC_Code& C);
+ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const ldpc_code& C);
 } // namespace ba7lya::dsp
 
 #endif

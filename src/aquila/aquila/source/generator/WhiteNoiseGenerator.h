@@ -25,10 +25,10 @@ namespace Aquila
     /**
      * White noise generator.
      */
-    class AQUILA_EXPORT WhiteNoiseGenerator : public Generator
+    class AQUILA_EXPORT white_noise_generator : public generator
     {
     public:
-        WhiteNoiseGenerator(FrequencyType sampleFrequency);
+        white_noise_generator(FrequencyType sampleFrequency);
 
         virtual void generate(std::size_t samplesCount);
     };

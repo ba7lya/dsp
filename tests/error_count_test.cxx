@@ -49,8 +49,8 @@ int main() {
 
     const int block_size = 20;
     const ivec error_pos = "3 5 9 17";
-    BERC berc;
-    BLERC blerc(block_size);
+    berc berc;
+    blerc blerc(block_size);
 
     for (int i = 0; i < 100; ++i) {
         bvec input = randb(block_size);

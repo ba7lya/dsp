@@ -48,11 +48,11 @@
 namespace ba7lya::dsp {
 
 //! ADD DOCUMENTATION HERE
-ITPP_EXPORT double kmeansiter(Array<vec>& DB, mat& codebook);
+ITPP_EXPORT double kmeansiter(array<vec>& DB, mat& codebook);
 //! ADD DOCUMENTATION HERE
-ITPP_EXPORT mat kmeans(Array<vec>& DB, int SIZE, int NOITER = 9999, bool VERBOSE = true);
+ITPP_EXPORT mat kmeans(array<vec>& DB, int SIZE, int NOITER = 9999, bool VERBOSE = true);
 //! ADD DOCUMENTATION HERE
-ITPP_EXPORT mat lbg(Array<vec>& DB, int SIZE, int NOITER = 9999, bool VERBOSE = true);
+ITPP_EXPORT mat lbg(array<vec>& DB, int SIZE, int NOITER = 9999, bool VERBOSE = true);
 
 /*!
   \ingroup sourcecoding
@@ -77,7 +77,7 @@ ITPP_EXPORT mat lbg(Array<vec>& DB, int SIZE, int NOITER = 9999, bool VERBOSE = 
   \endcode
 */
 ITPP_EXPORT mat
-    vqtrain(Array<vec>& DB, int SIZE, int NOITER, double STARTSTEP = 0.2, bool VERBOSE = true);
+    vqtrain(array<vec>& DB, int SIZE, int NOITER, double STARTSTEP = 0.2, bool VERBOSE = true);
 
 //! ADD DOCUMENTATION HERE
 ITPP_EXPORT vec sqtrain(const vec& inDB, int SIZE);

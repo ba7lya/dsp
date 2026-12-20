@@ -41,7 +41,7 @@
 
 namespace ba7lya::dsp {
 
-void STC::Hassibi_block_code(void)
+void stc::hassibi_block_code(void)
 /* This function generates the A and B matrices needed for Space-Time block codes
  * generation
    following Hassibi's approach:
@@ -68,7 +68,7 @@ void STC::Hassibi_block_code(void)
  *               channel_uses - channel uses
  */
 {
-    if (code_name == Code_Names::V_BLAST_MxN) // classical V-BLAST
+    if (code_name == code_names::V_BLAST_MxN) // classical V-BLAST
     {
         it_assert(channel_uses > 0, "Channel uses should be strictly positive");
         it_assert(em_antenna > 0, "Number of emission antenna should be strictly positive");
@@ -88,7 +88,7 @@ void STC::Hassibi_block_code(void)
         B = A;
     }
     else if (code_name
-             == Code_Names::imp_V_BLAST_MxN) // improved V-BLAST (code (31) in Hassibi's paper)
+             == code_names::imp_V_BLAST_MxN) // improved V-BLAST (code (31) in Hassibi's paper)
     {
         it_assert(em_antenna > 0, "Number of emission antenna should be strictly positive");
         it_assert(
@@ -116,7 +116,7 @@ void STC::Hassibi_block_code(void)
         }
         B = A;
     }
-    else if (code_name == Code_Names::Alamouti_2xN) // Alamouti's orthogonal code
+    else if (code_name == code_names::Alamouti_2xN) // Alamouti's orthogonal code
     {
         em_antenna = 2;   // emission antenna
         channel_uses = 2; // channel uses
@@ -131,7 +131,7 @@ void STC::Hassibi_block_code(void)
             "0  1;"
             "1  0"; // B_1; B_2
     }
-    else if (code_name == Code_Names::Switched_Alamouti_4xN) {
+    else if (code_name == code_names::Switched_Alamouti_4xN) {
         em_antenna = 4;   // emission antenna
         channel_uses = 4; // channel uses
         symb_block = 4;   // number of symbols/block
@@ -171,7 +171,7 @@ void STC::Hassibi_block_code(void)
             "0  0  1  0"; // B_1; B_2; B_3; B_4
         B *= std::sqrt(2.0);
     }
-    else if (code_name == Code_Names::Double_Alamouti_4xN) {
+    else if (code_name == code_names::Double_Alamouti_4xN) {
         em_antenna = 4;   // emission antenna
         channel_uses = 2; // channel uses
         symb_block = 4;   // number of symbols/block
@@ -193,7 +193,7 @@ void STC::Hassibi_block_code(void)
             "0  0  0  1;"
             "0  0  1  0"; // B_1; B_2; B_3; B_4
     }
-    else if (code_name == Code_Names::Jafarkhani_4xN) // Jafarkhani's quasi-orthogonal code
+    else if (code_name == code_names::Jafarkhani_4xN) // Jafarkhani's quasi-orthogonal code
     {
         em_antenna = 4;   // emission antenna
         channel_uses = 4; // channel uses
@@ -232,7 +232,7 @@ void STC::Hassibi_block_code(void)
             "0  1  0  0;"
             "1  0  0  0"; // B_1; B_2; B_3; B_4
     }
-    else if (code_name == Code_Names::Golden_2x2) // Golden code as proposed by Belfiore
+    else if (code_name == code_names::Golden_2x2) // Golden code as proposed by Belfiore
     {
         em_antenna = 2;   // emission antenna
         channel_uses = 2; // channel uses
@@ -265,7 +265,7 @@ void STC::Hassibi_block_code(void)
         B = A;
     }
     else if (code_name
-             == Code_Names::Damen_2x2) // ST code based on number theory as proposed by Damen
+             == code_names::Damen_2x2) // ST code based on number theory as proposed by Damen
     {
         em_antenna = 2;   // emission antenna
         channel_uses = 2; // channel uses
@@ -306,7 +306,7 @@ void STC::Hassibi_block_code(void)
         B = A;
     }
     else if (code_name
-             == Code_Names::ortho34_3xN) // rate 3/4 orthogonal code (mutual information 5.13
+             == code_names::ortho34_3xN) // rate 3/4 orthogonal code (mutual information 5.13
                                          // bits/channel use at rho=20 dB)
     {
         em_antenna = 3;   // emission antenna
@@ -340,7 +340,7 @@ void STC::Hassibi_block_code(void)
             "0 1 0"; // B_1; B_2; B_3
         B /= std::sqrt(double(4) / double(3));
     }
-    else if (code_name == Code_Names::LD36_3xN) //(36) LD code with mutual info. 6.25bits/channel
+    else if (code_name == code_names::LD36_3xN) //(36) LD code with mutual info. 6.25bits/channel
                                                 //use at rho=20dB
     {
         em_antenna = 3;   // emission antenna
@@ -447,7 +447,7 @@ void STC::Hassibi_block_code(void)
         B(15, 2) = 0; // B_4
     }
     else if (code_name
-             == Code_Names::LD37_3xN) //(37) LD code 3-antenna LD code obtained from the symetrical
+             == code_names::LD37_3xN) //(37) LD code 3-antenna LD code obtained from the symetrical
                                       //concatenation of 3 2-antenna orthogonal design
     {
         em_antenna = 3;   // emission antenna
@@ -529,7 +529,7 @@ void STC::Hassibi_block_code(void)
             "1  0  0"; // B_1; B_2; B_3; B_4; B_5; B_6
         B *= std::sqrt(double(3) / double(2));
     }
-    else if (code_name == Code_Names::LD39_3xN) {
+    else if (code_name == code_names::LD39_3xN) {
         em_antenna = 3;   // emission antenna
         channel_uses = 6; // channel uses
         symb_block = 6;   // number of symbols/block
@@ -756,7 +756,7 @@ void STC::Hassibi_block_code(void)
     else { it_assert(false, "Unknown code name."); }
 }
 
-itpp::cmat STC::encode(const itpp::cvec& symb)
+itpp::cmat stc::encode(const itpp::cvec& symb)
 // LD code generation (symb_block symbols go to an channel_uses x em_antennas matrix) following
 // Hassibi's approach
 {
@@ -782,7 +782,7 @@ itpp::cmat STC::encode(const itpp::cvec& symb)
     return S;
 }
 
-itpp::cmat STC::diag_pow(const itpp::cmat& in_mat, double in_exp)
+itpp::cmat stc::diag_pow(const itpp::cmat& in_mat, double in_exp)
 // first input should be a diagonal square matrix with complex elements
 {
     register int n;
@@ -793,7 +793,7 @@ itpp::cmat STC::diag_pow(const itpp::cmat& in_mat, double in_exp)
     return out_mat;
 }
 
-itpp::mat STC::mat_pow(const itpp::mat& in_mat, int in_exp)
+itpp::mat stc::mat_pow(const itpp::mat& in_mat, int in_exp)
 // square matrix power of integer exponent
 {
     if (in_exp == 0) { return itpp::eye(in_mat.rows()); }

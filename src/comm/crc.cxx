@@ -43,7 +43,7 @@
 
 namespace ba7lya::dsp {
 
-void CRC_Code::set_generator(const bvec& poly) {
+void crc_code::set_generator(const bvec& poly) {
     // it_assert(poly(0) == 1 && poly(poly.size()-1) == 1, "CRC_Code::set_polynomial: not a valid
     // polynomial");
     it_assert(poly(0) == 1, "CRC_Code::set_polynomial: not a valid polynomial");
@@ -76,7 +76,7 @@ std::string crccode[18][2] = {
 
 //! \endcond
 
-void CRC_Code::set_code(const std::string& code) {
+void crc_code::set_code(const std::string& code) {
     bvec poly;
     for (int i = 0; i < 18; i++) {
         if (crccode[i][0] == code) { poly = bvec(crccode[i][1]); }
@@ -92,7 +92,7 @@ void CRC_Code::set_code(const std::string& code) {
 }
 
 // Not optimized for speed!
-void CRC_Code::parity(const bvec& in_bits, bvec& out) const {
+void crc_code::parity(const bvec& in_bits, bvec& out) const {
     bvec temp = concat(in_bits, zeros_b(no_parity));
 
     for (int i = 0; i < temp.size() - polynomial.size() + 1; i++) {
@@ -105,7 +105,7 @@ void CRC_Code::parity(const bvec& in_bits, bvec& out) const {
 }
 
 // Not optimized for speed
-bool CRC_Code::check_parity(const bvec& coded_bits) const {
+bool crc_code::check_parity(const bvec& coded_bits) const {
     int n = coded_bits.size();
     bvec temp;
 
@@ -122,25 +122,25 @@ bool CRC_Code::check_parity(const bvec& coded_bits) const {
     else { return false; }
 }
 
-void CRC_Code::encode(const bvec& in_bits, bvec& out) const {
+void crc_code::encode(const bvec& in_bits, bvec& out) const {
     bvec p;
     parity(in_bits, p);
     out = concat(in_bits, p);
 }
 
-bvec CRC_Code::encode(const bvec& in_bits) const {
+bvec crc_code::encode(const bvec& in_bits) const {
     bvec temp;
     encode(in_bits, temp);
     return temp;
 }
 
-bool CRC_Code::decode(const bvec& coded_bits, bvec& out) const {
+bool crc_code::decode(const bvec& coded_bits, bvec& out) const {
     out = coded_bits(0, coded_bits.size() - no_parity - 1);
     if (check_parity(coded_bits)) { return true; }
     else { return false; }
 }
 
-bool CRC_Code::decode(bvec& coded_bits) const {
+bool crc_code::decode(bvec& coded_bits) const {
     // coded_bits = coded_bits(0, coded_bits.size()-no_parity-1); <-- OLD CODE
     if (check_parity(coded_bits)) { return true; }
     else { return false; }

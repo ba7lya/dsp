@@ -14,7 +14,7 @@ namespace ba7lya::dsp {
 ///
 /// @brief 重排选项
 ///
-enum class SpectrumLayout {
+enum class spectrum_layout {
     STANDARD, ///< 标准格式 [0, fs/2, -fs/2, 0)
     SHIFTED   ///< 零频居中 [-fs/2, 0, fs/2)
 };
@@ -22,7 +22,7 @@ enum class SpectrumLayout {
 ///
 /// @brief 频谱数据容器
 ///
-class SpectrumData {
+class chart_spectrum_data {
 public:
     /// @brief 获取指定频率范围的索引
     std::pair<size_t, size_t> get_freq_range(double f_low, double f_high) const;

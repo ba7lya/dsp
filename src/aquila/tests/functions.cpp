@@ -14,19 +14,19 @@ SUITE(Functions)
 
     TEST(DecibelConversion)
     {
-        double decibel = Aquila::dB(10.0);
+        double decibel = Aquila::db(10.0);
         CHECK_CLOSE(20.0, decibel, 0.000001);
     }
 
     TEST(ComplexDecibelConversion)
     {
-        double decibel = Aquila::dB(Aquila::ComplexType(0.0, 10.0));
+        double decibel = Aquila::db(Aquila::ComplexType(0.0, 10.0));
         CHECK_CLOSE(20.0, decibel, 0.000001);
     }
 
     TEST(ReferenceDecibelConversion)
     {
-        double decibel = Aquila::dB(1000.0, 10.0);
+        double decibel = Aquila::db(1000.0, 10.0);
         CHECK_CLOSE(40.0, decibel, 0.000001);
     }
 
@@ -61,73 +61,73 @@ SUITE(Functions)
     {
         for (std::size_t i = 0; i < 1000; ++i)
         {
-            double x = Aquila::randomDouble();
+            double x = Aquila::random_double();
             CHECK(x < 1.0);
         }
     }
 
     TEST(IsPowerOf2ForNonPowers)
     {
-        CHECK(!Aquila::isPowerOf2(0));
-        CHECK(!Aquila::isPowerOf2(3));
-        CHECK(!Aquila::isPowerOf2(15));
-        CHECK(!Aquila::isPowerOf2(247));
-        CHECK(!Aquila::isPowerOf2(32769));
+        CHECK(!Aquila::is_power_of2(0));
+        CHECK(!Aquila::is_power_of2(3));
+        CHECK(!Aquila::is_power_of2(15));
+        CHECK(!Aquila::is_power_of2(247));
+        CHECK(!Aquila::is_power_of2(32769));
     }
 
     TEST(IsPowerOf2ForPowers)
     {
-        CHECK(Aquila::isPowerOf2(1));
-        CHECK(Aquila::isPowerOf2(2));
-        CHECK(Aquila::isPowerOf2(16));
-        CHECK(Aquila::isPowerOf2(1024));
-        CHECK(Aquila::isPowerOf2(32768));
-        CHECK(Aquila::isPowerOf2(1152921504606846976ul));
+        CHECK(Aquila::is_power_of2(1));
+        CHECK(Aquila::is_power_of2(2));
+        CHECK(Aquila::is_power_of2(16));
+        CHECK(Aquila::is_power_of2(1024));
+        CHECK(Aquila::is_power_of2(32768));
+        CHECK(Aquila::is_power_of2(1152921504606846976ul));
     }
 
     TEST(NextPowerOf2)
     {
-        CHECK_EQUAL(2, Aquila::nextPowerOf2(1));
-        CHECK_EQUAL(4, Aquila::nextPowerOf2(3));
-        CHECK_EQUAL(1024, Aquila::nextPowerOf2(513));
-        CHECK_EQUAL(16384, Aquila::nextPowerOf2(10000));
-        CHECK_EQUAL(65536, Aquila::nextPowerOf2(44100));
-        CHECK_EQUAL(1152921504606846976ul, Aquila::nextPowerOf2(576460752303423489ul));
+        CHECK_EQUAL(2, Aquila::next_power_of2(1));
+        CHECK_EQUAL(4, Aquila::next_power_of2(3));
+        CHECK_EQUAL(1024, Aquila::next_power_of2(513));
+        CHECK_EQUAL(16384, Aquila::next_power_of2(10000));
+        CHECK_EQUAL(65536, Aquila::next_power_of2(44100));
+        CHECK_EQUAL(1152921504606846976ul, Aquila::next_power_of2(576460752303423489ul));
     }
 
     TEST(EuclideanDistanceToItself)
     {
-        double distance = Aquila::euclideanDistance(v1, v1);
+        double distance = Aquila::euclidean_distance(v1, v1);
         CHECK_CLOSE(0.0, distance, 0.000001);
     }
 
     TEST(EuclideanDistance)
     {
-        double distance = Aquila::euclideanDistance(v1, v2);
+        double distance = Aquila::euclidean_distance(v1, v2);
         CHECK_CLOSE(1.732051, distance, 0.000001);
     }
 
     TEST(ManhattanDistanceToItself)
     {
-        double distance = Aquila::manhattanDistance(v1, v1);
+        double distance = Aquila::manhattan_distance(v1, v1);
         CHECK_CLOSE(0.0, distance, 0.000001);
     }
 
     TEST(ManhattanDistance)
     {
-        double distance = Aquila::manhattanDistance(v1, v2);
+        double distance = Aquila::manhattan_distance(v1, v2);
         CHECK_CLOSE(3.0, distance, 0.000001);
     }
 
     TEST(ChebyshevDistanceToItself)
     {
-        double distance = Aquila::chebyshevDistance(v1, v1);
+        double distance = Aquila::chebyshev_distance(v1, v1);
         CHECK_CLOSE(0.0, distance, 0.000001);
     }
 
     TEST(ChebyshevDistance)
     {
-        double distance = Aquila::chebyshevDistance(v1, v2);
+        double distance = Aquila::chebyshev_distance(v1, v2);
         CHECK_CLOSE(1.0, distance, 0.000001);
     }
 

@@ -87,86 +87,86 @@ namespace ba7lya::dsp {
  * TTCPSegment
   @author Bodamer
 */
-class Sequence_Number {
+class sequence_number {
 public:
     //! Default constructor
-    Sequence_Number()
+    sequence_number()
         : seq(0) {}
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number(const Sequence_Number& n)
+    sequence_number(const sequence_number& n)
         : seq(n.seq) {}
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number& operator=(const Sequence_Number& n) {
+    sequence_number& operator=(const sequence_number& n) {
         seq = n.seq;
         return *this;
     }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number& operator=(const int& rep) {
+    sequence_number& operator=(const int& rep) {
         seq = rep;
         return *this;
     }
 
     // relational operators
     //! ADD DOCUMENTATION HERE
-    bool operator==(const Sequence_Number& n) const { return seq == n.seq; }
+    bool operator==(const sequence_number& n) const { return seq == n.seq; }
 
     //! ADD DOCUMENTATION HERE
-    bool operator!=(const Sequence_Number& n) const { return seq != n.seq; }
+    bool operator!=(const sequence_number& n) const { return seq != n.seq; }
 
     //! ADD DOCUMENTATION HERE
-    bool operator>(const Sequence_Number& n) const { return (seq - n.seq) > 0; }
+    bool operator>(const sequence_number& n) const { return (seq - n.seq) > 0; }
 
     //! ADD DOCUMENTATION HERE
-    bool operator>=(const Sequence_Number& n) const { return (seq - n.seq) >= 0; }
+    bool operator>=(const sequence_number& n) const { return (seq - n.seq) >= 0; }
 
     //! ADD DOCUMENTATION HERE
-    bool operator<(const Sequence_Number& n) const { return (seq - n.seq) < 0; }
+    bool operator<(const sequence_number& n) const { return (seq - n.seq) < 0; }
 
     //! ADD DOCUMENTATION HERE
-    bool operator<=(const Sequence_Number& n) const { return (seq - n.seq) <= 0; }
+    bool operator<=(const sequence_number& n) const { return (seq - n.seq) <= 0; }
 
     // addition and subtraction
     //! ADD DOCUMENTATION HERE
-    Sequence_Number operator+(const int n) const { return Sequence_Number(seq + n); }
+    sequence_number operator+(const int n) const { return sequence_number(seq + n); }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number& operator+=(const int n) {
+    sequence_number& operator+=(const int n) {
         seq += n;
         return *this;
     }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number operator-(const int n) const { return Sequence_Number(seq - n); }
+    sequence_number operator-(const int n) const { return sequence_number(seq - n); }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number& operator-=(const int n) {
+    sequence_number& operator-=(const int n) {
         seq -= n;
         return *this;
     }
 
     //! ADD DOCUMENTATION HERE
-    int operator-(const Sequence_Number& n) const { return seq - n.seq; }
+    int operator-(const sequence_number& n) const { return seq - n.seq; }
 
     //! Access to internal representation
     int value() const { return seq; }
 
     //! ADD DOCUMENTATION HERE
-    friend Sequence_Number operator+(const int n1, const Sequence_Number& n2) {
-        return Sequence_Number(n1 + n2.seq);
+    friend sequence_number operator+(const int n1, const sequence_number& n2) {
+        return sequence_number(n1 + n2.seq);
     }
 
     //! ADD DOCUMENTATION HERE
-    friend std::ostream& operator<<(std::ostream& os, const Sequence_Number& n) {
+    friend std::ostream& operator<<(std::ostream& os, const sequence_number& n) {
         os << n.seq;
         return os;
     }
 
 protected:
     //! ADD DOCUMENTATION HERE
-    Sequence_Number(int n)
+    sequence_number(int n)
         : seq(n) {}
 
     //! ADD DOCUMENTATION HERE
@@ -174,12 +174,12 @@ protected:
 };
 
 //! ADD DOCUMENTATION HERE
-inline const Sequence_Number& min(const Sequence_Number& n1, const Sequence_Number& n2) {
+inline const sequence_number& min(const sequence_number& n1, const sequence_number& n2) {
     return (n1 < n2) ? n1 : n2;
 }
 
 //! ADD DOCUMENTATION HERE
-inline const Sequence_Number& max(const Sequence_Number& n1, const Sequence_Number& n2) {
+inline const sequence_number& max(const sequence_number& n1, const sequence_number& n2) {
     return (n1 > n2) ? n1 : n2;
 }
 
@@ -203,49 +203,49 @@ inline const Sequence_Number& max(const Sequence_Number& n1, const Sequence_Numb
  * Lorang
   @author Bodamer
 */
-class TCP_Segment {
+class tcp_segment {
 public:
     //! ADD DOCUMENTATION HERE
-    TCP_Segment();
+    tcp_segment();
     //! ADD DOCUMENTATION HERE
-    TCP_Segment(const Sequence_Number& sn_begin, const Sequence_Number& sn_end);
+    tcp_segment(const sequence_number& sn_begin, const sequence_number& sn_end);
     //! ADD DOCUMENTATION HERE
-    TCP_Segment(const TCP_Segment& segment);
+    tcp_segment(const tcp_segment& segment);
 
     // modification
     //! ADD DOCUMENTATION HERE
-    TCP_Segment& operator=(const TCP_Segment& segment);
+    tcp_segment& operator=(const tcp_segment& segment);
     //! ADD DOCUMENTATION HERE
-    void set_begin(const Sequence_Number& sn);
+    void set_begin(const sequence_number& sn);
     //! ADD DOCUMENTATION HERE
-    void set_end(const Sequence_Number& sn);
+    void set_end(const sequence_number& sn);
     //! ADD DOCUMENTATION HERE
-    void combine(const TCP_Segment& segment);
+    void combine(const tcp_segment& segment);
 
     // query
     //! ADD DOCUMENTATION HERE
-    bool operator==(const TCP_Segment& segment) const;
+    bool operator==(const tcp_segment& segment) const;
     //! ADD DOCUMENTATION HERE
-    bool operator!=(const TCP_Segment& segment) const;
+    bool operator!=(const tcp_segment& segment) const;
     //! ADD DOCUMENTATION HERE
-    bool can_be_combined(const TCP_Segment& segment) const;
+    bool can_be_combined(const tcp_segment& segment) const;
     //! ADD DOCUMENTATION HERE
-    bool is_contained(const TCP_Segment& segment) const;
+    bool is_contained(const tcp_segment& segment) const;
     //! ADD DOCUMENTATION HERE
     unsigned length() const;
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number begin() const { return seq_begin; }
+    sequence_number begin() const { return seq_begin; }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number end() const { return seq_end; }
+    sequence_number end() const { return seq_end; }
 
     //! ADD DOCUMENTATION HERE
-    friend std::ostream& operator<<(std::ostream& os, const TCP_Segment& segment);
+    friend std::ostream& operator<<(std::ostream& os, const tcp_segment& segment);
 
 protected:
-    Sequence_Number seq_begin; /**< \brief no. of first byte of segment */
-    Sequence_Number seq_end;   /**< \brief no. of last byte of segment + 1 */
+    sequence_number seq_begin; /**< \brief no. of first byte of segment */
+    sequence_number seq_end;   /**< \brief no. of last byte of segment + 1 */
 };
 
 /*!
@@ -278,23 +278,23 @@ protected:
   @author Lorang
   @author Bodamer
 */
-class TCP_Packet : public itpp::Packet {
+class tcp_packet : public itpp::packet {
 public:
     //! ADD DOCUMENTATION HERE
-    TCP_Packet();
+    tcp_packet();
     //! ADD DOCUMENTATION HERE
-    TCP_Packet(const TCP_Packet& packet);
+    tcp_packet(const tcp_packet& packet);
     //! ADD DOCUMENTATION HERE
-    virtual ~TCP_Packet();
+    virtual ~tcp_packet();
     //! ADD DOCUMENTATION HERE
-    virtual TCP_Packet& clone() const;
+    virtual tcp_packet& clone() const;
 
     // TCP window mechanism
     //! ADD DOCUMENTATION HERE
-    void set_segment(const TCP_Segment& seg) { fSegment = seg; }
+    void set_segment(const tcp_segment& seg) { fSegment = seg; }
 
     //! ADD DOCUMENTATION HERE
-    TCP_Segment get_segment() const { return fSegment; }
+    tcp_segment get_segment() const { return fSegment; }
 
     //! ADD DOCUMENTATION HERE
     void set_wnd(unsigned val) { fWnd = val; }
@@ -303,10 +303,10 @@ public:
     unsigned get_wnd() const { return fWnd; }
 
     //! ADD DOCUMENTATION HERE
-    void set_ACK(Sequence_Number val) { fACK = val; }
+    void set_ack(sequence_number val) { fACK = val; }
 
     //! ADD DOCUMENTATION HERE
-    Sequence_Number get_ACK() const { return fACK; }
+    sequence_number get_ack() const { return fACK; }
 
     // session control
     //! ADD DOCUMENTATION HERE
@@ -334,8 +334,8 @@ public:
         unsigned recWnd,
         unsigned cWnd,
         double estRTT,
-        Sequence_Number sndUna,
-        Sequence_Number sndNxt,
+        sequence_number sndUna,
+        sequence_number sndNxt,
         bool isRtx
     );
     //! ADD DOCUMENTATION HERE
@@ -347,29 +347,29 @@ protected:
     //! ADD DOCUMENTATION HERE
     unsigned fSourcePort;
 
-    TCP_Segment fSegment; /**< \brief data segment to be transmitted */
-    Sequence_Number fACK; /**< \brief acknowledgment (next expected sn) */
+    tcp_segment fSegment; /**< \brief data segment to be transmitted */
+    sequence_number fACK; /**< \brief acknowledgment (next expected sn) */
     unsigned fWnd;        /**< \brief window size (advertised by receiver) */
     int fSessionId;       /**< \brief session identifier */
 
     // Tracing
 
     //! ADD DOCUMENTATION HERE
-    struct TDebugInfo {
+    struct t_debug_info {
         unsigned fSSThresh;      //!< ADD DOCUMENTATION HERE
         unsigned fRecWnd;        //!< ADD DOCUMENTATION HERE
         unsigned fCWnd;          //!< ADD DOCUMENTATION HERE
         double fRTTEstimate;     //!< ADD DOCUMENTATION HERE
-        Sequence_Number fSndUna; //!< ADD DOCUMENTATION HERE
-        Sequence_Number fSndNxt; //!< ADD DOCUMENTATION HERE
+        sequence_number fSndUna; //!< ADD DOCUMENTATION HERE
+        sequence_number fSndNxt; //!< ADD DOCUMENTATION HERE
         bool fRtxFlag;           //!< ADD DOCUMENTATION HERE
     };
 
     //! ADD DOCUMENTATION HERE
-    TDebugInfo* fInfo;
+    t_debug_info* fInfo;
 
     //! ADD DOCUMENTATION HERE
-    friend std::ostream& operator<<(std::ostream&, TCP_Packet&);
+    friend std::ostream& operator<<(std::ostream&, tcp_packet&);
 };
 
 /*!
@@ -424,13 +424,13 @@ protected:
   @author Lorang
   @author Bodamer
 */
-class TCP_Sender {
+class tcp_sender {
 public:
     //! ADD DOCUMENTATION HERE
-    TCP_Sender(int label);
+    tcp_sender(int label);
 
     //! ADD DOCUMENTATION HERE
-    virtual ~TCP_Sender();
+    virtual ~tcp_sender();
 
     // connection control
     //! ADD DOCUMENTATION HERE
@@ -451,13 +451,13 @@ public:
     virtual void save_trace(std::string filename);
 
     //! ADD DOCUMENTATION HERE
-    Signal<itpp::Packet*> tcp_send;
+    signal<itpp::packet*> tcp_send;
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Sender, itpp::Packet*> tcp_receive_ack;
+    slot<tcp_sender, itpp::packet*> tcp_receive_ack;
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Sender, itpp::Packet*> tcp_socket_write;
+    slot<tcp_sender, itpp::packet*> tcp_socket_write;
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Sender, std::string> tcp_release;
+    slot<tcp_sender, std::string> tcp_release;
 
     // Signal<itpp::Packet*> TcpSendSignal;
     // Slot<TCP_Sender, itpp::Packet*> TcpRecvAckSlot;
@@ -465,33 +465,33 @@ public:
     // Slot<TCP_Sender, string> ReleaseSlot;
 
 private:
-    std::queue<itpp::Packet*> SocketWriteQueue;
+    std::queue<itpp::packet*> SocketWriteQueue;
 
-    virtual void InitStatistics();                   /**< \brief  reset statistic counters */
-    virtual void HandleACK(TCP_Packet&);             /**< \brief  process incoming ACK */
-    virtual void SendNewData(bool skipSWSA = false); /**< \brief  send new data */
-    virtual void UnaRetransmit();                    /**< \brief  TO or fast retransmit */
-    virtual void FinishFastRecovery();               /**< \brief  actions at end of fast recovery */
-    virtual void ReduceSSThresh();                   /**< \brief  halving on dup ACK or TO */
-    virtual void SendMsg(TCP_Packet& msg);           /**< \brief  access to network */
-    virtual void HandleRtxTimeout(Ttype);            /**< \brief  what to do after Timeout */
-    virtual void IdleCheck();              /**< \brief  check whether SSR after idle is done */
-    virtual void HandleSWSATimeout(Ttype); /**< \brief  handler for SWSA/Nagle timer */
-    virtual unsigned GetNextSegmentSize(const Sequence_Number& begin);
-    virtual unsigned SendWindow() const; /**< \brief  min of CWnd, MaxCWnd and RecWnd */
-    virtual double CalcRTOValue() const; /**< \brief  value for rtx timer */
-    virtual void SetRtxTimer();
-    virtual void UpdateRTTVariables(double sampleRTT); /**< \brief  evaluate RTT measuremnt */
-    virtual void TraceCWnd();
-    virtual void TraceSentSeqNo(const Sequence_Number sn);
-    virtual void TraceACKedSeqNo(const Sequence_Number sn);
-    virtual void TraceRTTVariables(double sampleRTT);
-    virtual void TraceSSThresh();
-    virtual std::string GenerateFilename();
+    virtual void init_statistics();                   /**< \brief  reset statistic counters */
+    virtual void handle_ack(tcp_packet&);             /**< \brief  process incoming ACK */
+    virtual void send_new_data(bool skipSWSA = false); /**< \brief  send new data */
+    virtual void una_retransmit();                    /**< \brief  TO or fast retransmit */
+    virtual void finish_fast_recovery();               /**< \brief  actions at end of fast recovery */
+    virtual void reduce_ss_thresh();                   /**< \brief  halving on dup ACK or TO */
+    virtual void send_msg(tcp_packet& msg);           /**< \brief  access to network */
+    virtual void handle_rtx_timeout(Ttype);            /**< \brief  what to do after Timeout */
+    virtual void idle_check();              /**< \brief  check whether SSR after idle is done */
+    virtual void handle_swsa_timeout(Ttype); /**< \brief  handler for SWSA/Nagle timer */
+    virtual unsigned get_next_segment_size(const sequence_number& begin);
+    virtual unsigned send_window() const; /**< \brief  min of CWnd, MaxCWnd and RecWnd */
+    virtual double calc_rto_value() const; /**< \brief  value for rtx timer */
+    virtual void set_rtx_timer();
+    virtual void update_rtt_variables(double sampleRTT); /**< \brief  evaluate RTT measuremnt */
+    virtual void trace_c_wnd();
+    virtual void trace_sent_seq_no(const sequence_number sn);
+    virtual void trace_ac_ked_seq_no(const sequence_number sn);
+    virtual void trace_rtt_variables(double sampleRTT);
+    virtual void trace_ss_thresh();
+    virtual std::string generate_filename();
 
-    void StopTransientPhase(); /**< \brief reset statistic counters */
+    void stop_transient_phase(); /**< \brief reset statistic counters */
 
-    enum eTCPVersion { kTahoe, kReno, kNewReno };
+    enum e_tcp_version { kTahoe, kReno, kNewReno };
 
     virtual void set_label(int label);
 
@@ -499,11 +499,11 @@ private:
     unsigned fLabel; // end point identification also used at receiver
 
     // message handling
-    virtual void HandleUserMessageIndication(itpp::Packet* user_data);
-    virtual void ReceiveMessageFromNet(itpp::Packet* msg);
+    virtual void handle_user_message_indication(itpp::packet* user_data);
+    virtual void receive_message_from_net(itpp::packet* msg);
 
     // parameters parsed from input file
-    eTCPVersion fTCPVersion;          // one of Reno, Tahoe, NewReno
+    e_tcp_version fTCPVersion;          // one of Reno, Tahoe, NewReno
     unsigned fMSS;                    // maximum segment size
     unsigned fTCPIPHeaderLength;      /**< \brief additional msg length (normally 40 bytes) */
     double fInitialRTT;               /**< \brief RTT assumed before first measurement */
@@ -535,24 +535,24 @@ private:
     int fSessionId; /**< \brief is increased when Release is called */
 
     // TCP flow control (RFC 793)
-    Sequence_Number fSndUna;  // lowest unacknowledged sn
-    Sequence_Number fSndNxt;  // next byte to be sent
-    Sequence_Number fSndMax;  /**< \brief highest byte that has been sent +1 */
+    sequence_number fSndUna;  // lowest unacknowledged sn
+    sequence_number fSndNxt;  // next byte to be sent
+    sequence_number fSndMax;  /**< \brief highest byte that has been sent +1 */
     unsigned fRecWnd;         // receiver advertised window
     unsigned fMaxRecWnd;      /**< \brief maximum observed rec. window */
-    Sequence_Number fUserNxt; // next byte to be received from user
+    sequence_number fUserNxt; // next byte to be received from user
 
     // TCP congestion avoidance (RFC 2581, RFC 2001, RFC 2582)
     unsigned fCWnd;                  // congestion window
     unsigned fSSThresh;              /**< \brief threshold between slow start and cong. avoid. */
     unsigned fDupACKCnt;             /**< \brief counter for duplicate ACKs */
-    Sequence_Number fRecoveryDupACK; /**< \brief sndmax on 3rd dup ACK (see RFC 2582) */
-    Sequence_Number fRecoveryTO;     /**< \brief sndmax on TO (see RFC 2582) */
+    sequence_number fRecoveryDupACK; /**< \brief sndmax on 3rd dup ACK (see RFC 2582) */
+    sequence_number fRecoveryTO;     /**< \brief sndmax on TO (see RFC 2582) */
 
     // TCP timers
-    TTimer<TCP_Sender> fRtxTimer;  /**< \brief retransmission timer */
-    Sequence_Number fTimUna;       /**< \brief byte rtx timer is running for */
-    TTimer<TCP_Sender> fSWSATimer; /**< \brief SWSA/Nagle timer */
+    t_timer<tcp_sender> fRtxTimer;  /**< \brief retransmission timer */
+    sequence_number fTimUna;       /**< \brief byte rtx timer is running for */
+    t_timer<tcp_sender> fSWSATimer; /**< \brief SWSA/Nagle timer */
     int fBackoff;                  /**< \brief backoff for rtx timer */
     bool fPendingBackoffReset;     /**< \brief reset backoff on next new ACK */
     Ttype fLastSendTime;           /**< \brief idle detection for SSR */
@@ -561,7 +561,7 @@ private:
     double fSRTT;              /**< \brief smoothed mean round trip time */
     double fRTTVar;            /**< \brief variance of RTT time */
     double fRTTEstimate;       /**< \brief created from SRTT, RTTVar and gran. */
-    Sequence_Number fRTTMByte; /**< \brief byte for which RTTM is running */
+    sequence_number fRTTMByte; /**< \brief byte for which RTTM is running */
     bool fRTTMPending;         /**< \brief is currently RTTN running? */
     double fRTTMStartTime;     /**< \brief beginning of a measurement */
 
@@ -627,34 +627,34 @@ private:
  * Bodamer
   @author Kutter
 */
-class TCP_Receiver_Buffer {
+class tcp_receiver_buffer {
 public:
     //! ADD DOCUMENTATION HERE
-    TCP_Receiver_Buffer();
+    tcp_receiver_buffer();
     //! ADD DOCUMENTATION HERE
-    TCP_Receiver_Buffer(const TCP_Receiver_Buffer&);
+    tcp_receiver_buffer(const tcp_receiver_buffer&);
     //! ADD DOCUMENTATION HERE
-    ~TCP_Receiver_Buffer();
+    ~tcp_receiver_buffer();
 
     void reset(); /**< \brief clears internal list structure */
 
-    void write(TCP_Segment newBlock); /**< \brief add segment to the queue */
+    void write(tcp_segment newBlock); /**< \brief add segment to the queue */
     void read(unsigned noOfBytes);    /**< \brief read up to "noOfBytes" bytes from queue */
 
     unsigned first_block_size() const;     /**< \brief size of first complete block */
-    Sequence_Number first_byte() const;    /**< \brief first byte stored or missing */
-    Sequence_Number last_byte() const;     /**< \brief highest byte received (+1) */
-    Sequence_Number next_expected() const; /**< \brief first byte missing */
+    sequence_number first_byte() const;    /**< \brief first byte stored or missing */
+    sequence_number last_byte() const;     /**< \brief highest byte received (+1) */
+    sequence_number next_expected() const; /**< \brief first byte missing */
     //! ADD DOCUMENTATION HERE
     unsigned window() const;
 
     std::ostream& info(std::ostream& os, int detail = 0) const; /**< \brief print info */
 
 protected:
-    Sequence_Number fFirstByte; /**< \brief first byte stored or missing */
+    sequence_number fFirstByte; /**< \brief first byte stored or missing */
 
     //! ADD DOCUMENTATION HERE
-    std::list<TCP_Segment> fBufList;
+    std::list<tcp_segment> fBufList;
 };
 
 /*!
@@ -702,12 +702,12 @@ protected:
 
  * @author Bodamer
 */
-class TCP_Receiver {
+class tcp_receiver {
 public:
     //! ADD DOCUMENTATION HERE
-    TCP_Receiver(int label);
+    tcp_receiver(int label);
     //! ADD DOCUMENTATION HERE
-    virtual ~TCP_Receiver();
+    virtual ~tcp_receiver();
 
     // name  connection control
     //! ADD DOCUMENTATION HERE
@@ -716,7 +716,7 @@ public:
     virtual void release(std::string trace_filename = "");
 
     // message handling
-    itpp::Packet& get_user_message(); /**< \brief called by higher layer */
+    itpp::packet& get_user_message(); /**< \brief called by higher layer */
     bool is_user_message_available(); /**< \brief called by higher layer */
 
     //! ADD DOCUMENTATION HERE
@@ -729,29 +729,29 @@ public:
     virtual void save_trace(std::string filename);
 
     //! ADD DOCUMENTATION HERE
-    Signal<itpp::Packet*> tcp_send_ack;
+    signal<itpp::packet*> tcp_send_ack;
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Receiver, itpp::Packet*> tcp_receive;
-    Signal<int> tcp_new_data; /**< \brief indicate new data to higher layer */
+    slot<tcp_receiver, itpp::packet*> tcp_receive;
+    signal<int> tcp_new_data; /**< \brief indicate new data to higher layer */
     //! ADD DOCUMENTATION HERE
-    Slot<TCP_Receiver, std::string> tcp_release;
+    slot<tcp_receiver, std::string> tcp_release;
 
 private:
-    void IndicateUserMessage(); /**< \brief indicate new data to higher layer */
-    virtual void ReceiveMessageFromNet(itpp::Packet* msg); /**< \brief  receive from network */
+    void indicate_user_message(); /**< \brief indicate new data to higher layer */
+    virtual void receive_message_from_net(itpp::packet* msg); /**< \brief  receive from network */
 
-    virtual void ReceiveDataPacket(TCP_Packet& packet); /**< \brief  receive TCP packet */
-    virtual void SendACK(bool);                /**< \brief  send an ACK if necessary or enforced */
-    virtual void ScheduleACKMessage();         /**< \brief  prepare ACK message for sending */
-    virtual void SendACKMessage(Ttype);        /**< \brief  called by ACK scheduling timer */
-    virtual void DelayedACKHandler(Ttype);     /**< \brief  handler for delayed ACK timer */
-    virtual void PeriodicACKHandler(Ttype);    /**< \brief  handler for periodic ACK timer */
-    virtual void HandleEndOfProcessing(Ttype); /**< \brief  handler for user msg proc. */
-    virtual void TraceReceivedSeqNo(const Sequence_Number& sn);
-    virtual std::string GenerateFilename();
+    virtual void receive_data_packet(tcp_packet& packet); /**< \brief  receive TCP packet */
+    virtual void send_ack(bool);                /**< \brief  send an ACK if necessary or enforced */
+    virtual void schedule_ack_message();         /**< \brief  prepare ACK message for sending */
+    virtual void send_ack_message(Ttype);        /**< \brief  called by ACK scheduling timer */
+    virtual void delayed_ack_handler(Ttype);     /**< \brief  handler for delayed ACK timer */
+    virtual void periodic_ack_handler(Ttype);    /**< \brief  handler for periodic ACK timer */
+    virtual void handle_end_of_processing(Ttype); /**< \brief  handler for user msg proc. */
+    virtual void trace_received_seq_no(const sequence_number& sn);
+    virtual std::string generate_filename();
 
     // basic variables
-    TCP_Receiver_Buffer fReceiverBuffer;
+    tcp_receiver_buffer fReceiverBuffer;
     unsigned fLabel;
 
     // parameters read by the parser
@@ -773,21 +773,21 @@ private:
     bool fDebug;                 /**< \brief print additional information */
 
     // specific TCP variables
-    Sequence_Number fAdvRcvNxt; /**< \brief advertised next expected byte (ACK) */
+    sequence_number fAdvRcvNxt; /**< \brief advertised next expected byte (ACK) */
     unsigned fAdvRcvWnd;        /**< \brief advertised receiver window */
 
     // session management
     int fSessionId; /**< \brief increased by 1 on connection release */
 
     // ACK timers
-    TTimer<TCP_Receiver> fDelayedACKTimer;  /**< \brief timer for delayed ACK */
-    TTimer<TCP_Receiver> fPeriodicACKTimer; /**< \brief timer for periodic ACKs */
-    TTimer<TCP_Receiver> fACKSchedulingTimer;
-    TCP_Packet* fWaitingACKMsg;
+    t_timer<tcp_receiver> fDelayedACKTimer;  /**< \brief timer for delayed ACK */
+    t_timer<tcp_receiver> fPeriodicACKTimer; /**< \brief timer for periodic ACKs */
+    t_timer<tcp_receiver> fACKSchedulingTimer;
+    tcp_packet* fWaitingACKMsg;
 
     // user data delivery
-    Packet* fUserMessage;
-    TTimer<TCP_Receiver> fUserBlockProcTimer;
+    packet* fUserMessage;
+    t_timer<tcp_receiver> fUserBlockProcTimer;
 
     // statistic counters
     ivec received_seq_num_val;
@@ -797,18 +797,18 @@ private:
 
 // ------------------------------- Inline definitions ---------------------------------------------
 
-inline Sequence_Number TCP_Receiver_Buffer::first_byte() const { return fFirstByte; }
+inline sequence_number tcp_receiver_buffer::first_byte() const { return fFirstByte; }
 
-inline Sequence_Number TCP_Receiver_Buffer::last_byte() const {
+inline sequence_number tcp_receiver_buffer::last_byte() const {
     if (fBufList.empty()) { return fFirstByte; }
     else { return fBufList.back().end(); }
 }
 
-inline Sequence_Number TCP_Receiver_Buffer::next_expected() const {
+inline sequence_number tcp_receiver_buffer::next_expected() const {
     return fFirstByte + first_block_size();
 }
 
-inline void TCP_Segment::set_begin(const Sequence_Number& sn) {
+inline void tcp_segment::set_begin(const sequence_number& sn) {
     seq_begin = sn;
 
     it_assert(
@@ -818,7 +818,7 @@ inline void TCP_Segment::set_begin(const Sequence_Number& sn) {
     );
 }
 
-inline void TCP_Segment::set_end(const Sequence_Number& sn) {
+inline void tcp_segment::set_end(const sequence_number& sn) {
     seq_end = sn;
 
     it_assert(
@@ -828,23 +828,23 @@ inline void TCP_Segment::set_end(const Sequence_Number& sn) {
     );
 }
 
-inline bool TCP_Segment::operator==(const TCP_Segment& segment) const {
+inline bool tcp_segment::operator==(const tcp_segment& segment) const {
     return (this->seq_begin == segment.seq_begin) && (this->seq_end == segment.seq_end);
 }
 
-inline bool TCP_Segment::operator!=(const TCP_Segment& segment) const {
+inline bool tcp_segment::operator!=(const tcp_segment& segment) const {
     return (this->seq_begin != segment.seq_begin) || (this->seq_end != segment.seq_end);
 }
 
-inline bool TCP_Segment::can_be_combined(const TCP_Segment& segment) const {
+inline bool tcp_segment::can_be_combined(const tcp_segment& segment) const {
     return (this->seq_begin <= segment.seq_end) && (segment.seq_begin <= this->seq_end);
 }
 
-inline bool TCP_Segment::is_contained(const TCP_Segment& segment) const {
+inline bool tcp_segment::is_contained(const tcp_segment& segment) const {
     return (segment.seq_begin <= this->seq_begin) && (this->seq_end <= segment.seq_end);
 }
 
-inline unsigned TCP_Segment::length() const { return seq_end - seq_begin; }
+inline unsigned tcp_segment::length() const { return seq_end - seq_begin; }
 
 //@}
 

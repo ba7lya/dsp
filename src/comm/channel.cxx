@@ -57,13 +57,13 @@ namespace ba7lya::dsp {
 // Fading_Generator class
 // --------------------------------------------------------------------------
 
-Fading_Generator::Fading_Generator()
+fading_generator::fading_generator()
     : init_flag(false) {
     // no default LOS component
-    set_LOS_power(0.0);
+    set_los_power(0.0);
 }
 
-void Fading_Generator::set_LOS_power(double relative_power) {
+void fading_generator::set_los_power(double relative_power) {
     it_assert(
         relative_power >= 0.0,
         "Fading_Generator::set_LOS_power(): Relative_power can not be negative"
@@ -73,67 +73,67 @@ void Fading_Generator::set_LOS_power(double relative_power) {
     los_direct = los_diffuse * std::sqrt(los_power);
 }
 
-void Fading_Generator::set_LOS_doppler(double) {
+void fading_generator::set_los_doppler(double) {
     it_warning(
         "Fading_Generator::set_LOS_doppler(): This function has no effect on this kind of generator"
     );
 }
 
-void Fading_Generator::set_time_offset(int) {
+void fading_generator::set_time_offset(int) {
     it_warning(
         "Fading_Generator::set_time_offset(): This function has no effect on this kind of generator"
     );
 }
 
-void Fading_Generator::set_norm_doppler(double) {
+void fading_generator::set_norm_doppler(double) {
     it_warning(
         "Fading_Generator::set_norm_doppler(): This function has no effect on this kind of "
         "generator"
     );
 }
 
-void Fading_Generator::set_filter_length(int) {
+void fading_generator::set_filter_length(int) {
     it_warning(
         "Fading_Generator::set_filter_length(): This function has no effect on this kind of "
         "generator"
     );
 }
 
-void Fading_Generator::set_doppler_spectrum(DOPPLER_SPECTRUM) {
+void fading_generator::set_doppler_spectrum(doppler_spectrum) {
     it_warning(
         "Fading_Generator::set_doppler_spectrum(): This function has no effect on this kind of "
         "generator"
     );
 }
 
-void Fading_Generator::set_no_frequencies(int) {
+void fading_generator::set_no_frequencies(int) {
     it_warning(
         "Fading_Generator::set_no_frequencies(): This function has no effect on this kind of "
         "generator"
     );
 }
 
-void Fading_Generator::set_rice_method(RICE_METHOD) {
+void fading_generator::set_rice_method(rice_method) {
     it_warning(
         "Fading_Generator::set_rice_method(): This function has no effect on this kind of generator"
     );
 }
 
-double Fading_Generator::get_LOS_doppler() const {
+double fading_generator::get_los_doppler() const {
     it_warning(
         "Fading_Generator::get_LOS_doppler(): This function has no effect on this kind of generator"
     );
     return 0;
 }
 
-double Fading_Generator::get_time_offset() const {
+double fading_generator::get_time_offset() const {
     it_warning(
         "Fading_Generator::get_time_offset(): This function has no effect on this kind of generator"
     );
     return 0;
 }
 
-int Fading_Generator::get_filter_length() const {
+int fading_generator::get_filter_length() const {
     it_warning(
         "Fading_Generator::get_filter_length(): This function has no effect on this kind of "
         "generator"
@@ -141,7 +141,7 @@ int Fading_Generator::get_filter_length() const {
     return 0;
 }
 
-double Fading_Generator::get_norm_doppler() const {
+double fading_generator::get_norm_doppler() const {
     it_warning(
         "Fading_Generator::get_norm_doppler(): This function has no effect on this kind of "
         "generator"
@@ -149,7 +149,7 @@ double Fading_Generator::get_norm_doppler() const {
     return 0;
 }
 
-DOPPLER_SPECTRUM Fading_Generator::get_doppler_spectrum() const {
+doppler_spectrum fading_generator::get_doppler_spectrum() const {
     it_warning(
         "Fading_Generator::get_doppler_spectrum(): This function has no effect on this kind of "
         "generator"
@@ -157,7 +157,7 @@ DOPPLER_SPECTRUM Fading_Generator::get_doppler_spectrum() const {
     return Jakes;
 }
 
-int Fading_Generator::get_no_frequencies() const {
+int fading_generator::get_no_frequencies() const {
     it_warning(
         "Fading_Generator::get_no_frequencies(): This function has no effect on this kind of "
         "generator"
@@ -165,21 +165,21 @@ int Fading_Generator::get_no_frequencies() const {
     return 0;
 }
 
-RICE_METHOD Fading_Generator::get_rice_method() const {
+rice_method fading_generator::get_rice_method() const {
     it_warning(
         "Fading_Generator::get_rice_method(): This function has no effect on this kind of generator"
     );
     return MEDS;
 }
 
-void Fading_Generator::shift_time_offset(int) {
+void fading_generator::shift_time_offset(int) {
     it_warning(
         "Fading_Generator::shift_time_offset(): This function has no effect on this kind of "
         "generator"
     );
 }
 
-cvec Fading_Generator::generate(int no_samples) {
+cvec fading_generator::generate(int no_samples) {
     cvec output;
     this->generate(no_samples, output);
     return output;
@@ -189,7 +189,7 @@ cvec Fading_Generator::generate(int no_samples) {
 // Independent_Fading_Generator class
 // --------------------------------------------------------------------------
 
-void Independent_Fading_Generator::generate(int no_samples, cvec& output) {
+void independent_fading_generator::generate(int no_samples, cvec& output) {
     output.set_size(no_samples, false);
     if (los_power > 0.0) {
         for (int i = 0; i < no_samples; ++i) { output(i) = los_diffuse * randn_c() + los_direct; }
@@ -201,7 +201,7 @@ void Independent_Fading_Generator::generate(int no_samples, cvec& output) {
 // Static_Fading_Generator class
 // --------------------------------------------------------------------------
 
-void Static_Fading_Generator::init() {
+void static_fading_generator::init() {
     std::complex<double> static_sample = randn_c();
     if (los_power > 0.0) {
         static_sample *= los_diffuse;
@@ -212,7 +212,7 @@ void Static_Fading_Generator::init() {
     init_flag = true;
 }
 
-void Static_Fading_Generator::generate(int no_samples, cvec& output) {
+void static_fading_generator::generate(int no_samples, cvec& output) {
     if (init_flag == false) { init(); }
 
     output.set_size(no_samples, false);
@@ -223,14 +223,14 @@ void Static_Fading_Generator::generate(int no_samples, cvec& output) {
 // Correlated_Fading_Generator class
 // --------------------------------------------------------------------------
 
-Correlated_Fading_Generator::Correlated_Fading_Generator(double norm_doppler)
-    : Fading_Generator()
+correlated_fading_generator::correlated_fading_generator(double norm_doppler)
+    : fading_generator()
     , los_dopp(0.7)
     , time_offset(0.0) {
     set_norm_doppler(norm_doppler);
 }
 
-void Correlated_Fading_Generator::set_norm_doppler(double norm_doppler) {
+void correlated_fading_generator::set_norm_doppler(double norm_doppler) {
     it_assert(
         (norm_doppler > 0) && (norm_doppler <= 1.0),
         "Correlated_Fading_Generator: Normalized Doppler out of range"
@@ -239,7 +239,7 @@ void Correlated_Fading_Generator::set_norm_doppler(double norm_doppler) {
     init_flag = false;
 }
 
-void Correlated_Fading_Generator::set_LOS_doppler(double relative_doppler) {
+void correlated_fading_generator::set_los_doppler(double relative_doppler) {
     it_assert(
         (relative_doppler >= 0) && (relative_doppler <= 1.0),
         "Correlated_Fading_Generator::set_LOS_doppler(): Relative Doppler out of range"
@@ -247,15 +247,15 @@ void Correlated_Fading_Generator::set_LOS_doppler(double relative_doppler) {
     los_dopp = relative_doppler;
 }
 
-void Correlated_Fading_Generator::set_time_offset(int offset) {
+void correlated_fading_generator::set_time_offset(int offset) {
     time_offset = static_cast<double>(offset);
 }
 
-void Correlated_Fading_Generator::shift_time_offset(int no_samples) {
+void correlated_fading_generator::shift_time_offset(int no_samples) {
     time_offset += static_cast<double>(no_samples);
 }
 
-void Correlated_Fading_Generator::add_LOS(int idx, std::complex<double>& sample) {
+void correlated_fading_generator::add_los(int idx, std::complex<double>& sample) {
     double tmp_arg = m_2pi * los_dopp * n_dopp * (idx + time_offset);
     sample *= los_diffuse;
     sample += los_direct * std::complex<double>(std::cos(tmp_arg), std::sin(tmp_arg));
@@ -265,24 +265,24 @@ void Correlated_Fading_Generator::add_LOS(int idx, std::complex<double>& sample)
 // Rice_Fading_Generator class
 // --------------------------------------------------------------------------
 
-Rice_Fading_Generator::Rice_Fading_Generator(
+rice_fading_generator::rice_fading_generator(
     double norm_doppler,
-    DOPPLER_SPECTRUM spectrum,
+    doppler_spectrum spectrum,
     int no_freq,
-    RICE_METHOD method
+    rice_method method
 )
-    : Correlated_Fading_Generator(norm_doppler) {
+    : correlated_fading_generator(norm_doppler) {
     set_doppler_spectrum(spectrum);
     set_no_frequencies(no_freq);
     set_rice_method(method);
 }
 
-void Rice_Fading_Generator::set_doppler_spectrum(DOPPLER_SPECTRUM spectrum) {
+void rice_fading_generator::set_doppler_spectrum(doppler_spectrum spectrum) {
     dopp_spectrum = spectrum;
     init_flag = false;
 }
 
-void Rice_Fading_Generator::set_no_frequencies(int no_freq) {
+void rice_fading_generator::set_no_frequencies(int no_freq) {
     it_assert(
         no_freq >= 7,
         "Rice_Fading_Generator::set_no_frequencies(): Too low number of Doppler frequencies"
@@ -291,16 +291,16 @@ void Rice_Fading_Generator::set_no_frequencies(int no_freq) {
     init_flag = false;
 }
 
-void Rice_Fading_Generator::set_rice_method(RICE_METHOD method) {
+void rice_fading_generator::set_rice_method(rice_method method) {
     // check if this method works for the given spectrum
     rice_method = method;
     init_flag = false;
 }
 
-void Rice_Fading_Generator::init() {
+void rice_fading_generator::init() {
     switch (rice_method) {
     case MEDS: // Method of Exact Doppler Spread (MEDS)
-        init_MEDS();
+        init_meds();
         break;
     default: it_error("Rice_Fading_Generator::init(): Wrong Rice method for this fading generator");
     };
@@ -308,7 +308,7 @@ void Rice_Fading_Generator::init() {
     init_flag = true; // generator ready to use
 }
 
-void Rice_Fading_Generator::generate(int no_samples, cvec& output) {
+void rice_fading_generator::generate(int no_samples, cvec& output) {
     if (init_flag == false) { init(); }
 
     output.set_size(no_samples, false);
@@ -322,7 +322,7 @@ void Rice_Fading_Generator::generate(int no_samples, cvec& output) {
                 tmp_re = sum(elem_mult(c1, cos(m_2pi * f1 * n_dopp * (i + time_offset) + th1)));
                 tmp_im = sum(elem_mult(c2, cos(m_2pi * f2 * n_dopp * (i + time_offset) + th2)));
                 output(i) = std::complex<double>(tmp_re, tmp_im);
-                add_LOS(i, output(i));
+                add_los(i, output(i));
             }
         }
         else {
@@ -352,7 +352,7 @@ void Rice_Fading_Generator::generate(int no_samples, cvec& output) {
     time_offset += no_samples;
 }
 
-void Rice_Fading_Generator::init_MEDS() {
+void rice_fading_generator::init_meds() {
     vec n;
     double sgm_0_2;
 
@@ -405,12 +405,12 @@ void Rice_Fading_Generator::init_MEDS() {
 // FIR_Fading_Generator class methods
 // --------------------------------------------------------------------------
 
-FIR_Fading_Generator::FIR_Fading_Generator(double norm_doppler, int filter_length)
-    : Correlated_Fading_Generator(norm_doppler) {
+fir_fading_generator::fir_fading_generator(double norm_doppler, int filter_length)
+    : correlated_fading_generator(norm_doppler) {
     set_filter_length(filter_length);
 }
 
-void FIR_Fading_Generator::set_filter_length(int filter_length) {
+void fir_fading_generator::set_filter_length(int filter_length) {
     it_assert(
         filter_length >= 50,
         "FIR_Fading_Generator::set_filter_length(): Filter length should be at least 50"
@@ -419,7 +419,7 @@ void FIR_Fading_Generator::set_filter_length(int filter_length) {
     init_flag = false;
 }
 
-void FIR_Fading_Generator::init() {
+void fir_fading_generator::init() {
     // calculate a reasonable upsample rate so that normalized doppler is > 0.1
     double norm_dopp = n_dopp;
     upsample_rate = 1;
@@ -427,7 +427,7 @@ void FIR_Fading_Generator::init() {
         norm_dopp *= 2;
         upsample_rate *= 2;
     }
-    fir_filter.set_coeffs(Jakes_filter(norm_dopp, fir_length));
+    fir_filter.set_coeffs(jakes_filter(norm_dopp, fir_length));
 
     // fill filter with dummy data
     cvec dummy = fir_filter(randn_c(fir_length));
@@ -437,7 +437,7 @@ void FIR_Fading_Generator::init() {
     init_flag = true; // generator ready to use
 }
 
-void FIR_Fading_Generator::generate(int no_samples, cvec& output) {
+void fir_fading_generator::generate(int no_samples, cvec& output) {
     if (init_flag == false) { init(); }
 
     // calculate number of samples before upsampling
@@ -452,13 +452,13 @@ void FIR_Fading_Generator::generate(int no_samples, cvec& output) {
     output.set_size(no_samples, true);
 
     if (los_power > 0.0) { // LOS component exist
-        for (int i = 0; i < no_samples; i++) { add_LOS(i, output(i)); }
+        for (int i = 0; i < no_samples; i++) { add_los(i, output(i)); }
     }
 
     time_offset += no_samples;
 }
 
-vec FIR_Fading_Generator::Jakes_filter(double norm_dopp, int order) {
+vec fir_fading_generator::jakes_filter(double norm_dopp, int order) {
     int L = order / 2;
     vec x_pos(L), x_neg(L), x(2 * L + 1), h(2 * L + 1);
     for (int i = 1; i <= L; i++) {
@@ -477,19 +477,19 @@ vec FIR_Fading_Generator::Jakes_filter(double norm_dopp, int order) {
 // IFFT_Fading_Generator class methods
 // --------------------------------------------------------------------------
 
-void IFFT_Fading_Generator::generate(int no_samples, cvec& output) {
+void ifft_fading_generator::generate(int no_samples, cvec& output) {
     if (init_flag == false) { init(); }
 
-    generate_Jakes(no_samples, output);
+    generate_jakes(no_samples, output);
 
     if (los_power > 0.0) { // LOS component exist
-        for (int i = 0; i < no_samples; i++) { add_LOS(i, output(i)); }
+        for (int i = 0; i < no_samples; i++) { add_los(i, output(i)); }
     }
 
     time_offset += no_samples;
 }
 
-void IFFT_Fading_Generator::generate_Jakes(int no_samples, cvec& output) {
+void ifft_fading_generator::generate_jakes(int no_samples, cvec& output) {
     int Nfft = pow2i(levels2bits(no_samples));
     double df = 1.0 / Nfft;
     int noisesamp = ceil_i(n_dopp / df);
@@ -537,15 +537,15 @@ void IFFT_Fading_Generator::generate_Jakes(int no_samples, cvec& output) {
 // Channel_Specification class methods
 // --------------------------------------------------------------------------
 
-Channel_Specification::Channel_Specification(const vec& avg_power_dB, const vec& delay_prof) {
+channel_specification::channel_specification(const vec& avg_power_dB, const vec& delay_prof) {
     set_channel_profile(avg_power_dB, delay_prof);
 }
 
-Channel_Specification::Channel_Specification(const CHANNEL_PROFILE profile) {
+channel_specification::channel_specification(const channel_profile profile) {
     set_channel_profile(profile);
 }
 
-void Channel_Specification::set_channel_profile(const vec& avg_power_dB, const vec& delay_prof) {
+void channel_specification::set_channel_profile(const vec& avg_power_dB, const vec& delay_prof) {
     it_assert(
         min(delay_prof) == 0,
         "Channel_Specification::set_channel_profile(): Minimum relative delay must be 0"
@@ -575,10 +575,10 @@ void Channel_Specification::set_channel_profile(const vec& avg_power_dB, const v
     tap_doppler_spectrum = Jakes;
 
     // set LOS parameters to zeros per default
-    set_LOS(zeros(N_taps));
+    set_los(zeros(N_taps));
 }
 
-void Channel_Specification::set_channel_profile(const CHANNEL_PROFILE profile) {
+void channel_specification::set_channel_profile(const channel_profile profile) {
     switch (profile) {
         // -------------- ITU Channel models -----------------
     case ITU_Vehicular_A:
@@ -619,7 +619,7 @@ void Channel_Specification::set_channel_profile(const CHANNEL_PROFILE profile) {
             vec("-5.2 -6.4 -8.4 -9.3 -10 -13.1 -15.3 -18.5 -20.4 -22.4"),
             vec("0 42 101 129 149 245 312 410 469 528") * 1e-9
         );
-        set_LOS(0, sqr(0.91 / 0.41), 0.7);
+        set_los(0, sqr(0.91 / 0.41), 0.7);
         break;
 
     case COST259_HTx:
@@ -635,12 +635,12 @@ void Channel_Specification::set_channel_profile(const CHANNEL_PROFILE profile) {
         // -------------- COST207 Channel models -----------------
     case COST207_RA:
         set_channel_profile(vec("0 -2 -10 -20"), vec("0 200 400 600") * 1e-9);
-        set_LOS(0, sqr(0.91 / 0.41), 0.7);
+        set_los(0, sqr(0.91 / 0.41), 0.7);
         break;
 
     case COST207_RA6:
         set_channel_profile(vec("0 -4 -8 -12 -16 -20"), vec("0 100 200 300 400 500") * 1e-9);
-        set_LOS(0, sqr(0.91 / 0.41), 0.7);
+        set_los(0, sqr(0.91 / 0.41), 0.7);
         break;
 
     case COST207_TU:
@@ -785,15 +785,15 @@ void Channel_Specification::set_channel_profile(const CHANNEL_PROFILE profile) {
     };
 }
 
-void Channel_Specification::set_doppler_spectrum(DOPPLER_SPECTRUM* tap_spectrum) {
+void channel_specification::set_doppler_spectrum(doppler_spectrum* tap_spectrum) {
     for (int i = 0; i < N_taps; i++) { tap_doppler_spectrum(i) = tap_spectrum[i]; }
 }
 
-void Channel_Specification::set_doppler_spectrum(int tap_number, DOPPLER_SPECTRUM tap_spectrum) {
+void channel_specification::set_doppler_spectrum(int tap_number, doppler_spectrum tap_spectrum) {
     tap_doppler_spectrum(tap_number) = tap_spectrum;
 }
 
-void Channel_Specification::set_LOS(
+void channel_specification::set_los(
     int tap_number,
     double relative_power,
     double relative_doppler
@@ -818,7 +818,7 @@ void Channel_Specification::set_LOS(
     los_dopp(tap_number) = relative_doppler;
 }
 
-void Channel_Specification::set_LOS(const vec& relative_power, const vec& relative_doppler) {
+void channel_specification::set_los(const vec& relative_power, const vec& relative_doppler) {
     it_assert(
         (relative_power.size() == N_taps),
         "Channel_Specification::set_LOS(): Improper size of input vectors"
@@ -858,12 +858,12 @@ void Channel_Specification::set_LOS(const vec& relative_power, const vec& relati
     }
 }
 
-void Channel_Specification::get_channel_profile(vec& avg_power_dB, vec& delay_prof) const {
+void channel_specification::get_channel_profile(vec& avg_power_dB, vec& delay_prof) const {
     avg_power_dB = a_prof_dB;
     delay_prof = d_prof;
 }
 
-DOPPLER_SPECTRUM Channel_Specification::get_doppler_spectrum(int index) const {
+doppler_spectrum channel_specification::get_doppler_spectrum(int index) const {
     it_assert(
         (index >= 0) && (index < N_taps),
         "Channel_Specification::get_doppler_spectrum(): Index of of range"
@@ -871,12 +871,12 @@ DOPPLER_SPECTRUM Channel_Specification::get_doppler_spectrum(int index) const {
     return tap_doppler_spectrum(index);
 }
 
-double Channel_Specification::calc_mean_excess_delay() const {
+double channel_specification::calc_mean_excess_delay() const {
     vec a_prof = inv_dB(a_prof_dB);
     return (a_prof * d_prof / sum(a_prof));
 }
 
-double Channel_Specification::calc_rms_delay_spread() const {
+double channel_specification::calc_rms_delay_spread() const {
     vec a_prof = inv_dB(a_prof_dB);
     double a = a_prof * d_prof / sum(a_prof);
     double b = a_prof * sqr(d_prof) / sum(a_prof);
@@ -888,7 +888,7 @@ double Channel_Specification::calc_rms_delay_spread() const {
 // TDL_Channel class methods
 // --------------------------------------------------------------------------
 
-TDL_Channel::TDL_Channel(const vec& avg_power_dB, const ivec& delay_prof)
+tdl_channel::tdl_channel(const vec& avg_power_dB, const ivec& delay_prof)
     : init_flag(false)
     , n_dopp(0.0)
     , fading_type(Independent)
@@ -899,14 +899,14 @@ TDL_Channel::TDL_Channel(const vec& avg_power_dB, const ivec& delay_prof)
     set_channel_profile(avg_power_dB, delay_prof);
 
     // initialize LOS parameters to all zeros
-    set_LOS(zeros(delay_prof.size()));
+    set_los(zeros(delay_prof.size()));
 
     // initialize Doppler spectra
     tap_doppler_spectrum.set_size(delay_prof.size());
     tap_doppler_spectrum = Jakes;
 }
 
-TDL_Channel::TDL_Channel(const Channel_Specification& channel_spec, double sampling_time)
+tdl_channel::tdl_channel(const channel_specification& channel_spec, double sampling_time)
     : init_flag(false)
     , n_dopp(0.0)
     , fading_type(Independent)
@@ -920,7 +920,7 @@ TDL_Channel::TDL_Channel(const Channel_Specification& channel_spec, double sampl
     tap_doppler_spectrum = channel_spec.get_doppler_spectrum();
 }
 
-TDL_Channel::~TDL_Channel() {
+tdl_channel::~tdl_channel() {
     if (fading_gen.size() > 0) { // delete all old generators
         for (int i = 0; i < fading_gen.size(); i++) {
             if (fading_gen(i) != NULL) {
@@ -931,7 +931,7 @@ TDL_Channel::~TDL_Channel() {
     }
 }
 
-void TDL_Channel::set_channel_profile(const vec& avg_power_dB, const ivec& delay_prof) {
+void tdl_channel::set_channel_profile(const vec& avg_power_dB, const ivec& delay_prof) {
     it_assert(
         min(delay_prof) == 0,
         "TDL_Channel::set_channel_profile(): Minimum relative delay must be 0."
@@ -961,13 +961,13 @@ void TDL_Channel::set_channel_profile(const vec& avg_power_dB, const ivec& delay
     tap_doppler_spectrum = Jakes;
 
     // set size of Rice parameters according to the new channel profile
-    set_LOS(zeros(N_taps));
+    set_los(zeros(N_taps));
 
     // changes in PDP require initialisation
     init_flag = false;
 }
 
-void TDL_Channel::set_channel_profile_uniform(int no_taps) {
+void tdl_channel::set_channel_profile_uniform(int no_taps) {
     it_assert(
         no_taps >= 1,
         "TDL_Channel::set_channel_profile_uniform(): Minimum number of taps is 1."
@@ -980,7 +980,7 @@ void TDL_Channel::set_channel_profile_uniform(int no_taps) {
     set_channel_profile(avg_power_dB, delay_prof);
 }
 
-void TDL_Channel::set_channel_profile_exponential(int no_taps) {
+void tdl_channel::set_channel_profile_exponential(int no_taps) {
     it_assert(
         no_taps >= 1,
         "TDL_Channel::set_channel_profile_exponential(): Minimum number of taps is 1."
@@ -991,14 +991,14 @@ void TDL_Channel::set_channel_profile_exponential(int no_taps) {
     for (int i = 0; i < no_taps; i++) {
         delay_prof(i) = i;
         // p(i*ts) = exp(-i*ts),    k = 0...no_taps-1
-        avg_power_dB(i) = dB(std::exp(static_cast<double>(-i)));
+        avg_power_dB(i) = db(std::exp(static_cast<double>(-i)));
     }
 
     set_channel_profile(avg_power_dB, delay_prof);
 }
 
-void TDL_Channel::set_channel_profile(
-    const Channel_Specification& channel_spec,
+void tdl_channel::set_channel_profile(
+    const channel_specification& channel_spec,
     double sampling_time
 ) {
     vec avg_power_dB;
@@ -1012,7 +1012,7 @@ void TDL_Channel::set_channel_profile(
     a_prof /= norm(a_prof);                  // Normalize amplitude profile
 
     // set size of Rice parameters according to the new channel profile
-    set_LOS(channel_spec.get_LOS_power(), channel_spec.get_LOS_doppler());
+    set_los(channel_spec.get_los_power(), channel_spec.get_los_doppler());
 
     // set Doppler spectrum
     tap_doppler_spectrum = channel_spec.get_doppler_spectrum();
@@ -1023,18 +1023,18 @@ void TDL_Channel::set_channel_profile(
     init_flag = false;
 }
 
-void TDL_Channel::set_correlated_method(CORRELATED_METHOD correlated_method) {
+void tdl_channel::set_correlated_method(correlated_method correlated_method) {
     fading_type = Correlated;
     method = correlated_method;
     init_flag = false;
 }
 
-void TDL_Channel::set_fading_type(FADING_TYPE fading_type_in) {
+void tdl_channel::set_fading_type(fading_type fading_type_in) {
     fading_type = fading_type_in;
     init_flag = false;
 }
 
-void TDL_Channel::set_norm_doppler(double norm_doppler) {
+void tdl_channel::set_norm_doppler(double norm_doppler) {
     it_assert(
         (norm_doppler > 0) && (norm_doppler <= 1.0),
         "TDL_Channel::set_norm_doppler(): Normalized Doppler out of range"
@@ -1045,7 +1045,7 @@ void TDL_Channel::set_norm_doppler(double norm_doppler) {
     init_flag = false;
 }
 
-void TDL_Channel::set_LOS(const vec& relative_power, const vec& relative_doppler) {
+void tdl_channel::set_los(const vec& relative_power, const vec& relative_doppler) {
     it_assert(
         (relative_power.size() == N_taps),
         "TDL_Channel::set_LOS(): Improper size of input vectors"
@@ -1079,7 +1079,7 @@ void TDL_Channel::set_LOS(const vec& relative_power, const vec& relative_doppler
     }
 }
 
-void TDL_Channel::set_LOS_power(const vec& relative_power) {
+void tdl_channel::set_los_power(const vec& relative_power) {
     it_assert(
         relative_power.size() == N_taps,
         "TDL_Channel::set_LOS_power(): Improper size of input vector"
@@ -1094,7 +1094,7 @@ void TDL_Channel::set_LOS_power(const vec& relative_power) {
     init_flag = false;
 }
 
-void TDL_Channel::set_LOS_doppler(const vec& relative_doppler) {
+void tdl_channel::set_los_doppler(const vec& relative_doppler) {
     it_assert(
         relative_doppler.size() == los_power.size(),
         "TDL_Channel::set_LOS_doppler(): Improper size of input vector"
@@ -1118,7 +1118,7 @@ void TDL_Channel::set_LOS_doppler(const vec& relative_doppler) {
     init_flag = false;
 }
 
-void TDL_Channel::set_doppler_spectrum(const DOPPLER_SPECTRUM* tap_spectrum) {
+void tdl_channel::set_doppler_spectrum(const doppler_spectrum* tap_spectrum) {
     it_assert(N_taps > 0, "TDL_Channel::set_doppler_spectrum(): Channel profile not defined yet");
 
     it_assert(
@@ -1135,7 +1135,7 @@ void TDL_Channel::set_doppler_spectrum(const DOPPLER_SPECTRUM* tap_spectrum) {
     init_flag = false;
 }
 
-void TDL_Channel::set_doppler_spectrum(int tap_number, DOPPLER_SPECTRUM tap_spectrum) {
+void tdl_channel::set_doppler_spectrum(int tap_number, doppler_spectrum tap_spectrum) {
     it_assert(
         (tap_number >= 0) && (tap_number < N_taps),
         "TDL_Channel::set_doppler_spectrum(): Improper tap number"
@@ -1155,7 +1155,7 @@ void TDL_Channel::set_doppler_spectrum(int tap_number, DOPPLER_SPECTRUM tap_spec
     init_flag = false;
 }
 
-void TDL_Channel::set_no_frequencies(int no_freq) {
+void tdl_channel::set_no_frequencies(int no_freq) {
     it_assert(
         n_dopp > 0,
         "TDL_Channel::set_no_frequencies(): Normalized Doppler needs to be non zero to set the "
@@ -1167,7 +1167,7 @@ void TDL_Channel::set_no_frequencies(int no_freq) {
     init_flag = false;
 }
 
-void TDL_Channel::set_filter_length(int fir_length) {
+void tdl_channel::set_filter_length(int fir_length) {
     it_assert(
         n_dopp > 0,
         "TDL_Channel::set_filter_length(): Normalized Doppler needs to be non zero to use the "
@@ -1175,12 +1175,12 @@ void TDL_Channel::set_filter_length(int fir_length) {
     );
 
     filter_length = fir_length;
-    if (method != FIR) { method = FIR; }
+    if (method != fir) { method = fir; }
 
     init_flag = false;
 }
 
-void TDL_Channel::set_time_offset(int offset) {
+void tdl_channel::set_time_offset(int offset) {
     it_assert(
         n_dopp > 0,
         "TDL_Channel::set_time_offset(): Normalized Doppler needs to be non zero to set time "
@@ -1192,7 +1192,7 @@ void TDL_Channel::set_time_offset(int offset) {
     for (int i = 0; i < N_taps; i++) { fading_gen(i)->set_time_offset(offset); }
 }
 
-void TDL_Channel::shift_time_offset(int no_samples) {
+void tdl_channel::shift_time_offset(int no_samples) {
     it_assert(
         n_dopp > 0,
         "TDL_Channel::shift_time_offset(): Normalized Doppler needs to be non zero to shift time "
@@ -1204,30 +1204,30 @@ void TDL_Channel::shift_time_offset(int no_samples) {
     for (int i = 0; i < N_taps; i++) { fading_gen(i)->shift_time_offset(no_samples); }
 }
 
-void TDL_Channel::get_channel_profile(vec& avg_power_dB, ivec& delay_prof) const {
+void tdl_channel::get_channel_profile(vec& avg_power_dB, ivec& delay_prof) const {
     avg_power_dB = 20 * log10(a_prof);
     delay_prof = d_prof;
 }
 
-vec TDL_Channel::get_avg_power_dB() const { return (20 * log10(a_prof)); }
+vec tdl_channel::get_avg_power_d_b() const { return (20 * log10(a_prof)); }
 
-double TDL_Channel::get_time_offset() const {
+double tdl_channel::get_time_offset() const {
     if (fading_gen(0) != NULL) { return fading_gen(0)->get_time_offset(); }
     else { return -1.0; }
 }
 
-double TDL_Channel::calc_mean_excess_delay() const {
+double tdl_channel::calc_mean_excess_delay() const {
     return (sqr(a_prof) * d_prof / sum_sqr(a_prof));
 }
 
-double TDL_Channel::calc_rms_delay_spread() const {
+double tdl_channel::calc_rms_delay_spread() const {
     double a = (sqr(a_prof) * d_prof / sum_sqr(a_prof));
     double b = (sqr(a_prof) * sqr(to_vec(d_prof)) / sum_sqr(a_prof));
 
     return (std::sqrt(b - a * a));
 }
 
-void TDL_Channel::init() {
+void tdl_channel::init() {
     it_assert(N_taps > 0, "TDL_Channel::init(): Channel profile not defined yet");
     it_assert(
         N_taps == los_power.size(),
@@ -1248,16 +1248,16 @@ void TDL_Channel::init() {
     switch (fading_type) {
     case Independent:
         for (int i = 0; i < N_taps; ++i) {
-            fading_gen(i) = new Independent_Fading_Generator();
-            if (los_power(i) > 0) { fading_gen(i)->set_LOS_power(los_power(i)); }
+            fading_gen(i) = new independent_fading_generator();
+            if (los_power(i) > 0) { fading_gen(i)->set_los_power(los_power(i)); }
             fading_gen(i)->init();
         }
         break;
 
     case Static:
         for (int i = 0; i < N_taps; ++i) {
-            fading_gen(i) = new Static_Fading_Generator();
-            if (los_power(i) > 0) { fading_gen(i)->set_LOS_power(los_power(i)); }
+            fading_gen(i) = new static_fading_generator();
+            if (los_power(i) > 0) { fading_gen(i)->set_los_power(los_power(i)); }
             fading_gen(i)->init();
         }
         break;
@@ -1274,30 +1274,30 @@ void TDL_Channel::init() {
             // fading process. It is increased by 2 for each tap to make taps
             // uncorrelated. Minimum number of waveforms set explicitly to 16.
             for (int i = 0; i < N_taps; ++i) {
-                fading_gen(i) = new Rice_Fading_Generator(
+                fading_gen(i) = new rice_fading_generator(
                     n_dopp,
                     tap_doppler_spectrum(i),
                     nrof_freq + 2 * i,
                     MEDS
                 );
                 if (los_power(i) > 0) {
-                    fading_gen(i)->set_LOS_power(los_power(i));
-                    fading_gen(i)->set_LOS_doppler(los_dopp(i));
+                    fading_gen(i)->set_los_power(los_power(i));
+                    fading_gen(i)->set_los_doppler(los_dopp(i));
                 }
                 fading_gen(i)->init();
             }
             break;
 
-        case FIR:
+        case fir:
             for (int i = 0; i < N_taps; ++i) {
                 it_assert(
                     tap_doppler_spectrum(i) == Jakes,
                     "TDL_Channel::init(): FIR fading generator can be used with Jakes spectrum only"
                 );
-                fading_gen(i) = new FIR_Fading_Generator(n_dopp);
+                fading_gen(i) = new fir_fading_generator(n_dopp);
                 if (los_power(i) > 0) {
-                    fading_gen(i)->set_LOS_power(los_power(i));
-                    fading_gen(i)->set_LOS_doppler(los_dopp(i));
+                    fading_gen(i)->set_los_power(los_power(i));
+                    fading_gen(i)->set_los_doppler(los_dopp(i));
                 }
                 if (filter_length > 0) { fading_gen(i)->set_filter_length(filter_length); }
                 fading_gen(i)->init();
@@ -1311,10 +1311,10 @@ void TDL_Channel::init() {
                     "TDL_Channel::init(): IFFT fading generator can be used with Jakes spectrum "
                     "only"
                 );
-                fading_gen(i) = new IFFT_Fading_Generator(n_dopp);
+                fading_gen(i) = new ifft_fading_generator(n_dopp);
                 if (los_power(i) > 0) {
-                    fading_gen(i)->set_LOS_power(los_power(i));
-                    fading_gen(i)->set_LOS_doppler(los_dopp(i));
+                    fading_gen(i)->set_los_power(los_power(i));
+                    fading_gen(i)->set_los_doppler(los_dopp(i));
                 }
                 fading_gen(i)->init();
             }
@@ -1330,7 +1330,7 @@ void TDL_Channel::init() {
     init_flag = true;
 }
 
-void TDL_Channel::generate(int no_samples, Array<cvec>& channel_coeff) {
+void tdl_channel::generate(int no_samples, array<cvec>& channel_coeff) {
     if (init_flag == false) { init(); }
 
     channel_coeff.set_size(N_taps, false);
@@ -1339,7 +1339,7 @@ void TDL_Channel::generate(int no_samples, Array<cvec>& channel_coeff) {
     }
 }
 
-void TDL_Channel::generate(int no_samples, cmat& channel_coeff) {
+void tdl_channel::generate(int no_samples, cmat& channel_coeff) {
     if (init_flag == false) { init(); }
 
     channel_coeff.set_size(no_samples, N_taps, false);
@@ -1348,10 +1348,10 @@ void TDL_Channel::generate(int no_samples, cmat& channel_coeff) {
     }
 }
 
-void TDL_Channel::filter_known_channel(
+void tdl_channel::filter_known_channel(
     const cvec& input,
     cvec& output,
-    const Array<cvec>& channel_coeff
+    const array<cvec>& channel_coeff
 ) {
     int maxdelay = max(d_prof);
 
@@ -1367,7 +1367,7 @@ void TDL_Channel::filter_known_channel(
     }
 }
 
-void TDL_Channel::filter_known_channel(const cvec& input, cvec& output, const cmat& channel_coeff) {
+void tdl_channel::filter_known_channel(const cvec& input, cvec& output, const cmat& channel_coeff) {
     int maxdelay = max(d_prof);
 
     output.set_size(input.size() + maxdelay, false);
@@ -1382,60 +1382,60 @@ void TDL_Channel::filter_known_channel(const cvec& input, cvec& output, const cm
     }
 }
 
-void TDL_Channel::filter(const cvec& input, cvec& output, Array<cvec>& channel_coeff) {
+void tdl_channel::filter(const cvec& input, cvec& output, array<cvec>& channel_coeff) {
     generate(input.size(), channel_coeff);
     filter_known_channel(input, output, channel_coeff);
 }
 
-void TDL_Channel::filter(const cvec& input, cvec& output, cmat& channel_coeff) {
+void tdl_channel::filter(const cvec& input, cvec& output, cmat& channel_coeff) {
     generate(input.size(), channel_coeff);
     filter_known_channel(input, output, channel_coeff);
 }
 
-cvec TDL_Channel::filter(const cvec& input, Array<cvec>& channel_coeff) {
+cvec tdl_channel::filter(const cvec& input, array<cvec>& channel_coeff) {
     cvec output;
     filter(input, output, channel_coeff);
     return output;
 }
 
-cvec TDL_Channel::filter(const cvec& input, cmat& channel_coeff) {
+cvec tdl_channel::filter(const cvec& input, cmat& channel_coeff) {
     cvec output;
     filter(input, output, channel_coeff);
     return output;
 }
 
-void TDL_Channel::filter(const cvec& input, cvec& output) {
-    Array<cvec> channel_coeff;
+void tdl_channel::filter(const cvec& input, cvec& output) {
+    array<cvec> channel_coeff;
     filter(input, output, channel_coeff);
 }
 
-cvec TDL_Channel::filter(const cvec& input) {
+cvec tdl_channel::filter(const cvec& input) {
     cvec output;
     filter(input, output);
     return output;
 }
 
-void TDL_Channel::operator()(const cvec& input, cvec& output, Array<cvec>& channel_coeff) {
+void tdl_channel::operator()(const cvec& input, cvec& output, array<cvec>& channel_coeff) {
     filter(input, output, channel_coeff);
 }
 
-void TDL_Channel::operator()(const cvec& input, cvec& output, cmat& channel_coeff) {
+void tdl_channel::operator()(const cvec& input, cvec& output, cmat& channel_coeff) {
     filter(input, output, channel_coeff);
 }
 
-cvec TDL_Channel::operator()(const cvec& input, Array<cvec>& channel_coeff) {
+cvec tdl_channel::operator()(const cvec& input, array<cvec>& channel_coeff) {
     return filter(input, channel_coeff);
 }
 
-cvec TDL_Channel::operator()(const cvec& input, cmat& channel_coeff) {
+cvec tdl_channel::operator()(const cvec& input, cmat& channel_coeff) {
     return filter(input, channel_coeff);
 }
 
-cvec TDL_Channel::operator()(const cvec& input) { return filter(input); }
+cvec tdl_channel::operator()(const cvec& input) { return filter(input); }
 
-void TDL_Channel::calc_impulse_response(
-    const Array<cvec>& channel_coeff,
-    Array<cvec>& impulse_response
+void tdl_channel::calc_impulse_response(
+    const array<cvec>& channel_coeff,
+    array<cvec>& impulse_response
 ) {
     it_assert(init_flag == true, "calc_impulse_response: TDL_Channel is not initialized");
     it_assert(
@@ -1456,9 +1456,9 @@ void TDL_Channel::calc_impulse_response(
     }
 }
 
-void TDL_Channel::calc_frequency_response(
-    const Array<cvec>& channel_coeff,
-    Array<cvec>& frequency_response,
+void tdl_channel::calc_frequency_response(
+    const array<cvec>& channel_coeff,
+    array<cvec>& frequency_response,
     const int fft_size
 ) {
     it_assert(init_flag == true, "calc_frequency_response: TDL_Channel is not initialized");
@@ -1487,7 +1487,7 @@ void TDL_Channel::calc_frequency_response(
     }
 }
 
-void TDL_Channel::calc_frequency_response(
+void tdl_channel::calc_frequency_response(
     const cmat& channel_coeff,
     cmat& frequency_response,
     const int fft_size
@@ -1520,7 +1520,7 @@ void TDL_Channel::calc_frequency_response(
     }
 }
 
-void TDL_Channel::discretize(const vec& delay_profile) {
+void tdl_channel::discretize(const vec& delay_profile) {
     it_assert(N_taps > 0, "TDL_Channel::discretize(): No channel profile specified");
     it_assert(
         delay_profile(0) == 0,
@@ -1539,7 +1539,7 @@ void TDL_Channel::discretize(const vec& delay_profile) {
     double spower;
     vec scattered(N_taps), direct(N_taps);
     vec los_doppler(N_taps);
-    Array<DOPPLER_SPECTRUM> tap_spectrum(N_taps);
+    array<doppler_spectrum> tap_spectrum(N_taps);
 
     delay_prof(0) = round_i(delay_profile(0) / discrete_Ts); // should be at zero delay anyway
     power(0) = p_prof(0);
@@ -1614,7 +1614,7 @@ void TDL_Channel::discretize(const vec& delay_profile) {
 // Binary Symetric Channel class methods
 // --------------------------------------------------------------------------
 
-bvec BSC::operator()(const bvec& input) {
+bvec bsc::operator()(const bvec& input) {
     int i, length = input.length();
     bvec output(length);
 
@@ -1629,7 +1629,7 @@ bvec BSC::operator()(const bvec& input) {
 // AWGN_Channel class methods
 // --------------------------------------------------------------------------
 
-cvec AWGN_Channel::operator()(const cvec& input) {
+cvec awgn_channel::operator()(const cvec& input) {
     int n = input.size();
     cvec noise(n);
     rng_cn.sample_vector(n, noise);
@@ -1638,7 +1638,7 @@ cvec AWGN_Channel::operator()(const cvec& input) {
     return noise;
 }
 
-vec AWGN_Channel::operator()(const vec& input) {
+vec awgn_channel::operator()(const vec& input) {
     int n = input.size();
     vec noise(n);
     rng_n.sample_vector(n, noise);

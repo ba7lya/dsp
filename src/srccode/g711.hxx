@@ -71,14 +71,14 @@ namespace g711_details {
 // hides property classes from itpp namespace.
 
 // Base properties of G.711 codecs
-class G711_Base_Properties {
+class g711_base_properties {
 protected:
     //! look-up table used in compression functions
     static ITPP_EXPORT uint8_t compression_table[128];
 };
 
 // u-law algorithm properties
-class MuLaw_Properties : public G711_Base_Properties {
+class mu_law_properties : public g711_base_properties {
     // u-law codec input bitwidth
     static const int input_bitwidth = 14;
     // offset applied to magnitude of the input sample
@@ -96,7 +96,7 @@ class MuLaw_Properties : public G711_Base_Properties {
 };
 
 // a-law algorithm properties
-class ALaw_Properties : public G711_Base_Properties {
+class a_law_properties : public g711_base_properties {
     // a-law codec input bitwidth
     static const int input_bitwidth = 13;
     // maximum input value according to G.711
@@ -117,7 +117,7 @@ class ALaw_Properties : public G711_Base_Properties {
 /// @return
 inline std::pair<int16_t, int16_t> ulaw_range() {
     using namespace g711_details;
-    return std::make_pair(MuLaw_Properties::input_min, MuLaw_Properties::input_max);
+    return std::make_pair(mu_law_properties::input_min, mu_law_properties::input_max);
 }
 
 /// @brief G.711 u-Law compression function. Returns encoded value for sample \a s.
@@ -132,18 +132,18 @@ inline uint8_t ulaw_compress(int16_t s) {
     uint8_t sign;
     uint16_t shifted_magnitude;
     if (s >= 0) {
-        if (s > MuLaw_Properties::input_max) { s = MuLaw_Properties::input_max; }
-        shifted_magnitude = s + MuLaw_Properties::magnitude_offset;
+        if (s > mu_law_properties::input_max) { s = mu_law_properties::input_max; }
+        shifted_magnitude = s + mu_law_properties::magnitude_offset;
         sign = 0xff;
     }
     else {
-        if (s < MuLaw_Properties::input_min) { s = MuLaw_Properties::input_min; }
-        shifted_magnitude = (MuLaw_Properties::magnitude_offset - 1) - s;
+        if (s < mu_law_properties::input_min) { s = mu_law_properties::input_min; }
+        shifted_magnitude = (mu_law_properties::magnitude_offset - 1) - s;
         sign = 0x7f;
     }
     // use compression table to get the segment number. Segment number corresponds
     // to the exponent value stored in compressed sample.
-    uint8_t seg_no = MuLaw_Properties::compression_table[shifted_magnitude >> 6];
+    uint8_t seg_no = mu_law_properties::compression_table[shifted_magnitude >> 6];
     // extract 4 MSBs of magnitude, except leading 1, compose it with segment number
     // and sign, store 1's complement value as compressed sample
     uint8_t ret = (seg_no << 4) | ((shifted_magnitude >> (seg_no + 1)) & 0x0f);
@@ -156,7 +156,7 @@ inline uint8_t ulaw_compress(int16_t s) {
 //   \a s.
 //   \ingroup audio Expansion is performed by the table look up.
 // */
-inline int16_t ulaw_expand(uint8_t s) { return g711_details::MuLaw_Properties::expansion_table[s]; }
+inline int16_t ulaw_expand(uint8_t s) { return g711_details::mu_law_properties::expansion_table[s]; }
 
 // /*!
 //   \brief G.711 a-Law compressor input range. Returns (min,max) input values in std::pair.
@@ -164,7 +164,7 @@ inline int16_t ulaw_expand(uint8_t s) { return g711_details::MuLaw_Properties::e
 // */
 inline std::pair<int16_t, int16_t> alaw_range() {
     using namespace g711_details;
-    return std::make_pair(ALaw_Properties::input_min, ALaw_Properties::input_max);
+    return std::make_pair(a_law_properties::input_min, a_law_properties::input_max);
 }
 
 // /*!
@@ -179,17 +179,17 @@ inline uint8_t alaw_compress(int16_t s) {
     uint8_t sign;
     uint16_t magnitude;
     if (s >= 0) {
-        if (s > ALaw_Properties::input_max) { s = ALaw_Properties::input_max; }
+        if (s > a_law_properties::input_max) { s = a_law_properties::input_max; }
         magnitude = s;
         sign = 0xd5;
     }
     else { // 1's complement to get magnitude
-        if (s < ALaw_Properties::input_min) { s = ALaw_Properties::input_min; }
+        if (s < a_law_properties::input_min) { s = a_law_properties::input_min; }
         magnitude = -1 - s;
         sign = 0x55;
     }
     // use compression table to get the exponent.
-    uint8_t exp_val = ALaw_Properties::compression_table[magnitude >> 5];
+    uint8_t exp_val = a_law_properties::compression_table[magnitude >> 5];
     uint8_t ret;
     if (exp_val > 0) {
         // extract 4 MSBs of magnitude, except leading 1 and compose it with exponent
@@ -207,6 +207,6 @@ inline uint8_t alaw_compress(int16_t s) {
 //   \a s.
 //   \ingroup audio Expansion is performed by the table look up.
 // */
-inline int16_t alaw_expand(uint8_t s) { return g711_details::ALaw_Properties::expansion_table[s]; }
+inline int16_t alaw_expand(uint8_t s) { return g711_details::a_law_properties::expansion_table[s]; }
 
 } // namespace ba7lya::dsp

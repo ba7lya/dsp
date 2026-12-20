@@ -25,9 +25,9 @@ namespace ChebyshevI {
 ///
 /// Analog lowpass prototypes (s-plane)
 ///
-class IIR_EXPORT AnalogLowPass : public LayoutBase {
+class IIR_EXPORT analog_low_pass : public layout_base {
 public:
-    AnalogLowPass();
+    analog_low_pass();
 
     void design(const int numPoles, double rippleDb);
 
@@ -39,9 +39,9 @@ private:
 ///
 /// Analog lowpass shelf prototype (s-plane)
 ///
-class IIR_EXPORT AnalogLowShelf : public LayoutBase {
+class IIR_EXPORT analog_low_shelf : public layout_base {
 public:
-    AnalogLowShelf();
+    analog_low_shelf();
 
     void design(int numPoles, double gainDb, double rippleDb);
 
@@ -51,31 +51,31 @@ private:
     double m_gainDb = 0.0;
 };
 
-struct IIR_EXPORT LowPassBase : PoleFilterBase<AnalogLowPass> {
+struct IIR_EXPORT low_pass_base : pole_filter_base<analog_low_pass> {
     void setup(int order, double cutoffFrequency, double rippleDb);
 };
 
-struct IIR_EXPORT HighPassBase : PoleFilterBase<AnalogLowPass> {
+struct IIR_EXPORT high_pass_base : pole_filter_base<analog_low_pass> {
     void setup(int order, double cutoffFrequency, double rippleDb);
 };
 
-struct IIR_EXPORT BandPassBase : PoleFilterBase<AnalogLowPass> {
+struct IIR_EXPORT band_pass_base : pole_filter_base<analog_low_pass> {
     void setup(int order, double centerFrequency, double widthFrequency, double rippleDb);
 };
 
-struct IIR_EXPORT BandStopBase : PoleFilterBase<AnalogLowPass> {
+struct IIR_EXPORT band_stop_base : pole_filter_base<analog_low_pass> {
     void setup(int order, double centerFrequency, double widthFrequency, double rippleDb);
 };
 
-struct IIR_EXPORT LowShelfBase : PoleFilterBase<AnalogLowShelf> {
+struct IIR_EXPORT low_shelf_base : pole_filter_base<analog_low_shelf> {
     void setup(int order, double cutoffFrequency, double gainDb, double rippleDb);
 };
 
-struct IIR_EXPORT HighShelfBase : PoleFilterBase<AnalogLowShelf> {
+struct IIR_EXPORT high_shelf_base : pole_filter_base<analog_low_shelf> {
     void setup(int order, double cutoffFrequency, double gainDb, double rippleDb);
 };
 
-struct IIR_EXPORT BandShelfBase : PoleFilterBase<AnalogLowShelf> {
+struct IIR_EXPORT band_shelf_base : pole_filter_base<analog_low_shelf> {
     void setup(
         int order,
         double centerFrequency,
@@ -95,7 +95,7 @@ struct IIR_EXPORT BandShelfBase : PoleFilterBase<AnalogLowShelf> {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
+struct low_pass : pole_filter<low_pass_base, StateType, FilterOrder> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -103,7 +103,7 @@ struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double cutoffFrequency, double rippleDb) {
-        LowPassBase::setup(FilterOrder, cutoffFrequency / sampleRate, rippleDb);
+        low_pass_base::setup(FilterOrder, cutoffFrequency / sampleRate, rippleDb);
     }
 
     ///
@@ -115,7 +115,7 @@ struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
     ///
     void setup(int reqOrder, double sampleRate, double cutoffFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        LowPassBase::setup(reqOrder, cutoffFrequency / sampleRate, rippleDb);
+        low_pass_base::setup(reqOrder, cutoffFrequency / sampleRate, rippleDb);
     }
 
     ///
@@ -123,8 +123,8 @@ struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
     /// @param cutoffFrequency Normalised cutoff frequency (0..1/2)
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double cutoffFrequency, double rippleDb) {
-        LowPassBase::setup(FilterOrder, cutoffFrequency, rippleDb);
+    void setup_n(double cutoffFrequency, double rippleDb) {
+        low_pass_base::setup(FilterOrder, cutoffFrequency, rippleDb);
     }
 
     ///
@@ -133,9 +133,9 @@ struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
     /// @param cutoffFrequency Normalised cutoff frequency (0..1/2)
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double cutoffFrequency, double rippleDb) {
+    void setup_n(int reqOrder, double cutoffFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        LowPassBase::setup(reqOrder, cutoffFrequency, rippleDb);
+        low_pass_base::setup(reqOrder, cutoffFrequency, rippleDb);
     }
 };
 
@@ -145,7 +145,7 @@ struct LowPass : PoleFilter<LowPassBase, StateType, FilterOrder> {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
+struct high_pass : pole_filter<high_pass_base, StateType, FilterOrder> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -153,7 +153,7 @@ struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double cutoffFrequency, double rippleDb) {
-        HighPassBase::setup(FilterOrder, cutoffFrequency / sampleRate, rippleDb);
+        high_pass_base::setup(FilterOrder, cutoffFrequency / sampleRate, rippleDb);
     }
 
     ///
@@ -165,7 +165,7 @@ struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
     ///
     void setup(int reqOrder, double sampleRate, double cutoffFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        HighPassBase::setup(reqOrder, cutoffFrequency / sampleRate, rippleDb);
+        high_pass_base::setup(reqOrder, cutoffFrequency / sampleRate, rippleDb);
     }
 
     ///
@@ -173,8 +173,8 @@ struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
     /// @param cutoffFrequency Normalised cutoff frequency (0..1/2)
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double cutoffFrequency, double rippleDb) {
-        HighPassBase::setup(FilterOrder, cutoffFrequency, rippleDb);
+    void setup_n(double cutoffFrequency, double rippleDb) {
+        high_pass_base::setup(FilterOrder, cutoffFrequency, rippleDb);
     }
 
     ///
@@ -183,9 +183,9 @@ struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
     /// @param cutoffFrequency Normalised cutoff frequency (0..1/2)
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double cutoffFrequency, double rippleDb) {
+    void setup_n(int reqOrder, double cutoffFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        HighPassBase::setup(reqOrder, cutoffFrequency, rippleDb);
+        high_pass_base::setup(reqOrder, cutoffFrequency, rippleDb);
     }
 };
 
@@ -195,7 +195,7 @@ struct HighPass : PoleFilter<HighPassBase, StateType, FilterOrder> {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder * 2> {
+struct band_pass : pole_filter<band_pass_base, StateType, FilterOrder, FilterOrder * 2> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -204,7 +204,7 @@ struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder *
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double centerFrequency, double widthFrequency, double rippleDb) {
-        BandPassBase::setup(
+        band_pass_base::setup(
             FilterOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -228,7 +228,7 @@ struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder *
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandPassBase::setup(
+        band_pass_base::setup(
             reqOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -242,8 +242,8 @@ struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder *
     /// @param widthFrequency Frequency with of the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double centerFrequency, double widthFrequency, double rippleDb) {
-        BandPassBase::setup(FilterOrder, centerFrequency, widthFrequency, rippleDb);
+    void setup_n(double centerFrequency, double widthFrequency, double rippleDb) {
+        band_pass_base::setup(FilterOrder, centerFrequency, widthFrequency, rippleDb);
     }
 
     ///
@@ -253,9 +253,9 @@ struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder *
     /// @param widthFrequency Frequency with of the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double centerFrequency, double widthFrequency, double rippleDb) {
+    void setup_n(int reqOrder, double centerFrequency, double widthFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandPassBase::setup(reqOrder, centerFrequency, widthFrequency, rippleDb);
+        band_pass_base::setup(reqOrder, centerFrequency, widthFrequency, rippleDb);
     }
 };
 
@@ -265,7 +265,7 @@ struct BandPass : PoleFilter<BandPassBase, StateType, FilterOrder, FilterOrder *
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder * 2> {
+struct band_stop : pole_filter<band_stop_base, StateType, FilterOrder, FilterOrder * 2> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -274,7 +274,7 @@ struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder *
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double centerFrequency, double widthFrequency, double rippleDb) {
-        BandStopBase::setup(
+        band_stop_base::setup(
             FilterOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -298,7 +298,7 @@ struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder *
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandStopBase::setup(
+        band_stop_base::setup(
             reqOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -312,8 +312,8 @@ struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder *
     /// @param widthFrequency Frequency width of the notch
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double centerFrequency, double widthFrequency, double rippleDb) {
-        BandStopBase::setup(FilterOrder, centerFrequency, widthFrequency, rippleDb);
+    void setup_n(double centerFrequency, double widthFrequency, double rippleDb) {
+        band_stop_base::setup(FilterOrder, centerFrequency, widthFrequency, rippleDb);
     }
 
     ///
@@ -323,9 +323,9 @@ struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder *
     /// @param widthFrequency Frequency width of the notch
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double centerFrequency, double widthFrequency, double rippleDb) {
+    void setup_n(int reqOrder, double centerFrequency, double widthFrequency, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandStopBase::setup(reqOrder, centerFrequency, widthFrequency, rippleDb);
+        band_stop_base::setup(reqOrder, centerFrequency, widthFrequency, rippleDb);
     }
 };
 
@@ -335,7 +335,7 @@ struct BandStop : PoleFilter<BandStopBase, StateType, FilterOrder, FilterOrder *
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
+struct low_shelf : pole_filter<low_shelf_base, StateType, FilterOrder> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -344,7 +344,7 @@ struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double cutoffFrequency, double gainDb, double rippleDb) {
-        LowShelfBase::setup(FilterOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
+        low_shelf_base::setup(FilterOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
     }
 
     ///
@@ -363,7 +363,7 @@ struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        LowShelfBase::setup(reqOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
+        low_shelf_base::setup(reqOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
     }
 
     ///
@@ -372,8 +372,8 @@ struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
     /// @param gainDb Gain in the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double cutoffFrequency, double gainDb, double rippleDb) {
-        LowShelfBase::setup(FilterOrder, cutoffFrequency, gainDb, rippleDb);
+    void setup_n(double cutoffFrequency, double gainDb, double rippleDb) {
+        low_shelf_base::setup(FilterOrder, cutoffFrequency, gainDb, rippleDb);
     }
 
     ///
@@ -383,9 +383,9 @@ struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
     /// @param gainDb Gain in the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double cutoffFrequency, double gainDb, double rippleDb) {
+    void setup_n(int reqOrder, double cutoffFrequency, double gainDb, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        LowShelfBase::setup(reqOrder, cutoffFrequency, gainDb, rippleDb);
+        low_shelf_base::setup(reqOrder, cutoffFrequency, gainDb, rippleDb);
     }
 };
 
@@ -395,7 +395,7 @@ struct LowShelf : PoleFilter<LowShelfBase, StateType, FilterOrder> {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
+struct high_shelf : pole_filter<high_shelf_base, StateType, FilterOrder> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -404,7 +404,7 @@ struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
     void setup(double sampleRate, double cutoffFrequency, double gainDb, double rippleDb) {
-        HighShelfBase::setup(FilterOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
+        high_shelf_base::setup(FilterOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
     }
 
     ///
@@ -423,7 +423,7 @@ struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        HighShelfBase::setup(reqOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
+        high_shelf_base::setup(reqOrder, cutoffFrequency / sampleRate, gainDb, rippleDb);
     }
 
     ///
@@ -432,8 +432,8 @@ struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
     /// @param gainDb Gain in the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(double cutoffFrequency, double gainDb, double rippleDb) {
-        HighShelfBase::setup(FilterOrder, cutoffFrequency, gainDb, rippleDb);
+    void setup_n(double cutoffFrequency, double gainDb, double rippleDb) {
+        high_shelf_base::setup(FilterOrder, cutoffFrequency, gainDb, rippleDb);
     }
 
     ///
@@ -443,9 +443,9 @@ struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
     /// @param gainDb Gain in the passband
     /// @param rippleDb Permitted ripples in dB in the passband
     ///
-    void setupN(int reqOrder, double cutoffFrequency, double gainDb, double rippleDb) {
+    void setup_n(int reqOrder, double cutoffFrequency, double gainDb, double rippleDb) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        HighShelfBase::setup(reqOrder, cutoffFrequency, gainDb, rippleDb);
+        high_shelf_base::setup(reqOrder, cutoffFrequency, gainDb, rippleDb);
     }
 };
 
@@ -455,7 +455,7 @@ struct HighShelf : PoleFilter<HighShelfBase, StateType, FilterOrder> {
 /// @param StateType The filter topology: DirectFormI, DirectFormII, ...
 ///
 template<int FilterOrder = DEFAULT_FILTER_ORDER, class StateType = DEFAULT_STATE>
-struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder * 2> {
+struct band_shelf : pole_filter<band_shelf_base, StateType, FilterOrder, FilterOrder * 2> {
     ///
     /// @brief Calculates the coefficients of the filter at the order FilterOrder
     /// @param sampleRate Sampling rate
@@ -471,7 +471,7 @@ struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder
         double gainDb,
         double rippleDb
     ) {
-        BandShelfBase::setup(
+        band_shelf_base::setup(
             FilterOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -498,7 +498,7 @@ struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandShelfBase::setup(
+        band_shelf_base::setup(
             reqOrder,
             centerFrequency / sampleRate,
             widthFrequency / sampleRate,
@@ -514,8 +514,8 @@ struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder
     /// @param gainDb Gain in the passband. The stopband has 0 dB.
     /// @param rippleDb Permitted ripples in dB in the passband.
     ///
-    void setupN(double centerFrequency, double widthFrequency, double gainDb, double rippleDb) {
-        BandShelfBase::setup(FilterOrder, centerFrequency, widthFrequency, gainDb, rippleDb);
+    void setup_n(double centerFrequency, double widthFrequency, double gainDb, double rippleDb) {
+        band_shelf_base::setup(FilterOrder, centerFrequency, widthFrequency, gainDb, rippleDb);
     }
 
     ///
@@ -526,7 +526,7 @@ struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder
     /// @param gainDb Gain in the passband. The stopband has 0 dB.
     /// @param rippleDb Permitted ripples in dB in the passband.
     ///
-    void setupN(
+    void setup_n(
         int reqOrder,
         double centerFrequency,
         double widthFrequency,
@@ -534,7 +534,7 @@ struct BandShelf : PoleFilter<BandShelfBase, StateType, FilterOrder, FilterOrder
         double rippleDb
     ) {
         if (reqOrder > FilterOrder) { throw_invalid_argument(orderTooHigh); }
-        BandShelfBase::setup(reqOrder, centerFrequency, widthFrequency, gainDb, rippleDb);
+        band_shelf_base::setup(reqOrder, centerFrequency, widthFrequency, gainDb, rippleDb);
     }
 };
 

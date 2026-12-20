@@ -342,7 +342,7 @@ public:
     }
 
     // 使用循环生成
-    static std::vector<double> generateCircular(size_t N) {
+    static std::vector<double> generate_circular(size_t N) {
         std::vector<double> window(N);
         size_t half = (N + 1) / 2;
         for (size_t n = 0; n < half; ++n) { window[n] = 2.0 * n / (N - 1); }
@@ -351,7 +351,7 @@ public:
     }
 
     // 快速生成（避免条件判断）
-    static std::vector<double> generateFast(size_t N) {
+    static std::vector<double> generate_fast(size_t N) {
         std::vector<double> window(N);
         double scale = 2.0 / (N - 1);
         for (size_t n = 0; n < N; ++n) {

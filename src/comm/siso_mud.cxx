@@ -44,7 +44,7 @@
 #endif
 
 namespace ba7lya::dsp {
-void SISO::descrambler(
+void siso::descrambler(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -83,7 +83,7 @@ void SISO::descrambler(
     }
 }
 
-void SISO::zpFIRfilter(itpp::vec& filt, const itpp::vec& h, const itpp::vec& sig)
+void siso::zp_fi_rfilter(itpp::vec& filt, const itpp::vec& h, const itpp::vec& sig)
 // FIR filter for a zero padded signal (L zeros are added at the end of the signal)
 {
     // get parameters
@@ -106,7 +106,7 @@ void SISO::zpFIRfilter(itpp::vec& filt, const itpp::vec& h, const itpp::vec& sig
     }
 }
 
-void SISO::gen_hyperTrellis(void)
+void siso::gen_hyper_trellis(void)
 /* generates channel hyper trellis for binary symbols
  * the channel is a MISO system
  * BPSK
@@ -203,7 +203,7 @@ void SISO::gen_hyperTrellis(void)
  * use with care for large number of users and/or FIR channel order
 
  */
-void SISO::mud_maxlogMAP(
+void siso::mud_maxlog_map(
     itpp::mat& extrinsic_data,
     const itpp::vec& rec_sig,
     const itpp::mat& apriori_data
@@ -222,7 +222,7 @@ void SISO::mud_maxlogMAP(
     int block_len = apriori_data.cols();
 
     // init trellis
-    gen_hyperTrellis();
+    gen_hyper_trellis();
 
     // initial conditions for A = log(alpha) and B = log(beta)
     double *A = NULL, *B = NULL;
@@ -340,7 +340,7 @@ void SISO::mud_maxlogMAP(
 /// Gaussian Chip Detector for IDMA systems
 /** Use with care for large size of interleavers.
  */
-void SISO::GCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data)
+void siso::gcd(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data)
 /* Gaussian Chip Detector
  * output:
  * extrinsic_data - extrinsic information of emitted chips
@@ -423,7 +423,7 @@ void SISO::GCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::
  *
  * Recommended to use in most cases.
  */
-void SISO::sGCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data)
+void siso::s_gcd(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data)
 /* simplified GCD
  * output:
  * extrinsic_data - extrinsic information of emitted chips
@@ -450,9 +450,9 @@ void SISO::sGCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp:
     itpp::vec Vr = sigma2 * itpp::ones(N + L);
     itpp::vec buffer(N + L);
     for (k = 0; k < K; k++) {
-        zpFIRfilter(buffer, impulse_response.get_row(k), Ex.get_row(k));
+        zp_fi_rfilter(buffer, impulse_response.get_row(k), Ex.get_row(k));
         Er += buffer;
-        zpFIRfilter(buffer, itpp::sqr(impulse_response.get_row(k)), Vx.get_row(k));
+        zp_fi_rfilter(buffer, itpp::sqr(impulse_response.get_row(k)), Vx.get_row(k));
         Vr += buffer;
     }
 

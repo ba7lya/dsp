@@ -19,34 +19,34 @@ namespace Iir {
 ///
 /// @brief Holds coefficients for a cascade of second order sections.
 ///
-class IIR_EXPORT Cascade {
+class IIR_EXPORT cascade {
 public:
-    Cascade() = default;
+    cascade() = default;
 
     ///
     /// @brief To return the array from a function and to set it.
     /// Transmits number of stages and the pointer to the array.
     ///
-    struct IIR_EXPORT Storage {
-        Storage() = delete;
+    struct IIR_EXPORT storage {
+        storage() = delete;
 
-        Storage(const int maxNumBiquads, Biquad* const biquadArray)
+        storage(const int maxNumBiquads, biquad* const biquadArray)
             : maxStages(maxNumBiquads)
             , stageArray(biquadArray) {}
 
         const int maxStages = 0;
-        Biquad* const stageArray = nullptr;
+        biquad* const stageArray = nullptr;
     };
 
     ///
     /// @brief Returns the number of Biquads kept here
     ///
-    int getNumStages() const { return m_numStages; }
+    int get_num_stages() const { return m_numStages; }
 
     ///
     /// @brief Returns a reference to a biquad
     ///
-    const Biquad& operator[](int index) {
+    const biquad& operator[](int index) {
         if ((index < 0) || (index >= m_numStages)) {
             throw_invalid_argument("Index out of bounds.");
         }
@@ -62,27 +62,27 @@ public:
     ///
     /// @brief Returns a vector with all pole/zero pairs of the whole Biqad cascade
     ///
-    std::vector<PoleZeroPair> getPoleZeros() const;
+    std::vector<pole_zero_pair> get_pole_zeros() const;
 
-    void setCascadeStorage(const Storage& storage);
+    void set_cascade_storage(const storage& storage);
 
-    void applyScale(double scale);
+    void apply_scale(double scale);
 
-    void setLayout(const LayoutBase& proto);
+    void set_layout(const layout_base& proto);
 
 private:
     int m_numStages = 0;
     int m_maxStages = 0;
-    Biquad* m_stageArray = nullptr;
+    biquad* m_stageArray = nullptr;
 };
 
 ///
 /// @brief Storage for Cascade: This holds a chain of 2nd order filters with its coefficients.
 ///
 template<int MaxStages, class StateType>
-class CascadeStages {
+class cascade_stages {
 public:
-    CascadeStages() = default;
+    cascade_stages() = default;
 
     ///
     /// @brief Resets all biquads (i.e. the delay lines but not the coefficients)
@@ -97,7 +97,7 @@ public:
     ///
     void setup(const double (&sosCoefficients)[MaxStages][6]) {
         for (int i = 0; i < MaxStages; i++) {
-            m_stages[i].setCoefficients(
+            m_stages[i].set_coefficients(
                 sosCoefficients[i][3],
                 sosCoefficients[i][4],
                 sosCoefficients[i][5],
@@ -124,13 +124,13 @@ public:
     ///
     /// @brief Returns the coefficients of the entire Biquad chain
     ///
-    const Cascade::Storage getCascadeStorage() {
-        const Cascade::Storage s(MaxStages, m_stages);
+    const cascade::storage get_cascade_storage() {
+        const cascade::storage s(MaxStages, m_stages);
         return s;
     }
 
 private:
-    Biquad m_stages[MaxStages] = {};
+    biquad m_stages[MaxStages] = {};
     StateType m_states[MaxStages] = {};
 };
 

@@ -57,16 +57,16 @@ int main() {
     double sigma2 = 0.05;
 
     { // --- Test for M-PAM, M^2-QAM, and M^2-PSK constellations
-        ND_UPAM pammod;
-        ND_UQAM qammod;
-        ND_UPSK pskmod;
+        nd_upam pammod;
+        nd_uqam qammod;
+        nd_upsk pskmod;
         int nt = 2;
         for (int nb = 1; nb <= 2; nb++) {
             cout << "================== " << (1 << nb) << "-PAM, " << (1 << 2 * nb) << "-QAM, and "
                  << (1 << 2 * nb) << "-PSK ==================\n";
-            pammod.set_M(2 * nt, 1 << nb);
-            qammod.set_M(nt, 1 << 2 * nb);
-            pskmod.set_M(nt, 1 << 2 * nb);
+            pammod.set_m(2 * nt, 1 << nb);
+            qammod.set_m(nt, 1 << 2 * nb);
+            pskmod.set_m(nt, 1 << 2 * nb);
             cout << pammod << endl;
             cout << qammod << endl;
             cout << pskmod << endl;
@@ -107,23 +107,23 @@ int main() {
             pskmod.demodulate_soft_bits(ypsk, Hc, 2 * sigma2, LLR_ap, LLR);
             cout << "             : " << pskmod.get_llrcalc().to_double(LLR) << endl;
 
-            pammod.demodulate_soft_bits(y, LLR_ap, LLR, ND_UPAM::FULL_ENUM_MAXLOG);
+            pammod.demodulate_soft_bits(y, LLR_ap, LLR, nd_upam::FULL_ENUM_MAXLOG);
             cout << "PAM: Max-Log : " << pammod.get_llrcalc().to_double(LLR) << endl;
-            LLR_calc_unit llrcalctmp = pammod.get_llrcalc();
-            pammod.set_llrcalc(LLR_calc_unit(12, 0, 7));
+            llr_calc_unit llrcalctmp = pammod.get_llrcalc();
+            pammod.set_llrcalc(llr_calc_unit(12, 0, 7));
             pammod.demodulate_soft_bits(y, LLR_ap, LLR);
             cout << "             : " << pammod.get_llrcalc().to_double(LLR) << endl;
 
-            qammod.demodulate_soft_bits(yqam, LLR_ap, LLR, ND_UQAM::FULL_ENUM_MAXLOG);
+            qammod.demodulate_soft_bits(yqam, LLR_ap, LLR, nd_uqam::FULL_ENUM_MAXLOG);
             cout << "QAM: Max-Log : " << qammod.get_llrcalc().to_double(LLR) << endl;
 
-            pskmod.demodulate_soft_bits(ypsk, LLR_ap, LLR, ND_UPSK::FULL_ENUM_MAXLOG);
+            pskmod.demodulate_soft_bits(ypsk, LLR_ap, LLR, nd_upsk::FULL_ENUM_MAXLOG);
             cout << "PSK: Max-Log : " << pskmod.get_llrcalc().to_double(LLR) << endl << endl;
 
             pammod.set_llrcalc(llrcalctmp);
             pammod.demodulate_soft_bits(y, diag(H), sigma2, LLR_ap, LLR);
             cout << "PAM: diag. model : " << pammod.get_llrcalc().to_double(LLR) << endl;
-            pammod.demodulate_soft_bits(y, H, sigma2, LLR_ap, LLR, ND_UPAM::ZF_LOGMAP);
+            pammod.demodulate_soft_bits(y, H, sigma2, LLR_ap, LLR, nd_upam::ZF_LOGMAP);
             cout << "PAM: zero-forcing: " << pammod.get_llrcalc().to_double(LLR) << endl;
             ivec zhat;
             pammod.sphere_decoding(y, H, 0.01, 10000, 2.0, zhat);
@@ -132,12 +132,12 @@ int main() {
     }
 
     { // --- Test for M-PAM and M^2-QAM with variable constellations
-        ND_UQAM qammod;
-        ND_UPAM pammod;
+        nd_uqam qammod;
+        nd_upam pammod;
         int nt = 3;
 
-        qammod.set_M(nt, "4 64 16");
-        pammod.set_M(2 * nt, "2 8 4 2 8 4");
+        qammod.set_m(nt, "4 64 16");
+        pammod.set_m(2 * nt, "2 8 4 2 8 4");
         cout << qammod << endl << pammod << endl;
         cmat Hc = randn_c(nt, nt);
         mat H(2 * nt, 2 * nt);

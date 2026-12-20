@@ -69,7 +69,7 @@ namespace ba7lya::dsp {
  * concatenated codes,``
   IEEE Transactions on Communications, oct. 2001
 */
-class ITPP_EXPORT EXIT {
+class ITPP_EXPORT exit {
 public:
     //! Computes the a priori mutual information
     /*! It is assumed that the a priori information has a Gaussian distribution
@@ -79,7 +79,7 @@ public:
         const double& lim
         = 100 //!< [-lim,+lim] is the integration interval (theoretically it should be [-inf,+inf])
     ) {
-        _gaussian_fct = Gaussian_Fct(in_sigma2A);
+        _gaussian_fct = gaussian_fct(in_sigma2A);
         return 1.0 - itpp::quad(_gaussian_fct, -lim, lim);
     };
 
@@ -90,7 +90,7 @@ public:
      * sometimes as intrinsic information at the SISO module input.
      */
     itpp::vec generate_apriori_info(const itpp::bvec& bits) {
-        itpp::BPSK bpsk;
+        itpp::bpsk bpsk;
         double sigma2A = _gaussian_fct.sigma();
         return (-sigma2A / 2) * bpsk.modulate_bits(bits)
              + std::sqrt(sigma2A) * itpp::randn(bits.length());
@@ -109,14 +109,14 @@ public:
     );
 
 private:
-    class ITPP_EXPORT Gaussian_Fct {
+    class ITPP_EXPORT gaussian_fct {
         double _sigma;
 
     public:
-        Gaussian_Fct()
+        gaussian_fct()
             : _sigma(0.0) {}
 
-        Gaussian_Fct(double sigma)
+        gaussian_fct(double sigma)
             : _sigma(sigma) {}
 
         double sigma() const { return _sigma; }
@@ -124,7 +124,7 @@ private:
         double operator()(double x) const;
     };
 
-    Gaussian_Fct _gaussian_fct;
+    gaussian_fct _gaussian_fct;
 };
 
 } // namespace ba7lya::dsp

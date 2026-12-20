@@ -13,7 +13,7 @@
 #include <cstdlib>
 #include <iostream>
 
-struct IIR {
+struct iir {
     int coefALen;
     float* coefsA;
     int coefBLen;
@@ -22,10 +22,10 @@ struct IIR {
     float* dlyY;
 };
 
-void iirInit(IIR* iir, int coefBLen, float* coefsB, int coefALen, float* coefsA);
-float iirFilt(IIR* iir, int input);
+void iir_init(iir* iir, int coefBLen, float* coefsB, int coefALen, float* coefsA);
+float iir_filt(iir* iir, int input);
 
-void iirInit(IIR* iir, int coefBLen, float* coefsB, int coefALen, float* coefsA) {
+void iir_init(iir* iir, int coefBLen, float* coefsB, int coefALen, float* coefsA) {
     /* memory allocation for H and delay values */
     iir->coefsB = (float*)malloc(iir->coefBLen * 4);
     iir->coefsA = (float*)malloc(iir->coefALen * 4);
@@ -42,7 +42,7 @@ void iirInit(IIR* iir, int coefBLen, float* coefsB, int coefALen, float* coefsA)
     for (int i = 0; i < iir->coefALen; i++) { iir->dlyY[i] = 0.0; }
 }
 
-float iirFilt(IIR* iir, int input) {
+float iir_filt(iir* iir, int input) {
     // xn[6]=xn[5]
     // xn[5]=xn[4]
     // xn[4]=xn[3]

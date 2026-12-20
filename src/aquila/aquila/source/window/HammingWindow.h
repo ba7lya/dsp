@@ -27,10 +27,10 @@ namespace Aquila
     /**
      * Hamming window.
      */
-    class AQUILA_EXPORT HammingWindow : public SignalSource
+    class AQUILA_EXPORT hamming_window : public signal_source
     {
     public:
-        HammingWindow(std::size_t size);
+        hamming_window(std::size_t size);
     };
 }
 

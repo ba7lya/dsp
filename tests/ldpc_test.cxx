@@ -44,15 +44,15 @@ using std::endl;
 using namespace ba7lya::dsp;
 
 int main() {
-    LDPC_Parity_Regular H;
+    ldpc_parity_regular H;
     H.generate(200, 3, 6, "rand", "100 6");
-    int girth = H.cycle_removal_MGW(6);
+    int girth = H.cycle_removal_mgw(6);
     cout << "girth=" << girth << endl;
-    LDPC_Generator_Systematic G;
+    ldpc_generator_systematic G;
     G.construct(&H);
-    LDPC_Code C(&H, &G);
+    ldpc_code C(&H, &G);
     C.save_code("ldpc_test.codec");
-    LDPC_Code C1("ldpc_test.codec", &G);
+    ldpc_code C1("ldpc_test.codec", &G);
     cout << C << endl;
     bvec bitsin = randb(C.get_nvar() - C.get_ncheck());
     bvec bitsout;
@@ -87,10 +87,10 @@ int main() {
         cout << "expansion factor Z = " << Z << endl;
         cout << "base matrix H_b =\n" << H_b << endl;
 
-        BLDPC_Parity H(H_b, Z);
-        cout << "expanded parity check matrix H =\n" << H.get_H() << endl;
+        bldpc_parity H(H_b, Z);
+        cout << "expanded parity check matrix H =\n" << H.get_h() << endl;
 
-        BLDPC_Generator G(&H);
+        bldpc_generator G(&H);
         bvec in_bits = randb(H.get_nvar() - H.get_ncheck());
         bvec codeword;
         G.encode(in_bits, codeword);

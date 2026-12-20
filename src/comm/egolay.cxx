@@ -44,7 +44,7 @@
 
 namespace ba7lya::dsp {
 
-Extended_Golay::Extended_Golay(void) {
+extended_golay::extended_golay(void) {
     B = "0 1 1 1 1 1 1 1 1 1 1 1;1 1 1 0 1 1 1 0 0 0 1 0;1 1 0 1 1 1 0 0 0 1 0 1;1 0 1 1 1 0 0 0 1 "
         "0 1 1;1 1 1 1 0 0 0 1 0 1 1 0;1 1 1 0 0 0 1 0 1 1 0 1;1 1 0 0 0 1 0 1 1 0 1 1;1 0 0 0 1 0 "
         "1 1 0 1 1 1;1 0 0 1 0 1 1 0 1 1 1 0;1 0 1 0 1 1 0 1 1 1 0 0;1 1 0 1 1 0 1 1 1 0 0 0;1 0 1 "
@@ -53,7 +53,7 @@ Extended_Golay::Extended_Golay(void) {
     G = concat_horizontal(eye_b(12), B);
 }
 
-void Extended_Golay::encode(const bvec& uncoded_bits, bvec& coded_bits) {
+void extended_golay::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     int no_bits = uncoded_bits.length();
     int no_blocks = floor_i(no_bits / 12.0);
 
@@ -66,13 +66,13 @@ void Extended_Golay::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     }
 }
 
-bvec Extended_Golay::encode(const bvec& uncoded_bits) {
+bvec extended_golay::encode(const bvec& uncoded_bits) {
     bvec coded_bits;
     encode(uncoded_bits, coded_bits);
     return coded_bits;
 }
 
-void Extended_Golay::decode(const bvec& coded_bits, bvec& decoded_bits) {
+void extended_golay::decode(const bvec& coded_bits, bvec& decoded_bits) {
     int no_bits = coded_bits.length();
     int no_blocks = floor_i(no_bits / 24.0);
 
@@ -128,18 +128,18 @@ Step8: // Step 8. c=r+e. STOP
     }
 }
 
-bvec Extended_Golay::decode(const bvec& coded_bits) {
+bvec extended_golay::decode(const bvec& coded_bits) {
     bvec decoded_bits;
     decode(coded_bits, decoded_bits);
     return decoded_bits;
 }
 
 // -------------- Soft-decision decoding is not implemented ------------------
-void Extended_Golay::decode(const vec&, bvec&) {
+void extended_golay::decode(const vec&, bvec&) {
     it_error("Extended_Golay::decode(vec, bvec); soft-decision decoding is not implemented");
 }
 
-bvec Extended_Golay::decode(const vec&) {
+bvec extended_golay::decode(const vec&) {
     it_error("Extended_Golay::decode(vec, bvec); soft-decision decoding is not implemented");
     return bvec();
 }

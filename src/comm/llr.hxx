@@ -46,7 +46,7 @@ typedef signed int QLLR;
 /*!  \relates LLR_calc_unit
   The quantized log-likelihood ratio (QLLR) representation, vector form. See \c LLR_calc_unit.
 */
-typedef Vec<QLLR> QLLRvec;
+typedef vec<QLLR> QLLRvec;
 
 /*!  \relates LLR_calc_unit
   The quantized log-likelihood ratio (QLLR) representation, matrix form. See \c LLR_calc_unit.
@@ -120,17 +120,17 @@ const QLLR QLLR_MAX = (std::numeric_limits<QLLR>::max() >> 4);
   efficiency.
 
 */
-class ITPP_EXPORT LLR_calc_unit {
+class ITPP_EXPORT llr_calc_unit {
 public:
     //! Constructor, using the default table resolution
-    LLR_calc_unit();
+    llr_calc_unit();
 
     /*!
      * \brief Constructor, using a specific table resolution.
      *
      * See init_llr_tables() for more details on the parameters.
      */
-    LLR_calc_unit(short int Dint1, short int Dint2, short int Dint3);
+    llr_calc_unit(short int Dint1, short int Dint2, short int Dint3);
 
     /*! \brief Set the quantization and table parameters
 
@@ -197,7 +197,7 @@ public:
      * + f(|a+b|) - f(|a-b|) \f]
      * where \f[ f(x) = \log(1+\exp(-x))  \f]
      */
-    QLLR Boxplus(QLLR a, QLLR b) const;
+    QLLR boxplus(QLLR a, QLLR b) const;
 
     /*!
      * \brief Logexp operator.
@@ -207,10 +207,10 @@ public:
     inline QLLR logexp(QLLR x) const;
 
     //! Retrieve the table resolution values
-    ivec get_Dint();
+    ivec get_dint();
 
     //! Print some properties of the LLR calculation unit in plain text
-    friend ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const LLR_calc_unit& l);
+    friend ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const llr_calc_unit& l);
 
 private:
     //! Compute the table for \f[ f(x) = \log(1+\exp(-x)) \f]
@@ -227,17 +227,17 @@ private:
   \relatesalso LLR_calc_unit
   \brief Print some properties of the LLR calculation unit in plain text.
 */
-ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const LLR_calc_unit& lcu);
+ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const llr_calc_unit& lcu);
 
 // ----------------------------------------------------------------------
 // implementation of some inline functions
 // ----------------------------------------------------------------------
 
-inline double LLR_calc_unit::to_double(QLLR l) const {
+inline double llr_calc_unit::to_double(QLLR l) const {
     return static_cast<double>(l) / (1 << Dint1);
 }
 
-inline QLLR LLR_calc_unit::to_qllr(double l) const {
+inline QLLR llr_calc_unit::to_qllr(double l) const {
     double QLLR_MAX_double = to_double(QLLR_MAX);
     // Don't abort when overflow occurs, just saturate the QLLR
     if (l > QLLR_MAX_double) {
@@ -251,7 +251,7 @@ inline QLLR LLR_calc_unit::to_qllr(double l) const {
     return static_cast<QLLR>(std::floor(0.5 + (1 << Dint1) * l));
 }
 
-inline QLLR LLR_calc_unit::logexp(QLLR x) const {
+inline QLLR llr_calc_unit::logexp(QLLR x) const {
     it_assert_debug(x >= 0, "LLR_calc_unit::logexp(): Wrong LLR value");
     int ind = x >> Dint3;
     if (ind >= Dint2) { // outside table
@@ -269,7 +269,7 @@ inline QLLR LLR_calc_unit::logexp(QLLR x) const {
     return logexp_table(ind);
 }
 
-inline QLLR LLR_calc_unit::jaclog(QLLR a, QLLR b) const {
+inline QLLR llr_calc_unit::jaclog(QLLR a, QLLR b) const {
     QLLR x, maxab;
 
     if (a > b) {

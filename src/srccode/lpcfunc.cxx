@@ -194,7 +194,7 @@ vec lar2rc(const vec& LAR) {
     return k;
 }
 
-double FNevChebP_double(double x, const double c[], int n) {
+double f_nev_cheb_p_double(double x, const double c[], int n) {
     int i;
     double b0 = 0.0, b1 = 0.0, b2 = 0.0;
 
@@ -206,7 +206,7 @@ double FNevChebP_double(double x, const double c[], int n) {
     return (0.5 * (b0 - b2 + c[0]));
 }
 
-double FNevChebP(double x, const double c[], int n) {
+double f_nev_cheb_p(double x, const double c[], int n) {
     int i;
     double b0 = 0.0, b1 = 0.0, b2 = 0.0;
 
@@ -273,7 +273,7 @@ vec poly2lsf(const vec& pc) {
     n = na;
     xroot = 2.0;
     xlow = 1.0;
-    ylow = FNevChebP_double(xlow, t, n);
+    ylow = f_nev_cheb_p_double(xlow, t, n);
 
     ss = std::sin(DW);
     aa = 4.0 - 4.0 * std::cos(DW) - ss;
@@ -283,13 +283,13 @@ vec poly2lsf(const vec& pc) {
         dx = aa * xhigh * xhigh + ss;
         xlow = xhigh - dx;
         if (xlow < -1.0) { xlow = -1.0; }
-        ylow = FNevChebP_double(xlow, t, n);
+        ylow = f_nev_cheb_p_double(xlow, t, n);
         if (ylow * yhigh <= 0.0) {
             dx = xhigh - xlow;
             for (i = 1; i <= NBIS; ++i) {
                 dx = 0.5 * dx;
                 xmid = xlow + dx;
-                ymid = FNevChebP_double(xmid, t, n);
+                ymid = f_nev_cheb_p_double(xmid, t, n);
                 if (ylow * ymid <= 0.0) {
                     yhigh = ymid;
                     xhigh = xmid;
@@ -314,7 +314,7 @@ vec poly2lsf(const vec& pc) {
                 n = na;
             }
             xlow = xmid;
-            ylow = FNevChebP_double(xlow, t, n);
+            ylow = f_nev_cheb_p_double(xlow, t, n);
         }
     }
     if (nf != np) { cout << "poly2lsf: WARNING: failed to find all lsfs" << endl; }

@@ -18,7 +18,7 @@ using namespace arma;
 int main()
 {
     int      N = 45191; // Large prime number
-    sp::FFTW ss( N, FFTW_ESTIMATE );
+    sp::fftw ss( N, FFTW_ESTIMATE );
     vec      x( N );
     cx_vec   Sxx( N );
 

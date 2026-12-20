@@ -7,14 +7,14 @@
 /**
  * A simple table displaying metadata information of a WaveFile object.
  */
-class WavePropertiesWidget : public QTableWidget
+class wave_properties_widget : public QTableWidget
 {
     Q_OBJECT
 
 public:
-    WavePropertiesWidget(QWidget* parent = 0);
+    wave_properties_widget(QWidget* parent = 0);
 
-    void setWaveFile(Aquila::WaveFile* wav);
+    void set_wave_file(Aquila::wave_file* wav);
 };
 
 #endif // WAVEPROPERTIESWIDGET_H

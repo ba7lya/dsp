@@ -26,8 +26,8 @@ namespace Aquila
      * @param filename full path to .wav file
      * @param channel LEFT or RIGHT (the default setting is LEFT)
      */
-    WaveFile::WaveFile(const std::string& filename, StereoChannel channel):
-        SignalSource(), m_filename(filename)
+    wave_file::wave_file(const std::string& filename, stereo_channel channel):
+        signal_source(), m_filename(filename)
     {
         load(m_filename, channel);
     }
@@ -35,7 +35,7 @@ namespace Aquila
     /**
      * Deletes the WaveFile object.
      */
-    WaveFile::~WaveFile()
+    wave_file::~wave_file()
     {
     }
 
@@ -51,19 +51,19 @@ namespace Aquila
      * @param filename full path to .wav file
      * @param channel which audio channel to read (for formats other than mono)
      */
-    void WaveFile::load(const std::string& filename, StereoChannel channel)
+    void wave_file::load(const std::string& filename, stereo_channel channel)
     {
         m_filename = filename;
         m_data.clear();
         ChannelType dummy;
-        WaveFileHandler handler(m_filename);
+        wave_file_handler handler(m_filename);
         if (LEFT == channel)
         {
-            handler.readHeaderAndChannels(m_header, m_data, dummy);
+            handler.read_header_and_channels(m_header, m_data, dummy);
         }
         else
         {
-            handler.readHeaderAndChannels(m_header, dummy, m_data);
+            handler.read_header_and_channels(m_header, dummy, m_data);
         }
         m_sampleFrequency = m_header.SampFreq;
     }
@@ -74,9 +74,9 @@ namespace Aquila
      * @param source source of the data to save
      * @param filename destination file
      */
-    void WaveFile::save(const SignalSource& source, const std::string& filename)
+    void wave_file::save(const signal_source& source, const std::string& filename)
     {
-        WaveFileHandler handler(filename);
+        wave_file_handler handler(filename);
         handler.save(source);
     }
 
@@ -85,7 +85,7 @@ namespace Aquila
      *
      * @return recording length in milliseconds
      */
-    unsigned int WaveFile::getAudioLength() const
+    unsigned int wave_file::get_audio_length() const
     {
         return static_cast<unsigned int>(m_header.WaveSize /
                 static_cast<double>(m_header.BytesPerSec) * 1000);

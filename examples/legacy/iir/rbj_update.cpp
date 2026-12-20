@@ -23,7 +23,7 @@ int main(int, char**)
 	// cutoff frequency. If Q=1/sqrt(2) then the transition
 	// has no resonance. The higher the Q-factor the higher
 	// the resonance.
-	Iir::RBJ::LowPass lp;
+	Iir::RBJ::low_pass lp;
 	const double lp_cutoff_frequency = 1;
 	const double lp_qfactor = 5;
 	lp.setup(samplingrate, lp_cutoff_frequency, lp_qfactor);

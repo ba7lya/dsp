@@ -25,10 +25,10 @@ namespace Aquila
     /**
      * Triangle (and sawtooth) wave generator.
      */
-    class AQUILA_EXPORT TriangleGenerator : public Generator
+    class AQUILA_EXPORT triangle_generator : public generator
     {
     public:
-        TriangleGenerator(FrequencyType sampleFrequency);
+        triangle_generator(FrequencyType sampleFrequency);
 
         virtual void generate(std::size_t samplesCount);
 
@@ -40,7 +40,7 @@ namespace Aquila
          * @param width slope width (0 < width <= 1)
          * @return the current object for fluent interface
          */
-        TriangleGenerator& setWidth(double width)
+        triangle_generator& set_width(double width)
         {
             m_width = width;
 

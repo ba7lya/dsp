@@ -18,14 +18,14 @@ namespace ba7lya::dsp {
 ///
 /// Implements FFT functions for Armadillo types.
 ///
-class FFTW {
+class fftw {
 public:
     ///
     /// \brief Constructor.
     /// @param _N FFT length
     /// @param _alg FFTW algorithm selection
     ///
-    FFTW(unsigned int _N, int _alg = FFTW_ESTIMATE) {
+    fftw(unsigned int _N, int _alg = FFTW_ESTIMATE) {
         N = _N;
         R = 0;
         C = 0;
@@ -43,7 +43,7 @@ public:
     /// @param _C FFT Nr of cols
     /// @param _alg FFTW algorithm selection
     ///
-    FFTW(unsigned int _R, unsigned int _C, int _alg) {
+    fftw(unsigned int _R, unsigned int _C, int _alg) {
         R = _R;
         C = _C;
         N = 0;
@@ -58,7 +58,7 @@ public:
     ///
     /// \brief Destructor.
     ///
-    ~FFTW() {
+    ~fftw() {
         if (pl_fft != NULL) { fftw_destroy_plan(pl_fft); }
         if (pl_ifft != NULL) { fftw_destroy_plan(pl_ifft); }
         if (pl_fft_cx != NULL) { fftw_destroy_plan(pl_fft_cx); }

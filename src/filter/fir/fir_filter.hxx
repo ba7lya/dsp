@@ -27,15 +27,15 @@ public:
     fir_filter(int taps = 0, double f1 = 0, double f2 = 0, char* type = "", char* window = "");
     ~fir_filter();
 
-    std::vector<double> getCoefficients();
+    std::vector<double> get_coefficients();
 
     double filter(double new_sample);
 
 private:
-    std::vector<double> lowPass_coefficient(int taps, double f);
-    std::vector<double> highPass_coefficient(int taps, double f);
-    std::vector<double> bandPass_coefficient(int taps, double f1, double f2);
-    std::vector<double> bandStop_coefficient(int taps, double f1, double f2);
+    std::vector<double> low_pass_coefficient(int taps, double f);
+    std::vector<double> high_pass_coefficient(int taps, double f);
+    std::vector<double> band_pass_coefficient(int taps, double f1, double f2);
+    std::vector<double> band_stop_coefficient(int taps, double f1, double f2);
 
     std::vector<double> window_hammig(int taps);
     std::vector<double> window_triangle(int taps);
@@ -107,7 +107,7 @@ public:
 
     /// @brief 获取抽头数量
     /// @return 抽头数量
-    size_t getTapCount() const { return coefs_.size(); }
+    size_t get_tap_count() const { return coefs_.size(); }
 
 private:
     std::vector<double> coefs_;      // 滤波器系数
@@ -439,8 +439,8 @@ public:
         L = 1;
         P.eye(M, M);
         P = _P0 * P;
-        Q.eye(M, M);
-        Q = _Q0 * Q;
+        q.eye(M, M);
+        q = _Q0 * q;
         R.ones(1, 1);
         R = _R0 * R;
         K.set_size(M, 1);
@@ -478,7 +478,7 @@ public:
             b = b + K * _err;
 
             // Update estimate covariance
-            P = P - K * buf_tmp.t() * P + Q;
+            P = P - K * buf_tmp.t() * P + q;
         }
     }
 
@@ -492,13 +492,13 @@ public:
     /// @brief Get P
     /// @return P
     ///
-    arma::Mat<T1> get_P(void) { return P; }
+    arma::Mat<T1> get_p(void) { return P; }
 
     ///
     /// @brief Get K
     /// @return K
     ///
-    arma::Mat<T1> get_K(void) { return K; }
+    arma::Mat<T1> get_k(void) { return K; }
 
     ///
     /// @brief Set step size
@@ -529,7 +529,7 @@ private:
     uint64_t blk_ctr;    // Adaptive filter block length counter
     T2 c;                // Adaptive filter NLMS regulation const.
     arma::Mat<T1> P;     // Adaptive filter Inverse corr matrix (estimated accuracy)
-    arma::Mat<T1> Q;     // Adaptive filter Process noise
+    arma::Mat<T1> q;     // Adaptive filter Process noise
     arma::Mat<T1> R;     // Adaptive filter Measurement noise
     arma::Mat<T1> K;     // Adaptive filter gain vector
     double lmd;          // Adaptive filter RLS forgetting factor

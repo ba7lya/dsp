@@ -29,15 +29,15 @@ namespace Aquila
      * @param numFeatures how many features to calculate
      * @return vector of MFCC features of length numFeatures
      */
-    std::vector<double> Mfcc::calculate(const SignalSource &source,
+    std::vector<double> mfcc::calculate(const signal_source &source,
                                         std::size_t numFeatures)
     {
-        auto spectrum = m_fft->fft(source.toArray());
+        auto spectrum = m_fft->fft(source.to_array());
 
-        Aquila::MelFilterBank bank(source.getSampleFrequency(), m_inputSize);
-        auto filterOutput = bank.applyAll(spectrum);
+        Aquila::mel_filter_bank bank(source.get_sample_frequency(), m_inputSize);
+        auto filterOutput = bank.apply_all(spectrum);
 
-        Aquila::Dct dct;
+        Aquila::dct_transform dct;
         return dct.dct(filterOutput, numFeatures);
     }
 }

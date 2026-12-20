@@ -26,7 +26,7 @@ namespace Aquila
      * @param to second vector of features
      * @return double DTW distance
      */
-    double Dtw::getDistance(const DtwDataType& from, const DtwDataType& to)
+    double dtw::get_distance(const DtwDataType& from, const DtwDataType& to)
     {
         m_fromSize = from.size();
         m_toSize = to.size();
@@ -41,13 +41,13 @@ namespace Aquila
             {
                 // use emplace_back, once all compilers support it correctly
                 m_points[i].push_back(
-                    DtwPoint(i, j, m_distanceFunction(from[i], to[j])
+                    dtw_point(i, j, m_distanceFunction(from[i], to[j])
                 ));
             }
         }
 
         // the actual pathfinding algorithm
-        DtwPoint *top = nullptr, *center = nullptr, *bottom = nullptr, *previous = nullptr;
+        dtw_point *top = nullptr, *center = nullptr, *bottom = nullptr, *previous = nullptr;
         for (std::size_t i = 1; i < m_fromSize; ++i)
         {
             for (std::size_t j = 1; j < m_toSize; ++j)
@@ -91,7 +91,7 @@ namespace Aquila
             }
         }
 
-        return getFinalPoint().dAccumulated;
+        return get_final_point().dAccumulated;
     }
 
     /**
@@ -99,11 +99,11 @@ namespace Aquila
      *
      * @return path
      */
-    DtwPathType Dtw::getPath() const
+    DtwPathType dtw::get_path() const
     {
         DtwPathType path;
-        DtwPoint finalPoint = getFinalPoint();
-        DtwPoint* point = &finalPoint;
+        dtw_point finalPoint = get_final_point();
+        dtw_point* point = &finalPoint;
 
         path.push_back(*point);
         while(point->previous)

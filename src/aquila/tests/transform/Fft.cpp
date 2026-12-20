@@ -6,15 +6,15 @@
 #include <cstddef>
 #include <iterator>
 
-unsigned int findPeak(std::size_t arraySize,
+unsigned int find_peak(std::size_t arraySize,
                       Aquila::FrequencyType sampleFrequency,
                       Aquila::FrequencyType signalFrequency)
 {
-    Aquila::SineGenerator generator(sampleFrequency);
-    generator.setAmplitude(64).setFrequency(signalFrequency).generate(arraySize);
+    Aquila::sine_generator generator(sampleFrequency);
+    generator.set_amplitude(64).set_frequency(signalFrequency).generate(arraySize);
 
-    auto fft = Aquila::FftFactory::getFft(arraySize);
-    Aquila::SpectrumType spectrum = fft->fft(generator.toArray());
+    auto fft = Aquila::fft_factory::get_fft(arraySize);
+    Aquila::spectrum_type spectrum = fft->fft(generator.to_array());
 
     // "iterator" pointing to highest spectrum peak (comparing by magnitude)
     // the pointer difference is the number of spectral peak
@@ -31,77 +31,77 @@ unsigned int findPeak(std::size_t arraySize,
     return d;
 }
 
-SUITE(Fft)
+SUITE(fft_transform)
 {
     TEST(SinePeakDetect1)
     {
-        unsigned int peakPosition = findPeak(64, 8000, 1000);
+        unsigned int peakPosition = find_peak(64, 8000, 1000);
         CHECK_EQUAL(8u, peakPosition);
     }
 
     TEST(SinePeakDetect2)
     {
-        unsigned int peakPosition = findPeak(64, 8000, 2000);
+        unsigned int peakPosition = find_peak(64, 8000, 2000);
         CHECK_EQUAL(16u, peakPosition);
     }
 
     TEST(SinePeakDetect3)
     {
-        unsigned int peakPosition = findPeak(64, 8000, 3999);
+        unsigned int peakPosition = find_peak(64, 8000, 3999);
         CHECK_EQUAL(31u, peakPosition);
     }
 
     TEST(SinePeakDetect4)
     {
-        unsigned int peakPosition = findPeak(64, 8000, 1);
+        unsigned int peakPosition = find_peak(64, 8000, 1);
         CHECK_EQUAL(0u, peakPosition);
     }
 
     TEST(SinePeakDetect5)
     {
-        unsigned int peakPosition = findPeak(1024, 8000, 1000);
+        unsigned int peakPosition = find_peak(1024, 8000, 1000);
         CHECK_EQUAL(128u, peakPosition);
     }
 
     TEST(SinePeakDetect6)
     {
-        unsigned int peakPosition = findPeak(1024, 8000, 2000);
+        unsigned int peakPosition = find_peak(1024, 8000, 2000);
         CHECK_EQUAL(256u, peakPosition);
     }
 
     TEST(SinePeakDetect7)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 1000);
+        unsigned int peakPosition = find_peak(1024, 44100, 1000);
         CHECK_EQUAL(23u, peakPosition);
     }
 
     TEST(SinePeakDetect8)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 2000);
+        unsigned int peakPosition = find_peak(1024, 44100, 2000);
         CHECK_EQUAL(46u, peakPosition);
     }
 
     TEST(SinePeakDetect9)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 4567);
+        unsigned int peakPosition = find_peak(1024, 44100, 4567);
         CHECK_EQUAL(106u, peakPosition);
     }
 
     TEST(SinePeakDetect10)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 10000);
+        unsigned int peakPosition = find_peak(1024, 44100, 10000);
         CHECK_EQUAL(232u, peakPosition);
     }
 
     TEST(SinePeakDetect11)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 15000);
+        unsigned int peakPosition = find_peak(1024, 44100, 15000);
         CHECK_EQUAL(348u, peakPosition);
     }
 
     TEST(SinePeakDetect12)
     {
-        unsigned int peakPosition = findPeak(1024, 44100, 21204);
+        unsigned int peakPosition = find_peak(1024, 44100, 21204);
         CHECK_EQUAL(492u, peakPosition);
     }
 }

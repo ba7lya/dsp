@@ -70,13 +70,13 @@ namespace ba7lya::dsp {
   If possible use the class BIN instead.
   Observe, also that the element "0" is called "-1" and "1" called "0".
 */
-class ITPP_EXPORT GF {
+class ITPP_EXPORT gf {
 public:
     //! Constructor
-    GF() { m = 0; }
+    gf() { m = 0; }
 
     //! Constructor
-    GF(int qvalue) {
+    gf(int qvalue) {
         m = 0;
         if (qvalue == 0) { // qvalue==0 gives the zeroth element
             value = -1;
@@ -85,13 +85,13 @@ public:
     }
 
     //! Constructor
-    GF(int qvalue, int inexp) {
+    gf(int qvalue, int inexp) {
         m = 0;
         set(qvalue, inexp);
     }
 
     //! Copy constructor
-    GF(const GF& ingf) {
+    gf(const gf& ingf) {
         m = ingf.m;
         value = ingf.value;
     }
@@ -124,42 +124,42 @@ public:
     //! Returns the alpha exponent
     int get_value() const;
     //! Equality check
-    int operator==(const GF& ingf) const;
+    int operator==(const gf& ingf) const;
     //! Not-equality check
-    int operator!=(const GF& ingf) const;
+    int operator!=(const gf& ingf) const;
 
     //! GF(q) equals ingf
-    void operator=(const GF& ingf);
+    void operator=(const gf& ingf);
     //! GF(q) equals alpha^inexp
     void operator=(const int inexp);
     //! sum of two GF(q)
-    void operator+=(const GF& ingf);
+    void operator+=(const gf& ingf);
     //! sum of two GF(q)
-    GF operator+(const GF& ingf) const;
+    gf operator+(const gf& ingf) const;
     //! Difference of two GF(q), same as sum for q=2^m.
-    void operator-=(const GF& ingf);
+    void operator-=(const gf& ingf);
     //! Difference of two GF(q), same as sum for q=2^m.
-    GF operator-(const GF& ingf) const;
+    gf operator-(const gf& ingf) const;
     //! product of two GF(q)
-    void operator*=(const GF& ingf);
+    void operator*=(const gf& ingf);
     //! product of two GF(q)
-    GF operator*(const GF& ingf) const;
+    gf operator*(const gf& ingf) const;
     //! division of two GF(q)
-    void operator/=(const GF& ingf);
+    void operator/=(const gf& ingf);
     //! product of two GF(q)
-    GF operator/(const GF& ingf) const;
+    gf operator/(const gf& ingf) const;
     //! Output stream for GF(q)
-    ITPP_EXPORT friend std::ostream& operator<<(std::ostream& os, const GF& ingf);
+    ITPP_EXPORT friend std::ostream& operator<<(std::ostream& os, const gf& ingf);
     //! Input stream for GF(q)
-    ITPP_EXPORT friend std::istream& operator>>(std::istream& is, GF& ingf);
+    ITPP_EXPORT friend std::istream& operator>>(std::istream& is, gf& ingf);
 
 protected:
 
 private:
     char m;
     int value;
-    static Array<Array<int>> alphapow;
-    static Array<Array<int>> logalpha;
+    static array<array<int>> alphapow;
+    static array<array<int>> logalpha;
     static ivec q;
 };
 
@@ -167,41 +167,41 @@ private:
 
 #if (defined(_MSC_VER) && defined(ITPP_SHARED_LIB))
 // MSVC explicitely instantiate required template while building the shared library
-template class ITPP_EXPORT Array<GF>;
+template class ITPP_EXPORT array<gf>;
 #endif
 
 //! \endcond
 
-class GFX;
+class gfx;
 
 //! Multiplication of GF and GFX
-ITPP_EXPORT GFX operator*(const GF& ingf, const GFX& ingfx);
+ITPP_EXPORT gfx operator*(const gf& ingf, const gfx& ingfx);
 //! Multiplication of GFX and GF
-ITPP_EXPORT GFX operator*(const GFX& ingfx, const GF& ingf);
+ITPP_EXPORT gfx operator*(const gfx& ingfx, const gf& ingf);
 //! Division of GFX by GF
-ITPP_EXPORT GFX operator/(const GFX& ingfx, const GF& ingf);
+ITPP_EXPORT gfx operator/(const gfx& ingfx, const gf& ingf);
 //! Output stream
-ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const GFX& ingfx);
+ITPP_EXPORT std::ostream& operator<<(std::ostream& os, const gfx& ingfx);
 
 /*!
   \brief Polynomials over GF(q)[x], where q=2^m, m=1,...,16
 */
-class ITPP_EXPORT GFX {
+class ITPP_EXPORT gfx {
 public:
     //! Constructor
-    GFX();
+    gfx();
     //! Constructor
-    GFX(int qvalue);
+    gfx(int qvalue);
     //! Constructor
-    GFX(int qvalue, int indegree);
+    gfx(int qvalue, int indegree);
     //! Constructor
-    GFX(int qvalue, const ivec& invalues);
+    gfx(int qvalue, const ivec& invalues);
     //! Constructor
-    GFX(int qvalue, char* invalues);
+    gfx(int qvalue, char* invalues);
     //! Constructor
-    GFX(int qvalue, std::string invalues);
+    gfx(int qvalue, std::string invalues);
     //! Copy constructor
-    GFX(const GFX& ingfx);
+    gfx(const gfx& ingfx);
     //! Return q.
     int get_size() const;
     //! Return degree of GF(q)[x]
@@ -223,47 +223,47 @@ public:
     void clear();
 
     //! Acces to individual element in the GF(q)[x] polynomial
-    GF operator[](int index) const {
+    gf operator[](int index) const {
         it_assert_debug(index <= degree, "GFX::op[], out of range");
         return coeffs(index);
     }
 
     //! Acces to individual element in the GF(q)[x] polynomial
-    GF& operator[](int index) {
+    gf& operator[](int index) {
         it_assert_debug(index <= degree, "GFX::op[], out of range");
         return coeffs(index);
     }
 
     //! Copy
-    void operator=(const GFX& ingfx);
+    void operator=(const gfx& ingfx);
     //! sum of two GF(q)[x]
-    void operator+=(const GFX& ingfx);
+    void operator+=(const gfx& ingfx);
     //! sum of two GF(q)[x]
-    GFX operator+(const GFX& ingfx) const;
+    gfx operator+(const gfx& ingfx) const;
     //! Difference of two GF(q), same as sum for q=2^m.
-    void operator-=(const GFX& ingfx);
+    void operator-=(const gfx& ingfx);
     //! Difference of two GF(q), same as sum for q=2^m.
-    GFX operator-(const GFX& ingfx) const;
+    gfx operator-(const gfx& ingfx) const;
     //! product of two GF(q)[x]
-    void operator*=(const GFX& ingfx);
+    void operator*=(const gfx& ingfx);
     //! product of two GF(q)[x]
-    GFX operator*(const GFX& ingfx) const;
+    gfx operator*(const gfx& ingfx) const;
     //! Evaluate polynom at alpha^inexp
-    GF operator()(const GF& ingf);
+    gf operator()(const gf& ingf);
     //! Multiply a GF element with a GF(q)[x]
-    ITPP_EXPORT friend GFX operator*(const GF& ingf, const GFX& ingfx);
+    ITPP_EXPORT friend gfx operator*(const gf& ingf, const gfx& ingfx);
     //! Multiply a GF(q)[x] with a GF element
-    ITPP_EXPORT friend GFX operator*(const GFX& ingfx, const GF& ingf);
+    ITPP_EXPORT friend gfx operator*(const gfx& ingfx, const gf& ingf);
     //! Divide a GF(q)[x] with a GF element
-    ITPP_EXPORT friend GFX operator/(const GFX& ingfx, const GF& ingf);
+    ITPP_EXPORT friend gfx operator/(const gfx& ingfx, const gf& ingf);
     //! Output stream
-    ITPP_EXPORT friend std::ostream& operator<<(std::ostream& os, const GFX& ingfx);
+    ITPP_EXPORT friend std::ostream& operator<<(std::ostream& os, const gfx& ingfx);
 
 protected:
 
 private:
     int degree, q;
-    Array<GF> coeffs;
+    array<gf> coeffs;
 };
 
 //-------------- Help Functions ------------------
@@ -273,55 +273,55 @@ private:
 
   The reminder r(x) is not returned by this function.
 */
-ITPP_EXPORT GFX divgfx(const GFX& c, const GFX& g);
+ITPP_EXPORT gfx divgfx(const gfx& c, const gfx& g);
 
 /*!
   \relates GFX
   \brief Function that performs int division of gf[q](x) polynomials (a(x)/g(x)) and returns the
   reminder.
 */
-ITPP_EXPORT GFX modgfx(const GFX& a, const GFX& b);
+ITPP_EXPORT gfx modgfx(const gfx& a, const gfx& b);
 
 // --------------- Inlines ------------------------
 // --------------- class GF -----------------------
 
-inline void GF::set(int qvalue, const bvec& vectorspace) {
+inline void gf::set(int qvalue, const bvec& vectorspace) {
     set_size(qvalue);
     it_assert_debug(vectorspace.length() == m, "GF::set, out of range");
     value = logalpha(m)(bin2dec(vectorspace));
 }
 
-inline bvec GF::get_vectorspace() const {
+inline bvec gf::get_vectorspace() const {
     bvec temp(m);
     if (value == -1) { temp = dec2bin(m, 0); }
     else { temp = dec2bin(m, alphapow(m)(value)); }
     return temp;
 }
 
-inline int GF::get_value() const { return value; }
+inline int gf::get_value() const { return value; }
 
-inline int GF::operator==(const GF& ingf) const {
+inline int gf::operator==(const gf& ingf) const {
     if (value == -1 && ingf.value == -1) { return true; }
     if (m == ingf.m && value == ingf.value) { return true; }
     else { return false; }
 }
 
-inline int GF::operator!=(const GF& ingf) const {
-    GF tmp(*this);
+inline int gf::operator!=(const gf& ingf) const {
+    gf tmp(*this);
     return !(tmp == ingf);
 }
 
-inline void GF::operator=(const GF& ingf) {
+inline void gf::operator=(const gf& ingf) {
     m = ingf.m;
     value = ingf.value;
 }
 
-inline void GF::operator=(const int inexp) {
+inline void gf::operator=(const int inexp) {
     it_assert_debug(m > 0 && inexp >= -1 && inexp < (q[m] - 1), "GF::op=, out of range");
     value = inexp;
 }
 
-inline void GF::operator+=(const GF& ingf) {
+inline void gf::operator+=(const gf& ingf) {
     if (value == -1) {
         value = ingf.value;
         m = ingf.m;
@@ -332,21 +332,21 @@ inline void GF::operator+=(const GF& ingf) {
     }
 }
 
-inline GF GF::operator+(const GF& ingf) const {
-    GF tmp(*this);
+inline gf gf::operator+(const gf& ingf) const {
+    gf tmp(*this);
     tmp += ingf;
     return tmp;
 }
 
-inline void GF::operator-=(const GF& ingf) { (*this) += ingf; }
+inline void gf::operator-=(const gf& ingf) { (*this) += ingf; }
 
-inline GF GF::operator-(const GF& ingf) const {
-    GF tmp(*this);
+inline gf gf::operator-(const gf& ingf) const {
+    gf tmp(*this);
     tmp -= ingf;
     return tmp;
 }
 
-inline void GF::operator*=(const GF& ingf) {
+inline void gf::operator*=(const gf& ingf) {
     if (value == -1 || ingf.value == -1) { value = -1; }
     else {
         it_assert_debug(ingf.m == m, "GF::op+=, not same field");
@@ -354,13 +354,13 @@ inline void GF::operator*=(const GF& ingf) {
     }
 }
 
-inline GF GF::operator*(const GF& ingf) const {
-    GF tmp(*this);
+inline gf gf::operator*(const gf& ingf) const {
+    gf tmp(*this);
     tmp *= ingf;
     return tmp;
 }
 
-inline void GF::operator/=(const GF& ingf) {
+inline void gf::operator/=(const gf& ingf) {
     it_assert(
         ingf.value != -1,
         "GF::operator/: division by zero element"
@@ -372,24 +372,24 @@ inline void GF::operator/=(const GF& ingf) {
     }
 }
 
-inline GF GF::operator/(const GF& ingf) const {
-    GF tmp(*this);
+inline gf gf::operator/(const gf& ingf) const {
+    gf tmp(*this);
     tmp /= ingf;
     return tmp;
 }
 
 // ------------------ class GFX --------------------
-inline GFX::GFX() {
+inline gfx::gfx() {
     degree = -1;
     q = 0;
 }
 
-inline GFX::GFX(int qvalue) {
+inline gfx::gfx(int qvalue) {
     it_assert_debug(qvalue >= 0, "GFX::GFX, out of range");
     q = qvalue;
 }
 
-inline void GFX::set(int qvalue, const ivec& invalues) {
+inline void gfx::set(int qvalue, const ivec& invalues) {
     it_assert_debug(qvalue > 0, "GFX::set, out of range");
     degree = invalues.size() - 1;
     coeffs.set_size(degree + 1, false);
@@ -397,11 +397,11 @@ inline void GFX::set(int qvalue, const ivec& invalues) {
     q = qvalue;
 }
 
-inline void GFX::set(int qvalue, const char* invalues) { set(qvalue, ivec(invalues)); }
+inline void gfx::set(int qvalue, const char* invalues) { set(qvalue, ivec(invalues)); }
 
-inline void GFX::set(int qvalue, const std::string invalues) { set(qvalue, invalues.c_str()); }
+inline void gfx::set(int qvalue, const std::string invalues) { set(qvalue, invalues.c_str()); }
 
-inline GFX::GFX(int qvalue, int indegree) {
+inline gfx::gfx(int qvalue, int indegree) {
     it_assert_debug(qvalue > 0 && indegree >= 0, "GFX::GFX, out of range");
     q = qvalue;
     coeffs.set_size(indegree + 1, false);
@@ -409,29 +409,29 @@ inline GFX::GFX(int qvalue, int indegree) {
     for (int i = 0; i < degree + 1; i++) { coeffs(i).set(q, -1); }
 }
 
-inline GFX::GFX(int qvalue, const ivec& invalues) { set(qvalue, invalues); }
+inline gfx::gfx(int qvalue, const ivec& invalues) { set(qvalue, invalues); }
 
-inline GFX::GFX(int qvalue, char* invalues) { set(qvalue, invalues); }
+inline gfx::gfx(int qvalue, char* invalues) { set(qvalue, invalues); }
 
-inline GFX::GFX(int qvalue, std::string invalues) { set(qvalue, invalues.c_str()); }
+inline gfx::gfx(int qvalue, std::string invalues) { set(qvalue, invalues.c_str()); }
 
-inline GFX::GFX(const GFX& ingfx) {
+inline gfx::gfx(const gfx& ingfx) {
     degree = ingfx.degree;
     coeffs = ingfx.coeffs;
     q = ingfx.q;
 }
 
-inline int GFX::get_size() const { return q; }
+inline int gfx::get_size() const { return q; }
 
-inline int GFX::get_degree() const { return degree; }
+inline int gfx::get_degree() const { return degree; }
 
-inline void GFX::set_degree(int indegree, bool copy) {
+inline void gfx::set_degree(int indegree, bool copy) {
     it_assert_debug(indegree >= -1, "GFX::set_degree, out of range");
     coeffs.set_size(indegree + 1, copy);
     degree = indegree;
 }
 
-inline int GFX::get_true_degree() const {
+inline int gfx::get_true_degree() const {
     int i = degree;
     while (coeffs(i).get_value() == -1) {
         i--;
@@ -440,18 +440,18 @@ inline int GFX::get_true_degree() const {
     return i;
 }
 
-inline void GFX::clear() {
+inline void gfx::clear() {
     it_assert_debug(degree >= 0 && q > 0, "GFX::clear, not set");
     for (int i = 0; i < degree + 1; i++) { coeffs(i).set(q, -1); }
 }
 
-inline void GFX::operator=(const GFX& ingfx) {
+inline void gfx::operator=(const gfx& ingfx) {
     degree = ingfx.degree;
     coeffs = ingfx.coeffs;
     q = ingfx.q;
 }
 
-inline void GFX::operator+=(const GFX& ingfx) {
+inline void gfx::operator+=(const gfx& ingfx) {
     it_assert_debug(q == ingfx.q, "GFX::op+=, not same field");
     if (ingfx.degree > degree) {
         coeffs.set_size(ingfx.degree + 1, true);
@@ -462,24 +462,24 @@ inline void GFX::operator+=(const GFX& ingfx) {
     for (int i = 0; i < ingfx.degree + 1; i++) { coeffs(i) += ingfx.coeffs(i); }
 }
 
-inline GFX GFX::operator+(const GFX& ingfx) const {
-    GFX tmp(*this);
+inline gfx gfx::operator+(const gfx& ingfx) const {
+    gfx tmp(*this);
     tmp += ingfx;
     return tmp;
 }
 
-inline void GFX::operator-=(const GFX& ingfx) { (*this) += ingfx; }
+inline void gfx::operator-=(const gfx& ingfx) { (*this) += ingfx; }
 
-inline GFX GFX::operator-(const GFX& ingfx) const {
-    GFX tmp(*this);
+inline gfx gfx::operator-(const gfx& ingfx) const {
+    gfx tmp(*this);
     tmp -= ingfx;
     return tmp;
 }
 
-inline void GFX::operator*=(const GFX& ingfx) {
+inline void gfx::operator*=(const gfx& ingfx) {
     it_assert_debug(q == ingfx.q, "GFX::op*=, Not same field");
     int i, j;
-    Array<GF> tempcoeffs = coeffs;
+    array<gf> tempcoeffs = coeffs;
     coeffs.set_size(degree + ingfx.degree + 1, false);
     for (j = 0; j < coeffs.size(); j++) {
         coeffs(j).set(q, -1); // set coefficients to the zeroth element (log(0)=-Inf=-1)
@@ -490,31 +490,31 @@ inline void GFX::operator*=(const GFX& ingfx) {
     degree = coeffs.size() - 1;
 }
 
-inline GFX GFX::operator*(const GFX& ingfx) const {
-    GFX tmp(*this);
+inline gfx gfx::operator*(const gfx& ingfx) const {
+    gfx tmp(*this);
     tmp *= ingfx;
     return tmp;
 }
 
-inline GFX operator*(const GF& ingf, const GFX& ingfx) {
+inline gfx operator*(const gf& ingf, const gfx& ingfx) {
     it_assert_debug(ingf.get_size() == ingfx.q, "GFX::op*, Not same field");
-    GFX temp(ingfx);
+    gfx temp(ingfx);
     for (int i = 0; i < ingfx.degree + 1; i++) { temp.coeffs(i) *= ingf; }
     return temp;
 }
 
-inline GFX operator*(const GFX& ingfx, const GF& ingf) { return ingf * ingfx; }
+inline gfx operator*(const gfx& ingfx, const gf& ingf) { return ingf * ingfx; }
 
-inline GFX operator/(const GFX& ingfx, const GF& ingf) {
+inline gfx operator/(const gfx& ingfx, const gf& ingf) {
     it_assert_debug(ingf.get_size() == ingfx.q, "GFX::op/, Not same field");
-    GFX temp(ingfx);
+    gfx temp(ingfx);
     for (int i = 0; i < ingfx.degree + 1; i++) { temp.coeffs(i) /= ingf; }
     return temp;
 }
 
-inline GF GFX::operator()(const GF& ingf) {
+inline gf gfx::operator()(const gf& ingf) {
     it_assert_debug(q == ingf.get_size(), "GFX::op(), Not same field");
-    GF temp(coeffs(0)), ingfpower(ingf);
+    gf temp(coeffs(0)), ingfpower(ingf);
     for (int i = 1; i < degree + 1; i++) {
         temp += coeffs(i) * ingfpower;
         ingfpower *= ingf;

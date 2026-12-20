@@ -20,14 +20,14 @@
 namespace ba7lya::dsp {
 
 // 抗混叠滤波器规格
-struct AntiAliasSpecs {
+struct anti_alias_specs {
     double passband_edge;   // 通带边界
     double stopband_edge;   // 阻带边界
     double passband_ripple; // 通带纹波 (dB)
     double stopband_atten;  // 阻带衰减 (dB)
     int min_order;          // 最小阶数
 
-    AntiAliasSpecs(double f_s_new) {
+    anti_alias_specs(double f_s_new) {
         passband_edge = f_s_new / 2.0 * 0.8; // 80%奈奎斯特
         stopband_edge = f_s_new / 2.0 * 1.2; // 120%奈奎斯特
         passband_ripple = 0.1;               // 0.1dB
@@ -41,25 +41,25 @@ struct AntiAliasSpecs {
 ///
 class anti_alias_filter {
 public:
-    enum class FilterType { BUTTERWORTH, CHEBYSHEV, ELLIPTIC, KAISER };
+    enum class anti_alias_filter_type { BUTTERWORTH, CHEBYSHEV, ELLIPTIC, KAISER };
 
     anti_alias_filter(
         double cutoff_freq,
         double sampling_rate,
-        FilterType type = FilterType::BUTTERWORTH
+        anti_alias_filter_type type = anti_alias_filter_type::BUTTERWORTH
     ) {
-        designFilter(cutoff_freq, sampling_rate, type);
+        design_filter(cutoff_freq, sampling_rate, type);
     }
 
-    void designFilter(double cutoff_freq, double sampling_rate, FilterType type) {
+    void design_filter(double cutoff_freq, double sampling_rate, anti_alias_filter_type type) {
         double normalized_cutoff = cutoff_freq / (sampling_rate / 2.0);
 
         switch (type) {
-        case FilterType::BUTTERWORTH: coeffs = designButterworth(normalized_cutoff); break;
-        case FilterType::CHEBYSHEV:
+        case anti_alias_filter_type::BUTTERWORTH: coeffs = designButterworth(normalized_cutoff); break;
+        case anti_alias_filter_type::CHEBYSHEV:
             coeffs = designChebyshev(normalized_cutoff, 0.5); // 0.5dB纹波
             break;
-        case FilterType::KAISER:
+        case anti_alias_filter_type::KAISER:
             coeffs = designKaiserWindow(normalized_cutoff, 60.0); // 60dB衰减
             break;
         }
@@ -107,7 +107,7 @@ public:
     }
 
     // 设计滤波器
-    std::vector<double> designFilter(int order) {
+    std::vector<double> design_filter(int order) {
         // 归一化截止频率
         double omega_c = 2.0 * std::numbers::pi_v<double> * f_cutoff / f_s_old;
 
@@ -155,7 +155,7 @@ public:
 ///
 /// @brief 重采样滤波器设计器
 ///
-class ResamplingFilterDesigner {
+class resampling_filter_designer {
 public:
     /// @brief 抗混叠滤波器(下采样前)
     /// @param original_fs 原采样率

@@ -53,14 +53,14 @@ namespace ba7lya::dsp {
 
   The modulated signal is normalized taking into account the cyclic prefix
 */
-class ITPP_EXPORT OFDM {
+class ITPP_EXPORT ofdm {
 public:
     //! Empty constructor
-    OFDM(void) { setup_done = false; }
+    ofdm(void) { setup_done = false; }
 
     //! Constructor \a Nfft is the size of the FFT. \a Ncp is the length of the cyclic prefix. \a
     //! Nupsample is the upsampling factor (default=1)
-    OFDM(int inNfft, int inNcp, int inNupsample = 1);
+    ofdm(int inNfft, int inNcp, int inNupsample = 1);
 
     //! Return the number of carriers
     int no_carriers() { return Nfft; }

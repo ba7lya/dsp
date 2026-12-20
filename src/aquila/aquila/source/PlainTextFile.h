@@ -34,12 +34,12 @@ namespace Aquila
      * rate must be known prior to opening the file as the constructor expects
      * sample frequency as its second argument.
      */
-    class AQUILA_EXPORT PlainTextFile : public SignalSource
+    class AQUILA_EXPORT plain_text_file : public signal_source
     {
     public:
-        PlainTextFile(std::string filename, FrequencyType sampleFrequency);
+        plain_text_file(std::string filename, FrequencyType sampleFrequency);
 
-        static void save(const SignalSource& source, const std::string& file);
+        static void save(const signal_source& source, const std::string& file);
     };
 }
 

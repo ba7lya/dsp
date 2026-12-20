@@ -29,13 +29,13 @@ namespace Aquila
     /**
      * An implementation of the Discrete Cosine Transform.
      */
-    class AQUILA_EXPORT Dct
+    class AQUILA_EXPORT dct_transform
     {
     public:
         /**
          * Initializes the transform.
          */
-        Dct():
+        dct_transform():
             cosineCache()
         {
         }
@@ -43,9 +43,9 @@ namespace Aquila
         /**
          * Destroys the transform object.
          */
-        ~Dct()
+        ~dct_transform()
         {
-            clearCosineCache();
+            clear_cosine_cache();
         }
 
         std::vector<double> dct(const std::vector<double>& data, std::size_t outputLength);
@@ -66,9 +66,9 @@ namespace Aquila
          */
         cosineCacheType cosineCache;
 
-        double** getCachedCosines(std::size_t inputLength, std::size_t outputLength);
+        double** get_cached_cosines(std::size_t inputLength, std::size_t outputLength);
 
-        void clearCosineCache();
+        void clear_cosine_cache();
     };
 }
 

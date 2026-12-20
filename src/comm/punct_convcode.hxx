@@ -76,14 +76,14 @@ namespace ba7lya::dsp {
   code.decode(rx_signal, decoded_bits);
   \endcode
 */
-class ITPP_EXPORT Punctured_Convolutional_Code : public Convolutional_Code {
+class ITPP_EXPORT punctured_convolutional_code : public convolutional_code {
 public:
     //! Constructor
-    Punctured_Convolutional_Code(void)
-        : Convolutional_Code() {}
+    punctured_convolutional_code(void)
+        : convolutional_code() {}
 
     //! Destructor
-    virtual ~Punctured_Convolutional_Code(void) {}
+    virtual ~punctured_convolutional_code(void) {}
 
     /*!
       \brief Set the code according to built-in tables
@@ -92,16 +92,16 @@ public:
       to Proakis) or Optimum Distance Spectrum Codes according to Frenger, Orten and Ottosson.
     */
     void set_code(
-        const CONVOLUTIONAL_CODE_TYPE type_of_code,
+        const convolutional_code_type type_of_code,
         int inverse_rate,
         int constraint_length
     ) {
-        Convolutional_Code::set_code(type_of_code, inverse_rate, constraint_length);
+        convolutional_code::set_code(type_of_code, inverse_rate, constraint_length);
     }
 
     //! Set generator polynomials. Given in Proakis integer form
     void set_generator_polynomials(const ivec& gen, int constraint_length) {
-        Convolutional_Code::set_generator_polynomials(gen, constraint_length);
+        convolutional_code::set_generator_polynomials(gen, constraint_length);
     }
 
     //! Get generator polynomials
@@ -111,8 +111,8 @@ public:
     virtual double get_rate() const { return rate; }
 
     //! Set encoding and decoding method (Trunc, Tail, or Tailbite)
-    void set_method(const CONVOLUTIONAL_CODE_METHOD method) {
-        Convolutional_Code::set_method(method);
+    void set_method(const convolutional_code_method method) {
+        convolutional_code::set_method(method);
     }
 
     //! Set puncture matrix (size n*Period)
@@ -265,7 +265,7 @@ public:
       Observe that there is a risk that some of the integers are overflow if many terms are
       calculated in the spectrum.
     */
-    void calculate_spectrum(Array<ivec>& spectrum, int dmax, int no_terms);
+    void calculate_spectrum(array<ivec>& spectrum, int dmax, int no_terms);
 
     /*!
       \brief Calculate spectrum. Suitable when calculating many terms in the spectra. Breadth first
@@ -278,7 +278,7 @@ public:
       </ul>
     */
     void calculate_spectrum(
-        Array<ivec>& spectrum,
+        array<ivec>& spectrum,
         int time,
         int dmax,
         int no_terms,
@@ -305,7 +305,7 @@ public:
       calculated in the spectrum.
     */
     int fast(
-        Array<ivec>& spectrum,
+        array<ivec>& spectrum,
         int time,
         int dfree,
         int no_terms,

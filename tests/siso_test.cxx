@@ -87,22 +87,22 @@ int main(void) {
     register int en, n;
 
     // Recursive Systematic Convolutional Code
-    Rec_Syst_Conv_Code cc;
+    rec_syst_conv_code cc;
     cc.set_generator_polynomials(gen, constraint_length); // initial state should be the zero state
 
     // BPSK modulator
-    BPSK bpsk;
+    bpsk bpsk;
 
     // AWGN channel
-    AWGN_Channel channel;
+    awgn_channel channel;
 
     // SISO modules
-    SISO siso;
+    siso siso;
     siso.set_generators(gen, constraint_length);
     siso.set_map_metric(map_metric);
 
     // BER
-    BERC berc;
+    berc berc;
 
     // Fix random generators
     RNG_reset(12345);

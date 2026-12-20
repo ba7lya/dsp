@@ -45,7 +45,7 @@
 #endif
 
 namespace ba7lya::dsp {
-void SISO::gen_rsctrellis(void)
+void siso::gen_rsctrellis(void)
 // generates 1/2 RSC trellis structure for binary symbols
 // the states are numbered from 0
 {
@@ -84,7 +84,7 @@ void SISO::gen_rsctrellis(void)
     }
 }
 
-void SISO::rsc_logMAP(
+void siso::rsc_log_map(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -256,7 +256,7 @@ void SISO::rsc_logMAP(
     delete[] B1;
 }
 
-void SISO::rsc_maxlogMAP(
+void siso::rsc_maxlog_map(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -434,7 +434,7 @@ void SISO::rsc_maxlogMAP(
     delete[] B1;
 }
 
-void SISO::rsc_sova(
+void siso::rsc_sova(
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
     const itpp::vec& apriori_data,
@@ -469,7 +469,7 @@ void SISO::rsc_sova(
     register int i, j, s;
     gen_rsctrellis(); // trellis generation for 1/2 RSC codes
     int nb_states = rsctrellis.numStates;
-    itpp::Array<itpp::mat> bin_out(2); // contains code output for each initial state and code input
+    itpp::array<itpp::mat> bin_out(2); // contains code output for each initial state and code input
     itpp::imat next_state(nb_states, 2); // next state in the trellis
     for (i = 0; i < 2; i++) {
         bin_out(i).set_size(nb_states, nb_outputs);
@@ -604,7 +604,7 @@ void SISO::rsc_sova(
     delete[] rsctrellis.fm;
 }
 
-void SISO::rsc_viterbi(
+void siso::rsc_viterbi(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -634,7 +634,7 @@ void SISO::rsc_viterbi(
     register int i, j, s;
     gen_rsctrellis(); // trellis generation for 1/2 RSC codes
     int nb_states = rsctrellis.numStates;
-    itpp::Array<itpp::mat> bin_out(2); // contains code output for each initial state and code input
+    itpp::array<itpp::mat> bin_out(2); // contains code output for each initial state and code input
     itpp::imat next_state(nb_states, 2); // next state in the trellis
     for (i = 0; i < 2; i++) {
         bin_out(i).set_size(nb_states, nb_outputs);

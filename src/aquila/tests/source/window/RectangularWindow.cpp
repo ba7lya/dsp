@@ -4,23 +4,23 @@
 #include "UnitTest++/UnitTest++.h"
 #include <cstddef>
 
-SUITE(RectangularWindow)
+SUITE(rectangular_window)
 {
     TEST(SampleValue)
     {
         const std::size_t SIZE = 4;
-        Aquila::RectangularWindow w(SIZE);
+        Aquila::rectangular_window w(SIZE);
         Aquila::SampleType expected[SIZE] = {1.0, 1.0, 1.0, 1.0};
-        CHECK_ARRAY_CLOSE(expected, w.toArray(), SIZE, 0.000001);
+        CHECK_ARRAY_CLOSE(expected, w.to_array(), SIZE, 0.000001);
     }
 
     TEST(Multiplication)
     {
         const std::size_t SIZE = 1024;
-        Aquila::SquareGenerator generator(44100);
-        generator.setFrequency(1000).setAmplitude(500).generate(SIZE);
-        Aquila::RectangularWindow w(SIZE);
+        Aquila::square_generator generator(44100);
+        generator.set_frequency(1000).set_amplitude(500).generate(SIZE);
+        Aquila::rectangular_window w(SIZE);
         auto result = generator * w;
-        CHECK_ARRAY_CLOSE(generator.toArray(), result.toArray(), SIZE, 0.00001);
+        CHECK_ARRAY_CLOSE(generator.to_array(), result.to_array(), SIZE, 0.00001);
     }
 }

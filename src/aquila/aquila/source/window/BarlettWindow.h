@@ -27,10 +27,10 @@ namespace Aquila
     /**
      * Barlett (triangular) window.
      */
-    class AQUILA_EXPORT BarlettWindow : public SignalSource
+    class AQUILA_EXPORT barlett_window : public signal_source
     {
     public:
-        BarlettWindow(std::size_t size);
+        barlett_window(std::size_t size);
     };
 }
 

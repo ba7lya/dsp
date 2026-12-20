@@ -14,7 +14,7 @@
 namespace ba7lya::dsp {
 
 // 机器人状态
-struct RobotState {
+struct robot_state {
     double x;     // x位置
     double y;     // y位置
     double theta; // 朝向
@@ -22,14 +22,14 @@ struct RobotState {
     double w;     // 角速度
 
     // 支持Eigen转换
-    Eigen::VectorXd toVector() const {
+    Eigen::VectorXd to_vector() const {
         Eigen::VectorXd vec(5);
         vec << x, y, theta, v, w;
         return vec;
     }
 
-    static RobotState fromVector(const Eigen::VectorXd& vec) {
-        RobotState state;
+    static robot_state from_vector(const Eigen::VectorXd& vec) {
+        robot_state state;
         state.x = vec(0);
         state.y = vec(1);
         state.theta = vec(2);
@@ -39,8 +39,8 @@ struct RobotState {
     }
 
     // 重载运算符
-    RobotState operator+(const RobotState& other) const {
-        RobotState result;
+    robot_state operator+(const robot_state& other) const {
+        robot_state result;
         result.x = x + other.x;
         result.y = y + other.y;
         result.theta = theta + other.theta;
@@ -49,8 +49,8 @@ struct RobotState {
         return result;
     }
 
-    RobotState operator*(double scalar) const {
-        RobotState result;
+    robot_state operator*(double scalar) const {
+        robot_state result;
         result.x = x * scalar;
         result.y = y * scalar;
         result.theta = theta * scalar;
@@ -61,8 +61,8 @@ struct RobotState {
 };
 
 // 观测：距离和角度
-struct Observation {
-    Observation(double r = 0.0, double b = 0.0)
+struct observation {
+    observation(double r = 0.0, double b = 0.0)
         : range(r)
         , bearing(b) {}
 
@@ -71,23 +71,23 @@ struct Observation {
 };
 
 // 机器人定位粒子滤波
-class RobotLocalizationPF : public ParticleFilter<RobotState, Observation> {
+class robot_localization_pf : public particle_filter<robot_state, observation> {
 public:
-    RobotLocalizationPF(
+    robot_localization_pf(
         size_t num_particles = 2000,
         const std::vector<std::pair<double, double>>& landmarks = {}
     )
-        : ParticleFilter(num_particles)
+        : particle_filter(num_particles)
         , landmarks_(landmarks) {
         // 设置状态转移函数（机器人运动模型）
-        setStateTransition(
-            [this](const RobotState& state, double dt) -> RobotState
+        set_state_transition(
+            [this](const robot_state& state, double dt) -> robot_state
             {
-                RobotState new_state = state;
+                robot_state new_state = state;
 
                 // 速度运动模型
                 double delta_theta = state.w * dt;
-                new_state.theta = normalizeAngle(state.theta + delta_theta);
+                new_state.theta = normalize_angle(state.theta + delta_theta);
 
                 if (std::abs(state.w) > 1e-6) {
                     // 圆弧运动
@@ -108,8 +108,8 @@ public:
         );
 
         // 设置观测似然函数
-        setObservationLikelihood(
-            [this](const RobotState& state, const Observation& obs) -> double
+        set_observation_likelihood(
+            [this](const robot_state& state, const observation& obs) -> double
             {
                 if (landmarks_.empty()) { return 1.0; }
 
@@ -122,7 +122,7 @@ public:
                     double dy = landmark.second - state.y;
                     double distance = std::sqrt(dx * dx + dy * dy);
                     double bearing = std::atan2(dy, dx) - state.theta;
-                    bearing = normalizeAngle(bearing);
+                    bearing = normalize_angle(bearing);
 
                     if (distance < min_distance) {
                         min_distance = distance;
@@ -133,7 +133,7 @@ public:
                 // 计算似然（高斯分布）
                 double range_diff = obs.range - min_distance;
                 double bearing_diff = obs.bearing - min_bearing;
-                bearing_diff = normalizeAngle(bearing_diff);
+                bearing_diff = normalize_angle(bearing_diff);
 
                 double range_likelihood = std::exp(
                     -0.5 * range_diff * range_diff / (measurement_noise_ * measurement_noise_)
@@ -146,11 +146,11 @@ public:
             }
         );
 
-        setNoiseParameters(0.1, 0.2);
-        initializeParticles();
+        set_noise_parameters(0.1, 0.2);
+        initialize_particles();
     }
 
-    void initializeParticles() override {
+    void initialize_particles() override {
         particles_.clear();
         particles_.reserve(num_particles_);
 
@@ -162,7 +162,7 @@ public:
 
         double uniform_weight = 1.0 / num_particles_;
         for (size_t i = 0; i < num_particles_; ++i) {
-            RobotState state;
+            robot_state state;
             state.x = x_dist(rng_);
             state.y = y_dist(rng_);
             state.theta = theta_dist(rng_);
@@ -183,20 +183,20 @@ public:
     }
 
 protected:
-    void addProcessNoise(RobotState& state) override {
+    void add_process_noise(robot_state& state) override {
         std::normal_distribution<> pos_noise(0.0, process_noise_);
         std::normal_distribution<> angle_noise(0.0, process_noise_ * 0.1);
         std::normal_distribution<> vel_noise(0.0, process_noise_ * 0.5);
 
         state.x += pos_noise(rng_);
         state.y += pos_noise(rng_);
-        state.theta = normalizeAngle(state.theta + angle_noise(rng_));
+        state.theta = normalize_angle(state.theta + angle_noise(rng_));
         state.v = std::max(0.0, state.v + vel_noise(rng_));
         state.w += vel_noise(rng_) * 0.1;
     }
 
     // 归一化角度到[-π, π]
-    static double normalizeAngle(double angle) {
+    static double normalize_angle(double angle) {
         while (angle > M_PI) { angle -= 2.0 * M_PI; }
         while (angle < -M_PI) { angle += 2.0 * M_PI; }
         return angle;

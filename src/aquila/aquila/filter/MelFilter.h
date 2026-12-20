@@ -28,17 +28,17 @@ namespace Aquila
     /**
      * Encapsulation of a single Mel-frequency filter.
      */
-    class AQUILA_EXPORT MelFilter
+    class AQUILA_EXPORT mel_filter
     {
     public:
-        explicit MelFilter(FrequencyType sampleFrequency);
-        MelFilter(MelFilter&& other);
-        MelFilter& operator=(const MelFilter& other);
+        explicit mel_filter(FrequencyType sampleFrequency);
+        mel_filter(mel_filter&& other);
+        mel_filter& operator=(const mel_filter& other);
 
-        void createFilter(std::size_t filterNum, FrequencyType melFilterWidth,
+        void create_filter(std::size_t filterNum, FrequencyType melFilterWidth,
                           std::size_t N);
 
-        double apply(const SpectrumType& dataSpectrum) const;
+        double apply(const spectrum_type& dataSpectrum) const;
 
         /**
          * Converts frequency from linear to Mel scale.
@@ -46,7 +46,7 @@ namespace Aquila
          * @param linearFrequency frequency in linear scale
          * @return frequency in Mel scale
          */
-        static FrequencyType linearToMel(FrequencyType linearFrequency)
+        static FrequencyType linear_to_mel(FrequencyType linearFrequency)
         {
             return 1127.01048 * std::log(1.0 + linearFrequency / 700.0);
         }
@@ -57,7 +57,7 @@ namespace Aquila
          * @param melFrequency frequency in Mel scale
          * @return frequency in linear scale
          */
-        static FrequencyType melToLinear(FrequencyType melFrequency)
+        static FrequencyType mel_to_linear(FrequencyType melFrequency)
         {
             return 700.0 * (std::exp(melFrequency / 1127.01048) - 1.0);
         }
@@ -67,7 +67,7 @@ namespace Aquila
          *
          * @return sample frequency
          */
-        FrequencyType getSampleFrequency() const
+        FrequencyType get_sample_frequency() const
         {
             return m_sampleFrequency;
         }
@@ -80,7 +80,7 @@ namespace Aquila
          */
         std::vector<double> m_spectrum;
 
-        void generateFilterSpectrum(FrequencyType minFreq,
+        void generate_filter_spectrum(FrequencyType minFreq,
                                     FrequencyType centerFreq,
                                     FrequencyType maxFreq, std::size_t N);
     };

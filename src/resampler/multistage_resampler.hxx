@@ -14,13 +14,13 @@ namespace ba7lya::dsp {
 ///
 /// @brief 多级重采样
 ///
-class MultistageResampler {
+class multistage_resampler {
 private:
     std::vector<std::pair<int, int>> stages; // 每级的 L/M
 
 public:
     // 添加重采样级
-    void addStage(int L, int M) { stages.emplace_back(L, M); }
+    void add_stage(int L, int M) { stages.emplace_back(L, M); }
 
     // 多级重采样
     std::vector<double> resample(const std::vector<double>& input) {
@@ -35,7 +35,7 @@ public:
     }
 
     // 计算总重采样比
-    double getOverallRatio() {
+    double get_overall_ratio() {
         double ratio = 1.0;
         for (const auto& [L, M] : stages) { ratio *= static_cast<double>(L) / M; }
         return ratio;
@@ -45,19 +45,19 @@ public:
 ///
 /// @brief 大比例重采样的多级实现
 ///
-class MultistageResampler {
+class multistage_resampler {
 private:
-    struct ResamplingStage {
+    struct resampling_stage {
         bool is_upsampling;
         int factor;
         std::unique_ptr<Filter> filter;
     };
 
-    std::vector<ResamplingStage> stages;
+    std::vector<resampling_stage> stages;
 
 public:
     // 添加下采样级（需要抗混叠滤波）
-    void addDownsamplingStage(int factor, double input_fs) {
+    void add_downsampling_stage(int factor, double input_fs) {
         double output_fs = input_fs / factor;
         stages.push_back({ .is_upsampling = false,
                            .factor = factor,
@@ -65,7 +65,7 @@ public:
     }
 
     // 添加上采样级（需要抗镜像滤波）
-    void addUpsamplingStage(int factor, double input_fs) {
+    void add_upsampling_stage(int factor, double input_fs) {
         double output_fs = input_fs * factor;
         stages.push_back({ .is_upsampling = true,
                            .factor = factor,

@@ -28,9 +28,9 @@ namespace Aquila
      * @param filename full path to .txt file
      * @param sampleFrequency sample frequency of the data in file
      */
-    PlainTextFile::PlainTextFile(std::string filename,
+    plain_text_file::plain_text_file(std::string filename,
                                  FrequencyType sampleFrequency):
-        SignalSource(sampleFrequency)
+        signal_source(sampleFrequency)
     {
         std::fstream fs;
         fs.open(filename.c_str(), std::ios::in);
@@ -46,7 +46,7 @@ namespace Aquila
      * @param source source of the data to save
      * @param filename destination file
      */
-    void PlainTextFile::save(const SignalSource& source,
+    void plain_text_file::save(const signal_source& source,
                              const std::string& filename)
     {
         std::fstream fs;

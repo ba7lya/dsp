@@ -55,7 +55,7 @@ int main() {
     cout << "===================================" << endl;
 
     {
-        BCH bch(31, 2);
+        bch bch(31, 2);
 
         bvec input = randb(21);
         bvec encoded = bch.encode(input);
@@ -89,8 +89,8 @@ int main() {
         bmat c(u.rows(), 7);
         bmat y(u.rows(), 7);
         bmat decoded(u.rows(), u.cols());
-        BCH bch_nsys(7, 1);
-        BCH bch_sys(7, 1, true);
+        bch bch_nsys(7, 1);
+        bch bch_sys(7, 1, true);
 
         bmat f
             = "1 0 0 0 0 0 0; 0 1 0 0 0 0 0; 0 0 1 0 0 0 0; 0 0 0 1 0 0 0; 0 0 0 0 1 0 0; 0 0 0 0 "
@@ -124,7 +124,7 @@ int main() {
     cout << "========================================" << endl;
 
     {
-        BCH bch(31, 3, true);
+        bch bch(31, 3, true);
 
         bvec input = randb(21);
         bvec encoded = bch.encode(input);

@@ -26,18 +26,18 @@ namespace ba7lya::dsp {
 // example, see the MOG_diag_EM class). For speed and space reasons, diagonal and full covariance
 // matrices are stored and handled separately.
 //
-class MOG_generic {
+class mog_generic {
 public:
     // /*! \brief Default constructor
     //     \note An empty model is created.
     //           The likelihood functions are not useable until the model's parameters are set
     // */
-    MOG_generic() { init(); }
+    mog_generic() { init(); }
 
     // /*! \brief Construct the MOG_generic object by loading the parameters from a model file
     //     \param name_in The model's filename
     // */
-    MOG_generic(const std::string& name_in) { load(name_in); }
+    mog_generic(const std::string& name_in) { load(name_in); }
 
     // /*! \brief construct a default model (all Gaussians have zero mean and unit variance for all
     //    dimensions)
@@ -46,7 +46,7 @@ public:
     //     \param full_in If true, use full covariance matrices; if false, use diagonal covariance
     //    matrices. Default = false.
     // */
-    MOG_generic(const int& K_in, const int& D_in, bool full_in = false) {
+    mog_generic(const int& K_in, const int& D_in, bool full_in = false) {
         init(K_in, D_in, full_in);
     }
 
@@ -59,7 +59,7 @@ public:
     //     The weights for all Gaussians are the same, equal to 1/K, where K is the number of
     //     Gaussians
     // */
-    MOG_generic(Array<vec>& means_in, bool full_in = false) { init(means_in, full_in); }
+    mog_generic(array<vec>& means_in, bool full_in = false) { init(means_in, full_in); }
 
     // /*! \brief Construct a model using user supplied parameters (diagonal covariance version)
     //     \param means_in Array of mean vectors
@@ -67,7 +67,7 @@ public:
     //     \param weights_in vector of weights
     //     \note  The number of mean vectors, covariance vectors and weights must be the same
     // */
-    MOG_generic(Array<vec>& means_in, Array<vec>& diag_covs_in, vec& weights_in) {
+    mog_generic(array<vec>& means_in, array<vec>& diag_covs_in, vec& weights_in) {
         init(means_in, diag_covs_in, weights_in);
     }
 
@@ -77,11 +77,11 @@ public:
     //     \param weights_in vector of weights
     //     \note  The number of mean vectors, covariance matrices and weights must be the same
     // */
-    MOG_generic(Array<vec>& means_in, Array<mat>& full_covs_in, vec& weights_in) {
+    mog_generic(array<vec>& means_in, array<mat>& full_covs_in, vec& weights_in) {
         init(means_in, full_covs_in, weights_in);
     }
 
-    virtual ~MOG_generic() { cleanup(); }
+    virtual ~mog_generic() { cleanup(); }
 
     // /*! \brief Initialise the model to be empty.
     //     \note The likelihood functions are not useable until the model's parameters are set
@@ -106,7 +106,7 @@ public:
     //     The weights for all Gaussians are the same, equal to 1/K, where K is the number of
     //     Gaussians
     // */
-    void init(Array<vec>& means_in, bool full_in = false);
+    void init(array<vec>& means_in, bool full_in = false);
 
     // /*! \brief Initialise the model using user supplied parameters (diagonal covariance version)
     //     \param means_in Array of mean vectors
@@ -114,7 +114,7 @@ public:
     //     \param weights_in vector of weights
     //     \note  The number of mean vectors, covariance vectors and weights must be the same
     //   */
-    void init(Array<vec>& means_in, Array<vec>& diag_covs_in, vec& weights_in);
+    void init(array<vec>& means_in, array<vec>& diag_covs_in, vec& weights_in);
 
     // /*! \brief Initialise the model using user supplied parameters (full covariance version)
     //     \param means_in Array of mean vectors
@@ -122,7 +122,7 @@ public:
     //     \param weights_in vector of weights
     //     \note  The number of mean vectors, covariance matrices and weights must be the same
     // */
-    void init(Array<vec>& means_in, Array<mat>& full_covs_in, vec& weights_in);
+    void init(array<vec>& means_in, array<mat>& full_covs_in, vec& weights_in);
 
     // /*! \brief Release memory used by the model. The model will be empty.
     //     \note The likelihood functions are not useable until the model's parameters are re-initialised
@@ -136,13 +136,13 @@ public:
     bool is_full() const { return full; }
 
     //! Return the number of Gaussians
-    int get_K() const {
+    int get_k() const {
         if (valid) { return (K); }
         else { return (0); }
     }
 
     //! Return the dimensionality
-    int get_D() const {
+    int get_d() const {
         if (valid) { return (D); }
         else { return (0); }
     }
@@ -155,22 +155,22 @@ public:
     }
 
     //! Obtain a copy of the array of mean vectors
-    Array<vec> get_means() const {
-        Array<vec> tmp;
+    array<vec> get_means() const {
+        array<vec> tmp;
         if (valid) { tmp = means; }
         return tmp;
     }
 
     //! Obtain a copy of the array of diagonal covariance vectors
-    Array<vec> get_diag_covs() const {
-        Array<vec> tmp;
+    array<vec> get_diag_covs() const {
+        array<vec> tmp;
         if (valid && !full) { tmp = diag_covs; }
         return tmp;
     }
 
     //! Obtain a copy of the array of full covariance matrices
-    Array<mat> get_full_covs() const {
-        Array<mat> tmp;
+    array<mat> get_full_covs() const {
+        array<mat> tmp;
         if (valid && full) { tmp = full_covs; }
         return tmp;
     }
@@ -178,19 +178,19 @@ public:
     // /*! \brief Set the means of the model
     //     \note The number of means must match the number of Gaussians in the model
     // */
-    void set_means(Array<vec>& means_in);
+    void set_means(array<vec>& means_in);
 
     // /*! \brief Set the diagonal covariance vectors of the model
     //     \note  The number of diagonal covariance vectors must match the number of Gaussians in
     //     the
     //    model
     // */
-    void set_diag_covs(Array<vec>& diag_covs_in);
+    void set_diag_covs(array<vec>& diag_covs_in);
 
     // /*! \brief Set the full covariance matrices of the model
     //     \note  The number of covariance matrices must match the number of Gaussians in the model
     // */
-    void set_full_covs(Array<mat>& full_covs_in);
+    void set_full_covs(array<mat>& full_covs_in);
 
     // /*! \brief Set the weight vector of the model
     //     \note  The number of elements in the weight vector must match the number of Gaussians in
@@ -251,7 +251,7 @@ public:
     // See <a href="http://dx.doi.org/10.1016/j.patcog.2005.07.001">On transforming
     // statistical models...</a> for more information.
     // */
-    virtual void join(const MOG_generic& B_in);
+    virtual void join(const mog_generic& B_in);
 
     // /*! \brief Convert the model to use diagonal covariances
 
@@ -279,7 +279,7 @@ public:
     virtual double lhood(const vec& x_in);
 
     //! calculate the average log likelihood of an array of vectors \c X_in
-    virtual double avg_log_lhood(const Array<vec>& X_in);
+    virtual double avg_log_lhood(const array<vec>& X_in);
 
 protected:
     //! indicates whether checks on input data are done
@@ -301,13 +301,13 @@ protected:
     int D;
 
     //! means
-    Array<vec> means;
+    array<vec> means;
 
     //! diagonal covariance matrices, stored as vectors
-    Array<vec> diag_covs;
+    array<vec> diag_covs;
 
     //! full covariance matrices
-    Array<mat> full_covs;
+    array<mat> full_covs;
 
     //! weights
     vec weights;
@@ -327,26 +327,26 @@ protected:
     vec log_weights;
 
     //! Pre-calcuated inverted version of each full covariance matrix
-    Array<mat> full_covs_inv;
+    array<mat> full_covs_inv;
 
     //! Pre-calcuated inverted version of each diagonal covariance vector, where the covariance
     //! elements are first multiplied by two
-    Array<vec> diag_covs_inv_etc;
+    array<vec> diag_covs_inv_etc;
 
     //! Check if vector \c x_in has the same dimensionality as the model
     bool check_size(const vec& x_in) const;
 
     //! Check if all vectors in Array \c X_in have the same dimensionality as the model
-    bool check_size(const Array<vec>& X_in) const;
+    bool check_size(const array<vec>& X_in) const;
 
     //! Check if all vectors in Array \c X_in have the same dimensionality
-    bool check_array_uniformity(const Array<vec>& A) const;
+    bool check_array_uniformity(const array<vec>& A) const;
 
-    void set_means_internal(Array<vec>& means_in);
+    void set_means_internal(array<vec>& means_in);
 
-    void set_diag_covs_internal(Array<vec>& diag_covs_in);
+    void set_diag_covs_internal(array<vec>& diag_covs_in);
 
-    void set_full_covs_internal(Array<mat>& full_covs_in);
+    void set_full_covs_internal(array<mat>& full_covs_in);
 
     void set_weights_internal(vec& _weigths);
 

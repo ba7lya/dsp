@@ -4,45 +4,45 @@
 #include "UnitTest++/UnitTest++.h"
 
 
-SUITE(Dft)
+SUITE(dft)
 {
     TEST(Delta)
     {
-        deltaSpectrumTest<Aquila::Dft, 8>();
-        deltaSpectrumTest<Aquila::Dft, 16>();
-        deltaSpectrumTest<Aquila::Dft, 128>();
-        deltaSpectrumTest<Aquila::Dft, 1024>();
+        delta_spectrum_test<Aquila::dft, 8>();
+        delta_spectrum_test<Aquila::dft, 16>();
+        delta_spectrum_test<Aquila::dft, 128>();
+        delta_spectrum_test<Aquila::dft, 1024>();
     }
 
     TEST(ConstSignal)
     {
-        constSpectrumTest<Aquila::Dft, 8>();
-        constSpectrumTest<Aquila::Dft, 16>();
-        constSpectrumTest<Aquila::Dft, 128>();
-        constSpectrumTest<Aquila::Dft, 1024>();
+        const_spectrum_test<Aquila::dft, 8>();
+        const_spectrum_test<Aquila::dft, 16>();
+        const_spectrum_test<Aquila::dft, 128>();
+        const_spectrum_test<Aquila::dft, 1024>();
     }
 
     TEST(DeltaInverse)
     {
-        deltaInverseTest<Aquila::Dft, 8>();
-        deltaInverseTest<Aquila::Dft, 16>();
-        deltaInverseTest<Aquila::Dft, 128>();
-        deltaInverseTest<Aquila::Dft, 1024>();
+        delta_inverse_test<Aquila::dft, 8>();
+        delta_inverse_test<Aquila::dft, 16>();
+        delta_inverse_test<Aquila::dft, 128>();
+        delta_inverse_test<Aquila::dft, 1024>();
     }
 
     TEST(ConstInverse)
     {
-        constInverseTest<Aquila::Dft, 8>();
-        constInverseTest<Aquila::Dft, 16>();
-        constInverseTest<Aquila::Dft, 128>();
-        constInverseTest<Aquila::Dft, 1024>();
+        const_inverse_test<Aquila::dft, 8>();
+        const_inverse_test<Aquila::dft, 16>();
+        const_inverse_test<Aquila::dft, 128>();
+        const_inverse_test<Aquila::dft, 1024>();
     }
 
     TEST(Identity)
     {
-        identityTest<Aquila::Dft, 8>();
-        identityTest<Aquila::Dft, 16>();
-        identityTest<Aquila::Dft, 128>();
-        identityTest<Aquila::Dft, 1024>();
+        identity_test<Aquila::dft, 8>();
+        identity_test<Aquila::dft, 16>();
+        identity_test<Aquila::dft, 128>();
+        identity_test<Aquila::dft, 1024>();
     }
 }

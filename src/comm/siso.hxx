@@ -97,7 +97,7 @@ namespace ba7lya::dsp {
    implementation point of
  * view).
  */
-class ITPP_EXPORT SISO {
+class ITPP_EXPORT siso {
 public:
     //! %SISO class constructor
     /*! Internal variables are initialized with default values:
@@ -109,7 +109,7 @@ public:
      * - no scrambler is used
      * - GA demapper is selected, etc.
      */
-    SISO();
+    siso();
     //! Sets the metric for MAP algorithm (convolutional codes and multipath channels)
     /*! Possible input values are:
      * - logMAP
@@ -252,7 +252,7 @@ public:
     /*! ST block codes are generated using Hassibi's model.
      */
     void set_st_block_code(
-        const int& Q,        //!< the number of symbols per block
+        const int& q,        //!< the number of symbols per block
         const itpp::cmat& A, //!< generator matrices
         const itpp::cmat& B, //!< of the ST block code
         const int& N         //!< the number of reception antennas
@@ -356,14 +356,14 @@ public:
 
 private:
     //! SISO::rsc using logMAP algorithm
-    void rsc_logMAP(
+    void rsc_log_map(
         itpp::vec& extrinsic_coded,
         itpp::vec& extrinsic_data,
         const itpp::vec& intrinsic_coded,
         const itpp::vec& apriori_data
     );
     //! SISO::rsc using maxlogMAP algorithm
-    void rsc_maxlogMAP(
+    void rsc_maxlog_map(
         itpp::vec& extrinsic_coded,
         itpp::vec& extrinsic_data,
         const itpp::vec& intrinsic_coded,
@@ -385,80 +385,80 @@ private:
         const int& win_len                //!< window length used to represent the trellis
     );
     //! SISO::nsc using logMAP algorithm
-    void nsc_logMAP(
+    void nsc_log_map(
         itpp::vec& extrinsic_coded,
         itpp::vec& extrinsic_data,
         const itpp::vec& intrinsic_coded,
         const itpp::vec& apriori_data
     );
     //! SISO::nsc using maxlogMAP algorithm
-    void nsc_maxlogMAP(
+    void nsc_maxlog_map(
         itpp::vec& extrinsic_coded,
         itpp::vec& extrinsic_data,
         const itpp::vec& intrinsic_coded,
         const itpp::vec& apriori_data
     );
     //! SISO::equalizer using logMAP algorithm
-    void equalizer_logMAP(
+    void equalizer_log_map(
         itpp::vec& extrinsic_data,
         const itpp::vec& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::equalizer using maxlogMAP algorithm
-    void equalizer_maxlogMAP(
+    void equalizer_maxlog_map(
         itpp::vec& extrinsic_data,
         const itpp::vec& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::mud using maxlogMAP algorithm
-    void mud_maxlogMAP(
+    void mud_maxlog_map(
         itpp::mat& extrinsic_data,
         const itpp::vec& rec_sig,
         const itpp::mat& apriori_data
     );
     //! SISO::mud using maxlogMAP algorithm based on T-BCJR
-    void mud_maxlogTMAP(
+    void mud_maxlog_tmap(
         itpp::mat& extrinsic_data,
         const itpp::vec& rec_sig,
         const itpp::mat& apriori_data,
         const double& threshold = -5
     );
     //! SISO::mud using Gaussian Chip Detector (GCD)
-    void GCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data);
+    void gcd(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data);
     //! SISO::mud using simplified Gaussian Chip Detector (sGCD)
-    void sGCD(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data);
+    void s_gcd(itpp::mat& extrinsic_data, const itpp::vec& rec_sig, const itpp::mat& apriori_data);
     //! SISO::demapper using maxlogMAP algorithm for ST block codes described using Hassibi's model
-    void Hassibi_maxlogMAP(
+    void hassibi_maxlog_map(
         itpp::vec& extrinsic_data,
         const itpp::cmat& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::demapper using Gaussian Approximation (GA) algorithm
-    void GA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
+    void ga(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
     //! SISO::demapper using simplified Gaussian Approximation (sGA) algorithm
-    void sGA(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
+    void s_ga(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
     //! SISO::demapper using MMSE Parallel Interference Canceller (PIC)
-    void mmsePIC(
+    void mmse_pic(
         itpp::vec& extrinsic_data,
         const itpp::cmat& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::demapper using ZF Parallel Interference Canceller (PIC)
-    void zfPIC(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
+    void zf_pic(itpp::vec& extrinsic_data, const itpp::cmat& rec_sig, const itpp::vec& apriori_data);
     //! SISO::demapper using maxlogMAP algorithm and matched filter receiver for Alamouti ST code
-    void Alamouti_maxlogMAP(
+    void alamouti_maxlog_map(
         itpp::vec& extrinsic_data,
         const itpp::cmat& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::demapper using logMAP algorithm for complex modulators
-    void demodulator_logMAP(
+    void demodulator_log_map(
         itpp::vec& extrinsic_data,
         const itpp::cvec& rec_sig,
         const itpp::vec& apriori_data
     );
     //! SISO::demapper using maxlogMAP algorithm for complex modulators
-    void demodulator_maxlogMAP(
+    void demodulator_maxlog_map(
         itpp::vec& extrinsic_data,
         const itpp::cvec& rec_sig,
         const itpp::vec& apriori_data
@@ -472,24 +472,24 @@ private:
 
     // MAP algorithm variables
     //! MAP algorithm metric
-    struct ITPP_EXPORT MAP_Metrics {
-        enum Type { Unknown, logMAP, maxlogMAP, SOVA, Viterbi };
+    struct ITPP_EXPORT map_metrics {
+        enum type { Unknown, logMAP, maxlogMAP, SOVA, Viterbi };
 
-        MAP_Metrics()
+        map_metrics()
             : _t(Unknown) {}
 
-        MAP_Metrics(Type t)
+        map_metrics(type t)
             : _t(t) {}
 
-        operator Type() const { return _t; }
+        operator type() const { return _t; }
 
     private:
-        Type _t;
+        type _t;
         template<typename T>
         operator T() const;
     };
 
-    MAP_Metrics MAP_metric;
+    map_metrics MAP_metric;
     //! Generator polynomials for convolutional codes (CC)
     itpp::bmat gen;
     //! Precoder generator polynomial
@@ -518,24 +518,24 @@ private:
     itpp::bvec scrambler_pattern;
 
     //! MUD method
-    struct ITPP_EXPORT MUD_Methods {
-        enum Type { Unknown, sGCD, maxlogMAP, GCD };
+    struct ITPP_EXPORT mud_methods {
+        enum type { Unknown, s_gcd, maxlogMAP, gcd };
 
-        MUD_Methods()
+        mud_methods()
             : _t(Unknown) {}
 
-        MUD_Methods(Type t)
+        mud_methods(type t)
             : _t(t) {}
 
-        operator Type() const { return _t; }
+        operator type() const { return _t; }
 
     private:
-        Type _t;
+        type _t;
         template<typename T>
         operator T() const;
     };
 
-    MUD_Methods MUD_method;
+    mud_methods MUD_method;
     // constellation variables
     //! Number of bits/symbol
     int nb_bits_symb;
@@ -558,29 +558,29 @@ private:
     itpp::cmat ST_gen2;
 
     //! Demapper method
-    struct ITPP_EXPORT Demapper_Methods {
-        enum Type { Unknown, GA, Hassibi_maxlogMAP, sGA, mmsePIC, zfPIC, Alamouti_maxlogMAP };
+    struct ITPP_EXPORT demapper_methods {
+        enum type { Unknown, ga, hassibi_maxlog_map, s_ga, mmse_pic, zf_pic, alamouti_maxlog_map };
 
-        Demapper_Methods()
+        demapper_methods()
             : _t(Unknown) {}
 
-        Demapper_Methods(Type t)
+        demapper_methods(type t)
             : _t(t) {}
 
-        operator Type() const { return _t; }
+        operator type() const { return _t; }
 
     private:
-        Type _t;
+        type _t;
         template<typename T>
         operator T() const;
     };
 
-    Demapper_Methods demapper_method;
+    demapper_methods demapper_method;
 
     // internal variables and functions
     //! FIR filter for a zero padded signals (\f$L\f$ zeros are added at the end of the signal,
     //! where \f$L\f$ is the order of the filter)
-    void zpFIRfilter(
+    void zp_fi_rfilter(
         itpp::vec& filt,     //!< filtered signal
         const itpp::vec& h,  //!< filter impulse response
         const itpp::vec& sig //!< signal to filter
@@ -588,7 +588,7 @@ private:
     //! Generates (precoded) channel trellis
     void gen_chtrellis(void);
     //! Generates (precoded) hyper channel trellis
-    void gen_hyperTrellis(void);
+    void gen_hyper_trellis(void);
 
     //! (Hyper) Channel trellis
     struct {
@@ -633,9 +633,9 @@ private:
         itpp::bmat& im_bin_part
     );
     //! Finds equivalent received signal with real coefficients
-    void EquivRecSig(itpp::vec& x_eq, const itpp::cmat& rec_sig);
+    void equiv_rec_sig(itpp::vec& x_eq, const itpp::cmat& rec_sig);
     //! Finds equivalent channel with real coefficients
-    void EquivCh(itpp::mat& H_eq, const itpp::cvec& H);
+    void equiv_ch(itpp::mat& H_eq, const itpp::cvec& H);
     //! Computes equivalent symbols statistics (mean and variance of the real and imaginary part)
     void compute_symb_stats(
         itpp::vec& Es,
@@ -648,18 +648,18 @@ private:
         const itpp::bmat& re_bin_part,
         const itpp::bmat& im_bin_part
     );
-    static MAP_Metrics map_metric_from_string(const std::string& in_MAP_metric);
-    static MUD_Methods mud_method_from_string(const std::string& in_mud_method);
-    static Demapper_Methods demapper_method_from_string(const std::string& in_dem_method);
+    static map_metrics map_metric_from_string(const std::string& in_MAP_metric);
+    static mud_methods mud_method_from_string(const std::string& in_mud_method);
+    static demapper_methods demapper_method_from_string(const std::string& in_dem_method);
 };
 
-inline SISO::SISO() {
+inline siso::siso() {
     tail = false;
-    MAP_metric = MAP_Metrics::maxlogMAP;
-    MUD_method = MUD_Methods::sGCD;
+    MAP_metric = map_metrics::maxlogMAP;
+    MUD_method = mud_methods::s_gcd;
     scrambler_pattern = "0"; // corresponds to +1 using BPSK mapping
     prec_gen = "1";
-    demapper_method = Demapper_Methods::GA;
+    demapper_method = demapper_methods::ga;
     Viterbi_win_len = 20;            // should be set according to the generator polynomials
     SOVA_scaling_factor = 0.8;       // set according to Wang [2003]
     SOVA_threshold = 10;             // according to Wang [2003] an adaptive value should be used
@@ -668,41 +668,41 @@ inline SISO::SISO() {
     Viterbi_hard_output_flag = false;
 }
 
-inline SISO::MAP_Metrics SISO::map_metric_from_string(const std::string& in_MAP_metric) {
-    if (in_MAP_metric == "logMAP") { return MAP_Metrics::logMAP; }
-    else if (in_MAP_metric == "maxlogMAP") { return MAP_Metrics::maxlogMAP; }
-    else if (in_MAP_metric == "SOVA") { return MAP_Metrics::SOVA; }
-    else if (in_MAP_metric == "Viterbi") { return MAP_Metrics::Viterbi; }
-    else { return MAP_Metrics::Unknown; }
+inline siso::map_metrics siso::map_metric_from_string(const std::string& in_MAP_metric) {
+    if (in_MAP_metric == "logMAP") { return map_metrics::logMAP; }
+    else if (in_MAP_metric == "maxlogMAP") { return map_metrics::maxlogMAP; }
+    else if (in_MAP_metric == "SOVA") { return map_metrics::SOVA; }
+    else if (in_MAP_metric == "Viterbi") { return map_metrics::Viterbi; }
+    else { return map_metrics::Unknown; }
 }
 
-inline SISO::MUD_Methods SISO::mud_method_from_string(const std::string& in_mud_method) {
-    if (in_mud_method == "maxlogMAP") { return MUD_Methods::maxlogMAP; }
-    else if (in_mud_method == "sGCD") { return MUD_Methods::sGCD; }
-    else if (in_mud_method == "GCD") { return MUD_Methods::GCD; }
-    else { return MUD_Methods::Unknown; }
+inline siso::mud_methods siso::mud_method_from_string(const std::string& in_mud_method) {
+    if (in_mud_method == "maxlogMAP") { return mud_methods::maxlogMAP; }
+    else if (in_mud_method == "sGCD") { return mud_methods::s_gcd; }
+    else if (in_mud_method == "GCD") { return mud_methods::gcd; }
+    else { return mud_methods::Unknown; }
 }
 
-inline SISO::Demapper_Methods SISO::demapper_method_from_string(const std::string& in_dem_method) {
-    if (in_dem_method == "Hassibi_maxlogMAP") { return Demapper_Methods::Hassibi_maxlogMAP; }
-    else if (in_dem_method == "Alamouti_maxlogMAP") { return Demapper_Methods::Alamouti_maxlogMAP; }
-    else if (in_dem_method == "GA") { return Demapper_Methods::GA; }
-    else if (in_dem_method == "sGA") { return Demapper_Methods::sGA; }
-    else if (in_dem_method == "mmsePIC") { return Demapper_Methods::mmsePIC; }
-    else if (in_dem_method == "zfPIC") { return Demapper_Methods::zfPIC; }
-    else { return Demapper_Methods::Unknown; }
+inline siso::demapper_methods siso::demapper_method_from_string(const std::string& in_dem_method) {
+    if (in_dem_method == "Hassibi_maxlogMAP") { return demapper_methods::hassibi_maxlog_map; }
+    else if (in_dem_method == "Alamouti_maxlogMAP") { return demapper_methods::alamouti_maxlog_map; }
+    else if (in_dem_method == "GA") { return demapper_methods::ga; }
+    else if (in_dem_method == "sGA") { return demapper_methods::s_ga; }
+    else if (in_dem_method == "mmsePIC") { return demapper_methods::mmse_pic; }
+    else if (in_dem_method == "zfPIC") { return demapper_methods::zf_pic; }
+    else { return demapper_methods::Unknown; }
 }
 
-inline void SISO::set_map_metric(const std::string& in_MAP_metric) {
+inline void siso::set_map_metric(const std::string& in_MAP_metric) {
     MAP_metric = map_metric_from_string(in_MAP_metric);
 }
 
-inline void SISO::set_precoder_generator(const itpp::bvec& in_prec_gen) // set precoder polynomial
+inline void siso::set_precoder_generator(const itpp::bvec& in_prec_gen) // set precoder polynomial
 {
     prec_gen = in_prec_gen;
 }
 
-inline void SISO::set_precoder_generator(
+inline void siso::set_precoder_generator(
     const int& in_prec_gen,
     const int& constraint_length
 ) // set precoder polynomial
@@ -710,9 +710,9 @@ inline void SISO::set_precoder_generator(
     prec_gen = itpp::dec2bin(constraint_length, in_prec_gen);
 }
 
-inline void SISO::set_generators(const itpp::bmat& in_gen) { gen = in_gen; }
+inline void siso::set_generators(const itpp::bmat& in_gen) { gen = in_gen; }
 
-inline void SISO::set_generators(const itpp::ivec& in_gen, const int& constraint_length) {
+inline void siso::set_generators(const itpp::ivec& in_gen, const int& constraint_length) {
     int nb_outputs = in_gen.length();
     gen.set_size(nb_outputs, constraint_length);
     for (int n = 0; n < nb_outputs; n++) {
@@ -720,17 +720,17 @@ inline void SISO::set_generators(const itpp::ivec& in_gen, const int& constraint
     }
 }
 
-inline void SISO::set_tail(const bool& in_tail) { tail = in_tail; }
+inline void siso::set_tail(const bool& in_tail) { tail = in_tail; }
 
-inline void SISO::set_viterbi_win_len(const int& win_len) { Viterbi_win_len = win_len; }
+inline void siso::set_viterbi_win_len(const int& win_len) { Viterbi_win_len = win_len; }
 
-inline void SISO::set_sova_scaling_factor(const double& scaling_factor) {
+inline void siso::set_sova_scaling_factor(const double& scaling_factor) {
     SOVA_scaling_factor = scaling_factor;
 }
 
-inline void SISO::set_sova_threshold(const double& threshold) { SOVA_threshold = threshold; }
+inline void siso::set_sova_threshold(const double& threshold) { SOVA_threshold = threshold; }
 
-inline void SISO::set_viterbi_scaling_factors(
+inline void siso::set_viterbi_scaling_factors(
     const double& matching_scaling_factor,
     const double& nonmatching_scaling_factor
 ) {
@@ -738,27 +738,27 @@ inline void SISO::set_viterbi_scaling_factors(
     Viterbi_scaling_factor[1] = nonmatching_scaling_factor;
 }
 
-inline void SISO::set_viterbi_hard_output_flag(const bool& flag) {
+inline void siso::set_viterbi_hard_output_flag(const bool& flag) {
     Viterbi_hard_output_flag = flag;
 }
 
-inline void SISO::set_noise(const double& in_sigma2) { sigma2 = in_sigma2; }
+inline void siso::set_noise(const double& in_sigma2) { sigma2 = in_sigma2; }
 
-inline void SISO::set_impulse_response(const itpp::vec& h) {
+inline void siso::set_impulse_response(const itpp::vec& h) {
     impulse_response.set_size(1, h.length());
     impulse_response.set_row(0, h);
 }
 
-inline void SISO::set_impulse_response(const itpp::mat& H) { impulse_response = H; }
+inline void siso::set_impulse_response(const itpp::mat& H) { impulse_response = H; }
 
-inline void SISO::set_impulse_response(const itpp::cvec& h) {
+inline void siso::set_impulse_response(const itpp::cvec& h) {
     c_impulse_response.set_size(1, h.length());
     c_impulse_response.set_row(0, h);
 }
 
-inline void SISO::set_impulse_response(const itpp::cmat& cH) { c_impulse_response = cH; }
+inline void siso::set_impulse_response(const itpp::cmat& cH) { c_impulse_response = cH; }
 
-inline void SISO::set_scrambler_pattern(const itpp::vec& phi) {
+inline void siso::set_scrambler_pattern(const itpp::vec& phi) {
     int phi_len = phi.length();
     scrambler_pattern.set_size(phi_len);
     // scrambler_pattern = to_bvec((1-phi)/2);//BPSK mapping: 0->+1 and 1->-1
@@ -768,13 +768,13 @@ inline void SISO::set_scrambler_pattern(const itpp::vec& phi) {
     }
 }
 
-inline void SISO::set_scrambler_pattern(const itpp::bvec& phi) { scrambler_pattern = phi; }
+inline void siso::set_scrambler_pattern(const itpp::bvec& phi) { scrambler_pattern = phi; }
 
-inline void SISO::set_mud_method(const std::string& method) {
+inline void siso::set_mud_method(const std::string& method) {
     MUD_method = mud_method_from_string(method);
 }
 
-inline void SISO::set_constellation(
+inline void siso::set_constellation(
     const int& in_nb_bits_symb,
     const itpp::cvec& in_constellation,
     const itpp::bmat& in_bin_constellation
@@ -784,7 +784,7 @@ inline void SISO::set_constellation(
     bin_constellation = in_bin_constellation;
 }
 
-inline void SISO::set_constellation(
+inline void siso::set_constellation(
     const int& in_nb_bits_symb,
     const itpp::cvec& in_constellation,
     const itpp::ivec& in_int_constellation
@@ -799,25 +799,25 @@ inline void SISO::set_constellation(
     }
 }
 
-inline void SISO::set_st_block_code(
-    const int& Q,
+inline void siso::set_st_block_code(
+    const int& q,
     const itpp::cmat& A,
     const itpp::cmat& B,
     const int& N
 ) {
-    symbols_block = Q;
+    symbols_block = q;
     nb_em_ant = A.cols();
     nb_rec_ant = N;
-    block_duration = A.rows() / Q;
+    block_duration = A.rows() / q;
     ST_gen1 = A;
     ST_gen2 = B;
 }
 
-inline void SISO::set_demapper_method(const std::string& method) {
+inline void siso::set_demapper_method(const std::string& method) {
     demapper_method = demapper_method_from_string(method);
 }
 
-inline void SISO::rsc(
+inline void siso::rsc(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -828,7 +828,7 @@ inline void SISO::rsc(
     rsc(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
 }
 
-inline void SISO::rsc(
+inline void siso::rsc(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -839,17 +839,17 @@ inline void SISO::rsc(
         return;
     }
 
-    if (MAP_metric == MAP_Metrics::logMAP) {
-        rsc_logMAP(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
+    if (MAP_metric == map_metrics::logMAP) {
+        rsc_log_map(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
     }
-    else if (MAP_metric == MAP_Metrics::maxlogMAP) {
-        rsc_maxlogMAP(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
+    else if (MAP_metric == map_metrics::maxlogMAP) {
+        rsc_maxlog_map(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
     }
-    else if (MAP_metric == MAP_Metrics::SOVA) {
+    else if (MAP_metric == map_metrics::SOVA) {
         // no extrinsic information for coded bits is provided
         rsc_sova(extrinsic_data, intrinsic_coded, apriori_data, Viterbi_win_len);
     }
-    else if (MAP_metric == MAP_Metrics::Viterbi) {
+    else if (MAP_metric == map_metrics::Viterbi) {
         rsc_viterbi(
             extrinsic_coded,
             extrinsic_data,
@@ -866,7 +866,7 @@ inline void SISO::rsc(
     }
 }
 
-inline void SISO::nsc(
+inline void siso::nsc(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -877,7 +877,7 @@ inline void SISO::nsc(
     nsc(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
 }
 
-inline void SISO::nsc(
+inline void siso::nsc(
     itpp::vec& extrinsic_coded,
     itpp::vec& extrinsic_data,
     const itpp::vec& intrinsic_coded,
@@ -888,11 +888,11 @@ inline void SISO::nsc(
         return;
     }
 
-    if (MAP_metric == MAP_Metrics::logMAP) {
-        nsc_logMAP(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
+    if (MAP_metric == map_metrics::logMAP) {
+        nsc_log_map(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
     }
-    else if (MAP_metric == MAP_Metrics::maxlogMAP) {
-        nsc_maxlogMAP(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
+    else if (MAP_metric == map_metrics::maxlogMAP) {
+        nsc_maxlog_map(extrinsic_coded, extrinsic_data, intrinsic_coded, apriori_data);
     }
     else {
         print_err_msg(
@@ -901,7 +901,7 @@ inline void SISO::nsc(
     }
 }
 
-inline void SISO::equalizer(
+inline void siso::equalizer(
     itpp::vec& extrinsic_data,     //!< extrinsic informations of input symbols
     const itpp::vec& rec_sig,      //!< received signal
     const itpp::vec& apriori_data, //!< a priori informations of input symbols
@@ -911,7 +911,7 @@ inline void SISO::equalizer(
     equalizer(extrinsic_data, rec_sig, apriori_data);
 }
 
-inline void SISO::equalizer(
+inline void siso::equalizer(
     itpp::vec& extrinsic_data,
     const itpp::vec& rec_sig,
     const itpp::vec& apriori_data
@@ -928,11 +928,11 @@ inline void SISO::equalizer(
         return;
     }
 
-    if (MAP_metric == MAP_Metrics::logMAP) {
-        equalizer_logMAP(extrinsic_data, rec_sig, apriori_data);
+    if (MAP_metric == map_metrics::logMAP) {
+        equalizer_log_map(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (MAP_metric == MAP_Metrics::maxlogMAP) {
-        equalizer_maxlogMAP(extrinsic_data, rec_sig, apriori_data);
+    else if (MAP_metric == map_metrics::maxlogMAP) {
+        equalizer_maxlog_map(extrinsic_data, rec_sig, apriori_data);
     }
     else {
         print_err_msg(
@@ -942,7 +942,7 @@ inline void SISO::equalizer(
     }
 }
 
-inline void SISO::mud(
+inline void siso::mud(
     itpp::mat& extrinsic_data,
     const itpp::vec& rec_sig,
     const itpp::mat& apriori_data
@@ -959,11 +959,11 @@ inline void SISO::mud(
         return;
     }
 
-    if (MUD_method == MUD_Methods::maxlogMAP) {
-        mud_maxlogMAP(extrinsic_data, rec_sig, apriori_data);
+    if (MUD_method == mud_methods::maxlogMAP) {
+        mud_maxlog_map(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (MUD_method == MUD_Methods::GCD) { GCD(extrinsic_data, rec_sig, apriori_data); }
-    else if (MUD_method == MUD_Methods::sGCD) { sGCD(extrinsic_data, rec_sig, apriori_data); }
+    else if (MUD_method == mud_methods::gcd) { gcd(extrinsic_data, rec_sig, apriori_data); }
+    else if (MUD_method == mud_methods::s_gcd) { s_gcd(extrinsic_data, rec_sig, apriori_data); }
     else {
         print_err_msg(
             "SISO::mud: unknown MUD method. The MUD method should be either maxlogMAP, GCD or sGCD"
@@ -971,7 +971,7 @@ inline void SISO::mud(
     }
 }
 
-inline void SISO::demapper(
+inline void siso::demapper(
     itpp::vec& extrinsic_data,
     const itpp::cvec& rec_sig,
     const itpp::vec& apriori_data
@@ -984,11 +984,11 @@ inline void SISO::demapper(
         print_err_msg("SISO::demapper: constellation not initialized");
         return;
     }
-    if (MAP_metric == MAP_Metrics::logMAP) {
-        demodulator_logMAP(extrinsic_data, rec_sig, apriori_data);
+    if (MAP_metric == map_metrics::logMAP) {
+        demodulator_log_map(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (MAP_metric == MAP_Metrics::maxlogMAP) {
-        demodulator_maxlogMAP(extrinsic_data, rec_sig, apriori_data);
+    else if (MAP_metric == map_metrics::maxlogMAP) {
+        demodulator_maxlog_map(extrinsic_data, rec_sig, apriori_data);
     }
     else {
         print_err_msg(
@@ -998,7 +998,7 @@ inline void SISO::demapper(
     }
 }
 
-inline void SISO::demapper(
+inline void siso::demapper(
     itpp::vec& extrinsic_data,
     const itpp::cmat& rec_sig,
     const itpp::vec& apriori_data
@@ -1016,21 +1016,21 @@ inline void SISO::demapper(
         return;
     }
 
-    if (demapper_method == Demapper_Methods::Hassibi_maxlogMAP) {
-        Hassibi_maxlogMAP(extrinsic_data, rec_sig, apriori_data);
+    if (demapper_method == demapper_methods::hassibi_maxlog_map) {
+        hassibi_maxlog_map(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (demapper_method == Demapper_Methods::GA) { GA(extrinsic_data, rec_sig, apriori_data); }
-    else if (demapper_method == Demapper_Methods::sGA) {
-        sGA(extrinsic_data, rec_sig, apriori_data);
+    else if (demapper_method == demapper_methods::ga) { ga(extrinsic_data, rec_sig, apriori_data); }
+    else if (demapper_method == demapper_methods::s_ga) {
+        s_ga(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (demapper_method == Demapper_Methods::mmsePIC) {
-        mmsePIC(extrinsic_data, rec_sig, apriori_data);
+    else if (demapper_method == demapper_methods::mmse_pic) {
+        mmse_pic(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (demapper_method == Demapper_Methods::zfPIC) {
-        zfPIC(extrinsic_data, rec_sig, apriori_data);
+    else if (demapper_method == demapper_methods::zf_pic) {
+        zf_pic(extrinsic_data, rec_sig, apriori_data);
     }
-    else if (demapper_method == Demapper_Methods::Alamouti_maxlogMAP) {
-        Alamouti_maxlogMAP(extrinsic_data, rec_sig, apriori_data);
+    else if (demapper_method == demapper_methods::alamouti_maxlog_map) {
+        alamouti_maxlog_map(extrinsic_data, rec_sig, apriori_data);
     }
     else {
         print_err_msg(
@@ -1040,7 +1040,7 @@ inline void SISO::demapper(
     }
 }
 
-inline void SISO::print_err_msg(const std::string& msg) const {
+inline void siso::print_err_msg(const std::string& msg) const {
 #ifdef mex_h
     mexErrMsgTxt(msg.c_str());
 #else
@@ -1048,19 +1048,19 @@ inline void SISO::print_err_msg(const std::string& msg) const {
 #endif
 }
 
-inline double SISO::threshold(const double& x, const double& value) {
+inline double siso::threshold(const double& x, const double& value) {
     if ((x > value) || (x < -value)) { return (x > 0 ? value : -value); }
     return x;
 }
 
-inline itpp::vec SISO::threshold(const itpp::vec& in, const double& value) {
+inline itpp::vec siso::threshold(const itpp::vec& in, const double& value) {
     itpp::vec out(in.length());
     register int n;
     for (n = 0; n < in.length(); n++) { out(n) = threshold(in(n), value); }
     return out;
 }
 
-inline itpp::mat SISO::threshold(const itpp::mat& in, const double& value) {
+inline itpp::mat siso::threshold(const itpp::mat& in, const double& value) {
     itpp::mat out(in.rows(), in.cols());
     register int n;
     for (n = 0; n < in.rows(); n++) { out.set_row(n, threshold(in.get_row(n), value)); }

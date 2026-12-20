@@ -35,7 +35,7 @@ int main() {
     F << 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0;
 
     // 设置过程噪声协方差
-    Filter::StateMatrix Q = Filter::StateMatrix::Identity() * 0.01;
+    Filter::StateMatrix q = Filter::StateMatrix::Identity() * 0.01;
 
     // 设置观测矩阵（只能观测位置）
     Filter::MeasMatrix H;
@@ -46,7 +46,7 @@ int main() {
     R << 0.1, 0.0, 0.0, 0.1;
 
     kf.setStateTransitionMatrix(F);
-    kf.setProcessNoiseCovariance(Q);
+    kf.setProcessNoiseCovariance(q);
     setObservationMatrix(H);
     setMeasurementNoiseCovariance(R);
 
@@ -60,10 +60,10 @@ int main() {
     // 执行卡尔曼滤波
     for (const auto& z : measurements) {
         kf.predict();
-        std::cout << "预测后状态: " << kf.getState().transpose() << std::endl;
+        std::cout << "预测后状态: " << kf.get_state().transpose() << std::endl;
 
         kf.update(z);
-        std::cout << "更新后状态: " << kf.getState().transpose() << std::endl;
+        std::cout << "更新后状态: " << kf.get_state().transpose() << std::endl;
         std::cout << "---" << std::endl;
     }
 

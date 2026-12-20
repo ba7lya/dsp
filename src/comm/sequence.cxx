@@ -44,35 +44,35 @@
 
 namespace ba7lya::dsp {
 
-LFSR::LFSR(const bvec& connections) { set_connections(connections); }
+lfsr::lfsr(const bvec& connections) { set_connections(connections); }
 
-LFSR::LFSR(const ivec& connections) { set_connections(connections); }
+lfsr::lfsr(const ivec& connections) { set_connections(connections); }
 
-void LFSR::set_connections(const bvec& connections) {
+void lfsr::set_connections(const bvec& connections) {
     int N = connections.size() - 1;
     memory.set_size(N, true); // Should this be true???
     Connections = connections.right(N);
 }
 
-void LFSR::set_connections(const ivec& connections) {
+void lfsr::set_connections(const ivec& connections) {
     bvec temp = oct2bin(connections);
     int N = temp.size() - 1;
     memory.set_size(N, true); // Should this be true???
     Connections = temp.right(N);
 }
 
-void LFSR::set_state(const bvec& state) {
+void lfsr::set_state(const bvec& state) {
     it_assert(state.length() == memory.size(), "LFSR::set_state(): dimension mismatch");
     memory = state;
 }
 
-void LFSR::set_state(const ivec& state) {
+void lfsr::set_state(const ivec& state) {
     bvec temp = oct2bin(state, 1);
     it_assert(temp.length() >= memory.size(), "LFSR::set_state(): dimension mismatch");
     memory = temp.right(memory.size());
 }
 
-bvec LFSR::shift(int no_shifts) {
+bvec lfsr::shift(int no_shifts) {
     it_assert(no_shifts > 0, "LFSR::shift(): shift must be positive");
     bvec temp(no_shifts);
     for (int i = 0; i < no_shifts; i++) { temp(i) = shift(); }
@@ -80,7 +80,7 @@ bvec LFSR::shift(int no_shifts) {
 }
 
 //--------------------------- class Gold -------------------------
-Gold::Gold(int degree) {
+gold::gold(int degree) {
     bvec mseq1_connections, mseq2_connections;
     switch (degree) {
     case 5:
@@ -106,7 +106,7 @@ Gold::Gold(int degree) {
     N = pow2i(mseq1.get_length()) - 1;
 }
 
-Gold::Gold(const bvec& mseq1_connections, const bvec& mseq2_connections) {
+gold::gold(const bvec& mseq1_connections, const bvec& mseq2_connections) {
     it_assert(
         mseq1_connections.size() == mseq2_connections.size(),
         "Gold::Gold(): dimension mismatch"
@@ -116,31 +116,31 @@ Gold::Gold(const bvec& mseq1_connections, const bvec& mseq2_connections) {
     N = pow2i(mseq1.get_length()) - 1;
 }
 
-Gold::Gold(const ivec& mseq1_connections, const ivec& mseq2_connections) {
+gold::gold(const ivec& mseq1_connections, const ivec& mseq2_connections) {
     mseq1.set_connections(mseq1_connections);
     mseq2.set_connections(mseq2_connections);
     it_assert(mseq1.get_length() == mseq1.get_length(), "Gold::Gold(): dimension mismatch");
     N = pow2i(mseq1.get_length()) - 1;
 }
 
-void Gold::set_state(const bvec& state1, const bvec& state2) {
+void gold::set_state(const bvec& state1, const bvec& state2) {
     mseq1.set_state(state1);
     mseq2.set_state(state2);
 }
 
-void Gold::set_state(const ivec& state1, const ivec& state2) {
+void gold::set_state(const ivec& state1, const ivec& state2) {
     mseq1.set_state(state1);
     mseq2.set_state(state2);
 }
 
-bvec Gold::shift(int no_shifts) {
+bvec gold::shift(int no_shifts) {
     it_assert(no_shifts > 0, "Gold::shift(): shift must be positive");
     bvec temp(no_shifts);
     for (int i = 0; i < no_shifts; i++) { temp(i) = shift(); }
     return temp;
 }
 
-bmat Gold::get_family(void) {
+bmat gold::get_family(void) {
     bmat codes(N + 2, N);
     bvec temp = dec2bin(mseq1.get_length(), 1);
     set_state(temp, temp);

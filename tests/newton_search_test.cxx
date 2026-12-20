@@ -141,7 +141,7 @@ int main(void) {
         cout << "no_feval = " << newton.get_no_function_evaluations() << endl;
         cout << "no_iter = " << newton.get_no_iterations() << endl;
 
-        Array<vec> xv;
+        array<vec> xv;
         vec Fv, ngv, dv;
         newton.get_trace(xv, Fv, ngv, dv);
 

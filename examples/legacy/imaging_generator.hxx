@@ -45,7 +45,7 @@ public:
         // 上采样2倍（有抗镜像滤波）
         anti_imaging_filter filter(fs, fs * 2, 2);
         std::vector<double> upsampled = insert_zeros(signal, 2);
-        std::vector<double> filtered = filter.apply(upsampled, filter.designFilter(128));
+        std::vector<double> filtered = filter.apply(upsampled, filter.design_filter(128));
         // 镜像被滤除
     }
 

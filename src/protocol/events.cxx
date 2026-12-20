@@ -41,26 +41,26 @@
 
 namespace ba7lya::dsp {
 
-Ttype Event_Queue::t = 0;
+Ttype event_queue::t = 0;
 
-unsigned long long int Base_Event::global_id = 0;
+unsigned long long int base_event::global_id = 0;
 
 std::priority_queue<
-    Base_Event*,
-    std::deque<Base_Event*, std::allocator<Base_Event*>>,
-    Compare_Base_Event_Times>
-    Event_Queue::event_queue;
+    base_event*,
+    std::deque<base_event*, std::allocator<base_event*>>,
+    compare_base_event_times>
+    event_queue::event_queue;
 
-bool Event_Queue::keep_running = false;
+bool event_queue::keep_running = false;
 
-void Event_Queue::add(Base_Event* e) {
+void event_queue::add(base_event* e) {
     e->expire_t = t + e->delta_t;
     event_queue.push(e);
 }
 
-void Event_Queue::_run() {
+void event_queue::_run() {
     while (!event_queue.empty() && keep_running) {
-        Base_Event* e = event_queue.top(); // Next event to process.
+        base_event* e = event_queue.top(); // Next event to process.
         event_queue.pop();                 // Remove event.
 
         if (e->active) {     // Only process active events.
@@ -72,16 +72,16 @@ void Event_Queue::_run() {
     }
 }
 
-void Event_Queue::start() {
+void event_queue::start() {
     keep_running = true;
     _run();
 }
 
-void Event_Queue::stop() { keep_running = false; }
+void event_queue::stop() { keep_running = false; }
 
-void Event_Queue::clear() {
+void event_queue::clear() {
     stop();
-    Base_Event* e;
+    base_event* e;
 
     while (!event_queue.empty()) {
         e = event_queue.top();

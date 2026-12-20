@@ -62,7 +62,7 @@ namespace ba7lya::dsp {
   The code is \f$2^m\f$ - ary of length \f$2^m-1\f$ capable of correcting \f$t\f$
  * errors.
 */
-class ITPP_EXPORT Reed_Solomon : public Channel_Code {
+class ITPP_EXPORT reed_solomon : public channel_code {
 public:
     /*! Class constructor for the \f$2^m\f$ - ary, \f$t\f$ error correcting RS-code.
 	* The
@@ -70,10 +70,10 @@ public:
 	* where $\alpha$ is
      * a root of the primitive polynomial of \c itpp::GF.
 	*/
-    Reed_Solomon(int in_m, int in_t, bool sys = false, int in_b = 1);
+    reed_solomon(int in_m, int in_t, bool sys = false, int in_b = 1);
 
     //! Destructor
-    virtual ~Reed_Solomon() {}
+    virtual ~reed_solomon() {}
 
     //! Encoder function.
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits);
@@ -146,7 +146,7 @@ public:
     virtual double get_rate() const { return static_cast<double>(k) / n; }
 
     //! Dummy assignment operator - MSVC++ warning C4512
-    Reed_Solomon& operator=(const Reed_Solomon&) { return *this; }
+    reed_solomon& operator=(const reed_solomon&) { return *this; }
 
 protected:
     /*! Internal encoder/decoder parameters
@@ -154,7 +154,7 @@ protected:
     int m, t, k, n, q, b;
     /*! @} */
     //! The generator polynomial of the RS code
-    GFX g;
+    gfx g;
     //! Whether or not the code is systematic
     const bool systematic;
 };

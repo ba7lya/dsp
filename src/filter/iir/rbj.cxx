@@ -14,7 +14,7 @@
 namespace Iir {
 namespace RBJ {
 
-void LowPass::setupN(double cutoffFrequency, double q) {
+void low_pass::setup_n(double cutoffFrequency, double q) {
     double w0 = 2 * doublePi * cutoffFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -25,10 +25,10 @@ void LowPass::setupN(double cutoffFrequency, double q) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void HighPass::setupN(double cutoffFrequency, double q) {
+void high_pass::setup_n(double cutoffFrequency, double q) {
     double w0 = 2 * doublePi * cutoffFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -39,10 +39,10 @@ void HighPass::setupN(double cutoffFrequency, double q) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void BandPass1::setupN(double centerFrequency, double bandWidth) {
+void band_pass1::setup_n(double centerFrequency, double bandWidth) {
     double w0 = 2 * doublePi * centerFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -53,10 +53,10 @@ void BandPass1::setupN(double centerFrequency, double bandWidth) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void BandPass2::setupN(double centerFrequency, double bandWidth) {
+void band_pass2::setup_n(double centerFrequency, double bandWidth) {
     double w0 = 2 * doublePi * centerFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -67,10 +67,10 @@ void BandPass2::setupN(double centerFrequency, double bandWidth) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void BandStop::setupN(double centerFrequency, double bandWidth) {
+void band_stop::setup_n(double centerFrequency, double bandWidth) {
     double w0 = 2 * doublePi * centerFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -81,10 +81,10 @@ void BandStop::setupN(double centerFrequency, double bandWidth) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void IIRNotch::setupN(double centerFrequency, double q_factor) {
+void iir_notch::setup_n(double centerFrequency, double q_factor) {
     double w0 = 2 * doublePi * centerFrequency;
     double cs = cos(w0);
     double r = exp(-(w0 / 2) / q_factor);
@@ -94,10 +94,10 @@ void IIRNotch::setupN(double centerFrequency, double q_factor) {
     double a0 = 1;
     double a1 = -2 * r * cs;
     double a2 = r * r;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void LowShelf::setupN(double cutoffFrequency, double gainDb, double shelfSlope) {
+void low_shelf::setup_n(double cutoffFrequency, double gainDb, double shelfSlope) {
     double A = pow(10, gainDb / 40);
     double w0 = 2 * doublePi * cutoffFrequency;
     double cs = cos(w0);
@@ -110,10 +110,10 @@ void LowShelf::setupN(double cutoffFrequency, double gainDb, double shelfSlope) 
     double a0 = (A + 1) + (A - 1) * cs + sq;
     double a1 = -2 * ((A - 1) + (A + 1) * cs);
     double a2 = (A + 1) + (A - 1) * cs - sq;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void HighShelf::setupN(double cutoffFrequency, double gainDb, double shelfSlope) {
+void high_shelf::setup_n(double cutoffFrequency, double gainDb, double shelfSlope) {
     double A = pow(10, gainDb / 40);
     double w0 = 2 * doublePi * cutoffFrequency;
     double cs = cos(w0);
@@ -126,10 +126,10 @@ void HighShelf::setupN(double cutoffFrequency, double gainDb, double shelfSlope)
     double a0 = (A + 1) - (A - 1) * cs + sq;
     double a1 = 2 * ((A - 1) - (A + 1) * cs);
     double a2 = (A + 1) - (A - 1) * cs - sq;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void BandShelf::setupN(double centerFrequency, double gainDb, double bandWidth) {
+void band_shelf::setup_n(double centerFrequency, double gainDb, double bandWidth) {
     double A = pow(10, gainDb / 40);
     double w0 = 2 * doublePi * centerFrequency;
     double cs = cos(w0);
@@ -144,10 +144,10 @@ void BandShelf::setupN(double centerFrequency, double gainDb, double bandWidth) 
     double a0 = 1 + AL / A;
     double a1 = -2 * cs;
     double a2 = 1 - AL / A;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
-void AllPass::setupN(double phaseFrequency, double q) {
+void all_pass::setup_n(double phaseFrequency, double q) {
     double w0 = 2 * doublePi * phaseFrequency;
     double cs = cos(w0);
     double sn = sin(w0);
@@ -158,7 +158,7 @@ void AllPass::setupN(double phaseFrequency, double q) {
     double a0 = 1 + AL;
     double a1 = -2 * cs;
     double a2 = 1 - AL;
-    setCoefficients(a0, a1, a2, b0, b1, b2);
+    set_coefficients(a0, a1, a2, b0, b1, b2);
 }
 
 } // namespace RBJ

@@ -6,28 +6,28 @@
 #include <QFileDialog>
 #include <QString>
 
-MainWindow::MainWindow(QWidget *parent) :
+main_window::main_window(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::MainWindow),
-    waveWidget(new WavePropertiesWidget(this))
+    ui(new Ui::main_window),
+    waveWidget(new wave_properties_widget(this))
 {
     ui->setupUi(this);
     setCentralWidget(waveWidget);
-    connect(ui->actionOpen, SIGNAL(triggered()), SLOT(loadWaveFile()));
+    connect(ui->actionOpen, SIGNAL(triggered()), SLOT(load_wave_file()));
 }
 
-MainWindow::~MainWindow()
+main_window::~main_window()
 {
     delete ui;
 }
 
-void MainWindow::loadWaveFile()
+void main_window::load_wave_file()
 {
     QString filename = QFileDialog::getOpenFileName(this, tr("Open a .wav file"),
                                                     "", tr("WAVE files (*.wav)"));
     if (filename.isEmpty())
         return;
 
-    Aquila::WaveFile* wav = new Aquila::WaveFile(filename.toStdString());
-    waveWidget->setWaveFile(wav);
+    Aquila::wave_file* wav = new Aquila::wave_file(filename.toStdString());
+    waveWidget->set_wave_file(wav);
 }

@@ -25,8 +25,8 @@ namespace Aquila
      *
      * @param sampleFrequency sample frequency of the signal
      */
-    TriangleGenerator::TriangleGenerator(FrequencyType sampleFrequency):
-        Generator(sampleFrequency), m_width(1.0)
+    triangle_generator::triangle_generator(FrequencyType sampleFrequency):
+        generator(sampleFrequency), m_width(1.0)
     {
     }
 
@@ -38,7 +38,7 @@ namespace Aquila
      *
      * @param samplesCount how many samples to generate
      */
-    void TriangleGenerator::generate(std::size_t samplesCount)
+    void triangle_generator::generate(std::size_t samplesCount)
     {
         m_data.resize(samplesCount);
 

@@ -29,7 +29,7 @@ namespace Aquila
     /**
      * A straightforward implementation of the Discrete Fourier Transform.
      */
-    class AQUILA_EXPORT Dft : public Fft
+    class AQUILA_EXPORT dft : public fft_transform
     {
     public:
         /**
@@ -37,20 +37,20 @@ namespace Aquila
          *
          * @param length input signal size
          */
-        Dft(std::size_t length):
-            Fft(length)
+        dft(std::size_t length):
+            fft_transform(length)
         {
         }
 
         /**
          * Destroys the transform object.
          */
-        ~Dft()
+        ~dft()
         {
         }
 
-        virtual SpectrumType fft(const SampleType x[]);
-        virtual void ifft(SpectrumType spectrum, double x[]);
+        virtual spectrum_type fft(const SampleType x[]);
+        virtual void ifft(spectrum_type spectrum, double x[]);
 
     private:
         /**

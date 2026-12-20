@@ -12,7 +12,7 @@
 
 namespace ba7lya::dsp {
 
-inline double MOG_diag_kmeans_sup::dist(const double* x, const double* y) const {
+inline double mog_diag_kmeans_sup::dist(const double* x, const double* y) const {
     double acc = 0.0;
     for (int d = 0; d < D; d++) {
         double tmp = x[d] - y[d];
@@ -21,7 +21,7 @@ inline double MOG_diag_kmeans_sup::dist(const double* x, const double* y) const 
     return (acc);
 }
 
-void MOG_diag_kmeans_sup::assign_to_means() {
+void mog_diag_kmeans_sup::assign_to_means() {
     for (int k = 0; k < K; k++) { c_count[k] = 0; }
 
     for (int n = 0; n < N; n++) {
@@ -42,7 +42,7 @@ void MOG_diag_kmeans_sup::assign_to_means() {
     }
 }
 
-void MOG_diag_kmeans_sup::recalculate_means() {
+void mog_diag_kmeans_sup::recalculate_means() {
     for (int k = 0; k < K; k++) {
         for (int d = 0; d < D; d++) { c_tmpvec[d] = 0.0; }
 
@@ -60,7 +60,7 @@ void MOG_diag_kmeans_sup::recalculate_means() {
     }
 }
 
-bool MOG_diag_kmeans_sup::dezombify_means() {
+bool mog_diag_kmeans_sup::dezombify_means() {
     static int counter = 0;
 
     bool zombie_mean = false;
@@ -102,13 +102,13 @@ bool MOG_diag_kmeans_sup::dezombify_means() {
     return (true);
 }
 
-double MOG_diag_kmeans_sup::measure_change() const {
+double mog_diag_kmeans_sup::measure_change() const {
     double tmp_dist = 0.0;
     for (int k = 0; k < K; k++) { tmp_dist += dist(c_means[k], c_means_old[k]); }
     return (tmp_dist);
 }
 
-void MOG_diag_kmeans_sup::initial_means() {
+void mog_diag_kmeans_sup::initial_means() {
     for (int d = 0; d < D; d++) { c_tmpvec[d] = 0.0; }
 
     for (int n = 0; n < N; n++) {
@@ -127,7 +127,7 @@ void MOG_diag_kmeans_sup::initial_means() {
     }
 }
 
-void MOG_diag_kmeans_sup::iterate() {
+void mog_diag_kmeans_sup::iterate() {
     for (int k = 0; k < K; k++) {
         for (int d = 0; d < D; d++) { c_means_old[k][d] = c_means[k][d]; }
     }
@@ -151,12 +151,12 @@ void MOG_diag_kmeans_sup::iterate() {
     }
 }
 
-void MOG_diag_kmeans_sup::calc_means() {
+void mog_diag_kmeans_sup::calc_means() {
     initial_means();
     iterate();
 }
 
-void MOG_diag_kmeans_sup::calc_covs() {
+void mog_diag_kmeans_sup::calc_covs() {
     for (int k = 0; k < K; k++) {
         int Nk = c_count[k];
 
@@ -183,13 +183,13 @@ void MOG_diag_kmeans_sup::calc_covs() {
     }
 }
 
-void MOG_diag_kmeans_sup::calc_weights() {
+void mog_diag_kmeans_sup::calc_weights() {
     for (int k = 0; k < K; k++) {
         c_weights[k] = trust * (c_count[k] / double(N)) + (1.0 - trust) * (1.0 / K);
     }
 }
 
-void MOG_diag_kmeans_sup::normalise_vectors() {
+void mog_diag_kmeans_sup::normalise_vectors() {
     for (int d = 0; d < D; d++) {
         double acc = 0.0;
         for (int n = 0; n < N; n++) { acc += c_X[n][d]; }
@@ -213,7 +213,7 @@ void MOG_diag_kmeans_sup::normalise_vectors() {
     }
 }
 
-void MOG_diag_kmeans_sup::unnormalise_vectors() {
+void mog_diag_kmeans_sup::unnormalise_vectors() {
     for (int n = 0; n < N; n++) {
         for (int d = 0; d < D; d++) {
             if (c_norm_sd[d] > 0.0) { c_X[n][d] *= c_norm_sd[d]; }
@@ -222,7 +222,7 @@ void MOG_diag_kmeans_sup::unnormalise_vectors() {
     }
 }
 
-void MOG_diag_kmeans_sup::unnormalise_means() {
+void mog_diag_kmeans_sup::unnormalise_means() {
     for (int k = 0; k < K; k++) {
         for (int d = 0; d < D; d++) {
             if (norm_sd[d] > 0.0) { c_means[k][d] *= c_norm_sd[d]; }
@@ -231,9 +231,9 @@ void MOG_diag_kmeans_sup::unnormalise_means() {
     }
 }
 
-void MOG_diag_kmeans_sup::run(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_kmeans_sup::run(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in,
     double trust_in,
     bool normalise_in,
@@ -251,8 +251,8 @@ void MOG_diag_kmeans_sup::run(
 
     verbose = verbose_in;
 
-    Array<vec> means_in = model_in.get_means();
-    Array<vec> diag_covs_in = model_in.get_diag_covs();
+    array<vec> means_in = model_in.get_means();
+    array<vec> diag_covs_in = model_in.get_diag_covs();
     vec weights_in = model_in.get_weights();
 
     init(means_in, diag_covs_in, weights_in);
@@ -323,15 +323,15 @@ void MOG_diag_kmeans_sup::run(
     cleanup();
 }
 
-void MOG_diag_kmeans(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_kmeans(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in,
     double trust_in,
     bool normalise_in,
     bool verbose_in
 ) {
-    MOG_diag_kmeans_sup km;
+    mog_diag_kmeans_sup km;
     km.run(model_in, X_in, max_iter_in, trust_in, normalise_in, verbose_in);
 }
 

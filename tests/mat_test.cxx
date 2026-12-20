@@ -48,8 +48,8 @@ void common_operators(
     const Mat<T>& A,
     const Mat<T>& B,
     const Mat<T>& C,
-    const Vec<T>& u,
-    const Vec<T>& v,
+    const vec<T>& u,
+    const vec<T>& v,
     T c
 ) {
     cout.setf(ios::fixed);

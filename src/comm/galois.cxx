@@ -45,12 +45,12 @@
 
 namespace ba7lya::dsp {
 
-Array<Array<int>> GF::alphapow;
-Array<Array<int>> GF::logalpha;
-ivec GF::q = "1 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536";
+array<array<int>> gf::alphapow;
+array<array<int>> gf::logalpha;
+ivec gf::q = "1 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536";
 
 // set q=2^mvalue
-void GF::set_size(int qvalue) {
+void gf::set_size(int qvalue) {
     m = static_cast<char>(round_i(::log2(static_cast<double>(qvalue))));
     it_assert((1 << m) == qvalue, "GF::setsize : q is not a power of 2");
     it_assert(
@@ -105,7 +105,7 @@ void GF::set_size(int qvalue) {
 }
 
 //! Input stream operator for GF
-std::istream& operator>>(std::istream& is, GF& ingf) {
+std::istream& operator>>(std::istream& is, gf& ingf) {
     int val;
     char c;
     static const std::string prefix("alpha^");
@@ -134,20 +134,20 @@ std::istream& operator>>(std::istream& is, GF& ingf) {
 }
 
 //! Output stream operator for GF
-std::ostream& operator<<(std::ostream& os, const GF& ingf) {
+std::ostream& operator<<(std::ostream& os, const gf& ingf) {
     if (ingf.value == -1) { os << "0"; }
     else { os << "alpha^" << ingf.value; }
     return os;
 }
 
 //! Output stream operator for GFX
-std::ostream& operator<<(std::ostream& os, const GFX& ingfx) {
+std::ostream& operator<<(std::ostream& os, const gfx& ingfx) {
     int terms = 0;
     for (int i = 0; i < ingfx.degree + 1; i++) {
-        if (ingfx.coeffs(i) != GF(ingfx.q, -1)) {
+        if (ingfx.coeffs(i) != gf(ingfx.q, -1)) {
             if (terms != 0) { os << " + "; }
             terms++;
-            if (ingfx.coeffs(i) == GF(ingfx.q, 0)) { // is the coefficient an one (=alpha^0=1)
+            if (ingfx.coeffs(i) == gf(ingfx.q, 0)) { // is the coefficient an one (=alpha^0=1)
                 os << "x^" << i;
             }
             else { os << ingfx.coeffs(i) << "*x^" << i; }
@@ -160,16 +160,16 @@ std::ostream& operator<<(std::ostream& os, const GFX& ingfx) {
 //----------------- Help Functions -----------------
 
 //! Division of two GFX (local help function)
-GFX divgfx(const GFX& c, const GFX& g) {
+gfx divgfx(const gfx& c, const gfx& g) {
     int q = c.get_size();
-    GFX temp = c;
+    gfx temp = c;
     int tempdegree = temp.get_true_degree();
     int gdegree = g.get_true_degree();
     int degreedif = tempdegree - gdegree;
     if (degreedif < 0) {
-        return GFX(q, 0); // denominator larger than nominator. Return zero polynomial.
+        return gfx(q, 0); // denominator larger than nominator. Return zero polynomial.
     }
-    GFX m(q, degreedif), divisor(q);
+    gfx m(q, degreedif), divisor(q);
 
     for (int i = 0; i < c.get_degree(); i++) {
         m[degreedif] = temp[tempdegree] / g[gdegree];
@@ -179,22 +179,22 @@ GFX divgfx(const GFX& c, const GFX& g) {
         temp -= divisor * g;
         tempdegree = temp.get_true_degree();
         degreedif = tempdegree - gdegree;
-        if ((degreedif < 0) || (temp.get_true_degree() == 0 && temp[0] == GF(q, -1))) { break; }
+        if ((degreedif < 0) || (temp.get_true_degree() == 0 && temp[0] == gf(q, -1))) { break; }
     }
     return m;
 }
 
 //! Modulo function of two GFX (local help function)
-GFX modgfx(const GFX& a, const GFX& b) {
+gfx modgfx(const gfx& a, const gfx& b) {
     int q = a.get_size();
-    GFX temp = a;
+    gfx temp = a;
     int tempdegree = temp.get_true_degree();
     int bdegree = b.get_true_degree();
     int degreedif = a.get_true_degree() - b.get_true_degree();
     if (degreedif < 0) {
         return temp; // Denominator larger than nominator. Return nominator.
     }
-    GFX m(q, degreedif), divisor(q);
+    gfx m(q, degreedif), divisor(q);
 
     for (int i = 0; i < a.get_degree(); i++) {
         m[degreedif] = temp[tempdegree] / b[bdegree];
@@ -204,7 +204,7 @@ GFX modgfx(const GFX& a, const GFX& b) {
         temp -= divisor * b; // Bug-fixed. Used to be: temp -= divisor*a;
         tempdegree = temp.get_true_degree();
         degreedif = temp.get_true_degree() - bdegree;
-        if ((degreedif < 0) || (temp.get_true_degree() == 0 && temp[0] == GF(q, -1))) { break; }
+        if ((degreedif < 0) || (temp.get_true_degree() == 0 && temp[0] == gf(q, -1))) { break; }
     }
     return temp;
 }

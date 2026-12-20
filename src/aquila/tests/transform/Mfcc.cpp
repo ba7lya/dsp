@@ -5,15 +5,15 @@
 #include <cstddef>
 
 
-SUITE(Mfcc)
+SUITE(mfcc)
 {
     TEST(Sine9Coeffs)
     {
         const std::size_t NUM_FEATURES = 9;
-        Aquila::SineGenerator generator(2048);
-        generator.setAmplitude(1).setFrequency(128).generate(2048);
+        Aquila::sine_generator generator(2048);
+        generator.set_amplitude(1).set_frequency(128).generate(2048);
 
-        Aquila::Mfcc mfcc(generator.getSamplesCount());
+        Aquila::mfcc mfcc(generator.get_samples_count());
         auto mfccValues = mfcc.calculate(generator, NUM_FEATURES);
         Aquila::SampleType expected[NUM_FEATURES] = {
             418.046, 200.327, 35.796, 485.892, 311.312, -111.424, 214.684, 311.887, -194.111

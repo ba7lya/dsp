@@ -17,15 +17,15 @@ namespace ba7lya::dsp {
 ///
 /// @brief K-means based optimiser for Mixture of Gaussians
 ///
-class MOG_diag_kmeans_sup : public MOG_diag {
+class mog_diag_kmeans_sup : public mog_diag {
 public:
-    MOG_diag_kmeans_sup() { verbose = false; }
+    mog_diag_kmeans_sup() { verbose = false; }
 
-    ~MOG_diag_kmeans_sup() {}
+    ~mog_diag_kmeans_sup() {}
 
     void run(
-        MOG_diag& model_in,
-        Array<vec>& X_in,
+        mog_diag& model_in,
+        array<vec>& X_in,
         int max_iter_in = 10,
         double trust_in = 0.5,
         bool normalise_in = true,
@@ -65,13 +65,13 @@ protected:
     double** c_X;
 
     /// @brief means from the previous iteration, used to measure progress
-    Array<vec> means_old;
+    array<vec> means_old;
 
     /// @brief 'C' pointers to old means
     double** c_means_old;
 
     /// @brief contains indices of vectors assigned to each mean
-    Array<ivec> partitions;
+    array<ivec> partitions;
 
     /// @brief 'C' pointers to partition vectors
     int** c_partitions;
@@ -120,9 +120,9 @@ private:
 /// Without normalisation, the distance between vectors is
 /// dominated by dimension 2.
 ///
-void MOG_diag_kmeans(
-    MOG_diag& model_in,
-    Array<vec>& X_in,
+void mog_diag_kmeans(
+    mog_diag& model_in,
+    array<vec>& X_in,
     int max_iter_in = 10,
     double trust_in = 0.5,
     bool normalise_in = true,

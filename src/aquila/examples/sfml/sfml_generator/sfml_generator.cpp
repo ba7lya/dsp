@@ -8,9 +8,9 @@
 #include <iostream>
 
 
-void handleGeneratorOptions(Aquila::Generator* generator)
+void handle_generator_options(Aquila::generator* generator)
 {
-    Aquila::FrequencyType frequency, maxFrequency = generator->getSampleFrequency() / 2;
+    Aquila::FrequencyType frequency, maxFrequency = generator->get_sample_frequency() / 2;
     std::cout << "\nSignal frequency in Hz: \n"
                  "Enter a number (0-" << maxFrequency << "): ";
     std::cin >> frequency;
@@ -18,36 +18,36 @@ void handleGeneratorOptions(Aquila::Generator* generator)
     {
         frequency = 1000;
     }
-    generator->setFrequency(frequency);
+    generator->set_frequency(frequency);
 }
 
 
-Aquila::Generator* createGenerator(unsigned int whichGenerator,
+Aquila::generator* create_generator(unsigned int whichGenerator,
                                    Aquila::FrequencyType sampleFrequency)
 {
-    Aquila::Generator* generator;
+    Aquila::generator* generator;
     switch (whichGenerator)
     {
     case 1:
-        generator = new Aquila::SineGenerator(sampleFrequency);
-        handleGeneratorOptions(generator);
+        generator = new Aquila::sine_generator(sampleFrequency);
+        handle_generator_options(generator);
         break;
     case 2:
-        generator = new Aquila::SquareGenerator(sampleFrequency);
-        handleGeneratorOptions(generator);
+        generator = new Aquila::square_generator(sampleFrequency);
+        handle_generator_options(generator);
         break;
     case 3:
-        generator = new Aquila::PinkNoiseGenerator(sampleFrequency);
+        generator = new Aquila::pink_noise_generator(sampleFrequency);
         break;
     case 4:
-        generator = new Aquila::WhiteNoiseGenerator(sampleFrequency);
+        generator = new Aquila::white_noise_generator(sampleFrequency);
         break;
     default:
-        generator = new Aquila::SineGenerator(sampleFrequency);
-        handleGeneratorOptions(generator);
+        generator = new Aquila::sine_generator(sampleFrequency);
+        handle_generator_options(generator);
         break;
     }
-    generator->setAmplitude(8192);
+    generator->set_amplitude(8192);
     return generator;
 }
 
@@ -63,10 +63,10 @@ int main(int argc, char** argv)
     unsigned int whichGenerator = 1;
     std::cin >> whichGenerator;
     const Aquila::FrequencyType SAMPLE_FREQUENCY = 44100;
-    Aquila::Generator* generator = createGenerator(whichGenerator, SAMPLE_FREQUENCY);
+    Aquila::generator* generator = create_generator(whichGenerator, SAMPLE_FREQUENCY);
     generator->generate(5 * SAMPLE_FREQUENCY);
 
-    Aquila::SoundBufferAdapter buffer(*generator);
+    Aquila::sound_buffer_adapter buffer(*generator);
     sf::Sound sound(buffer);
     sound.play();
     std::cout << "Playing..." << std::endl;

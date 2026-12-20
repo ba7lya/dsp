@@ -161,7 +161,7 @@ int main() {
     // - nrIC = number of sensors = nb of rows of the input matrix
     cout << "\n==========================================================" << endl;
     cout << "Use SYMM approach and POW3 non-linearity :" << endl;
-    Fast_ICA my_fastica(X);
+    fast_ica my_fastica(X);
 
     // Set number of independent components to separate :
     // By default, this value is taken from the dimension of
@@ -185,7 +185,7 @@ int main() {
     cout << "\n==========================================================" << endl;
     cout << "Use Gaussian non-linearity and deflation approach :" << endl;
 
-    Fast_ICA my_fastica2(X);
+    fast_ica my_fastica2(X);
 
     // Set GAUSS non-linearity
     my_fastica2.set_non_linearity(FICA_NONLIN_GAUSS);
@@ -215,7 +215,7 @@ int main() {
     mat signal = randu(rows, 100);
     mat guess = zeros(rows, comp);
 
-    Fast_ICA my_fastica3(signal);
+    fast_ica my_fastica3(signal);
 
     // Use deflation approach : IC are computed one by one
     my_fastica3.set_approach(FICA_APPROACH_DEFL);

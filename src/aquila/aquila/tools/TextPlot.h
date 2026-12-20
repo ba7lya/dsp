@@ -38,10 +38,10 @@ namespace Aquila
      * A more serious tool will be neccessary to create pretty images.
      * For example, a frontend to gnuplot is taken under consideration.
      */
-    class AQUILA_EXPORT TextPlot
+    class AQUILA_EXPORT text_plot
     {
     public:
-        TextPlot(const std::string& title = "Data plot",
+        text_plot(const std::string& title = "Data plot",
                  std::ostream& out = std::cout);
 
         /**
@@ -49,7 +49,7 @@ namespace Aquila
          *
          * @return plot title
          */
-        std::string getTitle() const
+        std::string get_title() const
         {
             return m_title;
         }
@@ -59,7 +59,7 @@ namespace Aquila
          *
          * @param title plot title
          */
-        void setTitle(const std::string& title)
+        void set_title(const std::string& title)
         {
             m_title = title;
         }
@@ -69,7 +69,7 @@ namespace Aquila
          *
          * @return plot width
          */
-        std::size_t getWidth() const
+        std::size_t get_width() const
         {
             return m_width;
         }
@@ -79,7 +79,7 @@ namespace Aquila
          *
          * @return plot height
          */
-        std::size_t getHeight() const
+        std::size_t get_height() const
         {
             return m_height;
         }
@@ -90,7 +90,7 @@ namespace Aquila
          * @param width plot width, currently ignored
          * @param height plot height
          */
-        void setSize(std::size_t width, std::size_t height)
+        void set_size(std::size_t width, std::size_t height)
         {
             m_width = width;
             m_height = height;
@@ -101,10 +101,10 @@ namespace Aquila
          *
          * @param source data source
          */
-        void plot(const SignalSource& source)
+        void plot(const signal_source& source)
         {
             PlotMatrixType plotData(source.length());
-            doPlot(plotData, source.begin(), source.end());
+            do_plot(plotData, source.begin(), source.end());
         }
 
         /**
@@ -116,7 +116,7 @@ namespace Aquila
         void plot(const std::vector<Numeric>& data)
         {
             PlotMatrixType plotData(data.size());
-            doPlot(plotData, data.begin(), data.end());
+            do_plot(plotData, data.begin(), data.end());
         }
 
         /**
@@ -132,10 +132,10 @@ namespace Aquila
         void plot(Numeric data[], std::size_t length)
         {
             PlotMatrixType plotData(length);
-            doPlot(plotData, data, data + length);
+            do_plot(plotData, data, data + length);
         }
 
-        void plotSpectrum(SpectrumType spectrum);
+        void plot_spectrum(spectrum_type spectrum);
 
     private:
         /**
@@ -154,7 +154,7 @@ namespace Aquila
          * @param end an iterator pointing "one past end" of plotted data
          */
         template <typename Iterator>
-        void doPlot(PlotMatrixType& plotData, Iterator begin, Iterator end)
+        void do_plot(PlotMatrixType& plotData, Iterator begin, Iterator end)
         {
             const double max = *std::max_element(begin, end);
             const double min = *std::min_element(begin, end);
@@ -173,10 +173,10 @@ namespace Aquila
                 plotData[xPos][yPos] = '*';
             }
 
-            drawPlotMatrix(plotData);
+            draw_plot_matrix(plotData);
         }
 
-        void drawPlotMatrix(const PlotMatrixType& plotData);
+        void draw_plot_matrix(const PlotMatrixType& plotData);
 
         /**
          * Plot title.

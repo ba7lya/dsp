@@ -30,7 +30,7 @@ namespace ba7lya::dsp {
 
   correcting 2 errors with \a n = 31 and \a k = 21.
 */
-class BCH : public Channel_Code {
+class bch : public channel_code {
 public:
     /*!
    * \brief Initialize a (n,k)-code that can correct t errors
@@ -38,7 +38,7 @@ public:
    * but with BCH bch(31, 21, 2, ivec("3 5 5 1")) instead. Otherwise the
    * complier will complain.
    */
-    BCH(int in_n, int in_k, int in_t, const ivec& genpolynom, bool sys = false);
+    bch(int in_n, int in_k, int in_t, const ivec& genpolynom, bool sys = false);
 
     /*!
    * \brief Initialize a (n,k)-code that can correct t errors
@@ -49,10 +49,10 @@ public:
    * [Wic95] S. B. Wicker, "Error control systems for digital communication
    * and storage", Prentice-Hall, 1995
    */
-    BCH(int in_n, int in_t, bool sys = false);
+    bch(int in_n, int in_t, bool sys = false);
 
     //! Destructor
-    virtual ~BCH() {}
+    virtual ~bch() {}
 
     //! Encode a bvec of indata
     virtual void encode(const bvec& uncoded_bits, bvec& coded_bits);
@@ -97,11 +97,11 @@ public:
     virtual int get_k() const { return k; }
 
     //! Dummy assignment operator - MSVC++ warning C4512
-    BCH& operator=(const BCH&) { return *this; }
+    bch& operator=(const bch&) { return *this; }
 
 private:
     int n, k, t;
-    GFX g;
+    gfx g;
     const bool systematic;
 };
 

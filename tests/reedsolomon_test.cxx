@@ -53,8 +53,8 @@ int main() {
     bmat y(u.rows(), 21);
     bvec codeword, errorword;
     bmat decoded(u.rows(), u.cols());
-    Reed_Solomon rs(3, 1);
-    Reed_Solomon rs_sys(3, 1, true);
+    reed_solomon rs(3, 1);
+    reed_solomon rs_sys(3, 1, true);
 
     bmat f
         = "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0; 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0; 0 "
@@ -111,8 +111,8 @@ int main() {
         cout << "Codeword valid:  " << cw_is_valid << endl << endl;
     }
 
-    rs = Reed_Solomon(3, 1, false, 0);
-    rs_sys = Reed_Solomon(3, 1, true, 0);
+    rs = reed_solomon(3, 1, false, 0);
+    rs_sys = reed_solomon(3, 1, true, 0);
 
     cout << "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" << endl;
     cout << "Erasure decoding (1 erasure) and non-narrow-sense" << endl;

@@ -27,7 +27,7 @@ namespace Aquila
     /**
      * Very simple guitar synthesizer using Karplus-Strong algorithm.
      */
-    class AQUILA_EXPORT KarplusStrongSynthesizer : public Synthesizer
+    class AQUILA_EXPORT karplus_strong_synthesizer : public synthesizer
     {
     public:
         /**
@@ -35,8 +35,8 @@ namespace Aquila
          *
          * @param sampleFrequency sample frequency of the audio signal
          */
-        KarplusStrongSynthesizer(FrequencyType sampleFrequency):
-            Synthesizer(sampleFrequency), m_generator(sampleFrequency),
+        karplus_strong_synthesizer(FrequencyType sampleFrequency):
+            synthesizer(sampleFrequency), m_generator(sampleFrequency),
             m_alpha(0.99)
         {
         }
@@ -44,19 +44,19 @@ namespace Aquila
         /**
          * Sets feedback loop parameter.
          */
-        void setAlpha(double alpha)
+        void set_alpha(double alpha)
         {
             m_alpha = alpha;
         }
 
     protected:
-        virtual void playFrequency(FrequencyType frequency, unsigned int duration);
+        virtual void play_frequency(FrequencyType frequency, unsigned int duration);
 
     private:
         /**
          * Generator used to provide initial noise burst.
          */
-        WhiteNoiseGenerator m_generator;
+        white_noise_generator m_generator;
 
         /**
          * Feedback loop parameter.

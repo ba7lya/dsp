@@ -11,10 +11,10 @@ int main(int argc, char *argv[])
     const std::size_t SIZE = 1024;
     const Aquila::FrequencyType sampleFrequency = 1024;
 
-    Aquila::SineGenerator input(sampleFrequency);
-    input.setAmplitude(5).setFrequency(64).generate(SIZE);
+    Aquila::sine_generator input(sampleFrequency);
+    input.set_amplitude(5).set_frequency(64).generate(SIZE);
 
-    Aquila::Mfcc mfcc(input.getSamplesCount());
+    Aquila::mfcc mfcc(input.get_samples_count());
     auto mfccValues = mfcc.calculate(input);
     std::cout << "MFCC coefficients: \n";
     std::copy(

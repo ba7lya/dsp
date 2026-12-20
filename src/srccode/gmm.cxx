@@ -51,14 +51,14 @@
 
 namespace ba7lya::dsp {
 
-GMM::GMM() {
+gmm::gmm() {
     d = 0;
     M = 0;
 }
 
-GMM::GMM(std::string filename) { load(filename); }
+gmm::gmm(std::string filename) { load(filename); }
 
-GMM::GMM(int M_in, int d_in) {
+gmm::gmm(int M_in, int d_in) {
     M = M_in;
     d = d_in;
     m = zeros(M * d);
@@ -69,7 +69,7 @@ GMM::GMM(int M_in, int d_in) {
     compute_internals();
 }
 
-void GMM::init_from_vq(const vec& codebook, int dim) {
+void gmm::init_from_vq(const vec& codebook, int dim) {
     mat C(dim, dim);
     int i;
     vec v;
@@ -92,7 +92,7 @@ void GMM::init_from_vq(const vec& codebook, int dim) {
     compute_internals();
 }
 
-void GMM::init(const vec& w_in, const mat& m_in, const mat& sigma_in) {
+void gmm::init(const vec& w_in, const mat& m_in, const mat& sigma_in) {
     int i, j;
     d = m_in.rows();
     M = m_in.cols();
@@ -110,7 +110,7 @@ void GMM::init(const vec& w_in, const mat& m_in, const mat& sigma_in) {
     compute_internals();
 }
 
-void GMM::set_mean(const mat& m_in) {
+void gmm::set_mean(const mat& m_in) {
     int i, j;
 
     d = m_in.rows();
@@ -123,12 +123,12 @@ void GMM::set_mean(const mat& m_in) {
     compute_internals();
 }
 
-void GMM::set_mean(int i, const vec& means, bool compflag) {
+void gmm::set_mean(int i, const vec& means, bool compflag) {
     m.replace_mid(i * length(means), means);
     if (compflag) { compute_internals(); }
 }
 
-void GMM::set_covariance(const mat& sigma_in) {
+void gmm::set_covariance(const mat& sigma_in) {
     int i, j;
 
     d = sigma_in.rows();
@@ -141,12 +141,12 @@ void GMM::set_covariance(const mat& sigma_in) {
     compute_internals();
 }
 
-void GMM::set_covariance(int i, const vec& covariances, bool compflag) {
+void gmm::set_covariance(int i, const vec& covariances, bool compflag) {
     sigma.replace_mid(i * length(covariances), covariances);
     if (compflag) { compute_internals(); }
 }
 
-void GMM::marginalize(int d_new) {
+void gmm::marginalize(int d_new) {
     it_error_if(d_new > d, "GMM.marginalize: cannot change to a larger dimension");
 
     vec mnew(d_new * M), sigmanew(d_new * M);
@@ -165,7 +165,7 @@ void GMM::marginalize(int d_new) {
     compute_internals();
 }
 
-void GMM::join(const GMM& newgmm) {
+void gmm::join(const gmm& newgmm) {
     if (d == 0) {
         w = newgmm.w;
         m = newgmm.m;
@@ -186,7 +186,7 @@ void GMM::join(const GMM& newgmm) {
     compute_internals();
 }
 
-void GMM::clear() {
+void gmm::clear() {
     w.set_length(0);
     m.set_length(0);
     sigma.set_length(0);
@@ -194,7 +194,7 @@ void GMM::clear() {
     M = 0;
 }
 
-void GMM::save(std::string filename) {
+void gmm::save(std::string filename) {
     std::ofstream f(filename.c_str());
     int i, j;
 
@@ -212,7 +212,7 @@ void GMM::save(std::string filename) {
     }
 }
 
-void GMM::load(std::string filename) {
+void gmm::load(std::string filename) {
     std::ifstream GMMFile(filename.c_str());
     int i, j;
 
@@ -234,7 +234,7 @@ void GMM::load(std::string filename) {
     std::cout << "  mixtures:" << M << "  dim:" << d << std::endl;
 }
 
-double GMM::likelihood(const vec& x) {
+double gmm::likelihood(const vec& x) {
     double fx = 0;
     int i;
 
@@ -242,7 +242,7 @@ double GMM::likelihood(const vec& x) {
     return fx;
 }
 
-vec GMM::likelihood_aposteriori(const vec& x) {
+vec gmm::likelihood_aposteriori(const vec& x) {
     vec v(M);
     int i;
 
@@ -250,7 +250,7 @@ vec GMM::likelihood_aposteriori(const vec& x) {
     return v;
 }
 
-double GMM::likelihood_aposteriori(const vec& x, int mixture) {
+double gmm::likelihood_aposteriori(const vec& x, int mixture) {
     int j;
     double s;
 
@@ -261,7 +261,7 @@ double GMM::likelihood_aposteriori(const vec& x, int mixture) {
     ;
 }
 
-void GMM::compute_internals() {
+void gmm::compute_internals() {
     int i, j;
     double s;
     double constant = 1.0 / std::pow(2 * pi, d / 2.0);
@@ -279,7 +279,7 @@ void GMM::compute_internals() {
     }
 }
 
-vec GMM::draw_sample() {
+vec gmm::draw_sample() {
     static bool first = true;
     static vec cumweight;
     double u = randu();
@@ -300,11 +300,11 @@ vec GMM::draw_sample() {
     return elem_mult(sqrt(sigma.mid(k * d, d)), randn(d)) + m.mid(k * d, d);
 }
 
-GMM gmmtrain(Array<vec>& TrainingData, int M, int NOITER, bool VERBOSE) {
+gmm gmmtrain(array<vec>& TrainingData, int M, int NOITER, bool VERBOSE) {
     mat mean;
     int i, j, d = TrainingData(0).length();
     vec sig;
-    GMM gmm(M, d);
+    gmm gmm(M, d);
     vec m(d * M);
     vec sigma(d * M);
     vec w(M);

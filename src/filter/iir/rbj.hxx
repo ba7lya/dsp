@@ -34,7 +34,7 @@ namespace RBJ {
 ///
 /// The base class of all RBJ filters
 ///
-struct IIR_EXPORT RBJbase : Biquad {
+struct IIR_EXPORT rb_jbase : biquad {
 public:
     // filter operation
     template<typename Sample>
@@ -46,22 +46,22 @@ public:
     void reset() { state.reset(); }
 
     // gets the delay lines (=state) of the filter
-    const DirectFormI& getState() { return state; }
+    const direct_form_i& get_state() { return state; }
 
 private:
-    DirectFormI state = {};
+    direct_form_i state = {};
 };
 
 ///
 /// Lowpass.
 ///
-struct IIR_EXPORT LowPass : RBJbase {
+struct IIR_EXPORT low_pass : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param cutoffFrequency Normalised cutoff frequency
     /// @param q Q factor determines the resonance peak at the cutoff.
     ///
-    void setupN(double cutoffFrequency, double q = ONESQRT2);
+    void setup_n(double cutoffFrequency, double q = ONESQRT2);
 
     ///
     /// Calculates the coefficients
@@ -70,20 +70,20 @@ struct IIR_EXPORT LowPass : RBJbase {
     /// @param q Q factor determines the resonance peak at the cutoff.
     ///
     void setup(double sampleRate, double cutoffFrequency, double q = ONESQRT2) {
-        setupN(cutoffFrequency / sampleRate, q);
+        setup_n(cutoffFrequency / sampleRate, q);
     }
 };
 
 ///
 /// Highpass.
 ///
-struct IIR_EXPORT HighPass : RBJbase {
+struct IIR_EXPORT high_pass : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param cutoffFrequency Normalised cutoff frequency (0..1/2)
     /// @param q Q factor determines the resonance peak at the cutoff.
     ///
-    void setupN(double cutoffFrequency, double q = ONESQRT2);
+    void setup_n(double cutoffFrequency, double q = ONESQRT2);
 
     ///
     /// Calculates the coefficients
@@ -92,20 +92,20 @@ struct IIR_EXPORT HighPass : RBJbase {
     /// @param q Q factor determines the resonance peak at the cutoff.
     ///
     void setup(double sampleRate, double cutoffFrequency, double q = ONESQRT2) {
-        setupN(cutoffFrequency / sampleRate, q);
+        setup_n(cutoffFrequency / sampleRate, q);
     }
 };
 
 ///
 /// Bandpass with constant skirt gain
 ///
-struct IIR_EXPORT BandPass1 : RBJbase {
+struct IIR_EXPORT band_pass1 : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param centerFrequency Center frequency of the bandpass
     /// @param bandWidth Bandwidth in octaves
     ///
-    void setupN(double centerFrequency, double bandWidth);
+    void setup_n(double centerFrequency, double bandWidth);
 
     ///
     /// Calculates the coefficients
@@ -114,20 +114,20 @@ struct IIR_EXPORT BandPass1 : RBJbase {
     /// @param bandWidth Bandwidth in octaves
     ///
     void setup(double sampleRate, double centerFrequency, double bandWidth) {
-        setupN(centerFrequency / sampleRate, bandWidth);
+        setup_n(centerFrequency / sampleRate, bandWidth);
     }
 };
 
 ///
 /// Bandpass with constant 0 dB peak gain
 ///
-struct IIR_EXPORT BandPass2 : RBJbase {
+struct IIR_EXPORT band_pass2 : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param centerFrequency Normalised centre frequency of the bandpass
     /// @param bandWidth Bandwidth in octaves
     ///
-    void setupN(double centerFrequency, double bandWidth);
+    void setup_n(double centerFrequency, double bandWidth);
 
     ///
     /// Calculates the coefficients
@@ -136,20 +136,20 @@ struct IIR_EXPORT BandPass2 : RBJbase {
     /// @param bandWidth Bandwidth in octaves
     ///
     void setup(double sampleRate, double centerFrequency, double bandWidth) {
-        setupN(centerFrequency / sampleRate, bandWidth);
+        setup_n(centerFrequency / sampleRate, bandWidth);
     }
 };
 
 ///
 /// Bandstop filter. Warning: the bandwidth might not be accurate for narrow notches.
 ///
-struct IIR_EXPORT BandStop : RBJbase {
+struct IIR_EXPORT band_stop : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param centerFrequency Normalised Centre frequency of the bandstop
     /// @param bandWidth Bandwidth in octaves
     ///
-    void setupN(double centerFrequency, double bandWidth);
+    void setup_n(double centerFrequency, double bandWidth);
 
     ///
     /// Calculates the coefficients
@@ -158,7 +158,7 @@ struct IIR_EXPORT BandStop : RBJbase {
     /// @param bandWidth Bandwidth in octaves
     ///
     void setup(double sampleRate, double centerFrequency, double bandWidth) {
-        setupN(centerFrequency / sampleRate, bandWidth);
+        setup_n(centerFrequency / sampleRate, bandWidth);
     }
 };
 
@@ -170,13 +170,13 @@ struct IIR_EXPORT BandStop : RBJbase {
 /// pi*(centerFrequency/sampleRate)/q_factor) whereas the angles of the poles/zeros define the
 /// bandstop frequency. The higher Q the closer r moves towards the unit circle.
 ///
-struct IIR_EXPORT IIRNotch : RBJbase {
+struct IIR_EXPORT iir_notch : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param centerFrequency Normalised centre frequency of the notch
     /// @param q_factor Q factor of the notch (1 to ~20)
     ///
-    void setupN(double centerFrequency, double q_factor = 10);
+    void setup_n(double centerFrequency, double q_factor = 10);
 
     ///
     /// Calculates the coefficients
@@ -185,21 +185,21 @@ struct IIR_EXPORT IIRNotch : RBJbase {
     /// @param q_factor Q factor of the notch (1 to ~20)
     ///
     void setup(double sampleRate, double centerFrequency, double q_factor = 10) {
-        setupN(centerFrequency / sampleRate, q_factor);
+        setup_n(centerFrequency / sampleRate, q_factor);
     }
 };
 
 ///
 /// Low shelf: 0db in the stopband and gainDb in the passband.
 ///
-struct IIR_EXPORT LowShelf : RBJbase {
+struct IIR_EXPORT low_shelf : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param cutoffFrequency Normalised cutoff frequency
     /// @param gainDb Gain in the passband
     /// @param shelfSlope Slope between stop/passband. 1 = as steep as it can.
     ///
-    void setupN(double cutoffFrequency, double gainDb, double shelfSlope = 1);
+    void setup_n(double cutoffFrequency, double gainDb, double shelfSlope = 1);
 
     ///
     /// Calculates the coefficients
@@ -209,21 +209,21 @@ struct IIR_EXPORT LowShelf : RBJbase {
     /// @param shelfSlope Slope between stop/passband. 1 = as steep as it can.
     ///
     void setup(double sampleRate, double cutoffFrequency, double gainDb, double shelfSlope = 1) {
-        setupN(cutoffFrequency / sampleRate, gainDb, shelfSlope);
+        setup_n(cutoffFrequency / sampleRate, gainDb, shelfSlope);
     }
 };
 
 ///
 /// High shelf: 0db in the stopband and gainDb in the passband.
 ///
-struct IIR_EXPORT HighShelf : RBJbase {
+struct IIR_EXPORT high_shelf : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param cutoffFrequency Normalised cutoff frequency
     /// @param gainDb Gain in the passband
     /// @param shelfSlope Slope between stop/passband. 1 = as steep as it can.
     ///
-    void setupN(double cutoffFrequency, double gainDb, double shelfSlope = 1);
+    void setup_n(double cutoffFrequency, double gainDb, double shelfSlope = 1);
 
     ///
     /// Calculates the coefficients
@@ -233,21 +233,21 @@ struct IIR_EXPORT HighShelf : RBJbase {
     /// @param shelfSlope Slope between stop/passband. 1 = as steep as it can.
     ///
     void setup(double sampleRate, double cutoffFrequency, double gainDb, double shelfSlope = 1) {
-        setupN(cutoffFrequency / sampleRate, gainDb, shelfSlope);
+        setup_n(cutoffFrequency / sampleRate, gainDb, shelfSlope);
     }
 };
 
 ///
 /// Band shelf: 0db in the stopband and gainDb in the passband.
 ///
-struct IIR_EXPORT BandShelf : RBJbase {
+struct IIR_EXPORT band_shelf : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param centerFrequency Normalised centre frequency
     /// @param gainDb Gain in the passband
     /// @param bandWidth Bandwidth in octaves
     ///
-    void setupN(double centerFrequency, double gainDb, double bandWidth);
+    void setup_n(double centerFrequency, double gainDb, double bandWidth);
 
     ///
     /// Calculates the coefficients
@@ -257,20 +257,20 @@ struct IIR_EXPORT BandShelf : RBJbase {
     /// @param bandWidth Bandwidth in octaves
     ///
     void setup(double sampleRate, double centerFrequency, double gainDb, double bandWidth) {
-        setupN(centerFrequency / sampleRate, gainDb, bandWidth);
+        setup_n(centerFrequency / sampleRate, gainDb, bandWidth);
     }
 };
 
 ///
 /// Allpass filter
 ///
-struct IIR_EXPORT AllPass : RBJbase {
+struct IIR_EXPORT all_pass : rb_jbase {
     ///
     /// Calculates the coefficients
     /// @param phaseFrequency Normalised frequency where the phase flips
     /// @param q Q-factor
     ///
-    void setupN(double phaseFrequency, double q = ONESQRT2);
+    void setup_n(double phaseFrequency, double q = ONESQRT2);
 
     ///
     /// Calculates the coefficients
@@ -279,7 +279,7 @@ struct IIR_EXPORT AllPass : RBJbase {
     /// @param q Q-factor
     ///
     void setup(double sampleRate, double phaseFrequency, double q = ONESQRT2) {
-        setupN(phaseFrequency / sampleRate, q);
+        setup_n(phaseFrequency / sampleRate, q);
     }
 };
 

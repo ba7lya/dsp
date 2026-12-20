@@ -55,8 +55,8 @@ public:
         *reinterpret_cast<short*>(header + 20) = 1; // 音频格式 (PCM)
         *reinterpret_cast<short*>(header + 22) = format.channels;
         *reinterpret_cast<int*>(header + 24) = format.sampleRate;
-        *reinterpret_cast<int*>(header + 28) = format.getByteRate();
-        *reinterpret_cast<short*>(header + 32) = format.getBlockAlign();
+        *reinterpret_cast<int*>(header + 28) = format.get_byte_rate();
+        *reinterpret_cast<short*>(header + 32) = format.get_block_align();
         *reinterpret_cast<short*>(header + 34) = format.bitsPerSample;
 
         // data子块

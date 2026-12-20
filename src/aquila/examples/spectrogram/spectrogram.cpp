@@ -24,33 +24,33 @@ int main(int argc, char *argv[])
     {
         generatorType = std::atoi(argv[1]);
     }
-    Aquila::Generator* generator = 0;
+    Aquila::generator* generator = 0;
     if (SQUARE == generatorType)
     {
-        generator = new Aquila::SquareGenerator(SAMPLE_FREQUENCY);
+        generator = new Aquila::square_generator(SAMPLE_FREQUENCY);
     }
     else if (TRIANGLE == generatorType)
     {
-        generator = new Aquila::TriangleGenerator(SAMPLE_FREQUENCY);
+        generator = new Aquila::triangle_generator(SAMPLE_FREQUENCY);
     }
     else
     {
-        generator = new Aquila::SineGenerator(SAMPLE_FREQUENCY);
+        generator = new Aquila::sine_generator(SAMPLE_FREQUENCY);
     }
-    generator->setFrequency(SIGNAL_FREQUENCY).setAmplitude(255).generate(SAMPLES_PER_SIGNAL);
+    generator->set_frequency(SIGNAL_FREQUENCY).set_amplitude(255).generate(SAMPLES_PER_SIGNAL);
 
-    Aquila::FramesCollection frames(*generator, SAMPLES_PER_FRAME);
+    Aquila::frames_collection frames(*generator, SAMPLES_PER_FRAME);
     std::cout << frames.count() << " frames after division" << std::endl;
 
-    Aquila::Spectrogram spectrogram(frames);
+    Aquila::spectrogram spectrogram(frames);
 
-    for (std::size_t x = 0; x < spectrogram.getFrameCount(); ++x)
+    for (std::size_t x = 0; x < spectrogram.get_frame_count(); ++x)
     {
         // output only half of the spectrogram, below Nyquist frequency
-        for (std::size_t y = 0; y < spectrogram.getSpectrumSize() / 2; ++y)
+        for (std::size_t y = 0; y < spectrogram.get_spectrum_size() / 2; ++y)
         {
-            Aquila::ComplexType point = spectrogram.getPoint(x, y);
-            std::cout << Aquila::dB(point) << " ";
+            Aquila::ComplexType point = spectrogram.get_point(x, y);
+            std::cout << Aquila::db(point) << " ";
         }
         std::cout << "\n";
     }

@@ -47,7 +47,7 @@ namespace ba7lya::dsp {
 
 //---------------------- BCH -----------------------------------
 
-BCH::BCH(int in_n, int in_k, int in_t, const ivec& genpolynom, bool sys)
+bch::bch(int in_n, int in_k, int in_t, const ivec& genpolynom, bool sys)
     : n(in_n)
     , k(in_k)
     , t(in_t)
@@ -61,7 +61,7 @@ BCH::BCH(int in_n, int in_k, int in_t, const ivec& genpolynom, bool sys)
     g.set(n + 1, exponents);
 }
 
-BCH::BCH(int in_n, int in_t, bool sys)
+bch::bch(int in_n, int in_t, bool sys)
     : n(in_n)
     , t(in_t)
     , systematic(sys) {
@@ -74,7 +74,7 @@ BCH::BCH(int in_n, int in_t, bool sys)
     it_assert(two_pow_m == n + 1, "BCH::BCH(): (in_n + 1) is not a power of 2");
     it_assert((t > 0) && (2 * t < n), "BCH::BCH(): in_t must be positive and smaller than n/2");
 
-    Array<ivec> cyclo_sets(2 * t + 1);
+    array<ivec> cyclo_sets(2 * t + 1);
     // unfortunately it is not obvious how many cyclotomic cosets exist (?)
     // a bad guess is n/2, which can be a whole lot...
     // but we only need 2*t + 1 at maximum for step 2.
@@ -150,7 +150,7 @@ BCH::BCH(int in_n, int in_t, bool sys)
     for (int i = 1; i <= max_coset_index; i++) {
         for (int j = 0; j < cyclo_sets(i).length(); j++) {
             min_poly_exp(0) = cyclo_sets(i)(j);
-            g *= GFX(two_pow_m, min_poly_exp);
+            g *= gfx(two_pow_m, min_poly_exp);
         }
     }
 
@@ -158,18 +158,18 @@ BCH::BCH(int in_n, int in_t, bool sys)
     k = n - g.get_true_degree();
 }
 
-void BCH::encode(const bvec& uncoded_bits, bvec& coded_bits) {
+void bch::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     int i, j, degree;
     int iterations = floor_i(static_cast<double>(uncoded_bits.length()) / k);
-    GFX m(n + 1, k);
-    GFX c(n + 1, n);
-    GFX r(n + 1, n - k);
-    GFX uncoded_shifted(n + 1, n);
+    gfx m(n + 1, k);
+    gfx c(n + 1, n);
+    gfx r(n + 1, n - k);
+    gfx uncoded_shifted(n + 1, n);
     coded_bits.set_size(iterations * n, false);
     bvec mbit(k), cbit(n);
 
     if (systematic) {
-        for (i = 0; i < n - k; i++) { uncoded_shifted[i] = GF(n + 1, -1); }
+        for (i = 0; i < n - k; i++) { uncoded_shifted[i] = gf(n + 1, -1); }
     }
 
     for (i = 0; i < iterations; i++) {
@@ -180,7 +180,7 @@ void BCH::encode(const bvec& uncoded_bits, bvec& coded_bits) {
             // all bits should be mapped first bit <-> highest degree,
             // e.g. 1100 <-> m(x)=x^3 + x^2, but GFX indexes identically
             // with exponent m[0] <-> coefficient of x^0
-            m[j] = GF(n + 1, degree);
+            m[j] = gf(n + 1, degree);
             if (systematic) { uncoded_shifted[j + n - k] = m[j]; }
         }
         // Fix the outputbits cbit.
@@ -193,7 +193,7 @@ void BCH::encode(const bvec& uncoded_bits, bvec& coded_bits) {
         }
         else { c = g * m; }
         for (j = 0; j < n; j++) {
-            if (c[j] == GF(n + 1, 0)) {
+            if (c[j] == gf(n + 1, 0)) {
                 cbit(n - j - 1) = 1; // again reverse mapping like mbit(.)
             }
             else { cbit(n - j - 1) = 0; }
@@ -202,13 +202,13 @@ void BCH::encode(const bvec& uncoded_bits, bvec& coded_bits) {
     }
 }
 
-bvec BCH::encode(const bvec& uncoded_bits) {
+bvec bch::encode(const bvec& uncoded_bits) {
     bvec coded_bits;
     encode(uncoded_bits, coded_bits);
     return coded_bits;
 }
 
-bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid) {
+bool bch::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid) {
     bool decoderfailure, no_dec_failure;
     int j, i, degree, kk, foundzeros;
     ivec errorpos;
@@ -217,9 +217,9 @@ bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid
     decoded_message.set_size(iterations * k, false);
     cw_isvalid.set_length(iterations);
 
-    GFX r(n + 1, n - 1), c(n + 1, n - 1), m(n + 1, k - 1), S(n + 1, 2 * t), Lambda(n + 1),
+    gfx r(n + 1, n - 1), c(n + 1, n - 1), m(n + 1, k - 1), S(n + 1, 2 * t), Lambda(n + 1),
         OldLambda(n + 1), T(n + 1), Omega(n + 1), One(n + 1, (char*)"0");
-    GF delta(n + 1);
+    gf delta(n + 1);
 
     no_dec_failure = true;
     for (i = 0; i < iterations; i++) {
@@ -229,32 +229,32 @@ bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid
         for (j = 0; j < n; j++) {
             degree = static_cast<int>(rbin(n - j - 1)) - 1;
             // reverse mapping, see encode(.)
-            r[j] = GF(n + 1, degree);
+            r[j] = gf(n + 1, degree);
         }
         // Fix the syndrome polynomial S(x).
         S.clear();
-        for (j = 1; j <= 2 * t; j++) { S[j] = r(GF(n + 1, j)); }
+        for (j = 1; j <= 2 * t; j++) { S[j] = r(gf(n + 1, j)); }
         if (S.get_true_degree() >= 1) { // Errors in the received word
             // Iterate to find Lambda(x).
             kk = 0;
-            Lambda = GFX(n + 1, (char*)"0");
-            T = GFX(n + 1, (char*)"0");
+            Lambda = gfx(n + 1, (char*)"0");
+            T = gfx(n + 1, (char*)"0");
             while (kk < t) {
                 Omega = Lambda * (S + One);
                 delta = Omega[2 * kk + 1];
                 OldLambda = Lambda;
-                Lambda = OldLambda + delta * (GFX(n + 1, (char*)"-1 0") * T);
-                if ((delta == GF(n + 1, -1)) || (OldLambda.get_true_degree() > kk)) {
-                    T = GFX(n + 1, (char*)"-1 -1 0") * T;
+                Lambda = OldLambda + delta * (gfx(n + 1, (char*)"-1 0") * T);
+                if ((delta == gf(n + 1, -1)) || (OldLambda.get_true_degree() > kk)) {
+                    T = gfx(n + 1, (char*)"-1 -1 0") * T;
                 }
-                else { T = (GFX(n + 1, (char*)"-1 0") * OldLambda) / delta; }
+                else { T = (gfx(n + 1, (char*)"-1 0") * OldLambda) / delta; }
                 kk = kk + 1;
             }
             // Find the zeros to Lambda(x).
             errorpos.set_size(Lambda.get_true_degree());
             foundzeros = 0;
             for (j = 0; j <= n - 1; j++) {
-                if (Lambda(GF(n + 1, j)) == GF(n + 1, -1)) {
+                if (Lambda(gf(n + 1, j)) == gf(n + 1, -1)) {
                     errorpos(foundzeros) = (n - j) % n;
                     foundzeros += 1;
                     if (foundzeros >= Lambda.get_true_degree()) { break; }
@@ -269,11 +269,11 @@ bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid
                 // Reconstruct the corrected codeword.
                 for (j = 0; j < n; j++) {
                     degree = static_cast<int>(rbin(n - j - 1)) - 1;
-                    c[j] = GF(n + 1, degree);
+                    c[j] = gf(n + 1, degree);
                 }
                 // Code word validation.
                 S.clear();
-                for (j = 1; j <= 2 * t; j++) { S[j] = c(GF(n + 1, j)); }
+                for (j = 1; j <= 2 * t; j++) { S[j] = c(gf(n + 1, j)); }
                 if (S.get_true_degree() <= 0) { // c(x) is a valid codeword.
                     decoderfailure = false;
                 }
@@ -293,12 +293,12 @@ bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid
                 else { m = divgfx(c, g); }
                 mbin.clear();
                 for (j = 0; j <= m.get_true_degree(); j++) {
-                    if (m[j] == GF(n + 1, 0)) { mbin(k - j - 1) = 1; }
+                    if (m[j] == gf(n + 1, 0)) { mbin(k - j - 1) = 1; }
                 }
             }
             else { // The zero word was transmitted
                 mbin = zeros_b(k);
-                m = GFX(n + 1, (char*)"-1");
+                m = gfx(n + 1, (char*)"-1");
             }
         }
         else { // Decoder failure.
@@ -315,7 +315,7 @@ bool BCH::decode(const bvec& coded_bits, bvec& decoded_message, bvec& cw_isvalid
     return no_dec_failure;
 }
 
-void BCH::decode(const bvec& coded_bits, bvec& decoded_bits) {
+void bch::decode(const bvec& coded_bits, bvec& decoded_bits) {
     bvec cw_isvalid;
     if (!decode(coded_bits, decoded_bits, cw_isvalid)) {
         for (int i = 0; i < cw_isvalid.length(); i++) {
@@ -324,7 +324,7 @@ void BCH::decode(const bvec& coded_bits, bvec& decoded_bits) {
     }
 }
 
-bvec BCH::decode(const bvec& coded_bits) {
+bvec bch::decode(const bvec& coded_bits) {
     bvec decoded_bits;
     decode(coded_bits, decoded_bits);
     return decoded_bits;
@@ -332,11 +332,11 @@ bvec BCH::decode(const bvec& coded_bits) {
 
 // --- Soft-decision decoding is not implemented ---
 
-void BCH::decode(const vec&, bvec&) {
+void bch::decode(const vec&, bvec&) {
     it_error("BCH::decode(): Soft-decision decoding is not implemented");
 }
 
-bvec BCH::decode(const vec&) {
+bvec bch::decode(const vec&) {
     it_error("BCH::decode(): Soft-decision decoding is not implemented");
     return bvec();
 }

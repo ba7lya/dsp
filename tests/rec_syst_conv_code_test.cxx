@@ -52,8 +52,8 @@ int main() {
     double Ec = 1.0, N0 = 0.00000000000000000000000000000000000000001, Lc = 4.0 * sqrt(Ec) / N0;
     Normal_RNG noise(0.0, N0 / 2.0);
 
-    BPSK bpsk;
-    Rec_Syst_Conv_Code rscc;
+    bpsk bpsk;
+    rec_syst_conv_code rscc;
     // Fixed by ediap: ivec("string") constructor uses only decimal notation
     // rscc.set_generator_polynomials("031 027",5);
     rscc.set_generator_polynomials("25 23", 5);

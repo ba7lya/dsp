@@ -27,7 +27,7 @@ namespace Aquila
      * @param melFilterWidth filter width in Mel frequency scale
      * @param bankSize number of filters in the bank
      */
-    MelFilterBank::MelFilterBank(FrequencyType sampleFrequency,
+    mel_filter_bank::mel_filter_bank(FrequencyType sampleFrequency,
                                  std::size_t length,
                                  FrequencyType melFilterWidth,
                                  std::size_t bankSize):
@@ -36,8 +36,8 @@ namespace Aquila
         m_filters.reserve(bankSize);
         for (std::size_t i = 0; i < bankSize; ++i)
         {
-            m_filters.push_back(MelFilter(m_sampleFrequency));
-            m_filters[i].createFilter(i, melFilterWidth, N);
+            m_filters.push_back(mel_filter(m_sampleFrequency));
+            m_filters[i].create_filter(i, melFilterWidth, N);
         }
     }
 
@@ -47,7 +47,7 @@ namespace Aquila
      * @param frameSpectrum frame spectrum
      * @return vector of results (one value per each filter)
      */
-    std::vector<double> MelFilterBank::applyAll(const SpectrumType& frameSpectrum) const
+    std::vector<double> mel_filter_bank::apply_all(const spectrum_type& frameSpectrum) const
     {
         std::vector<double> output(size(), 0.0);
         for (std::size_t i = 0; i < size(); ++i)

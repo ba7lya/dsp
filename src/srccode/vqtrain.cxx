@@ -51,7 +51,7 @@
 namespace ba7lya::dsp {
 
 // the cols contains codevectors
-double kmeansiter(Array<vec>& DB, mat& codebook) {
+double kmeansiter(array<vec>& DB, mat& codebook) {
     int DIM = DB(0).length(), SIZE = codebook.cols(), T = DB.length();
     vec x, xnum(SIZE);
     mat xsum(DIM, SIZE);
@@ -91,7 +91,7 @@ sune:
     return D;
 }
 
-mat kmeans(Array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
+mat kmeans(array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
     int DIM = DB(0).length(), T = DB.length();
     mat codebook(DIM, SIZE);
     int n, i, j;
@@ -123,7 +123,7 @@ mat kmeans(Array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
     return codebook;
 }
 
-mat lbg(Array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
+mat lbg(array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
     int S = 1, DIM = DB(0).length(), T = DB.length(), i, n;
     mat cb;
     vec delta = 0.001 * randn(DIM), x;
@@ -151,7 +151,7 @@ mat lbg(Array<vec>& DB, int SIZE, int NOITER, bool VERBOSE) {
     return cb;
 }
 
-mat vqtrain(Array<vec>& DB, int SIZE, int NOITER, double STARTSTEP, bool VERBOSE) {
+mat vqtrain(array<vec>& DB, int SIZE, int NOITER, double STARTSTEP, bool VERBOSE) {
     int DIM = DB(0).length();
     vec x;
     vec codebook(DIM * SIZE);

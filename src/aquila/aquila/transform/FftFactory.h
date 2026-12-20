@@ -28,10 +28,10 @@ namespace Aquila
     /**
      * A factory class to manage the creation of FFT calculation objects.
      */
-    class AQUILA_EXPORT FftFactory
+    class AQUILA_EXPORT fft_factory
     {
     public:
-        static std::shared_ptr<Fft> getFft(std::size_t length);
+        static std::shared_ptr<fft_transform> get_fft(std::size_t length);
     };
 }
 

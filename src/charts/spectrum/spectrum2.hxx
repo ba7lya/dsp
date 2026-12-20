@@ -193,8 +193,8 @@ template<class T1>
 std::complex<double> goertzel(const arma::Col<T1>& x, const double f) {
     // Constants
     arma::uword N = x.size();
-    double Q = f / N;
-    double A = PI_2 * Q;
+    double q = f / N;
+    double A = PI_2 * q;
     double B = 2 * cos(A);
     std::complex<double> C(cos(A), -sin(A));
     // States

@@ -8,11 +8,11 @@ int main (int,char**)
 {
 	const float fs = 1000;
         const float mains = 50;
-	Iir::RBJ::IIRNotch iirnotch;
+	Iir::RBJ::iir_notch iirnotch;
 	iirnotch.setup(fs,mains);
 
         const float ecg_max_f = 100;
-	Iir::Butterworth::LowPass<4> lp;
+	Iir::Butterworth::low_pass<4> lp;
 	lp.setup(fs,ecg_max_f);
 
 	FILE *finput = fopen("ecg50hz.dat","rt");

@@ -36,7 +36,7 @@ int main() {
     F << 1, 0, dt, 0, 0, 1, 0, dt, 0, 0, 1, 0, 0, 0, 0, 1;
 
     // 过程噪声协方差
-    Eigen::Matrix4d Q = Eigen::Matrix4d::Identity() * 0.01;
+    Eigen::Matrix4d q = Eigen::Matrix4d::Identity() * 0.01;
 
     // 观测矩阵 (只能观测位置)
     Eigen::Matrix<double, 2, 4> H;
@@ -45,7 +45,7 @@ int main() {
     // 观测噪声协方差
     Eigen::Matrix2d R = Eigen::Matrix2d::Identity() * 0.1;
 
-    kf.set_model(F, Q, H, R);
+    kf.set_model(F, q, H, R);
 
     // 生成模拟数据
     std::random_device rd;

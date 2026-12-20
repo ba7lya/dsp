@@ -27,10 +27,10 @@ namespace Aquila
     /**
      * Hann window.
      */
-    class AQUILA_EXPORT HannWindow : public SignalSource
+    class AQUILA_EXPORT hann_window : public signal_source
     {
     public:
-        HannWindow(std::size_t size);
+        hann_window(std::size_t size);
     };
 }
 

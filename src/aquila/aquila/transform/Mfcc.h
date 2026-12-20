@@ -25,7 +25,7 @@
 
 namespace Aquila
 {
-    class SignalSource;
+    class signal_source;
 
     /**
      * The Mfcc class implements calculation of MFCC features from input signal.
@@ -51,7 +51,7 @@ namespace Aquila
      * }
      *
      */
-    class AQUILA_EXPORT Mfcc
+    class AQUILA_EXPORT mfcc
     {
     public:
         /**
@@ -59,12 +59,12 @@ namespace Aquila
          *
          * @param inputSize input length (common to all inputs)
          */
-        Mfcc(std::size_t inputSize):
-            m_inputSize(inputSize), m_fft(FftFactory::getFft(inputSize))
+        mfcc(std::size_t inputSize):
+            m_inputSize(inputSize), m_fft(fft_factory::get_fft(inputSize))
         {
         }
 
-        std::vector<double> calculate(const SignalSource& source,
+        std::vector<double> calculate(const signal_source& source,
                                       std::size_t numFeatures = 12);
 
     private:
@@ -76,7 +76,7 @@ namespace Aquila
         /**
          * FFT calculator.
          */
-        std::shared_ptr<Fft> m_fft;
+        std::shared_ptr<fft_transform> m_fft;
     };
 }
 

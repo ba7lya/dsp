@@ -57,10 +57,10 @@ static const std::size_t max_annotation_length = 1024;
 // Audio_Samples_Reader - templated implementation of Audio_Samples_Reader_If
 //
 //////////////////////////////////////////////////
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-class Audio_Samples_Reader : public audiofile_details::Audio_Samples_Reader_If {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+class audio_samples_reader : public audiofile_details::audio_samples_reader_if {
 public:
-    Audio_Samples_Reader(Binary_In_Stream& str, std::streamoff start, int nc)
+    audio_samples_reader(Binary_In_Stream& str, std::streamoff start, int nc)
         : _str(str)
         , _start_pos(start)
         , _num_channels(nc)
@@ -75,8 +75,8 @@ public:
     virtual std::streamoff num_samples();
 
 private:
-    static const std::size_t sample_size = Audio_Sample<Encoding>::enc_sample_size;
-    typedef typename Audio_Sample<Encoding>::enc_sample_type sample_type;
+    static const std::size_t sample_size = audio_sample<Encoding>::enc_sample_size;
+    typedef typename audio_sample<Encoding>::enc_sample_type sample_type;
     // Number of audio channels
     int _num_channels;
     //! First sample offset from the start of the file
@@ -87,13 +87,13 @@ private:
     Binary_In_Stream& _str;
 };
 
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-std::streamoff Audio_Samples_Reader<Binary_In_Stream, Encoding>::tell() const {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+std::streamoff audio_samples_reader<Binary_In_Stream, Encoding>::tell() const {
     return _cur_pos;
 }
 
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Reader<Binary_In_Stream, Encoding>::seek(std::streamoff n) {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+bool audio_samples_reader<Binary_In_Stream, Encoding>::seek(std::streamoff n) {
     _str.seekg(_start_pos + (_cur_pos * _num_channels * sample_size), std::ios_base::beg);
     if (_str) {
         _cur_pos = n;
@@ -102,8 +102,8 @@ bool Audio_Samples_Reader<Binary_In_Stream, Encoding>::seek(std::streamoff n) {
     else { return false; }
 }
 
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-std::streamoff Audio_Samples_Reader<Binary_In_Stream, Encoding>::num_samples() {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+std::streamoff audio_samples_reader<Binary_In_Stream, Encoding>::num_samples() {
     _str.seekg(0, std::ios_base::end);
     if (!_str) { return -1; }
     std::streamoff end_pos = _str.tellg();
@@ -111,8 +111,8 @@ std::streamoff Audio_Samples_Reader<Binary_In_Stream, Encoding>::num_samples() {
 }
 
 // read single channel samples starting at current position
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_sample(double& s, int ch) {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+bool audio_samples_reader<Binary_In_Stream, Encoding>::read_sample(double& s, int ch) {
     if (ch >= _num_channels) { return false; }
     std::streamoff read_pos = _start_pos + (_cur_pos * _num_channels + ch) * sample_size;
     _str.seekg(read_pos, std::ios_base::beg);
@@ -120,7 +120,7 @@ bool Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_sample(double& s, in
     sample_type raw_sample;
     _str >> raw_sample;
     if (_str) {
-        s = Audio_Sample<Encoding>::decode(raw_sample);
+        s = audio_sample<Encoding>::decode(raw_sample);
         _cur_pos++;
         return true;
     }
@@ -128,8 +128,8 @@ bool Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_sample(double& s, in
 }
 
 // read n samples from channel ch starting at current position
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-vec Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_channel(int n, int ch) {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+vec audio_samples_reader<Binary_In_Stream, Encoding>::read_channel(int n, int ch) {
     // ignore threshold - ignore() is used instead of seekg()
     // if stride between samples is smaller then this threshold
     static const std::streamsize ignore_threshold = 64;
@@ -143,7 +143,7 @@ vec Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_channel(int n, int ch
     for (int i = 0; (i < (n - 1)) && _str; ++i) {
         sample_type raw_sample;
         _str >> raw_sample;
-        ret(i) = Audio_Sample<Encoding>::decode(raw_sample);
+        ret(i) = audio_sample<Encoding>::decode(raw_sample);
         if (stride > ignore_threshold) { _str.seekg(stride, std::ios_base::cur); }
         else { _str.ignore(stride); }
     }
@@ -152,7 +152,7 @@ vec Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_channel(int n, int ch
     if (_str) {
         sample_type raw_sample;
         _str >> raw_sample;
-        ret(n - 1) = Audio_Sample<Encoding>::decode(raw_sample);
+        ret(n - 1) = audio_sample<Encoding>::decode(raw_sample);
     }
 
     if (_str) { _cur_pos += n; }
@@ -162,8 +162,8 @@ vec Audio_Samples_Reader<Binary_In_Stream, Encoding>::read_channel(int n, int ch
 }
 
 // read n samples from all channels starting at current position
-template<typename Binary_In_Stream, Audio_Encoding Encoding>
-mat Audio_Samples_Reader<Binary_In_Stream, Encoding>::read(int n) {
+template<typename Binary_In_Stream, audio_encoding Encoding>
+mat audio_samples_reader<Binary_In_Stream, Encoding>::read(int n) {
     if (n <= 0) { return mat(); }
     mat ret(n, _num_channels);
 
@@ -174,7 +174,7 @@ mat Audio_Samples_Reader<Binary_In_Stream, Encoding>::read(int n) {
         for (int j = 0; j < _num_channels && _str; ++j) {
             sample_type raw_sample;
             _str >> raw_sample;
-            ret(i, j) = Audio_Sample<Encoding>::decode(raw_sample);
+            ret(i, j) = audio_sample<Encoding>::decode(raw_sample);
         }
     }
 
@@ -185,46 +185,46 @@ mat Audio_Samples_Reader<Binary_In_Stream, Encoding>::read(int n) {
 
 // make audio samples reader to input data from stream
 template<typename Binary_In_Stream>
-audiofile_details::Audio_Samples_Reader_If* make_reader(
+audiofile_details::audio_samples_reader_if* make_reader(
     Binary_In_Stream& str,
     std::streamoff start_pos,
-    Audio_Stream_Description* d
+    audio_stream_description* d
 ) {
-    Audio_Encoding encoding = d->get_encoding();
+    audio_encoding encoding = d->get_encoding();
     int num_channels = d->get_num_channels();
     switch (encoding) {
     case enc_mulaw8:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_mulaw8>(str, start_pos, num_channels);
+        return new audio_samples_reader<Binary_In_Stream, enc_mulaw8>(str, start_pos, num_channels);
     case enc_alaw8:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_alaw8>(str, start_pos, num_channels);
+        return new audio_samples_reader<Binary_In_Stream, enc_alaw8>(str, start_pos, num_channels);
     case enc_linear8:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_linear8>(
+        return new audio_samples_reader<Binary_In_Stream, enc_linear8>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear16:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_linear16>(
+        return new audio_samples_reader<Binary_In_Stream, enc_linear16>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear24:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_linear24>(
+        return new audio_samples_reader<Binary_In_Stream, enc_linear24>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear32:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_linear32>(
+        return new audio_samples_reader<Binary_In_Stream, enc_linear32>(
             str,
             start_pos,
             num_channels
         );
     case enc_float:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_float>(str, start_pos, num_channels);
+        return new audio_samples_reader<Binary_In_Stream, enc_float>(str, start_pos, num_channels);
     case enc_double:
-        return new Audio_Samples_Reader<Binary_In_Stream, enc_double>(str, start_pos, num_channels);
+        return new audio_samples_reader<Binary_In_Stream, enc_double>(str, start_pos, num_channels);
     case enc_unknown:
     default:          return 0;
     }
@@ -235,15 +235,15 @@ audiofile_details::Audio_Samples_Reader_If* make_reader(
 // Audio_Samples_Writer - templated implementation of Audio_Samples_Writer_If
 //
 //////////////////////////////////////////////////
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-class Audio_Samples_Writer : public audiofile_details::Audio_Samples_Writer_If {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+class audio_samples_writer : public audiofile_details::audio_samples_writer_if {
 public:
-    Audio_Samples_Writer(Binary_Out_Stream& str, std::streamoff start, int nc)
+    audio_samples_writer(Binary_Out_Stream& str, std::streamoff start, int nc)
         : _str(str)
         , _start_pos(start)
         , _num_channels(nc)
         , _cur_pos(0)
-        , _zero(Audio_Sample<Encoding>::encode(0.0)) {}
+        , _zero(audio_sample<Encoding>::encode(0.0)) {}
 
     virtual bool write_sample(const double& s, int ch);
     virtual bool write_channel(const vec& s, int ch);
@@ -254,8 +254,8 @@ public:
     virtual std::streamoff num_samples();
 
 private:
-    static const std::size_t sample_size = Audio_Sample<Encoding>::enc_sample_size;
-    typedef typename Audio_Sample<Encoding>::enc_sample_type sample_type;
+    static const std::size_t sample_size = audio_sample<Encoding>::enc_sample_size;
+    typedef typename audio_sample<Encoding>::enc_sample_type sample_type;
     // Number of audio channels
     int _num_channels;
     //! First sample offset from the start of the file
@@ -268,13 +268,13 @@ private:
     sample_type _zero;
 };
 
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-std::streamoff Audio_Samples_Writer<Binary_Out_Stream, Encoding>::tell() const {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+std::streamoff audio_samples_writer<Binary_Out_Stream, Encoding>::tell() const {
     return _cur_pos;
 }
 
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::seek(std::streamoff n) {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+bool audio_samples_writer<Binary_Out_Stream, Encoding>::seek(std::streamoff n) {
     _str.seekp(_start_pos + (n * _num_channels * sample_size), std::ios_base::beg);
     if (_str) {
         _cur_pos = n;
@@ -283,8 +283,8 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::seek(std::streamoff n) {
     else { return false; }
 }
 
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-std::streamoff Audio_Samples_Writer<Binary_Out_Stream, Encoding>::num_samples() {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+std::streamoff audio_samples_writer<Binary_Out_Stream, Encoding>::num_samples() {
     _str.seekp(0, std::ios_base::end);
     if (!_str) { return -1; }
     std::streamoff end_pos = _str.tellp();
@@ -292,13 +292,13 @@ std::streamoff Audio_Samples_Writer<Binary_Out_Stream, Encoding>::num_samples() 
 }
 
 // write single sample starting at current position
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_sample(const double& s, int ch) {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+bool audio_samples_writer<Binary_Out_Stream, Encoding>::write_sample(const double& s, int ch) {
     if (ch >= _num_channels) { return false; }
     std::streamoff write_pos = _start_pos + (_cur_pos * _num_channels + ch) * sample_size;
     _str.seekp(write_pos, std::ios_base::beg);
     if (!_str) { return false; }
-    _str << Audio_Sample<Encoding>::encode(s);
+    _str << audio_sample<Encoding>::encode(s);
     if (_str) {
         _cur_pos++;
         return true;
@@ -307,8 +307,8 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_sample(const doubl
 }
 
 // write single channel samples starting at current position
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_channel(const vec& s, int ch) {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+bool audio_samples_writer<Binary_Out_Stream, Encoding>::write_channel(const vec& s, int ch) {
     if (ch >= _num_channels) { return false; }
 
     int len = s.length();
@@ -326,11 +326,11 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_channel(const vec&
         // process first to_overwrite-1 samples
         _str.seekp(_start_pos + (_cur_pos * _num_channels + ch) * sample_size, std::ios_base::beg);
         for (i = 0; (i < (to_overwrite - 1)) && _str; ++i) {
-            _str << Audio_Sample<Encoding>::encode(s(i));
+            _str << audio_sample<Encoding>::encode(s(i));
             if (stride) { _str.seekp(stride, std::ios_base::cur); }
         }
         if (_str) {
-            _str << Audio_Sample<Encoding>::encode(s(i));
+            _str << audio_sample<Encoding>::encode(s(i));
             ++i;
         }
     }
@@ -340,7 +340,7 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_channel(const vec&
         _str.seekp(_start_pos + ns * _num_channels * sample_size, std::ios_base::beg);
         for (; (i < len) && _str; ++i) {
             for (int j = 0; (j < _num_channels) && _str; ++j) {
-                if (j == ch) { _str << Audio_Sample<Encoding>::encode(s(i)); }
+                if (j == ch) { _str << audio_sample<Encoding>::encode(s(i)); }
                 else { _str << _zero; }
             }
         }
@@ -354,13 +354,13 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write_channel(const vec&
 }
 
 // write samples starting at current position
-template<typename Binary_Out_Stream, Audio_Encoding Encoding>
-bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write(const mat& s) {
+template<typename Binary_Out_Stream, audio_encoding Encoding>
+bool audio_samples_writer<Binary_Out_Stream, Encoding>::write(const mat& s) {
     if (s.cols() < _num_channels) { return false; }
     int len = s.rows();
     for (int i = 0; (i < len) && _str; ++i) {
         for (int j = 0; (j < _num_channels) && _str; ++j) {
-            sample_type raw_sample = Audio_Sample<Encoding>::encode(s(i, j));
+            sample_type raw_sample = audio_sample<Encoding>::encode(s(i, j));
             _str << raw_sample;
         }
     }
@@ -373,50 +373,50 @@ bool Audio_Samples_Writer<Binary_Out_Stream, Encoding>::write(const mat& s) {
 
 // make audio samples writer for stream output
 template<typename Binary_Out_Stream>
-audiofile_details::Audio_Samples_Writer_If* make_writer(
+audiofile_details::audio_samples_writer_if* make_writer(
     Binary_Out_Stream& str,
     std::streamoff start_pos,
-    Audio_Stream_Description* d
+    audio_stream_description* d
 ) {
-    Audio_Encoding encoding = d->get_encoding();
+    audio_encoding encoding = d->get_encoding();
     int num_channels = d->get_num_channels();
     switch (encoding) {
     case enc_mulaw8:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_mulaw8>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_mulaw8>(
             str,
             start_pos,
             num_channels
         );
     case enc_alaw8:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_alaw8>(str, start_pos, num_channels);
+        return new audio_samples_writer<Binary_Out_Stream, enc_alaw8>(str, start_pos, num_channels);
     case enc_linear8:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_linear8>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_linear8>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear16:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_linear16>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_linear16>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear24:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_linear24>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_linear24>(
             str,
             start_pos,
             num_channels
         );
     case enc_linear32:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_linear32>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_linear32>(
             str,
             start_pos,
             num_channels
         );
     case enc_float:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_float>(str, start_pos, num_channels);
+        return new audio_samples_writer<Binary_Out_Stream, enc_float>(str, start_pos, num_channels);
     case enc_double:
-        return new Audio_Samples_Writer<Binary_Out_Stream, enc_double>(
+        return new audio_samples_writer<Binary_Out_Stream, enc_double>(
             str,
             start_pos,
             num_channels
@@ -443,7 +443,7 @@ static const std::size_t snd_fixed_header_size = 24;
 template<typename Binary_In_Stream>
 bool read_header(
     Binary_In_Stream& _str,
-    Audio_Stream_Description* d,
+    audio_stream_description* d,
     std::streamoff& audio_offset,
     std::streamoff& num_samples
 ) {
@@ -472,7 +472,7 @@ bool read_header(
     audio_offset = hdr_size;
 
     // check encoding
-    sample_size = encoded_sample_size((Audio_Encoding)encoding);
+    sample_size = encoded_sample_size((audio_encoding)encoding);
     if (!sample_size) {
         return false; // unknown or invalid encoding
     }
@@ -517,7 +517,7 @@ bool read_header(
     audio_offset = hdr_size;
 
     // update stream description
-    d->set_encoding((Audio_Encoding)encoding);
+    d->set_encoding((audio_encoding)encoding);
     d->set_num_channels(num_channels);
     d->set_sampling_rate(sampling_rate);
     d->set_description(annotation);
@@ -529,7 +529,7 @@ bool read_header(
 template<typename Binary_Out_Stream>
 bool write_header(
     Binary_Out_Stream& _str,
-    const Audio_Stream_Description* const d,
+    const audio_stream_description* const d,
     std::streamoff& audio_offset
 ) {
     uint32_t hdr_size, data_size, encoding, sampling_rate, num_channels;
@@ -565,7 +565,7 @@ bool write_header(
 template<typename Binary_Out_Stream>
 bool update_num_samples_in_header(
     Binary_Out_Stream& _str,
-    const Audio_Stream_Description* const d,
+    const audio_stream_description* const d,
     std::streamoff num_samples
 ) {
     uint32_t data_size = (uint32_t)std::min<long unsigned int>(
@@ -586,19 +586,19 @@ bool update_num_samples_in_header(
 //
 //////////////////////////////////////////////////
 
-SND_In_File::SND_In_File()
+snd_in_file::snd_in_file()
     : _samples_reader(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {}
 
-SND_In_File::SND_In_File(const char* fname)
+snd_in_file::snd_in_file(const char* fname)
     : _samples_reader(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {
     open(fname);
 }
 
-bool SND_In_File::open(const char* fname) {
+bool snd_in_file::open(const char* fname) {
     // try to reopen the stream
     if (_str.is_open()) { close(); }
     _str.clear();
@@ -621,7 +621,7 @@ bool SND_In_File::open(const char* fname) {
     return true;
 }
 
-void SND_In_File::close() {
+void snd_in_file::close() {
     // close stream
     if (_str.is_open()) { _str.close(); }
     // dispose reader
@@ -631,10 +631,10 @@ void SND_In_File::close() {
     }
     // reset description
     _num_samples = 0;
-    *_description = Audio_Stream_Description();
+    *_description = audio_stream_description();
 }
 
-SND_In_File::~SND_In_File() {
+snd_in_file::~snd_in_file() {
     // close file and dispose description
     close();
     delete _description;
@@ -645,19 +645,19 @@ SND_In_File::~SND_In_File() {
 // SND_Out_File
 //
 //////////////////////////////////////////////////
-SND_Out_File::SND_Out_File()
+snd_out_file::snd_out_file()
     : _samples_writer(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {}
 
-SND_Out_File::SND_Out_File(const char* fname, const Audio_Stream_Description& d)
+snd_out_file::snd_out_file(const char* fname, const audio_stream_description& d)
     : _samples_writer(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {
     open(fname, d);
 }
 
-bool SND_Out_File::open(const char* fname, const Audio_Stream_Description& d) {
+bool snd_out_file::open(const char* fname, const audio_stream_description& d) {
     // check if we have a valid description
     if (!is_valid(d)) { return false; }
     // try to reopen the stream
@@ -682,7 +682,7 @@ bool SND_Out_File::open(const char* fname, const Audio_Stream_Description& d) {
     return true;
 }
 
-void SND_Out_File::close() {
+void snd_out_file::close() {
     // update file header with written samples counter and close the stream
     if (_str.is_open()) {
         update_num_samples_in_header(_str, _description, _num_samples);
@@ -695,10 +695,10 @@ void SND_Out_File::close() {
     }
     // reset description
     _num_samples = 0;
-    *_description = Audio_Stream_Description();
+    *_description = audio_stream_description();
 }
 
-SND_Out_File::~SND_Out_File() {
+snd_out_file::~snd_out_file() {
     // close file and dispose description
     close();
     delete _description;
@@ -710,30 +710,30 @@ SND_Out_File::~SND_Out_File() {
 //
 //////////////////////////////////////////////////
 
-SND_IO_File::SND_IO_File()
+snd_io_file::snd_io_file()
     : _samples_reader(0)
     , _samples_writer(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {}
 
-SND_IO_File::SND_IO_File(const char* fname)
+snd_io_file::snd_io_file(const char* fname)
     : _samples_reader(0)
     , _samples_writer(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {
     open(fname);
 }
 
-SND_IO_File::SND_IO_File(const char* fname, const Audio_Stream_Description& d)
+snd_io_file::snd_io_file(const char* fname, const audio_stream_description& d)
     : _samples_reader(0)
     , _samples_writer(0)
-    , _description(new Audio_Stream_Description)
+    , _description(new audio_stream_description)
     , _num_samples(0) {
     open(fname, d);
 }
 
 // open IO file. Pick up information about audio stream from file header
-bool SND_IO_File::open(const char* fname) {
+bool snd_io_file::open(const char* fname) {
     // try to reopen the stream
     if (_str.is_open()) { close(); }
     _str.clear();
@@ -760,7 +760,7 @@ bool SND_IO_File::open(const char* fname) {
 }
 
 // open file for IO with new descrition - truncates file contents
-bool SND_IO_File::open(const char* fname, const Audio_Stream_Description& d) {
+bool snd_io_file::open(const char* fname, const audio_stream_description& d) {
     // check if provided decription is valid
     if (!is_valid(d)) { return false; }
 
@@ -793,7 +793,7 @@ bool SND_IO_File::open(const char* fname, const Audio_Stream_Description& d) {
     return true;
 }
 
-void SND_IO_File::close() {
+void snd_io_file::close() {
     // close the stream and update number of written samples
     if (_str.is_open()) {
         update_num_samples_in_header(_str, _description, _num_samples);
@@ -811,10 +811,10 @@ void SND_IO_File::close() {
     }
     // reset description
     _num_samples = 0;
-    *_description = Audio_Stream_Description();
+    *_description = audio_stream_description();
 }
 
-SND_IO_File::~SND_IO_File() {
+snd_io_file::~snd_io_file() {
     // close audio file and dispose description
     close();
     delete _description;

@@ -31,7 +31,7 @@ namespace Aquila
      * Aquila::FormatException, however it is allowed to catch Aquila::Exception
      * as the last resort (but catch(...)).
      */
-    class AQUILA_EXPORT Exception : public std::runtime_error
+    class AQUILA_EXPORT exception : public std::runtime_error
     {
     public:
         /**
@@ -39,7 +39,7 @@ namespace Aquila
          *
          * @param message exception message
          */
-        Exception(const std::string& message):
+        exception(const std::string& message):
             runtime_error(message)
         {
         }
@@ -48,7 +48,7 @@ namespace Aquila
     /**
      * Data format-related exception.
      */
-    class AQUILA_EXPORT FormatException : public Exception
+    class AQUILA_EXPORT format_exception : public exception
     {
     public:
         /**
@@ -56,8 +56,8 @@ namespace Aquila
          *
          * @param message exception message
          */
-        FormatException(const std::string& message):
-            Exception(message)
+        format_exception(const std::string& message):
+            exception(message)
         {
         }
     };
@@ -65,7 +65,7 @@ namespace Aquila
     /**
      * Runtime configuration exception.
      */
-    class AQUILA_EXPORT ConfigurationException : public Exception
+    class AQUILA_EXPORT configuration_exception : public exception
     {
     public:
         /**
@@ -73,8 +73,8 @@ namespace Aquila
          *
          * @param message exception message
          */
-        ConfigurationException(const std::string& message):
-            Exception(message)
+        configuration_exception(const std::string& message):
+            exception(message)
         {
         }
     };

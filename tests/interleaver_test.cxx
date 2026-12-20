@@ -49,9 +49,9 @@ int main() {
     ivec input, output, deinterleaved;
 
     // Declare the interleavers.
-    Block_Interleaver<int> block_interleaver;
-    Cross_Interleaver<int> cross_interleaver;
-    Sequence_Interleaver<int> sequence_interleaver;
+    block_interleaver<int> block_interleaver;
+    cross_interleaver<int> cross_interleaver;
+    sequence_interleaver<int> sequence_interleaver;
 
     // Testing Block_Interleaver
     rows = 4;

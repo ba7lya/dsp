@@ -15,14 +15,14 @@
  * Test that spectrum of a delta signal is constant.
  */
 template <typename FftType, std::size_t SIZE>
-void deltaSpectrumTest()
+void delta_spectrum_test()
 {
     // delta signal: 1, 0, 0, 0...
     Aquila::SampleType testArray[SIZE] = {0};
     testArray[0] = 1;
 
     FftType fft(SIZE);
-    Aquila::SpectrumType spectrum = fft.fft(testArray);
+    Aquila::spectrum_type spectrum = fft.fft(testArray);
 
     double absSpectrum[SIZE] = {0};
     std::transform(std::begin(spectrum), std::end(spectrum), absSpectrum, [] (Aquila::ComplexType x) {
@@ -38,13 +38,13 @@ void deltaSpectrumTest()
  * Test that spectrum of a constant signal is a scaled delta.
  */
 template <typename FftType, std::size_t SIZE>
-void constSpectrumTest()
+void const_spectrum_test()
 {
     Aquila::SampleType testArray[SIZE];
     std::fill_n(testArray, SIZE, 1.0);
 
     FftType fft(SIZE);
-    Aquila::SpectrumType spectrum = fft.fft(testArray);
+    Aquila::spectrum_type spectrum = fft.fft(testArray);
 
     double absSpectrum[SIZE] = {0};
     std::transform(std::begin(spectrum), std::end(spectrum), absSpectrum, [] (Aquila::ComplexType x) {
@@ -61,9 +61,9 @@ void constSpectrumTest()
  * Test that inverse of a delta spectrum is a constant signal.
  */
 template <typename FftType, std::size_t SIZE>
-void deltaInverseTest()
+void delta_inverse_test()
 {
-    Aquila::SpectrumType spectrum(SIZE, 0);
+    Aquila::spectrum_type spectrum(SIZE, 0);
     spectrum[0] = SIZE * 1.0;
     Aquila::SampleType output[SIZE];
     FftType fft(SIZE);
@@ -78,9 +78,9 @@ void deltaInverseTest()
  * Test that inverse of a constant spectrum is a delta signal.
  */
 template <typename FftType, std::size_t SIZE>
-void constInverseTest()
+void const_inverse_test()
 {
-    Aquila::SpectrumType spectrum(SIZE, 1.0);
+    Aquila::spectrum_type spectrum(SIZE, 1.0);
     Aquila::SampleType output[SIZE];
     FftType fft(SIZE);
     fft.ifft(spectrum, output);
@@ -94,13 +94,13 @@ void constInverseTest()
  * Test that IFFT(FFT(x)) == x.
  */
 template <typename FftType, std::size_t SIZE>
-void identityTest()
+void identity_test()
 {
     Aquila::SampleType testArray[SIZE];
     std::fill_n(testArray, SIZE, 1.0);
 
     FftType fft(SIZE);
-    Aquila::SpectrumType spectrum = fft.fft(testArray);
+    Aquila::spectrum_type spectrum = fft.fft(testArray);
 
     Aquila::SampleType output[SIZE];
     fft.ifft(spectrum, output);

@@ -16,7 +16,7 @@ namespace Iir {
 static const char cutoffError[] = "The cutoff frequency needs to be below the Nyquist frequency.";
 static const char cutoffNeg[] = "Cutoff frequency is negative.";
 
-complex_t LowPassTransform::transform(complex_t c) {
+complex_t low_pass_transform::transform(complex_t c) {
     if (c == infinity()) { return complex_t(-1, 0); }
 
     // frequency transform
@@ -26,7 +26,7 @@ complex_t LowPassTransform::transform(complex_t c) {
     return (1. + c) / (1. - c);
 }
 
-LowPassTransform::LowPassTransform(double fc, LayoutBase& digital, const LayoutBase& analog) {
+low_pass_transform::low_pass_transform(double fc, layout_base& digital, const layout_base& analog) {
     if (!(fc < 0.5)) { throw_invalid_argument(cutoffError); }
     if (fc < 0.0) { throw_invalid_argument(cutoffNeg); }
 
@@ -35,22 +35,22 @@ LowPassTransform::LowPassTransform(double fc, LayoutBase& digital, const LayoutB
     // prewarp
     f = tan(doublePi * fc);
 
-    const int numPoles = analog.getNumPoles();
+    const int numPoles = analog.get_num_poles();
     const int pairs = numPoles / 2;
     for (int i = 0; i < pairs; ++i) {
-        const PoleZeroPair& pair = analog[i];
-        digital.addPoleZeroConjugatePairs(transform(pair.poles.first), transform(pair.zeros.first));
+        const pole_zero_pair& pair = analog[i];
+        digital.add_pole_zero_conjugate_pairs(transform(pair.poles.first), transform(pair.zeros.first));
     }
 
     if (numPoles & 1) {
-        const PoleZeroPair& pair = analog[pairs];
+        const pole_zero_pair& pair = analog[pairs];
         digital.add(transform(pair.poles.first), transform(pair.zeros.first));
     }
 
-    digital.setNormal(analog.getNormalW(), analog.getNormalGain());
+    digital.set_normal(analog.get_normal_w(), analog.get_normal_gain());
 }
 
-complex_t HighPassTransform::transform(complex_t c) {
+complex_t high_pass_transform::transform(complex_t c) {
     if (c == infinity()) { return complex_t(1, 0); }
 
     // frequency transform
@@ -60,7 +60,7 @@ complex_t HighPassTransform::transform(complex_t c) {
     return -(1. + c) / (1. - c);
 }
 
-HighPassTransform::HighPassTransform(double fc, LayoutBase& digital, const LayoutBase& analog) {
+high_pass_transform::high_pass_transform(double fc, layout_base& digital, const layout_base& analog) {
     if (!(fc < 0.5)) { throw_invalid_argument(cutoffError); }
     if (fc < 0.0) { throw_invalid_argument(cutoffNeg); }
 
@@ -69,26 +69,26 @@ HighPassTransform::HighPassTransform(double fc, LayoutBase& digital, const Layou
     // prewarp
     f = 1. / tan(doublePi * fc);
 
-    const int numPoles = analog.getNumPoles();
+    const int numPoles = analog.get_num_poles();
     const int pairs = numPoles / 2;
     for (int i = 0; i < pairs; ++i) {
-        const PoleZeroPair& pair = analog[i];
-        digital.addPoleZeroConjugatePairs(transform(pair.poles.first), transform(pair.zeros.first));
+        const pole_zero_pair& pair = analog[i];
+        digital.add_pole_zero_conjugate_pairs(transform(pair.poles.first), transform(pair.zeros.first));
     }
 
     if (numPoles & 1) {
-        const PoleZeroPair& pair = analog[pairs];
+        const pole_zero_pair& pair = analog[pairs];
         digital.add(transform(pair.poles.first), transform(pair.zeros.first));
     }
 
-    digital.setNormal(doublePi - analog.getNormalW(), analog.getNormalGain());
+    digital.set_normal(doublePi - analog.get_normal_w(), analog.get_normal_gain());
 }
 
-BandPassTransform::BandPassTransform(
+band_pass_transform::band_pass_transform(
     double fc,
     double fw,
-    LayoutBase& digital,
-    const LayoutBase& analog
+    layout_base& digital,
+    const layout_base& analog
 ) {
     if (!(fc < 0.5)) { throw_invalid_argument(cutoffError); }
     if (fc < 0.0) { throw_invalid_argument(cutoffNeg); }
@@ -112,33 +112,33 @@ BandPassTransform::BandPassTransform(
     ab = a * b;
     ab_2 = 2 * ab;
 
-    const int numPoles = analog.getNumPoles();
+    const int numPoles = analog.get_num_poles();
     const int pairs = numPoles / 2;
     for (int i = 0; i < pairs; ++i) {
-        const PoleZeroPair& pair = analog[i];
-        ComplexPair p1 = transform(pair.poles.first);
-        ComplexPair z1 = transform(pair.zeros.first);
+        const pole_zero_pair& pair = analog[i];
+        complex_pair p1 = transform(pair.poles.first);
+        complex_pair z1 = transform(pair.zeros.first);
 
-        digital.addPoleZeroConjugatePairs(p1.first, z1.first);
-        digital.addPoleZeroConjugatePairs(p1.second, z1.second);
+        digital.add_pole_zero_conjugate_pairs(p1.first, z1.first);
+        digital.add_pole_zero_conjugate_pairs(p1.second, z1.second);
     }
 
     if (numPoles & 1) {
-        ComplexPair poles = transform(analog[pairs].poles.first);
-        ComplexPair zeros = transform(analog[pairs].zeros.first);
+        complex_pair poles = transform(analog[pairs].poles.first);
+        complex_pair zeros = transform(analog[pairs].zeros.first);
 
         digital.add(poles, zeros);
     }
 
-    double wn = analog.getNormalW();
-    digital.setNormal(
+    double wn = analog.get_normal_w();
+    digital.set_normal(
         2 * atan(sqrt(tan((wc + wn) * 0.5) * tan((wc2 + wn) * 0.5))),
-        analog.getNormalGain()
+        analog.get_normal_gain()
     );
 }
 
-ComplexPair BandPassTransform::transform(complex_t c) {
-    if (c == infinity()) { return ComplexPair(-1, 1); }
+complex_pair band_pass_transform::transform(complex_t c) {
+    if (c == infinity()) { return complex_pair(-1, 1); }
 
     c = (1. + c) / (1. - c); // bilinear
 
@@ -159,14 +159,14 @@ ComplexPair BandPassTransform::transform(complex_t c) {
     complex_t d = 0;
     d = addmul(d, 2 * (b - 1), c) + 2 * (1 + b);
 
-    return ComplexPair(u / d, v / d);
+    return complex_pair(u / d, v / d);
 }
 
-BandStopTransform::BandStopTransform(
+band_stop_transform::band_stop_transform(
     double fc,
     double fw,
-    LayoutBase& digital,
-    const LayoutBase& analog
+    layout_base& digital,
+    const layout_base& analog
 ) {
     if (!(fc < 0.5)) { throw_invalid_argument(cutoffError); }
     if (fc < 0.0) { throw_invalid_argument(cutoffNeg); }
@@ -187,32 +187,32 @@ BandStopTransform::BandStopTransform(
     a2 = a * a;
     b2 = b * b;
 
-    const int numPoles = analog.getNumPoles();
+    const int numPoles = analog.get_num_poles();
     const int pairs = numPoles / 2;
     for (int i = 0; i < pairs; ++i) {
-        const PoleZeroPair& pair = analog[i];
-        ComplexPair p = transform(pair.poles.first);
-        ComplexPair z = transform(pair.zeros.first);
+        const pole_zero_pair& pair = analog[i];
+        complex_pair p = transform(pair.poles.first);
+        complex_pair z = transform(pair.zeros.first);
 
         // trick to get the conjugate
         if (z.second == z.first) { z.second = std::conj(z.first); }
 
-        digital.addPoleZeroConjugatePairs(p.first, z.first);
-        digital.addPoleZeroConjugatePairs(p.second, z.second);
+        digital.add_pole_zero_conjugate_pairs(p.first, z.first);
+        digital.add_pole_zero_conjugate_pairs(p.second, z.second);
     }
 
     if (numPoles & 1) {
-        ComplexPair poles = transform(analog[pairs].poles.first);
-        ComplexPair zeros = transform(analog[pairs].zeros.first);
+        complex_pair poles = transform(analog[pairs].poles.first);
+        complex_pair zeros = transform(analog[pairs].zeros.first);
 
         digital.add(poles, zeros);
     }
 
-    if (fc < 0.25) { digital.setNormal(doublePi, analog.getNormalGain()); }
-    else { digital.setNormal(0, analog.getNormalGain()); }
+    if (fc < 0.25) { digital.set_normal(doublePi, analog.get_normal_gain()); }
+    else { digital.set_normal(0, analog.get_normal_gain()); }
 }
 
-ComplexPair BandStopTransform::transform(complex_t c) {
+complex_pair band_stop_transform::transform(complex_t c) {
     if (c == infinity()) { c = -1; }
     else {
         c = (1. + c) / (1. - c); // bilinear
@@ -236,7 +236,7 @@ ComplexPair BandStopTransform::transform(complex_t c) {
     complex_t d(b + 1);
     d = addmul(d, b - 1, c);
 
-    return ComplexPair(u / d, v / d);
+    return complex_pair(u / d, v / d);
 }
 
 } // namespace Iir

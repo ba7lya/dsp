@@ -21,9 +21,9 @@ int main (int,char**)
 		 -1.605878925999785656e+00,
 		 9.538657786383895054e-01}};
 
-	Iir::Custom::SOSCascade<2> f(coeff);
+	Iir::Custom::sos_cascade<2> f(coeff);
 
-	auto coeffRet = f.getCascadeStorage();
+	auto coeffRet = f.get_cascade_storage();
 	for(int i = 0; i < 2; i++) {
 	    assert_print(coeffRet.stageArray[i].m_a0 == coeff[i][3],"m_a0 mismatch.\n");
 	    assert_print(coeffRet.stageArray[i].m_a1 == coeff[i][4],"m_a1 mismatch.\n");

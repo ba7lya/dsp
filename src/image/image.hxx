@@ -21,18 +21,18 @@ namespace ba7lya::dsp {
 /// @details Implements portable anymap image functions
 /// @details Supports .pbm, .pgm and .ppm plain and raw
 ///
-class PNM {
+class pnm {
 public:
     enum imtype { NOTUSED, PBM_A, PGM_A, PPM_A, PBM_B, PGM_B, PPM_B } type; ///< Image format
 
-    PNM() {
+    pnm() {
         type = NOTUSED;
         cols = 0;
         rows = 0;
         maxval = 0;
     }
 
-    ~PNM() {}
+    ~pnm() {}
 
     /// @brief Clears the internal variables.
     void clear() {

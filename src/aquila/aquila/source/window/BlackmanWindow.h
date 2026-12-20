@@ -27,10 +27,10 @@ namespace Aquila
     /**
      * Blackman window.
      */
-    class AQUILA_EXPORT BlackmanWindow : public SignalSource
+    class AQUILA_EXPORT blackman_window : public signal_source
     {
     public:
-        BlackmanWindow(std::size_t size);
+        blackman_window(std::size_t size);
     };
 }
 

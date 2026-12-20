@@ -68,7 +68,7 @@ class triangle_wave_generator : public wave_generator {
 public:
     using wave_generator::wave_generator;
 
-    double generateSample(double time) override {
+    double generate_sample(double time) override {
         double t = freq * time + phase / pi2;
         double fractional = t - std::floor(t);
 

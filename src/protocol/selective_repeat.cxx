@@ -50,22 +50,22 @@ bool in_sequence(const int a, const int b, const int L) {
     return ((b - a + L) % L) < L / 2;
 }
 
-Selective_Repeat_ARQ_Sender::Selective_Repeat_ARQ_Sender() {
+selective_repeat_arq_sender::selective_repeat_arq_sender() {
     parameters_ok = false;
     packet_input.set_name("Selective_Repeat_ARQ_Sender packet_input Slot");
-    packet_input.forward(this, &Selective_Repeat_ARQ_Sender::handle_packet_input);
+    packet_input.forward(this, &selective_repeat_arq_sender::handle_packet_input);
     ack_input.set_name("Selective_Repeat_ARQ_Sender ack_input Slot");
-    ack_input.forward(this, &Selective_Repeat_ARQ_Sender::handle_ack_input);
+    ack_input.forward(this, &selective_repeat_arq_sender::handle_ack_input);
     query_nof_ready_packets.set_name("Selective_Repeat_ARQ_Sender query_nof_ready_packets Slot");
     query_nof_ready_packets.forward(
         this,
-        &Selective_Repeat_ARQ_Sender::handle_query_nof_ready_packets
+        &selective_repeat_arq_sender::handle_query_nof_ready_packets
     );
     packet_output_request.set_name("Selective_Repeat_ARQ_Sender packet_output_request Slot");
-    packet_output_request.forward(this, &Selective_Repeat_ARQ_Sender::handle_packet_output_request);
+    packet_output_request.forward(this, &selective_repeat_arq_sender::handle_packet_output_request);
 }
 
-Selective_Repeat_ARQ_Sender::Selective_Repeat_ARQ_Sender(
+selective_repeat_arq_sender::selective_repeat_arq_sender(
     const int Seq_no_size,
     const int Buffer_size_factor,
     const int Link_packet_size,
@@ -73,23 +73,23 @@ Selective_Repeat_ARQ_Sender::Selective_Repeat_ARQ_Sender(
 ) {
     set_parameters(Seq_no_size, Buffer_size_factor, Link_packet_size, Time_out);
     packet_input.set_name("Selective_Repeat_ARQ_Sender packet_input Slot");
-    packet_input.forward(this, &Selective_Repeat_ARQ_Sender::handle_packet_input);
+    packet_input.forward(this, &selective_repeat_arq_sender::handle_packet_input);
     ack_input.set_name("Selective_Repeat_ARQ_Sender ack_input Slot");
-    ack_input.forward(this, &Selective_Repeat_ARQ_Sender::handle_ack_input);
+    ack_input.forward(this, &selective_repeat_arq_sender::handle_ack_input);
     query_nof_ready_packets.set_name("Selective_Repeat_ARQ_Sender query_nof_ready_packets Slot");
     query_nof_ready_packets.forward(
         this,
-        &Selective_Repeat_ARQ_Sender::handle_query_nof_ready_packets
+        &selective_repeat_arq_sender::handle_query_nof_ready_packets
     );
     packet_output_request.set_name("Selective_Repeat_ARQ_Sender packet_output_request Slot");
-    packet_output_request.forward(this, &Selective_Repeat_ARQ_Sender::handle_packet_output_request);
+    packet_output_request.forward(this, &selective_repeat_arq_sender::handle_packet_output_request);
 }
 
-Selective_Repeat_ARQ_Sender::~Selective_Repeat_ARQ_Sender() {
+selective_repeat_arq_sender::~selective_repeat_arq_sender() {
     std::cout << "no_retransmit = " << no_retransmit << std::endl;
 }
 
-void Selective_Repeat_ARQ_Sender::set_parameters(
+void selective_repeat_arq_sender::set_parameters(
     const int Seq_no_size,
     const int Buffer_size_factor,
     const int Link_packet_size,
@@ -118,7 +118,7 @@ void Selective_Repeat_ARQ_Sender::set_parameters(
     time_out = Time_out;
     timer.set_size(seq_no_max);
     for (int l = 0; l < seq_no_max;
-         timer(l++).forward(this, &Selective_Repeat_ARQ_Sender::retransmit));
+         timer(l++).forward(this, &selective_repeat_arq_sender::retransmit));
     outstanding = 0;
     seq_no = 0;
     output_indexes.set_size(seq_no_max);
@@ -137,9 +137,9 @@ void Selective_Repeat_ARQ_Sender::set_parameters(
     id = 0;
 }
 
-void Selective_Repeat_ARQ_Sender::handle_ack_input(Array<Packet*> packet_array) {
-    Packet* packet = packet_array(0);
-    ACK* A = (ACK*)packet;
+void selective_repeat_arq_sender::handle_ack_input(array<packet*> packet_array) {
+    packet* packet = packet_array(0);
+    ack* A = (ack*)packet;
 
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::handle_ack_input(): ");
     it_assert(A, "Selective_Repeat_ARQ_Sender::handle_ack_input(): ");
@@ -159,7 +159,7 @@ void Selective_Repeat_ARQ_Sender::handle_ack_input(Array<Packet*> packet_array) 
     fill_output();
 }
 
-void Selective_Repeat_ARQ_Sender::handle_packet_input(Packet* packet) {
+void selective_repeat_arq_sender::handle_packet_input(packet* packet) {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::handle_packet_input(): ");
     it_assert(packet, "Selective_Repeat_ARQ_Sender::handle_packet_input(): ");
     ip_pkt_queue.push(packet);
@@ -167,7 +167,7 @@ void Selective_Repeat_ARQ_Sender::handle_packet_input(Packet* packet) {
 
 // The number of blocks in the ip_pkt_queue that can be scheduled to be
 // transmitted (in the tx buffer)
-int Selective_Repeat_ARQ_Sender::feasable_blocks() {
+int selective_repeat_arq_sender::feasable_blocks() {
     div_t q = div(ip_pkt_queue.byte_size(), link_packet_size);
     int blocks_in_ip_queue = (q.rem) ? q.quot + 1 : q.quot;
     return std::min(
@@ -176,12 +176,12 @@ int Selective_Repeat_ARQ_Sender::feasable_blocks() {
     );
 }
 
-void Selective_Repeat_ARQ_Sender::handle_query_nof_ready_packets(void*) {
+void selective_repeat_arq_sender::handle_query_nof_ready_packets(void*) {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::handle_query_nof_ready_packets(): ");
     nof_ready_packets(scheduled_total + feasable_blocks());
 }
 
-void Selective_Repeat_ARQ_Sender::handle_packet_output_request(const int nbr_blocks_requested) {
+void selective_repeat_arq_sender::handle_packet_output_request(const int nbr_blocks_requested) {
     int nbr_blocks_to_tx;
     int feasable_blks = feasable_blocks();
     if (nbr_blocks_requested <= scheduled_total + feasable_blks) {
@@ -198,25 +198,25 @@ void Selective_Repeat_ARQ_Sender::handle_packet_output_request(const int nbr_blo
             !ip_pkt_queue.empty(),
             "Selective_Repeat_ARQ_Sender::handle_packet_output_request(): "
         );
-        Packet* packet = ip_pkt_queue.front();
+        packet* packet = ip_pkt_queue.front();
         ip_pkt_queue.pop();
         push_packet_on_tx_buffer(packet);
     }
 
-    Array<Packet*> tmp;
+    array<packet*> tmp;
     get_link_packets(nbr_blocks_requested, tmp);
     packet_output(tmp);
 }
 
-void Selective_Repeat_ARQ_Sender::push_packet_on_tx_buffer(Packet* packet) {
-    L3_Packet_Info* pkt_info = new L3_Packet_Info(packet);
+void selective_repeat_arq_sender::push_packet_on_tx_buffer(packet* packet) {
+    l3_packet_info* pkt_info = new l3_packet_info(packet);
     int packet_byte_size = pkt_info->pkt_pointer->bit_size() / 8;
     int nbr_blocks = packet_byte_size / link_packet_size;
     if (nbr_blocks * link_packet_size != packet_byte_size) { nbr_blocks++; }
     if (input_free_space >= nbr_blocks) {
-        pkt_info->timestamp = Event_Queue::now();
+        pkt_info->timestamp = event_queue::now();
         for (int n = nbr_blocks - 1; n >= 0; n--) {
-            input_buffer(input_next) = new Link_Packet(-1, n, pkt_info);
+            input_buffer(input_next) = new link_packet(-1, n, pkt_info);
             input_free_space--;
             input_next = (input_next + 1) % input_buffer_size;
         }
@@ -231,7 +231,7 @@ void Selective_Repeat_ARQ_Sender::push_packet_on_tx_buffer(Packet* packet) {
     fill_output();
 }
 
-void Selective_Repeat_ARQ_Sender::fill_output() {
+void selective_repeat_arq_sender::fill_output() {
     int packets_2_output = std::min(free_sequence_numbers(), buffered_non_outstanding());
     while (packets_2_output) {
         input_buffer(tx_next)->seq_no = seq_no;
@@ -243,7 +243,7 @@ void Selective_Repeat_ARQ_Sender::fill_output() {
     }
 }
 
-void Selective_Repeat_ARQ_Sender::schedule_output(
+void selective_repeat_arq_sender::schedule_output(
     const int Buffer_index,
     const int Sequence_number,
     const bool Retransmission
@@ -265,7 +265,7 @@ void Selective_Repeat_ARQ_Sender::schedule_output(
     }
 }
 
-void Selective_Repeat_ARQ_Sender::get_link_packets(const int K, Array<Packet*>& pa) {
+void selective_repeat_arq_sender::get_link_packets(const int K, array<packet*>& pa) {
     int packets_2_retransmit = std::min(K, scheduled_retransmissions);
     int new_packets_2_transmit = std::min(K, scheduled_total) - packets_2_retransmit;
     scheduled_retransmissions -= packets_2_retransmit;
@@ -275,7 +275,7 @@ void Selective_Repeat_ARQ_Sender::get_link_packets(const int K, Array<Packet*>& 
     while (packets_2_retransmit) { // Retransmissions have priority over ...
         if (retransmission_indexes(rt_pos) == 1) {
             timer(rt_pos).set(rt_pos, time_out);
-            pa(l++) = (Packet*)new Link_Packet(*input_buffer(output_indexes(rt_pos)));
+            pa(l++) = (packet*)new link_packet(*input_buffer(output_indexes(rt_pos)));
             output_indexes(rt_pos) = -1;
             retransmission_indexes(rt_pos) = -1;
             packets_2_retransmit--;
@@ -285,7 +285,7 @@ void Selective_Repeat_ARQ_Sender::get_link_packets(const int K, Array<Packet*>& 
     while (new_packets_2_transmit) { // new packets.
         if (output_indexes(rd_pos) != -1) {
             timer(rd_pos).set(rd_pos, time_out);
-            pa(l++) = (Packet*)new Link_Packet(*input_buffer(output_indexes(rd_pos)));
+            pa(l++) = (packet*)new link_packet(*input_buffer(output_indexes(rd_pos)));
             output_indexes(rd_pos) = -1;
             new_packets_2_transmit--;
         }
@@ -293,7 +293,7 @@ void Selective_Repeat_ARQ_Sender::get_link_packets(const int K, Array<Packet*>& 
     }
 }
 
-void Selective_Repeat_ARQ_Sender::remove(const int Sequence_number) {
+void selective_repeat_arq_sender::remove(const int Sequence_number) {
     if (output_indexes(Sequence_number) != -1) {
         output_indexes(Sequence_number) = -1;
         scheduled_total--;
@@ -312,19 +312,19 @@ void Selective_Repeat_ARQ_Sender::remove(const int Sequence_number) {
     }
 }
 
-void Selective_Repeat_ARQ_Sender::retransmit(const int Sequence_number) {
+void selective_repeat_arq_sender::retransmit(const int Sequence_number) {
     no_retransmit++;
     const int buffer_index = sequence_number_2_buffer_index(Sequence_number);
     schedule_output(buffer_index, Sequence_number, true);
 }
 
-int Selective_Repeat_ARQ_Sender::buffered_non_outstanding() {
+int selective_repeat_arq_sender::buffered_non_outstanding() {
     return input_buffer_size - input_free_space - outstanding;
 }
 
-int Selective_Repeat_ARQ_Sender::free_sequence_numbers() { return seq_no_max / 2 - outstanding; }
+int selective_repeat_arq_sender::free_sequence_numbers() { return seq_no_max / 2 - outstanding; }
 
-int Selective_Repeat_ARQ_Sender::sequence_number_2_buffer_index(const int Sequence_number) {
+int selective_repeat_arq_sender::sequence_number_2_buffer_index(const int Sequence_number) {
     it_assert(
         input_buffer(tx_last),
         "Selective_Repeat_ARQ_Sender::sequence_number_2_buffer_index(): "
@@ -337,17 +337,17 @@ int Selective_Repeat_ARQ_Sender::sequence_number_2_buffer_index(const int Sequen
          % input_buffer_size;
 }
 
-int Selective_Repeat_ARQ_Sender::link_packets_buffered() {
+int selective_repeat_arq_sender::link_packets_buffered() {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::link_packets_buffered(): ");
     return input_buffer_size - input_free_space;
 }
 
-int Selective_Repeat_ARQ_Sender::nof_ready_link_packets() {
+int selective_repeat_arq_sender::nof_ready_link_packets() {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::nof_ready_link_packets(): ");
     return scheduled_total + feasable_blocks();
 }
 
-int Selective_Repeat_ARQ_Sender::link_packets_queued_waiting_for_transmission() {
+int selective_repeat_arq_sender::link_packets_queued_waiting_for_transmission() {
     it_assert(
         parameters_ok,
         "Selective_Repeat_ARQ_Sender::link_packets_queued_waiting_for_transmission(): "
@@ -362,36 +362,36 @@ int Selective_Repeat_ARQ_Sender::link_packets_queued_waiting_for_transmission() 
 //   return buffered_non_outstanding()+feasable_blocks();
 // }
 
-int Selective_Repeat_ARQ_Sender::buffer_size() {
+int selective_repeat_arq_sender::buffer_size() {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::buffer_size(): ");
     return input_buffer_size;
 }
 
-Ttype Selective_Repeat_ARQ_Sender::link_packets_max_queuing_time() {
+Ttype selective_repeat_arq_sender::link_packets_max_queuing_time() {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Sender::link_packets_max_queuing_time(): ");
     it_assert(
         input_buffer(tx_last),
         "Selective_Repeat_ARQ_Sender::link_packets_max_queuing_time(): "
     );
-    return Event_Queue::now() - input_buffer(tx_last)->l3_pkt_info_p->timestamp;
+    return event_queue::now() - input_buffer(tx_last)->l3_pkt_info_p->timestamp;
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-Selective_Repeat_ARQ_Receiver::Selective_Repeat_ARQ_Receiver() {
+selective_repeat_arq_receiver::selective_repeat_arq_receiver() {
     parameters_ok = false;
-    packet_input.forward(this, &Selective_Repeat_ARQ_Receiver::handle_packet_input);
+    packet_input.forward(this, &selective_repeat_arq_receiver::handle_packet_input);
     packet_input.set_name("Selective_Repeat_ARQ_Receiver packet_input Slot");
 }
 
-Selective_Repeat_ARQ_Receiver::Selective_Repeat_ARQ_Receiver(const int Seq_no_size) {
+selective_repeat_arq_receiver::selective_repeat_arq_receiver(const int Seq_no_size) {
     set_parameters(Seq_no_size);
-    packet_input.forward(this, &Selective_Repeat_ARQ_Receiver::handle_packet_input);
+    packet_input.forward(this, &selective_repeat_arq_receiver::handle_packet_input);
     packet_input.set_name("Selective_Repeat_ARQ_Receiver packet_input Slot");
 }
 
-Selective_Repeat_ARQ_Receiver::~Selective_Repeat_ARQ_Receiver() {}
+selective_repeat_arq_receiver::~selective_repeat_arq_receiver() {}
 
-void Selective_Repeat_ARQ_Receiver::set_parameters(const int Seq_no_size) {
+void selective_repeat_arq_receiver::set_parameters(const int Seq_no_size) {
     seq_no_size = Seq_no_size;
     seq_no_max = 1 << seq_no_size;
     rx_buffer.set_size(seq_no_max);
@@ -401,21 +401,21 @@ void Selective_Repeat_ARQ_Receiver::set_parameters(const int Seq_no_size) {
     parameters_ok = true;
 }
 
-void Selective_Repeat_ARQ_Receiver::handle_packet_input(Array<Packet*> packet_array) {
+void selective_repeat_arq_receiver::handle_packet_input(array<packet*> packet_array) {
     it_assert(parameters_ok, "Selective_Repeat_ARQ_Receiver::handle_packet_input(): ");
 
     int nbr_pkts = packet_array.length();
-    Link_Packet* packet;
+    link_packet* packet;
     for (int i = 0; i < nbr_pkts; i++) {
-        packet = (Link_Packet*)packet_array(i);
+        packet = (link_packet*)packet_array(i);
         it_assert(packet, "Selective_Repeat_ARQ_Receiver::handle_packet_input(): ");
         it_assert(
             packet->seq_no >= 0 && packet->seq_no < seq_no_max,
             "Selective_Repeat_ARQ_Receiver::handle_packet_input(): "
         );
-        Array<Packet*> ack_pkt;
+        array<packet*> ack_pkt;
         ack_pkt.set_size(1);
-        ack_pkt(0) = (Packet*)new ACK(packet->seq_no, id++);
+        ack_pkt(0) = (packet*)new ack(packet->seq_no, id++);
         ack_output(ack_pkt); // Acknowledge the receipt of this packet.
         if (in_sequence(Rnext, packet->seq_no, seq_no_max)
             && !rx_buffer(packet->seq_no)) {    // Is this a new packet in-sequence packet?

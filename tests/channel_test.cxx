@@ -50,11 +50,11 @@ int main() {
     double Ts = 100e-9;          // channel sampling time Ts = 100ns
     double fd_norm = 100e3 * Ts; // normalised Doppler fd_norm = 10kHz * Ts
 
-    Channel_Specification cost207ra(COST207_RA);
-    Channel_Specification cost207bu(COST207_BU);
+    channel_specification cost207ra(COST207_RA);
+    channel_specification cost207bu(COST207_BU);
 
-    TDL_Channel tdl_207ra(cost207ra, Ts);
-    TDL_Channel tdl_207bu(cost207bu, Ts);
+    tdl_channel tdl_207ra(cost207ra, Ts);
+    tdl_channel tdl_207bu(cost207bu, Ts);
 
     cmat ch_coeffs;
 
@@ -77,7 +77,7 @@ int main() {
          << "-----------------------------------------\n"
          << round_to_zero(ch_coeffs) << "\n\n";
 
-    tdl_207ra.set_correlated_method(FIR);
+    tdl_207ra.set_correlated_method(fir);
     tdl_207ra.set_norm_doppler(fd_norm);
     tdl_207ra.generate(10, ch_coeffs);
     cout << "Correlated Fading Generator (FIR method)\n"

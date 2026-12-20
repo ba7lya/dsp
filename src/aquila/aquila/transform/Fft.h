@@ -39,7 +39,7 @@ namespace Aquila
      * plan once - in the constructor (based on FFT length). Later calls
      * to fft() / ifft() should reuse the already created plan/cache.
      */
-    class AQUILA_EXPORT Fft
+    class AQUILA_EXPORT fft_transform
     {
     public:
         /**
@@ -47,7 +47,7 @@ namespace Aquila
          *
          * @param length input signal size (usually a power of 2)
          */
-        Fft(std::size_t length): N(length)
+        fft_transform(std::size_t length): N(length)
         {
         }
 
@@ -57,7 +57,7 @@ namespace Aquila
          * As the derived classes may perform some deinitialization in
          * their destructors, it must be declared as virtual.
          */
-        virtual ~Fft()
+        virtual ~fft_transform()
         {
         }
 
@@ -67,7 +67,7 @@ namespace Aquila
          * @param x input signal
          * @return calculated spectrum
          */
-        virtual SpectrumType fft(const SampleType x[]) = 0;
+        virtual spectrum_type fft(const SampleType x[]) = 0;
 
         /**
          * Applies the inverse FFT transform to the spectrum.
@@ -75,7 +75,7 @@ namespace Aquila
          * @param spectrum input spectrum
          * @param x output signal
          */
-        virtual void ifft(SpectrumType spectrum, double x[]) = 0;
+        virtual void ifft(spectrum_type spectrum, double x[]) = 0;
 
     protected:
         /**
@@ -84,8 +84,8 @@ namespace Aquila
         std::size_t N;
 
     private:
-        Fft( const Fft& );
-        const Fft& operator=( const Fft& );
+        fft_transform( const fft_transform& );
+        const fft_transform& operator=( const fft_transform& );
     };
 }
 

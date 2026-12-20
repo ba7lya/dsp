@@ -15,12 +15,12 @@
 
 namespace ba7lya::dsp {
 
-struct Particle {
+struct particle {
     Eigen::VectorXd state; // 状态向量
     double weight;         // 权重
 };
 
-class ParticleFilter {
+class particle_filter {
 public:
     // 预测步
     void predict(double delta_time) {
@@ -49,7 +49,7 @@ public:
     }
 
     // 状态估计
-    Eigen::VectorXd estimateState() {
+    Eigen::VectorXd estimate_state() {
         Eigen::VectorXd mean_state = Eigen::VectorXd::Zero(particles[0].state.size());
 
         for (const auto& particle : particles) { mean_state += particle.weight * particle.state; }
@@ -58,8 +58,8 @@ public:
     }
 
     // 不确定性估计
-    Eigen::MatrixXd estimateCovariance() {
-        Eigen::VectorXd mean_state = estimateState();
+    Eigen::MatrixXd estimate_covariance() {
+        Eigen::VectorXd mean_state = estimate_state();
         Eigen::MatrixXd cov = Eigen::MatrixXd::Zero(mean_state.size(), mean_state.size());
 
         for (const auto& particle : particles) {
@@ -71,7 +71,7 @@ public:
     }
 
 private:
-    vector<Particle> particles;
+    vector<particle> particles;
     int n_particles;
 
     // 状态转移模型

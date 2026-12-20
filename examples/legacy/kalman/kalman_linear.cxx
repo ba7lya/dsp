@@ -20,7 +20,7 @@ int main() {
     arma::uword L = 1; // Nr of inputs
 
     // Instatiate a Kalman Filter
-    KF kalman(N, M, L);
+    kf kalman(N, M, L);
 
     // Initialisation and setup of system
     double P0 = 100;
@@ -51,11 +51,11 @@ int main() {
 
     arma::mat P = P0 * arma::eye(N, N);
     kalman.set_err_cov(P);
-    arma::mat Q = arma::zeros(N, N);
-    Q(N - 2, N - 2) = 1;
-    Q(N - 1, N - 1) = 1;
-    Q = Q0 * Q;
-    kalman.set_proc_noise(Q);
+    arma::mat q = arma::zeros(N, N);
+    q(N - 2, N - 2) = 1;
+    q(N - 1, N - 1) = 1;
+    q = Q0 * q;
+    kalman.set_proc_noise(q);
 
     arma::mat R = R0 * arma::eye(M, M);
     kalman.set_meas_noise(R);
@@ -67,7 +67,7 @@ int main() {
     arma::mat xx(N, 1, arma::fill::zeros);
     xx = x.t();
     for (arma::uword n = 1; n < Nsamp; n++) {
-        xx = A * xx + 0.1 * Q * arma::randn(N, 1);
+        xx = A * xx + 0.1 * q * arma::randn(N, 1);
         z0.col(n) = H * xx; //
     }
 

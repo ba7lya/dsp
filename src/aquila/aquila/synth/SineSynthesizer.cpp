@@ -28,12 +28,12 @@ namespace Aquila
      * @param frequency frequency of the generated sound
      * @param duration beep duration in milliseconds
      */
-    void SineSynthesizer::playFrequency(FrequencyType frequency,
+    void sine_synthesizer::play_frequency(FrequencyType frequency,
                                         unsigned int duration)
     {
         std::size_t numSamples = static_cast<std::size_t>(m_sampleFrequency * duration / 1000);
-        m_generator.setFrequency(frequency).generate(numSamples);
-        m_buffer.loadFromSignalSource(m_generator);
+        m_generator.set_frequency(frequency).generate(numSamples);
+        m_buffer.load_from_signal_source(m_generator);
         sf::Sound sound(m_buffer);
         sound.play();
         // the additional 50 ms is an intentional pause between tones

@@ -128,11 +128,11 @@ inline double round(const double value, const double granularity) {
 
 // -------------------- TCP_Segment ----------------------------------------
 
-TCP_Segment::TCP_Segment()
+tcp_segment::tcp_segment()
     : seq_begin()
     , seq_end() {}
 
-TCP_Segment::TCP_Segment(const Sequence_Number& sn_begin, const Sequence_Number& sn_end)
+tcp_segment::tcp_segment(const sequence_number& sn_begin, const sequence_number& sn_end)
     : seq_begin(sn_begin)
     , seq_end(sn_end) {
     it_assert(
@@ -142,38 +142,38 @@ TCP_Segment::TCP_Segment(const Sequence_Number& sn_begin, const Sequence_Number&
     );
 }
 
-TCP_Segment::TCP_Segment(const TCP_Segment& segment)
+tcp_segment::tcp_segment(const tcp_segment& segment)
     : seq_begin(segment.seq_begin)
     , seq_end(segment.seq_end) {}
 
-TCP_Segment& TCP_Segment::operator=(const TCP_Segment& segment) {
+tcp_segment& tcp_segment::operator=(const tcp_segment& segment) {
     this->seq_begin = segment.seq_begin;
     this->seq_end = segment.seq_end;
 
     return *this;
 }
 
-void TCP_Segment::combine(const TCP_Segment& segment) {
+void tcp_segment::combine(const tcp_segment& segment) {
     it_assert(can_be_combined(segment), "TCP_Segment::CombineWith, segments cannot be combined");
 
     seq_begin = min(seq_begin, segment.seq_begin);
     seq_end = max(seq_end, segment.seq_end);
 }
 
-std::ostream& operator<<(std::ostream& os, const TCP_Segment& segment) {
+std::ostream& operator<<(std::ostream& os, const tcp_segment& segment) {
     os << "(" << segment.seq_begin << "," << segment.seq_end << ")";
     return os;
 }
 
 // -------------------- TCP_Packet ----------------------------------------
-TCP_Packet::TCP_Packet()
+tcp_packet::tcp_packet()
     : fSegment()
     , fACK()
     , fWnd(0)
     , fSessionId(0)
     , fInfo(0) {}
 
-TCP_Packet::TCP_Packet(const TCP_Packet& packet)
+tcp_packet::tcp_packet(const tcp_packet& packet)
     : fSegment(packet.fSegment)
     , fACK(packet.fACK)
     , fWnd(packet.fWnd)
@@ -183,24 +183,24 @@ TCP_Packet::TCP_Packet(const TCP_Packet& packet)
 
     if (packet.fInfo != 0) {
         std::cout << "TCP_Packet::TCP_Packet rhs.fInfo ###########" << " ";
-        fInfo = new TDebugInfo(*packet.fInfo);
+        fInfo = new t_debug_info(*packet.fInfo);
     }
 }
 
-TCP_Packet::~TCP_Packet() { delete fInfo; }
+tcp_packet::~tcp_packet() { delete fInfo; }
 
-TCP_Packet& TCP_Packet::clone() const { return *new TCP_Packet(*this); }
+tcp_packet& tcp_packet::clone() const { return *new tcp_packet(*this); }
 
-void TCP_Packet::set_info(
+void tcp_packet::set_info(
     unsigned ssThresh,
     unsigned recWnd,
     unsigned cWnd,
     double estRTT,
-    Sequence_Number sndUna,
-    Sequence_Number sndNxt,
+    sequence_number sndUna,
+    sequence_number sndNxt,
     bool isRtx
 ) {
-    if (fInfo == 0) { fInfo = new TDebugInfo; }
+    if (fInfo == 0) { fInfo = new t_debug_info; }
 
     fInfo->fSSThresh = ssThresh;
     fInfo->fRecWnd = recWnd;
@@ -211,13 +211,13 @@ void TCP_Packet::set_info(
     fInfo->fRtxFlag = isRtx;
 }
 
-void TCP_Packet::print_header(std::ostream&) const {
+void tcp_packet::print_header(std::ostream&) const {
     std::cout << "Hello!\n";
 
     std::cout << "Ses = " << get_session_id() << " ";
 
     std::cout << "Segment = " << get_segment() << " "
-              << "ACK = " << get_ACK() << " "
+              << "ACK = " << get_ack() << " "
               << "Wnd = " << get_wnd() << " ";
 
     std::cout << "DestPort = " << fDestinationPort << " "
@@ -235,13 +235,13 @@ void TCP_Packet::print_header(std::ostream&) const {
     std::cout << std::endl;
 }
 
-std::ostream& operator<<(std::ostream& out, TCP_Packet& msg) {
+std::ostream& operator<<(std::ostream& out, tcp_packet& msg) {
     msg.print_header(out);
     return out;
 }
 
 // -------------------- TCP_Sender ----------------------------------------
-TCP_Sender::TCP_Sender(int label)
+tcp_sender::tcp_sender(int label)
     : fLabel(label)
     , fTCPVersion(TCP_VERSION)
     , fMSS(TCP_SMSS)
@@ -271,8 +271,8 @@ TCP_Sender::TCP_Sender(int label)
     , fDebug(false)
     , fTrace(false)
     , fSessionId(0)
-    , fRtxTimer(*this, &TCP_Sender::HandleRtxTimeout)
-    , fSWSATimer(*this, &TCP_Sender::HandleSWSATimeout) /*,*/
+    , fRtxTimer(*this, &tcp_sender::handle_rtx_timeout)
+    , fSWSATimer(*this, &tcp_sender::handle_swsa_timeout) /*,*/
 {
     // default values and parameter check for MaxCWND, InitCWND, InitSSThresh
     if (fMaxCWnd == 0) { fMaxCWnd = (unsigned)(TCP_MAXCWNDREL * fMSS); }
@@ -297,34 +297,34 @@ TCP_Sender::TCP_Sender(int label)
 
     setup();
 
-    InitStatistics();
+    init_statistics();
 
     tcp_send.set_name("TCP Send");
-    tcp_receive_ack.forward(this, &TCP_Sender::ReceiveMessageFromNet);
+    tcp_receive_ack.forward(this, &tcp_sender::receive_message_from_net);
     tcp_receive_ack.set_name("TCP ACK");
-    tcp_socket_write.forward(this, &TCP_Sender::HandleUserMessageIndication);
+    tcp_socket_write.forward(this, &tcp_sender::handle_user_message_indication);
     tcp_socket_write.set_name("SocketWrite");
-    tcp_release.forward(this, &TCP_Sender::release);
+    tcp_release.forward(this, &tcp_sender::release);
     tcp_release.set_name("Release");
 }
 
-TCP_Sender::~TCP_Sender() {}
+tcp_sender::~tcp_sender() {}
 
-void TCP_Sender::set_debug(const bool enable_debug) {
+void tcp_sender::set_debug(const bool enable_debug) {
     fDebug = enable_debug;
     tcp_send.set_debug(enable_debug);
 }
 
-void TCP_Sender::set_debug(bool enable_debug, bool enable_signal_debug) {
+void tcp_sender::set_debug(bool enable_debug, bool enable_signal_debug) {
     fDebug = enable_debug;
     tcp_send.set_debug(enable_signal_debug);
 }
 
-void TCP_Sender::set_trace(const bool enable_trace) { fTrace = enable_trace; }
+void tcp_sender::set_trace(const bool enable_trace) { fTrace = enable_trace; }
 
-void TCP_Sender::set_label(int label) { fLabel = label; }
+void tcp_sender::set_label(int label) { fLabel = label; }
 
-void TCP_Sender::setup() {
+void tcp_sender::setup() {
     fSndUna = 0;
     fSndNxt = 0;
     fSndMax = 0;
@@ -340,7 +340,7 @@ void TCP_Sender::setup() {
     // timers
     fBackoff = 1;
     fPendingBackoffReset = false;
-    fLastSendTime = Event_Queue::now();
+    fLastSendTime = event_queue::now();
 
     // RTT measurement
     fTimUna = 0;
@@ -399,7 +399,7 @@ void TCP_Sender::setup() {
     RTTsample_index = 1;
 }
 
-std::string TCP_Sender::GenerateFilename() {
+std::string tcp_sender::generate_filename() {
     time_t rawtime;
 #ifndef _MSC_VER
     struct tm* timeinfo;
@@ -417,22 +417,22 @@ std::string TCP_Sender::GenerateFilename() {
     return filename_stream.str();
 }
 
-void TCP_Sender::release(std::string file) {
+void tcp_sender::release(std::string file) {
     std::string filename;
     fSessionId++;
 
-    fRtxTimer.Reset();
-    fSWSATimer.Reset();
+    fRtxTimer.reset();
+    fSWSATimer.reset();
 
     if (fTrace) {
-        if (file == "") { filename = GenerateFilename(); }
+        if (file == "") { filename = generate_filename(); }
         else { filename = file; }
 
         save_trace(filename);
     }
 }
 
-void TCP_Sender::InitStatistics() {
+void tcp_sender::init_statistics() {
     fNumberOfTimeouts = 0;
     fNumberOfIdleTimeouts = 0;
     fNumberOfFastRetransmits = 0;
@@ -440,56 +440,56 @@ void TCP_Sender::InitStatistics() {
     fNumberOfReceivedACKs = 0;
 }
 
-void TCP_Sender::StopTransientPhase() { InitStatistics(); }
+void tcp_sender::stop_transient_phase() { init_statistics(); }
 
-void TCP_Sender::HandleUserMessageIndication(itpp::Packet* user_data_p) {
+void tcp_sender::handle_user_message_indication(itpp::packet* user_data_p) {
     if (fDebug) {
         std::cout << "TCP_Sender::HandleUserMessageIndication"
                   << " byte_size=" << user_data_p->bit_size() / 8 << " ptr=" << user_data_p
-                  << " time=" << Event_Queue::now() << std::endl;
+                  << " time=" << event_queue::now() << std::endl;
     }
 
     SocketWriteQueue.push(user_data_p);
 
-    SendNewData(); // will call GetMessage (via GetNextSegmentSize)
+    send_new_data(); // will call GetMessage (via GetNextSegmentSize)
                    // if new data can be sent
 }
 
-void TCP_Sender::ReceiveMessageFromNet(itpp::Packet* msg) {
-    TCP_Packet& packet = (TCP_Packet&)*msg;
+void tcp_sender::receive_message_from_net(itpp::packet* msg) {
+    tcp_packet& packet = (tcp_packet&)*msg;
 
     if (fDebug) {
         std::cout << "TCP_Sender::ReceiveMessageFromNet"
                   << " byte_size=" << msg->bit_size() / 8 << " ptr=" << msg
-                  << " time=" << Event_Queue::now() << std::endl;
+                  << " time=" << event_queue::now() << std::endl;
     }
 
     if ((packet.get_session_id() == fSessionId) && // ACK of current session
-        (packet.get_ACK() >= fSndUna)) {           // ACK is OK
-        HandleACK(packet);
+        (packet.get_ack() >= fSndUna)) {           // ACK is OK
+        handle_ack(packet);
     }
 
     delete &packet;
 }
 
-void TCP_Sender::HandleACK(TCP_Packet& msg) {
-    it_assert(msg.get_ACK() <= fSndMax, "TCP_Sender::HandleACK, received ACK > SndMax at ");
+void tcp_sender::handle_ack(tcp_packet& msg) {
+    it_assert(msg.get_ack() <= fSndMax, "TCP_Sender::HandleACK, received ACK > SndMax at ");
 
     fNumberOfReceivedACKs++;
 
-    if (fTrace) { TraceACKedSeqNo(msg.get_ACK()); }
+    if (fTrace) { trace_ac_ked_seq_no(msg.get_ack()); }
 
     if (fDebug) {
         std::cout << "sender " << fLabel << ": "
                   << "receive ACK: "
-                  << " t = " << Event_Queue::now() << ", " << msg << std::endl;
+                  << " t = " << event_queue::now() << ", " << msg << std::endl;
     }
 
     // update receiver advertised window size
     fRecWnd = msg.get_wnd();
     fMaxRecWnd = max(fRecWnd, fMaxRecWnd);
 
-    if (msg.get_ACK() == fSndUna) { // duplicate ACK
+    if (msg.get_ack() == fSndUna) { // duplicate ACK
 
         bool ignoreDupACK = (fSndMax == fSndUna); // no outstanding data
 
@@ -514,7 +514,7 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
 
                 fRecoveryDupACK = fSndMax;
 
-                ReduceSSThresh(); // halve ssthresh (in most cases)
+                reduce_ss_thresh(); // halve ssthresh (in most cases)
 
                 if ((fTCPVersion == kReno) || (fTCPVersion == kNewReno)) { fCWnd = fSSThresh; }
                 else if (fTCPVersion == kTahoe) { fCWnd = fMSS; }
@@ -529,7 +529,7 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
                     }
                 }
 
-                UnaRetransmit(); // initiate retransmission
+                una_retransmit(); // initiate retransmission
             }
             else if (fDupACKCnt > fDupACKThreshold) {
                 if (fTCPVersion == kReno || fTCPVersion == kNewReno) {
@@ -542,15 +542,15 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
         }
     }
     else {                                   // new ACK
-        Sequence_Number oldSndUna = fSndUna; // required for NewReno partial ACK
-        fSndUna = msg.get_ACK();
+        sequence_number oldSndUna = fSndUna; // required for NewReno partial ACK
+        fSndUna = msg.get_ack();
         fSndNxt = max(fSndNxt, fSndUna); // required in case of "Go-Back-N"
 
         // reset retransmission timer
 
-        if ((fSndUna > fTimUna) && fRtxTimer.IsPending()) {
+        if ((fSndUna > fTimUna) && fRtxTimer.is_pending()) {
             // seq. no. for which rtx timer is running has been received
-            fRtxTimer.Reset();
+            fRtxTimer.reset();
         }
 
         // backoff reset
@@ -571,7 +571,7 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
         // RTT measurement
 
         if ((fSndUna > fRTTMByte) && fRTTMPending) {
-            UpdateRTTVariables(Event_Queue::now() - fRTTMStartTime);
+            update_rtt_variables(event_queue::now() - fRTTMStartTime);
             fRTTMPending = false;
         }
 
@@ -582,9 +582,9 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
             if (fTCPVersion == kNewReno && fSndUna < fRecoveryDupACK) {
                 // New Reno partial ACK handling
                 if (fRenoConservation) { fCWnd = max(fMSS, fCWnd - (fSndUna - oldSndUna) + fMSS); }
-                UnaRetransmit(); // start retransmit immediately
+                una_retransmit(); // start retransmit immediately
             }
-            else { FinishFastRecovery(); }
+            else { finish_fast_recovery(); }
         }
         else {
             // no fast recovery
@@ -601,13 +601,13 @@ void TCP_Sender::HandleACK(TCP_Packet& msg) {
         }
     } // new ACK
 
-    SendNewData(); // try to send new data (even in the case that a retransmit
+    send_new_data(); // try to send new data (even in the case that a retransmit
     // had to be performed)
 
-    if (fTrace) { TraceCWnd(); }
+    if (fTrace) { trace_c_wnd(); }
 }
 
-void TCP_Sender::SendNewData(bool skipSWSA) {
+void tcp_sender::send_new_data(bool skipSWSA) {
     unsigned nextSegmentSize;
 
     it_assert(
@@ -615,16 +615,16 @@ void TCP_Sender::SendNewData(bool skipSWSA) {
         "TCP_Sender::SendNewData, SndUna > SndNxt in sender " + to_str(fLabel) + "!"
     );
 
-    if (fRestartAfterIdle) { IdleCheck(); }
+    if (fRestartAfterIdle) { idle_check(); }
 
     bool sillyWindowAvoidanceFailed = false;
 
-    while (!sillyWindowAvoidanceFailed && ((nextSegmentSize = GetNextSegmentSize(fSndNxt)) > 0)) {
+    while (!sillyWindowAvoidanceFailed && ((nextSegmentSize = get_next_segment_size(fSndNxt)) > 0)) {
         // there is new data to send and window is large enough
 
         // SWSA and Nagle (RFC 1122): assume PUSH to be set
         unsigned queuedUnsent = fUserNxt - fSndNxt;
-        unsigned usableWindow = max(0, (fSndUna + SendWindow()) - fSndNxt);
+        unsigned usableWindow = max(0, (fSndUna + send_window()) - fSndNxt);
 
         if (((unsigned)min(queuedUnsent, usableWindow) >= fMSS)
             || ((!fNagle || (fSndUna == fSndNxt))
@@ -633,8 +633,8 @@ void TCP_Sender::SendNewData(bool skipSWSA) {
             || skipSWSA) {
             // Silly Window Syndrome Avoidance (SWSA) and Nagle passed
 
-            TCP_Segment nextSegment(fSndNxt, fSndNxt + nextSegmentSize);
-            TCP_Packet& msg = *new TCP_Packet();
+            tcp_segment nextSegment(fSndNxt, fSndNxt + nextSegmentSize);
+            tcp_packet& msg = *new tcp_packet();
 
             msg.set_segment(nextSegment);
             msg.set_session_id(fSessionId);
@@ -647,14 +647,14 @@ void TCP_Sender::SendNewData(bool skipSWSA) {
                           << " nextSegmentSize=" << nextSegmentSize
                           << " fTCPIPHeaderLength=" << fTCPIPHeaderLength
                           << " byte_size=" << msg.bit_size() / 8 << " ptr=" << &msg
-                          << " time=" << Event_Queue::now() << std::endl;
+                          << " time=" << event_queue::now() << std::endl;
             }
 
             // no RTT measurement for retransmitted segments
             // changes on Dec. 13. 2002 (Ga, Bo, Scharf)
 
             if (!fRTTMPending && fSndNxt >= fSndMax) { // ##Bo##
-                fRTTMStartTime = Event_Queue::now();
+                fRTTMStartTime = event_queue::now();
                 fRTTMByte = nextSegment.begin();
                 fRTTMPending = true;
             }
@@ -664,28 +664,28 @@ void TCP_Sender::SendNewData(bool skipSWSA) {
 
             // reset SWSA timer if necessary
             if (skipSWSA) { skipSWSA = false; }
-            else if (fSWSATimer.IsPending()) { fSWSATimer.Reset(); }
+            else if (fSWSATimer.is_pending()) { fSWSATimer.reset(); }
 
             // set rtx timer if necessary
-            if (!fRtxTimer.IsPending()) { SetRtxTimer(); }
+            if (!fRtxTimer.is_pending()) { set_rtx_timer(); }
 
             if (fDebug) {
                 msg.set_info(fSSThresh, fRecWnd, fCWnd, fRTTEstimate, fSndUna, fSndNxt, false);
                 std::cout << "sender " << fLabel << ": send new data: "
-                          << " t = " << Event_Queue::now() << ", " << msg << std::endl;
+                          << " t = " << event_queue::now() << ", " << msg << std::endl;
             }
 
-            SendMsg(msg);
+            send_msg(msg);
         }
         else {
             sillyWindowAvoidanceFailed = true;
             // set SWSA timer
-            if (!fSWSATimer.IsPending()) { fSWSATimer.Set(fSWSATimerValue); }
+            if (!fSWSATimer.is_pending()) { fSWSATimer.set(fSWSATimerValue); }
         }
     }
 
     // set timers in case that no new data could have been sent
-    if (!fRtxTimer.IsPending()) {
+    if (!fRtxTimer.is_pending()) {
         if (fSndMax > fSndUna) { // there is outstanding data
             if (!fImmediateBackoffReset && fPendingBackoffReset) {
                 // backoff is reset if no new data could have been sent since last
@@ -697,18 +697,18 @@ void TCP_Sender::SendNewData(bool skipSWSA) {
                 fBackoff = 1;
                 fPendingBackoffReset = false;
             }
-            SetRtxTimer();
+            set_rtx_timer();
         }
     }
 }
 
-void TCP_Sender::UnaRetransmit() {
+void tcp_sender::una_retransmit() {
     // resend after timeout or fast retransmit
-    unsigned nextSegmentSize = GetNextSegmentSize(fSndUna);
+    unsigned nextSegmentSize = get_next_segment_size(fSndUna);
 
     if (nextSegmentSize > 0) {
-        TCP_Segment nextSegment(fSndUna, fSndUna + nextSegmentSize);
-        TCP_Packet& msg = *new TCP_Packet();
+        tcp_segment nextSegment(fSndUna, fSndUna + nextSegmentSize);
+        tcp_packet& msg = *new tcp_packet();
         msg.set_segment(nextSegment);
         msg.set_session_id(fSessionId);
         msg.set_destination_port(fLabel); // The dest and src port are set to the same
@@ -724,24 +724,24 @@ void TCP_Sender::UnaRetransmit() {
         // one round
         if (fKarn && (nextSegment.begin() <= fRTTMByte) && fRTTMPending) { fRTTMPending = false; }
 
-        SetRtxTimer();
+        set_rtx_timer();
 
         if (fDebug) {
             msg.set_info(fSSThresh, fRecWnd, fCWnd, fRTTEstimate, fSndUna, fSndNxt, true);
             std::cout << "sender " << fLabel;
             if (fDupACKCnt >= fDupACKThreshold) { std::cout << ": fast rtx: "; }
             else { std::cout << ": TO rtx: "; }
-            std::cout << " t = " << Event_Queue::now() << ", " << msg << std::endl;
+            std::cout << " t = " << event_queue::now() << ", " << msg << std::endl;
         }
 
-        SendMsg(msg);
+        send_msg(msg);
     }
     else {
         // throw(UL_CException("TCP_Sender::UnaRetransmit", "no bytes to send"));
     }
 }
 
-void TCP_Sender::FinishFastRecovery() {
+void tcp_sender::finish_fast_recovery() {
     if (fTCPVersion == kTahoe) { fDupACKCnt = 0; }
     else if (fTCPVersion == kReno) {
         // Reno fast recovery
@@ -759,7 +759,7 @@ void TCP_Sender::FinishFastRecovery() {
     }
 }
 
-void TCP_Sender::ReduceSSThresh() {
+void tcp_sender::reduce_ss_thresh() {
     if (fCarefulSSThreshReduction) {
         // If Reno conservation is enabled the amount of
         // outstanding data ("flight size") might be rather large
@@ -778,39 +778,39 @@ void TCP_Sender::ReduceSSThresh() {
         "TCP_Sender::HandleACK, internal error: SndSSThresh is > MaxCWnd"
     );
 
-    if (fTrace) { TraceSSThresh(); }
+    if (fTrace) { trace_ss_thresh(); }
 }
 
-void TCP_Sender::SendMsg(TCP_Packet& msg) {
-    if (fTrace) { TraceSentSeqNo(msg.get_segment().end()); }
+void tcp_sender::send_msg(tcp_packet& msg) {
+    if (fTrace) { trace_sent_seq_no(msg.get_segment().end()); }
 
     if (fRestartAfterIdle) {
-        fLastSendTime = Event_Queue::now(); // needed for idle detection
+        fLastSendTime = event_queue::now(); // needed for idle detection
     }
 
     tcp_send(&msg);
 }
 
-void TCP_Sender::IdleCheck() {
+void tcp_sender::idle_check() {
     // idle detection according to Jacobson, SIGCOMM, 1988:
     // sender is currently idle and nothing has been send since RTO
 
-    if (fSndMax == fSndUna && Event_Queue::now() - fLastSendTime > CalcRTOValue()) {
+    if (fSndMax == fSndUna && event_queue::now() - fLastSendTime > calc_rto_value()) {
         fCWnd = fInitialCWnd; // see RFC2581
 
         fNumberOfIdleTimeouts++;
 
-        if (fTrace) { TraceCWnd(); }
+        if (fTrace) { trace_c_wnd(); }
 
         if (fDebug) {
             std::cout << "sender " << fLabel << ": idle timeout: "
-                      << "t = " << Event_Queue::now() << ", SndNxt = " << fSndNxt
+                      << "t = " << event_queue::now() << ", SndNxt = " << fSndNxt
                       << ", SndUna = " << fSndUna << ", Backoff = " << fBackoff << std::endl;
         }
     }
 }
 
-void TCP_Sender::HandleRtxTimeout(Ttype) {
+void tcp_sender::handle_rtx_timeout(Ttype) {
     fNumberOfTimeouts++;
 
     // update backoff
@@ -818,14 +818,14 @@ void TCP_Sender::HandleRtxTimeout(Ttype) {
     if (!fImmediateBackoffReset) { fPendingBackoffReset = false; }
 
     if (fDupACKCnt >= fDupACKThreshold) {
-        FinishFastRecovery(); // reset dup ACK cnt and CWnd
+        finish_fast_recovery(); // reset dup ACK cnt and CWnd
     }
     else if (fDupACKCnt > 0) {
         fDupACKCnt = 0; // don't allow dupack action during TO recovery
     }
 
     // update CWnd and SSThresh
-    ReduceSSThresh(); // halve ssthresh (in most cases)
+    reduce_ss_thresh(); // halve ssthresh (in most cases)
     fCWnd = fMSS;     // not initial CWnd, see RFC 2581
 
     it_assert(
@@ -843,41 +843,41 @@ void TCP_Sender::HandleRtxTimeout(Ttype) {
 
     if (fDebug) {
         std::cout << "sender " << fLabel << ": rtx timeout: "
-                  << "t = " << Event_Queue::now() << ", SndNxt = " << fSndNxt
+                  << "t = " << event_queue::now() << ", SndNxt = " << fSndNxt
                   << ", SndUna = " << fSndUna << std::endl;
     }
 
-    if (fTrace) { TraceCWnd(); }
+    if (fTrace) { trace_c_wnd(); }
 
-    UnaRetransmit(); // initiate retransmission
+    una_retransmit(); // initiate retransmission
 }
 
-void TCP_Sender::HandleSWSATimeout(Ttype) { SendNewData(true); }
+void tcp_sender::handle_swsa_timeout(Ttype) { send_new_data(true); }
 
-unsigned TCP_Sender::GetNextSegmentSize(const Sequence_Number& begin) {
+unsigned tcp_sender::get_next_segment_size(const sequence_number& begin) {
     // try to get new user messages if available and necessary
     while ((fUserNxt < begin + fMSS) && (!SocketWriteQueue.empty())) {
-        itpp::Packet* packet_p = SocketWriteQueue.front();
+        itpp::packet* packet_p = SocketWriteQueue.front();
         SocketWriteQueue.pop();
         fUserNxt += (unsigned)packet_p->bit_size() / 8;
         delete packet_p;
     }
 
-    Sequence_Number end = min(min(fUserNxt, begin + fMSS), fSndUna + SendWindow());
+    sequence_number end = min(min(fUserNxt, begin + fMSS), fSndUna + send_window());
 
     if (fDebug) {
         std::cout << "TCP_Sender::GetNextSegmentSize,"
                   << " fUserNxt=" << fUserNxt << " begin_seq_num=" << begin << " fMSS=" << fMSS
-                  << " fSndUna=" << fSndUna << " SendWindow()=" << SendWindow()
-                  << " end_seq_num=" << end << " time=" << Event_Queue::now() << std::endl;
+                  << " fSndUna=" << fSndUna << " SendWindow()=" << send_window()
+                  << " end_seq_num=" << end << " time=" << event_queue::now() << std::endl;
     }
 
     return max(0, end - begin);
 }
 
-unsigned TCP_Sender::SendWindow() const { return min(fRecWnd, min(fMaxCWnd, fCWnd)); }
+unsigned tcp_sender::send_window() const { return min(fRecWnd, min(fMaxCWnd, fCWnd)); }
 
-double TCP_Sender::CalcRTOValue() const {
+double tcp_sender::calc_rto_value() const {
     static const double factor = 1 + 1e-8;
     // to avoid "simultaneous" TO/receive ACK events in case of const. RTT
 
@@ -888,18 +888,18 @@ double TCP_Sender::CalcRTOValue() const {
     return rto;
 }
 
-void TCP_Sender::SetRtxTimer() {
-    double rto = CalcRTOValue();
-    fRtxTimer.Set(rto);
+void tcp_sender::set_rtx_timer() {
+    double rto = calc_rto_value();
+    fRtxTimer.set(rto);
     fTimUna = fSndUna;
     if (fDebug) {
         std::cout << "sender " << fLabel << ": set rtx timer: "
-                  << "t = " << Event_Queue::now() << ", RTO = " << rto << ", Backoff = " << fBackoff
+                  << "t = " << event_queue::now() << ", RTO = " << rto << ", Backoff = " << fBackoff
                   << ", TimUna = " << fTimUna << std::endl;
     }
 }
 
-void TCP_Sender::UpdateRTTVariables(double sampleRTT) {
+void tcp_sender::update_rtt_variables(double sampleRTT) {
     if (fSRTT == 0) {
         fSRTT = sampleRTT;
         fRTTVar = sampleRTT / 2;
@@ -912,15 +912,15 @@ void TCP_Sender::UpdateRTTVariables(double sampleRTT) {
 
     fRTTEstimate = round(fSRTT + 4 * fRTTVar, fTimerGranularity);
 
-    if (fTrace) { TraceRTTVariables(sampleRTT); }
+    if (fTrace) { trace_rtt_variables(sampleRTT); }
 
     fNumberOfRTTMeasurements++;
 }
 
-void TCP_Sender::TraceRTTVariables(double sampleRTT) {
+void tcp_sender::trace_rtt_variables(double sampleRTT) {
     if (fDebug) {
         std::cout << "sender " << fLabel << ": RTT update: "
-                  << "t = " << Event_Queue::now() << ", sample = " << sampleRTT
+                  << "t = " << event_queue::now() << ", sample = " << sampleRTT
                   << ", SRTT = " << fSRTT << ", RTTVar = " << fRTTVar
                   << ", RTTEstimate = " << fRTTEstimate << std::endl;
     }
@@ -930,7 +930,7 @@ void TCP_Sender::TraceRTTVariables(double sampleRTT) {
         RTTsample_val.set_size(2 * RTTsample_val.size(), true);
     }
     RTTsample_val(RTTsample_index) = sampleRTT;
-    RTTsample_time(RTTsample_index) = Event_Queue::now();
+    RTTsample_time(RTTsample_index) = event_queue::now();
     RTTsample_index++;
 
     if (RTTEstimate_index >= RTTEstimate_time.size()) {
@@ -938,13 +938,13 @@ void TCP_Sender::TraceRTTVariables(double sampleRTT) {
         RTTEstimate_val.set_size(2 * RTTEstimate_val.size(), true);
     }
     RTTEstimate_val(RTTEstimate_index) = fRTTEstimate;
-    RTTEstimate_time(RTTEstimate_index) = Event_Queue::now();
+    RTTEstimate_time(RTTEstimate_index) = event_queue::now();
     RTTEstimate_index++;
 }
 
-void TCP_Sender::TraceCWnd() {
+void tcp_sender::trace_c_wnd() {
     if (fDebug) {
-        std::cout << "sender " << fLabel << " t = " << Event_Queue::now() << " cwnd = " << fCWnd
+        std::cout << "sender " << fLabel << " t = " << event_queue::now() << " cwnd = " << fCWnd
                   << std::endl;
     }
     if (CWnd_index >= CWnd_time.size()) {
@@ -952,13 +952,13 @@ void TCP_Sender::TraceCWnd() {
         CWnd_val.set_size(2 * CWnd_val.size(), true);
     }
     CWnd_val(CWnd_index) = fCWnd;
-    CWnd_time(CWnd_index) = Event_Queue::now();
+    CWnd_time(CWnd_index) = event_queue::now();
     CWnd_index++;
 }
 
-void TCP_Sender::TraceSSThresh() {
+void tcp_sender::trace_ss_thresh() {
     if (fDebug) {
-        std::cout << "sender " << fLabel << " t = " << Event_Queue::now() << " cwnd = " << fSSThresh
+        std::cout << "sender " << fLabel << " t = " << event_queue::now() << " cwnd = " << fSSThresh
                   << std::endl;
     }
     if (SSThresh_index >= SSThresh_time.size()) {
@@ -966,14 +966,14 @@ void TCP_Sender::TraceSSThresh() {
         SSThresh_val.set_size(2 * SSThresh_val.size(), true);
     }
     SSThresh_val(SSThresh_index) = fSSThresh;
-    SSThresh_time(SSThresh_index) = Event_Queue::now();
+    SSThresh_time(SSThresh_index) = event_queue::now();
     SSThresh_index++;
 }
 
-void TCP_Sender::TraceSentSeqNo(const Sequence_Number sn) {
+void tcp_sender::trace_sent_seq_no(const sequence_number sn) {
     ////   UL_TEST_MAGIC;
     if (fDebug) {
-        std::cout << "sender " << fLabel << " t = " << Event_Queue::now() << " sent = " << sn
+        std::cout << "sender " << fLabel << " t = " << event_queue::now() << " sent = " << sn
                   << std::endl;
     }
     if (sent_seq_num_index >= sent_seq_num_time.size()) {
@@ -981,13 +981,13 @@ void TCP_Sender::TraceSentSeqNo(const Sequence_Number sn) {
         sent_seq_num_val.set_size(2 * sent_seq_num_val.size(), true);
     }
     sent_seq_num_val(sent_seq_num_index) = sn.value();
-    sent_seq_num_time(sent_seq_num_index) = Event_Queue::now();
+    sent_seq_num_time(sent_seq_num_index) = event_queue::now();
     sent_seq_num_index++;
 }
 
-void TCP_Sender::TraceACKedSeqNo(const Sequence_Number sn) {
+void tcp_sender::trace_ac_ked_seq_no(const sequence_number sn) {
     if (fDebug) {
-        std::cout << "sender " << fLabel << " t = " << Event_Queue::now() << " ACK = " << sn
+        std::cout << "sender " << fLabel << " t = " << event_queue::now() << " ACK = " << sn
                   << std::endl;
     }
 
@@ -996,11 +996,11 @@ void TCP_Sender::TraceACKedSeqNo(const Sequence_Number sn) {
         sender_recv_ack_seq_num_val.set_size(2 * sender_recv_ack_seq_num_val.size(), true);
     }
     sender_recv_ack_seq_num_val(sender_recv_ack_seq_num_index) = sn.value();
-    sender_recv_ack_seq_num_time(sender_recv_ack_seq_num_index) = Event_Queue::now();
+    sender_recv_ack_seq_num_time(sender_recv_ack_seq_num_index) = event_queue::now();
     sender_recv_ack_seq_num_index++;
 }
 
-void TCP_Sender::save_trace(std::string filename) {
+void tcp_sender::save_trace(std::string filename) {
     CWnd_val.set_size(CWnd_index, true);
     CWnd_time.set_size(CWnd_index, true);
 
@@ -1078,14 +1078,14 @@ void TCP_Sender::save_trace(std::string filename) {
     ff2.close();
 }
 
-void TCP_Sender::print_item(std::ostream&, const std::string& keyword) {
+void tcp_sender::print_item(std::ostream&, const std::string& keyword) {
     if (keyword == "Label") { std::cout << fLabel; }
     else if (keyword == "CWnd") { std::cout << fCWnd; }
     else if (keyword == "SSThresh") { std::cout << fSSThresh; }
     else if (keyword == "SRTT") { std::cout << fSRTT; }
     else if (keyword == "RTTvar") { std::cout << fRTTVar; }
     else if (keyword == "Backoff") { std::cout << fBackoff; }
-    else if (keyword == "RTO") { std::cout << CalcRTOValue(); }
+    else if (keyword == "RTO") { std::cout << calc_rto_value(); }
     else if (keyword == "NoOfFastRets") { std::cout << fNumberOfFastRetransmits; }
     else if (keyword == "NoOfRetTOs") { std::cout << fNumberOfTimeouts; }
     else if (keyword == "NoOfIdleTOs") { std::cout << fNumberOfIdleTimeouts; }
@@ -1095,21 +1095,21 @@ void TCP_Sender::print_item(std::ostream&, const std::string& keyword) {
 }
 
 // -------------------- TCP_Receiver_Buffer ----------------------------------------
-TCP_Receiver_Buffer::TCP_Receiver_Buffer()
+tcp_receiver_buffer::tcp_receiver_buffer()
     : fFirstByte() {}
 
-TCP_Receiver_Buffer::TCP_Receiver_Buffer(const TCP_Receiver_Buffer& rhs)
+tcp_receiver_buffer::tcp_receiver_buffer(const tcp_receiver_buffer& rhs)
     : fFirstByte(rhs.fFirstByte)
     , fBufList(rhs.fBufList) {}
 
-void TCP_Receiver_Buffer::reset() {
+void tcp_receiver_buffer::reset() {
     fBufList.clear();
     fFirstByte = 0;
 }
 
-TCP_Receiver_Buffer::~TCP_Receiver_Buffer() {}
+tcp_receiver_buffer::~tcp_receiver_buffer() {}
 
-void TCP_Receiver_Buffer::write(TCP_Segment newBlock) {
+void tcp_receiver_buffer::write(tcp_segment newBlock) {
     // error cases
     it_assert(newBlock.begin() <= newBlock.end(), "TCP_Receiver_Buffer::Write, no valid segment");
 
@@ -1132,14 +1132,14 @@ void TCP_Receiver_Buffer::write(TCP_Segment newBlock) {
     else {
         // skip list entries if beginning of newBlock > end of current one
         // (search for correct list position)
-        std::list<TCP_Segment>::iterator iter;
+        std::list<tcp_segment>::iterator iter;
         iter = fBufList.begin();
         while (newBlock.begin() > iter->end()) {
             iter++;
             it_assert(iter != fBufList.end(), "TCP_Receiver_Buffer::Write, internal error");
         }
 
-        TCP_Segment& exBlock = *iter;
+        tcp_segment& exBlock = *iter;
 
         if (exBlock.can_be_combined(newBlock)) {
             // overlapping or contiguous blocks -> combine
@@ -1170,7 +1170,7 @@ void TCP_Receiver_Buffer::write(TCP_Segment newBlock) {
 // to be less than or equal to the size of the first block stored. This
 // mean the caller of Read should first check how much data is available
 // by calling FirstBlockSize.
-void TCP_Receiver_Buffer::read(unsigned noOfBytes) {
+void tcp_receiver_buffer::read(unsigned noOfBytes) {
     it_assert(first_block_size() > 0, "TCP_Receiver_Buffer::Read,  No block to read");
     it_assert(
         noOfBytes <= first_block_size(),
@@ -1193,14 +1193,14 @@ void TCP_Receiver_Buffer::read(unsigned noOfBytes) {
 
 // FirstBlockSize returns the size of the first block stored in the
 // buffer or 0 if the buffer is empty
-unsigned TCP_Receiver_Buffer::first_block_size() const {
+unsigned tcp_receiver_buffer::first_block_size() const {
     if (!fBufList.empty() && (fBufList.front().begin() == fFirstByte)) {
         return fBufList.front().length();
     }
     else { return 0; }
 }
 
-std::ostream& TCP_Receiver_Buffer::info(std::ostream& os, int detail) const {
+std::ostream& tcp_receiver_buffer::info(std::ostream& os, int detail) const {
     os << "receiver buffer information" << std::endl
        << "number of blocks: " << fBufList.size() << std::endl
        << "first byte stored: " << fFirstByte << std::endl
@@ -1210,9 +1210,9 @@ std::ostream& TCP_Receiver_Buffer::info(std::ostream& os, int detail) const {
     if (detail > 0) {
         os << "segments in receiver buffer:" << std::endl;
 
-        typedef std::list<TCP_Segment>::const_iterator LI;
+        typedef std::list<tcp_segment>::const_iterator LI;
         for (LI i = fBufList.begin(); i != fBufList.end(); ++i) {
-            const TCP_Segment& block = *i;
+            const tcp_segment& block = *i;
             os << ". segment: " << block << std::endl;
         }
     }
@@ -1221,7 +1221,7 @@ std::ostream& TCP_Receiver_Buffer::info(std::ostream& os, int detail) const {
 }
 
 // -------------------- TCP_Receiver ----------------------------------------
-TCP_Receiver::TCP_Receiver(int label)
+tcp_receiver::tcp_receiver(int label)
     : fReceiverBuffer()
     , fLabel(label)
     , fTCPIPHeaderLength(TCP_HEADERLENGTH)
@@ -1241,11 +1241,11 @@ TCP_Receiver::TCP_Receiver(int label)
     , fTrace(false)
     , fDebug(false)
     , fSessionId(0)
-    , fDelayedACKTimer(*this, &TCP_Receiver::DelayedACKHandler)
-    , fPeriodicACKTimer(*this, &TCP_Receiver::PeriodicACKHandler)
-    , fACKSchedulingTimer(*this, &TCP_Receiver::SendACKMessage)
+    , fDelayedACKTimer(*this, &tcp_receiver::delayed_ack_handler)
+    , fPeriodicACKTimer(*this, &tcp_receiver::periodic_ack_handler)
+    , fACKSchedulingTimer(*this, &tcp_receiver::send_ack_message)
     , fWaitingACKMsg(0)
-    , fUserBlockProcTimer(*this, &TCP_Receiver::HandleEndOfProcessing) {
+    , fUserBlockProcTimer(*this, &tcp_receiver::handle_end_of_processing) {
     fUserMessage = NULL;
 
     if (!fACKOnBufferRead && !fACKOnBufferWrite) {
@@ -1255,38 +1255,38 @@ TCP_Receiver::TCP_Receiver(int label)
 
     setup();
 
-    tcp_receive.forward(this, &TCP_Receiver::ReceiveMessageFromNet);
+    tcp_receive.forward(this, &tcp_receiver::receive_message_from_net);
     tcp_receive.set_name("TCP Receive");
     tcp_send_ack.set_name("TCP send ACK");
     tcp_new_data.set_name("TCP New Data");
-    tcp_release.forward(this, &TCP_Receiver::release);
+    tcp_release.forward(this, &tcp_receiver::release);
     tcp_release.set_name("TCP Release");
 }
 
-TCP_Receiver::~TCP_Receiver() {
+tcp_receiver::~tcp_receiver() {
     delete fWaitingACKMsg;
     delete fUserMessage;
 }
 
-void TCP_Receiver::set_debug(const bool enable_debug) {
+void tcp_receiver::set_debug(const bool enable_debug) {
     fDebug = enable_debug;
     tcp_send_ack.set_debug(enable_debug);
     tcp_new_data.set_debug();
 }
 
-void TCP_Receiver::set_debug(bool enable_debug, bool enable_signal_debug) {
+void tcp_receiver::set_debug(bool enable_debug, bool enable_signal_debug) {
     fDebug = enable_debug;
     tcp_send_ack.set_debug(enable_signal_debug);
     tcp_new_data.set_debug();
 }
 
-void TCP_Receiver::set_trace(const bool enable_trace) { fTrace = enable_trace; }
+void tcp_receiver::set_trace(const bool enable_trace) { fTrace = enable_trace; }
 
-void TCP_Receiver::setup() {
+void tcp_receiver::setup() {
     fAdvRcvWnd = 0;
     fAdvRcvNxt = 0;
 
-    if (fSendPeriodicACKs) { fPeriodicACKTimer.Set(fPeriodicACKInterval); }
+    if (fSendPeriodicACKs) { fPeriodicACKTimer.set(fPeriodicACKInterval); }
 
     fReceiverBuffer.reset();
 
@@ -1299,7 +1299,7 @@ void TCP_Receiver::setup() {
     received_seq_num_index = 1;
 }
 
-std::string TCP_Receiver::GenerateFilename() {
+std::string tcp_receiver::generate_filename() {
     time_t rawtime;
 #ifndef _MSC_VER
     struct tm* timeinfo;
@@ -1317,7 +1317,7 @@ std::string TCP_Receiver::GenerateFilename() {
     return filename_stream.str();
 }
 
-void TCP_Receiver::release(std::string file) {
+void tcp_receiver::release(std::string file) {
     std::string filename;
     fSessionId++;
 
@@ -1330,23 +1330,23 @@ void TCP_Receiver::release(std::string file) {
         fUserMessage = 0;
     }
 
-    fUserBlockProcTimer.Reset();
-    fDelayedACKTimer.Reset();
-    fPeriodicACKTimer.Reset();
-    fACKSchedulingTimer.Reset();
+    fUserBlockProcTimer.reset();
+    fDelayedACKTimer.reset();
+    fPeriodicACKTimer.reset();
+    fACKSchedulingTimer.reset();
 
     if (fTrace) {
-        if (file == "") { filename = GenerateFilename(); }
+        if (file == "") { filename = generate_filename(); }
         else { filename = file; }
 
         save_trace(filename);
     }
 }
 
-void TCP_Receiver::ReceiveMessageFromNet(itpp::Packet* msg) {
-    TCP_Packet& packet = (TCP_Packet&)*msg;
+void tcp_receiver::receive_message_from_net(itpp::packet* msg) {
+    tcp_packet& packet = (tcp_packet&)*msg;
     if (packet.get_destination_port() == fLabel) {
-        if (packet.get_session_id() == fSessionId) { ReceiveDataPacket(packet); }
+        if (packet.get_session_id() == fSessionId) { receive_data_packet(packet); }
         else {
             it_warning("Received a TCP packet with wrong SessionId");
             std::cout << "TCP_Receiver::ReceiveMessageFromNet, "
@@ -1362,8 +1362,8 @@ void TCP_Receiver::ReceiveMessageFromNet(itpp::Packet* msg) {
     }
 }
 
-void TCP_Receiver::ReceiveDataPacket(TCP_Packet& msg) {
-    TCP_Segment segment = msg.get_segment();
+void tcp_receiver::receive_data_packet(tcp_packet& msg) {
+    tcp_segment segment = msg.get_segment();
 
     bool isOutOfOrder = (segment.begin() > fReceiverBuffer.next_expected())
                      || (segment.end() <= fReceiverBuffer.next_expected());
@@ -1371,12 +1371,12 @@ void TCP_Receiver::ReceiveDataPacket(TCP_Packet& msg) {
     if (fDebug) {
         std::cout << "TCP_Receiver::ReceiveDataPacket receiver: " << fLabel << ": "
                   << "receive msg: "
-                  << "t = " << Event_Queue::now()
+                  << "t = " << event_queue::now()
                   << ", next exp. = " << fReceiverBuffer.next_expected() << ", " << msg
                   << std::endl;
     }
 
-    if (fTrace) { TraceReceivedSeqNo(segment.end()); }
+    if (fTrace) { trace_received_seq_no(segment.end()); }
 
     it_assert(
         segment.end() <= fReceiverBuffer.first_byte() + fBufferSize,
@@ -1390,55 +1390,55 @@ void TCP_Receiver::ReceiveDataPacket(TCP_Packet& msg) {
     fReceiverBuffer.write(segment);
 
     if (isOutOfOrder) {
-        SendACK(true); // create dupack conditionless
+        send_ack(true); // create dupack conditionless
     }
     else {
-        if (fACKOnBufferWrite) { SendACK(false); }
-        IndicateUserMessage();
+        if (fACKOnBufferWrite) { send_ack(false); }
+        indicate_user_message();
     }
 
     delete &msg;
 }
 
-void TCP_Receiver::IndicateUserMessage() {
+void tcp_receiver::indicate_user_message() {
     if (fUserMessage == 0) {
         // receive a block
         unsigned noOfBytes = min(fReceiverBuffer.first_block_size(), fMaxUserBlockSize);
 
         if (fDebug) {
             std::cout << "TCP_Receiver::IndicateUserMessage  "
-                      << "t = " << Event_Queue::now() << " noOfBytes = " << noOfBytes
+                      << "t = " << event_queue::now() << " noOfBytes = " << noOfBytes
                       << " firstBlock = " << fReceiverBuffer.first_block_size() << std::endl;
         }
 
         if (noOfBytes >= fMinUserBlockSize) {
-            fUserMessage = new Packet();
+            fUserMessage = new packet();
             fUserMessage->set_bit_size(8 * noOfBytes);
-            fUserBlockProcTimer.Set(fUserBlockProcDelay);
+            fUserBlockProcTimer.set(fUserBlockProcDelay);
         }
     }
 }
 
-bool TCP_Receiver::is_user_message_available() {
+bool tcp_receiver::is_user_message_available() {
     if (fUserMessage != 0) { return true; }
 
     unsigned noOfBytes = min(fReceiverBuffer.first_block_size(), fMaxUserBlockSize);
 
     if (noOfBytes >= fMinUserBlockSize) {
-        fUserMessage = new Packet();
+        fUserMessage = new packet();
         fUserMessage->set_bit_size(8 * noOfBytes);
         return true;
     }
     else { return false; }
 }
 
-itpp::Packet& TCP_Receiver::get_user_message() {
+itpp::packet& tcp_receiver::get_user_message() {
     it_assert(fUserMessage != 0, "TCP_Receiver::GetUserMessage, no message available");
     if (fDebug) {
         std::cout << "TCP_Receiver::GetUserMessage  "
                   << "receiver: " << fLabel << ": "
                   << "read from buffer: "
-                  << "t = " << Event_Queue::now()
+                  << "t = " << event_queue::now()
                   << ", user msg length = " << (fUserMessage->bit_size() / 8)
                   << ", first byte = " << fReceiverBuffer.first_byte()
                   << ", first block size = " << fReceiverBuffer.first_block_size() << std::endl;
@@ -1446,44 +1446,44 @@ itpp::Packet& TCP_Receiver::get_user_message() {
 
     fReceiverBuffer.read(fUserMessage->bit_size() / 8);
     if (fACKOnBufferRead) {
-        SendACK(false); // send acknowledgement
+        send_ack(false); // send acknowledgement
     }
 
-    itpp::Packet& msg = *fUserMessage;
+    itpp::packet& msg = *fUserMessage;
     fUserMessage = 0;
 
-    if (fReceiverBuffer.first_block_size() > 0) { IndicateUserMessage(); }
+    if (fReceiverBuffer.first_block_size() > 0) { indicate_user_message(); }
 
     return msg;
 }
 
-void TCP_Receiver::HandleEndOfProcessing(Ttype) {
+void tcp_receiver::handle_end_of_processing(Ttype) {
     it_assert(fUserMessage != 0, "TCP_Receiver::HandleEndOfProcessing, no message available");
 
     tcp_new_data(fLabel);
 }
 
-void TCP_Receiver::DelayedACKHandler(Ttype) {
+void tcp_receiver::delayed_ack_handler(Ttype) {
     if (fDebug) {
         std::cout << "TCP_Receiver::DelayedACKHandler  "
                   << "receiver " << fLabel << ": delACK TO: "
-                  << "t = " << Event_Queue::now() << std::endl;
+                  << "t = " << event_queue::now() << std::endl;
     }
 
-    SendACK(true);
+    send_ack(true);
 }
 
-void TCP_Receiver::PeriodicACKHandler(Ttype) {
+void tcp_receiver::periodic_ack_handler(Ttype) {
     if (fDebug) {
         std::cout << "TCP_Receiver::PeriodicACKHandler"
                   << "receiver " << fLabel << ": periodicACK TO: "
-                  << "t = " << Event_Queue::now() << std::endl;
+                  << "t = " << event_queue::now() << std::endl;
     }
 
-    SendACK(true);
+    send_ack(true);
 }
 
-void TCP_Receiver::SendACK(bool sendConditionless) {
+void tcp_receiver::send_ack(bool sendConditionless) {
     // sendConditionless is set
     // ... if packet was received out of order or
     // ... if delayed ACK timer has expired
@@ -1521,30 +1521,30 @@ void TCP_Receiver::SendACK(bool sendConditionless) {
 
         fAdvRcvNxt = fReceiverBuffer.next_expected();
 
-        if (fSendPeriodicACKs && (!fStrictPeriodicACKs || !fPeriodicACKTimer.IsPending())) {
-            fPeriodicACKTimer.Set(fPeriodicACKInterval);
+        if (fSendPeriodicACKs && (!fStrictPeriodicACKs || !fPeriodicACKTimer.is_pending())) {
+            fPeriodicACKTimer.set(fPeriodicACKInterval);
         }
 
-        if (fDelayedACK && fDelayedACKTimer.IsPending()) { fDelayedACKTimer.Reset(); }
+        if (fDelayedACK && fDelayedACKTimer.is_pending()) { fDelayedACKTimer.reset(); }
 
-        ScheduleACKMessage();
+        schedule_ack_message();
     }
     else {
-        if (!fDelayedACKTimer.IsPending()) {
-            fDelayedACKTimer.Set(fACKDelayTime);
+        if (!fDelayedACKTimer.is_pending()) {
+            fDelayedACKTimer.set(fACKDelayTime);
             if (fDebug) {
                 std::cout << "TCP_Receiver::SendACK"
                           << "receiver " << fLabel << ": set delACK timer: "
-                          << "t = " << Event_Queue::now() << std::endl;
+                          << "t = " << event_queue::now() << std::endl;
             }
         }
     }
 }
 
-void TCP_Receiver::ScheduleACKMessage() {
-    if (fWaitingACKMsg == 0) { fWaitingACKMsg = new TCP_Packet; }
+void tcp_receiver::schedule_ack_message() {
+    if (fWaitingACKMsg == 0) { fWaitingACKMsg = new tcp_packet; }
 
-    fWaitingACKMsg->set_ACK(fAdvRcvNxt);
+    fWaitingACKMsg->set_ack(fAdvRcvNxt);
     fWaitingACKMsg->set_wnd(fAdvRcvWnd);
     fWaitingACKMsg->set_session_id(fSessionId);
     fWaitingACKMsg->set_destination_port(fLabel);
@@ -1552,18 +1552,18 @@ void TCP_Receiver::ScheduleACKMessage() {
     fWaitingACKMsg->set_bit_size(8 * fTCPIPHeaderLength);
 
     if (fACKSchedulingDelay > 0) {
-        if (!fACKSchedulingTimer.IsPending()) { fACKSchedulingTimer.Set(fACKSchedulingDelay); }
+        if (!fACKSchedulingTimer.is_pending()) { fACKSchedulingTimer.set(fACKSchedulingDelay); }
     }
-    else { SendACKMessage(Event_Queue::now()); }
+    else { send_ack_message(event_queue::now()); }
 }
 
-void TCP_Receiver::SendACKMessage(Ttype) {
+void tcp_receiver::send_ack_message(Ttype) {
     it_assert(fWaitingACKMsg != 0, "TCP_Receiver::SendACKMessage, no ACK message waiting");
 
     if (fDebug) {
         std::cout << "TCP_Receiver::SendACKMessage Ack sent"
                   << "receiver " << fLabel << ": send ACK: "
-                  << "t = " << Event_Queue::now() << ", " << (*fWaitingACKMsg)
+                  << "t = " << event_queue::now() << ", " << (*fWaitingACKMsg)
                   << " byte_size=" << fWaitingACKMsg->bit_size() / 8 << " ptr=" << fWaitingACKMsg
                   << std::endl;
     }
@@ -1573,10 +1573,10 @@ void TCP_Receiver::SendACKMessage(Ttype) {
     fWaitingACKMsg = 0;
 }
 
-void TCP_Receiver::TraceReceivedSeqNo(const Sequence_Number& sn) {
+void tcp_receiver::trace_received_seq_no(const sequence_number& sn) {
     if (fDebug) {
         std::cout << "TCP_Receiver::TraceReceivedSeqNo  "
-                  << "receiver " << fLabel << " t = " << Event_Queue::now() << " sn = " << sn
+                  << "receiver " << fLabel << " t = " << event_queue::now() << " sn = " << sn
                   << std::endl;
     }
     if (received_seq_num_index >= received_seq_num_time.size()) {
@@ -1584,11 +1584,11 @@ void TCP_Receiver::TraceReceivedSeqNo(const Sequence_Number& sn) {
         received_seq_num_val.set_size(2 * received_seq_num_val.size(), true);
     }
     received_seq_num_val(received_seq_num_index) = sn.value();
-    received_seq_num_time(received_seq_num_index) = Event_Queue::now();
+    received_seq_num_time(received_seq_num_index) = event_queue::now();
     received_seq_num_index++;
 }
 
-void TCP_Receiver::save_trace(std::string filename) {
+void tcp_receiver::save_trace(std::string filename) {
     received_seq_num_val.set_size(received_seq_num_index, true);
     received_seq_num_time.set_size(received_seq_num_index, true);
 

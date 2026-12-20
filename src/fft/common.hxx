@@ -9,7 +9,7 @@
 
 #pragma once
 
-struct COMPLEX {
+struct complex {
     float real;
     float imag;
 };

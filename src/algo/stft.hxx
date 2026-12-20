@@ -35,8 +35,8 @@ stft::~stft() {}
 ///
 /// @brief STFT输出格式
 ///
-enum class OutputFormat {
-    COMPLEX,   ///< 复数输出
+enum class output_format {
+    complex,   ///< 复数输出
     MAGNITUDE, ///< 幅度谱
     POWER,     ///< 功率谱
     DB,        ///< 分贝谱
@@ -55,7 +55,7 @@ enum class process_mode {
 };
 
 // 轴承诊断专用
-struct BearingAnalysis {
+struct bearing_analysis {
     bool enabled = false;
     double min_rpm = 0.0;                 ///< 最小转速
     double max_rpm = 6000.0;              ///< 最大转速
@@ -65,7 +65,7 @@ struct BearingAnalysis {
 
 /// @brief 实时STFT帧回调
 using stft_cbk = std::function<
-    void(const SpectrumData& frame_data, uint64_t frame_index, uint64_t timestamp_ns)>;
+    void(const chart_spectrum_data& frame_data, uint64_t frame_index, uint64_t timestamp_ns)>;
 
 ///
 /// @brief STFT配置参数
@@ -89,8 +89,8 @@ struct stft_cfg {
     double sampling_rate = 51200.0; ///< 采样率（Hz）
 
     // 输出控制
-    OutputFormat output_format = OutputFormat::MAGNITUDE;
-    SpectrumLayout spectrum_layout = SpectrumLayout::STANDARD;
+    output_format output_format = output_format::MAGNITUDE;
+    spectrum_layout spectrum_layout = spectrum_layout::STANDARD;
     bool return_nyquist_only = true; ///< 只返回0~fs/2
     bool conjugate_symmetric = true; ///< 共轭对称（实输入）
 
@@ -102,7 +102,7 @@ struct stft_cfg {
     double max_latency_ms = 10.0; ///< 最大延迟（实时模式）
 
     // 轴承诊断专用
-    BearingAnalysis bearing_analysis;
+    bearing_analysis bearing_analysis;
 
     /// @brief 验证参数
     bool validate() const;

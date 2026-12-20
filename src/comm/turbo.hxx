@@ -40,8 +40,8 @@ namespace ba7lya::dsp {
 
 #if (defined(_MSC_VER) && defined(ITPP_SHARED_LIB))
 // MSVC explicitely instantiate required template while building the shared library
-template class ITPP_EXPORT Sequence_Interleaver<bin>;
-template class ITPP_EXPORT Sequence_Interleaver<double>;
+template class ITPP_EXPORT sequence_interleaver<bin>;
+template class ITPP_EXPORT sequence_interleaver<double>;
 #endif
 
 //! \endcond
@@ -62,13 +62,13 @@ template class ITPP_EXPORT Sequence_Interleaver<double>;
   turbo.set_parameters(gen, gen, constraint_length, interleaver_sequence);
   \endcode
 */
-class ITPP_EXPORT Turbo_Codec {
+class ITPP_EXPORT turbo_codec {
 public:
     //! Class constructor
-    Turbo_Codec(void) {}
+    turbo_codec(void) {}
 
     //! Class destructor
-    virtual ~Turbo_Codec(void) {}
+    virtual ~turbo_codec(void) {}
 
     /*!
       \brief Set parameters for the turbo encoder/decoder
@@ -105,7 +105,7 @@ public:
         const std::string& in_metric = "LOGMAX",
         double in_logmax_scale_factor = 1.0,
         bool in_adaptive_stop = false,
-        LLR_calc_unit lcalc = LLR_calc_unit()
+        llr_calc_unit lcalc = llr_calc_unit()
     );
 
     /*!
@@ -133,7 +133,7 @@ public:
     void set_metric(
         std::string in_metric = "LOGMAX",
         double in_logmax_scale_factor = 1.0,
-        LLR_calc_unit lcalc = LLR_calc_unit()
+        llr_calc_unit lcalc = llr_calc_unit()
     );
 
     /*!
@@ -312,10 +312,10 @@ public:
     );
 
     //! Get number of coded bits
-    int get_Ncoded() const { return Ncoded; }
+    int get_ncoded() const { return Ncoded; }
 
     //! Get number of uncoded bits
-    int get_Nuncoded() const { return Nuncoded; }
+    int get_nuncoded() const { return Nuncoded; }
 
 protected:
     /*!
@@ -335,33 +335,33 @@ protected:
     double Ec, N0, Lc, R, logmax_scale_factor;
     bool adaptive_stop;
 
-    struct ITPP_EXPORT Metric {
-        enum Type { Unknown, LOGMAX, LOGMAP, MAP, TABLE };
+    struct ITPP_EXPORT turbo_metric {
+        enum type { Unknown, LOGMAX, LOGMAP, MAP, TABLE };
 
-        Metric()
+        turbo_metric()
             : _t(Unknown) {}
 
-        Metric(Type t)
+        turbo_metric(type t)
             : _t(t) {}
 
-        operator Type() const { return _t; }
+        operator type() const { return _t; }
 
     private:
-        Type _t;
+        type _t;
         template<typename T>
         operator T() const;
     };
 
-    Metric metric;
+    turbo_metric metric;
 
     // Vectors:
     bvec decoded_bits_previous_iteration;
 
     // Classes:
-    Rec_Syst_Conv_Code rscc1, rscc2;
-    Sequence_Interleaver<bin> bit_interleaver;
-    Sequence_Interleaver<double> float_interleaver;
-    static std::string string_from_metric(const Metric& m);
+    rec_syst_conv_code rscc1, rscc2;
+    sequence_interleaver<bin> bit_interleaver;
+    sequence_interleaver<double> float_interleaver;
+    static std::string string_from_metric(const turbo_metric& m);
 };
 
 /*!
@@ -382,13 +382,13 @@ protected:
 
   \endcode
 */
-class ITPP_EXPORT Punctured_Turbo_Codec : public Turbo_Codec {
+class ITPP_EXPORT punctured_turbo_codec : public turbo_codec {
 public:
     //! Class constructor
-    Punctured_Turbo_Codec(void) { Period = 0; };
+    punctured_turbo_codec(void) { Period = 0; };
 
     //! Class destructor
-    virtual ~Punctured_Turbo_Codec(void) {}
+    virtual ~punctured_turbo_codec(void) {}
 
     /*!
       \brief Set parameters for the punctured turbo encoder/decoder
@@ -431,7 +431,7 @@ public:
         std::string in_metric = "LOGMAX",
         double in_logmax_scale_factor = 1.0,
         bool in_adaptive_stop = false,
-        itpp::LLR_calc_unit lcalc = itpp::LLR_calc_unit()
+        itpp::llr_calc_unit lcalc = itpp::llr_calc_unit()
     );
 
     /*!
@@ -578,7 +578,7 @@ public:
       calculated within the function)
     */
     friend int calculate_uncoded_size(
-        Punctured_Turbo_Codec& tc,
+        punctured_turbo_codec& tc,
         int punctured_size,
         int& fill_bits
     );

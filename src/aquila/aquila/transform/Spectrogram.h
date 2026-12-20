@@ -26,25 +26,25 @@
 
 namespace Aquila
 {
-    class Fft;
-    class FramesCollection;
+    class fft_transform;
+    class frames_collection;
 
     /**
      * Spectrogram class.
      *
      * @todo copy constructor, safe point access, code cleanup
      */
-    class AQUILA_EXPORT Spectrogram
+    class AQUILA_EXPORT spectrogram
     {
     public:
-        Spectrogram(FramesCollection& frames);
+        spectrogram(frames_collection& frames);
 
         /**
          * Returns number of frames (spectrogram width).
          *
          * @return frame count
          */
-        std::size_t getFrameCount() const
+        std::size_t get_frame_count() const
         {
             return m_frameCount;
         }
@@ -54,7 +54,7 @@ namespace Aquila
          *
          * @return spectrum size
          */
-        std::size_t getSpectrumSize() const
+        std::size_t get_spectrum_size() const
         {
             return m_spectrumSize;
         }
@@ -66,7 +66,7 @@ namespace Aquila
          * @param peak spectral peak number (the y coordinate)
          * @return spectrum value at given frame and peak number
          */
-        ComplexType getPoint(std::size_t frame, std::size_t peak) const
+        ComplexType get_point(std::size_t frame, std::size_t peak) const
         {
             return (*m_data)[frame][peak];
         }
@@ -75,7 +75,7 @@ namespace Aquila
         /**
          * Spectrogram data type used for internal storage.
          */
-        typedef std::vector<SpectrumType> SpectrogramDataType;
+        typedef std::vector<spectrum_type> SpectrogramDataType;
 
         /**
          * Frame count (width of the spectrogram).
@@ -90,7 +90,7 @@ namespace Aquila
         /**
          * A shared pointer to FFT algorithm class.
          */
-        std::shared_ptr<Fft> m_fft;
+        std::shared_ptr<fft_transform> m_fft;
 
         /**
          * A shared pointer to spectrogram data.

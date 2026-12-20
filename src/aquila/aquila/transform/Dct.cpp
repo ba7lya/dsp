@@ -34,7 +34,7 @@ namespace Aquila
      * @param outputLength how many coefficients to return
      * @return vector of DCT coefficients
      */
-    std::vector<double> Dct::dct(const std::vector<double>& data, std::size_t outputLength)
+    std::vector<double> dct_transform::dct(const std::vector<double>& data, std::size_t outputLength)
     {
         // zero-initialize output vector
         std::vector<double> output(outputLength, 0.0);
@@ -44,7 +44,7 @@ namespace Aquila
         double c0 = std::sqrt(1.0 / inputLength);
         double cn = std::sqrt(2.0 / inputLength);
         // cached cosine values
-        double** cosines = getCachedCosines(inputLength, outputLength);
+        double** cosines = get_cached_cosines(inputLength, outputLength);
 
         for (std::size_t n = 0; n < outputLength; ++n)
         {
@@ -67,7 +67,7 @@ namespace Aquila
      * @param outputLength length of the output vector
      * @return pointer to array of pointers to arrays of doubles
      */
-    double** Dct::getCachedCosines(std::size_t inputLength, std::size_t outputLength)
+    double** dct_transform::get_cached_cosines(std::size_t inputLength, std::size_t outputLength)
     {
         auto key = std::make_pair(inputLength, outputLength);
 
@@ -97,7 +97,7 @@ namespace Aquila
     /**
      * Deletes all the memory used by cache.
      */
-    void Dct::clearCosineCache()
+    void dct_transform::clear_cosine_cache()
     {
         for (auto it = std::begin(cosineCache); it != std::end(cosineCache); it++)
         {

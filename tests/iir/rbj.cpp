@@ -8,7 +8,7 @@
 
 int main(int, char**)
 {
-	Iir::RBJ::LowPass f;
+	Iir::RBJ::low_pass f;
 	const double samplingrate = 1000; // Hz
 	const double cutoff_frequency = 5; // Hz
 	const double qfactor = 1;
@@ -25,10 +25,10 @@ int main(int, char**)
 	fprintf(stderr, "%e\n", b);
 	assert_print(fabs(b) < 1E-15, "Lowpass value for t->inf to high!");
 
-	Iir::RBJ::BandStop bs;
+	Iir::RBJ::band_stop bs;
 	const double center_frequency = 0.05;
 	const double frequency_width = 0.005;
-	bs.setupN(center_frequency, frequency_width);
+	bs.setup_n(center_frequency, frequency_width);
 	for (int i = 0; i < 100000; i++)
 	{
 		double a = 0;

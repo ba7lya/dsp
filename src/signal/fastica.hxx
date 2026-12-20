@@ -59,7 +59,7 @@ fastica.separate();
 mat ICs = fastica.get_independent_components();
 \endcode
 */
-class ITPP_EXPORT Fast_ICA {
+class ITPP_EXPORT fast_ica {
 public:
     /*!
     \brief Constructor
@@ -69,7 +69,7 @@ public:
 
      * \param ma_mixed_sig (Input) Mixed signals to separate
   */
-    Fast_ICA(mat ma_mixed_sig);
+    fast_ica(mat ma_mixed_sig);
 
     /*!
     \brief Explicit launch of main FastICA function

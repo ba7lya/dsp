@@ -62,13 +62,13 @@ namespace ba7lya::dsp {
 /*! ADD DOCUMENTATION HERE
 
  */
-class Packet {
+class packet {
 public:
     //! ADD DOCUMENTATION HERE
-    Packet(const int packet_size = 0) { set_bit_size(packet_size); }
+    packet(const int packet_size = 0) { set_bit_size(packet_size); }
 
     //! ADD DOCUMENTATION HERE
-    virtual ~Packet() {}
+    virtual ~packet() {}
 
     //! set size of packet in bits
     void set_bit_size(int packet_size) {
@@ -86,60 +86,60 @@ private:
 /*! ADD DOCUMENTATION HERE
 
  */
-class L3_Packet_Info {
+class l3_packet_info {
 public:
     //! ADD DOCUMENTATION HERE
-    L3_Packet_Info(Packet* packet) {
+    l3_packet_info(packet* packet) {
         timestamp = 0;
         pkt_pointer = packet;
     }
 
     //! ADD DOCUMENTATION HERE
-    ~L3_Packet_Info() {}
+    ~l3_packet_info() {}
 
     //! ADD DOCUMENTATION HERE
     Ttype timestamp;
 
     //! ADD DOCUMENTATION HERE
-    Packet* pkt_pointer;
+    packet* pkt_pointer;
 };
 
 /*! ADD DOCUMENTATION HERE
 
  */
-class Link_Packet : public Packet {
+class link_packet : public packet {
 public:
     //! ADD DOCUMENTATION HERE
-    Link_Packet(const int Seq_no, const unsigned long int Link_packet_id, L3_Packet_Info* Cp) {
+    link_packet(const int Seq_no, const unsigned long int Link_packet_id, l3_packet_info* Cp) {
         seq_no = Seq_no;
         link_packet_id = Link_packet_id;
         l3_pkt_info_p = Cp;
     }
 
     //! ADD DOCUMENTATION HERE
-    ~Link_Packet() {}
+    ~link_packet() {}
 
     //! ADD DOCUMENTATION HERE
     unsigned long int link_packet_id;
     //! ADD DOCUMENTATION HERE
     int seq_no;
     //! ADD DOCUMENTATION HERE
-    L3_Packet_Info* l3_pkt_info_p;
+    l3_packet_info* l3_pkt_info_p;
 };
 
 /*! ADD DOCUMENTATION HERE
 
  */
-class ACK : public Packet {
+class ack : public packet {
 public:
     //! ADD DOCUMENTATION HERE
-    ACK(const int Seq_no = -1, const int Id = 0) {
+    ack(const int Seq_no = -1, const int Id = 0) {
         seq_no = Seq_no;
         id = Id;
     }
 
     //! ADD DOCUMENTATION HERE
-    ~ACK() {}
+    ~ack() {}
 
     //! ADD DOCUMENTATION HERE
     int id;

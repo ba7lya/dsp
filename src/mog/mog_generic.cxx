@@ -20,9 +20,9 @@
 
 namespace ba7lya::dsp {
 
-void MOG_generic::init() { cleanup(); }
+void mog_generic::init() { cleanup(); }
 
-void MOG_generic::init(const int& K_in, const int& D_in, bool full_in) {
+void mog_generic::init(const int& K_in, const int& D_in, bool full_in) {
     valid = false;
 
     it_assert(K_in >= 0, "MOG_generic::init(): number of Gaussians must be greater than zero");
@@ -42,7 +42,7 @@ void MOG_generic::init(const int& K_in, const int& D_in, bool full_in) {
     paranoid = false;
 }
 
-void MOG_generic::init(Array<vec>& means_in, bool full_in) {
+void mog_generic::init(array<vec>& means_in, bool full_in) {
     valid = false;
 
     K = means_in.size();
@@ -63,7 +63,7 @@ void MOG_generic::init(Array<vec>& means_in, bool full_in) {
     paranoid = false;
 }
 
-void MOG_generic::init(Array<vec>& means_in, Array<vec>& diag_covs_in, vec& weights_in) {
+void mog_generic::init(array<vec>& means_in, array<vec>& diag_covs_in, vec& weights_in) {
     valid = false;
 
     K = means_in.size();
@@ -85,7 +85,7 @@ void MOG_generic::init(Array<vec>& means_in, Array<vec>& diag_covs_in, vec& weig
     paranoid = false;
 }
 
-void MOG_generic::init(Array<vec>& means_in, Array<mat>& full_covs_in, vec& weights_in) {
+void mog_generic::init(array<vec>& means_in, array<mat>& full_covs_in, vec& weights_in) {
     valid = false;
 
     K = means_in.size();
@@ -106,17 +106,17 @@ void MOG_generic::init(Array<vec>& means_in, Array<mat>& full_covs_in, vec& weig
     paranoid = false;
 }
 
-bool MOG_generic::check_size(const vec& x_in) const {
+bool mog_generic::check_size(const vec& x_in) const {
     if (x_in.size() == D) { return true; }
     return false;
 }
 
-bool MOG_generic::check_size(const Array<vec>& X_in) const {
+bool mog_generic::check_size(const array<vec>& X_in) const {
     if (check_array_uniformity(X_in)) { return check_size(X_in(0)); }
     return false;
 }
 
-bool MOG_generic::check_array_uniformity(const Array<vec>& A) const {
+bool mog_generic::check_array_uniformity(const array<vec>& A) const {
     int rows = A.size();
     int cols = A(0).size();
 
@@ -128,7 +128,7 @@ bool MOG_generic::check_array_uniformity(const Array<vec>& A) const {
     return true;
 }
 
-void MOG_generic::set_means_zero_internal() {
+void mog_generic::set_means_zero_internal() {
     means.set_size(K);
     for (int k = 0; k < K; k++) {
         means(k).set_size(D);
@@ -137,7 +137,7 @@ void MOG_generic::set_means_zero_internal() {
     setup_means();
 }
 
-void MOG_generic::set_means_internal(Array<vec>& means_in) {
+void mog_generic::set_means_internal(array<vec>& means_in) {
     it_assert(
         (means_in.size() == K),
         "MOG_generic::set_means_internal(): number of vectors in 'means' is not equivalent to "
@@ -165,7 +165,7 @@ void MOG_generic::set_means_internal(Array<vec>& means_in) {
     setup_means();
 }
 
-void MOG_generic::set_diag_covs_internal(Array<vec>& diag_covs_in) {
+void mog_generic::set_diag_covs_internal(array<vec>& diag_covs_in) {
     it_assert(
         (diag_covs_in.size() == K),
         "MOG_generic::set_diag_covs_internal(): number of vectors in 'diag_covs' does not match "
@@ -199,7 +199,7 @@ void MOG_generic::set_diag_covs_internal(Array<vec>& diag_covs_in) {
     setup_covs();
 }
 
-void MOG_generic::set_full_covs_internal(Array<mat>& full_covs_in) {
+void mog_generic::set_full_covs_internal(array<mat>& full_covs_in) {
     it_assert(
         (full_covs_in.size() == K),
         "MOG_generic::set_full_covs_internal(): number of matrices in 'full_covs' does not match "
@@ -238,7 +238,7 @@ void MOG_generic::set_full_covs_internal(Array<mat>& full_covs_in) {
     setup_covs();
 }
 
-void MOG_generic::set_weights_internal(vec& weights_in) {
+void mog_generic::set_weights_internal(vec& weights_in) {
     it_assert(
         (weights_in.size() == K),
         "MOG_generic::set_weights_internal(): number of elements in 'weights' does not match "
@@ -260,7 +260,7 @@ void MOG_generic::set_weights_internal(vec& weights_in) {
     setup_weights();
 }
 
-void MOG_generic::set_diag_covs_unity_internal() {
+void mog_generic::set_diag_covs_unity_internal() {
     full_covs.set_size(0);
     diag_covs.set_size(K);
 
@@ -273,7 +273,7 @@ void MOG_generic::set_diag_covs_unity_internal() {
     setup_covs();
 }
 
-void MOG_generic::set_full_covs_unity_internal() {
+void mog_generic::set_full_covs_unity_internal() {
     full_covs.set_size(K);
     diag_covs.set_size(0);
 
@@ -287,15 +287,15 @@ void MOG_generic::set_full_covs_unity_internal() {
     setup_covs();
 }
 
-void MOG_generic::set_weights_uniform_internal() {
+void mog_generic::set_weights_uniform_internal() {
     weights.set_size(K);
     weights = 1.0 / K;
     setup_weights();
 }
 
-void MOG_generic::setup_means() {}
+void mog_generic::setup_means() {}
 
-void MOG_generic::setup_covs() {
+void mog_generic::setup_covs() {
     double Ddiv2_log_2pi = D / 2.0 * std::log(m_2pi);
     log_det_etc.set_size(K);
 
@@ -328,18 +328,18 @@ void MOG_generic::setup_covs() {
     }
 }
 
-void MOG_generic::setup_weights() {
+void mog_generic::setup_weights() {
     weights /= sum(weights);
     log_weights = log(weights);
 }
 
-void MOG_generic::setup_misc() {
+void mog_generic::setup_misc() {
     log_max_K = std::log(std::numeric_limits<double>::max() / K);
     tmpvecD.set_size(D);
     tmpvecK.set_size(K);
 }
 
-void MOG_generic::cleanup() {
+void mog_generic::cleanup() {
     valid = false;
     do_checks = true;
     K = 0;
@@ -357,47 +357,47 @@ void MOG_generic::cleanup() {
     diag_covs_inv_etc.set_size(0);
 }
 
-void MOG_generic::set_means(Array<vec>& means_in) {
+void mog_generic::set_means(array<vec>& means_in) {
     if (!valid) { return; }
     set_means_internal(means_in);
 }
 
-void MOG_generic::set_means_zero() {
+void mog_generic::set_means_zero() {
     if (!valid) { return; }
     set_means_zero_internal();
 }
 
-void MOG_generic::set_diag_covs(Array<vec>& diag_covs_in) {
+void mog_generic::set_diag_covs(array<vec>& diag_covs_in) {
     if (!valid) { return; }
     set_diag_covs_internal(diag_covs_in);
 }
 
-void MOG_generic::set_full_covs(Array<mat>& full_covs_in) {
+void mog_generic::set_full_covs(array<mat>& full_covs_in) {
     if (!valid) { return; }
     set_full_covs_internal(full_covs_in);
 }
 
-void MOG_generic::set_weights(vec& weights_in) {
+void mog_generic::set_weights(vec& weights_in) {
     if (!valid) { return; }
     set_weights_internal(weights_in);
 }
 
-void MOG_generic::set_diag_covs_unity() {
+void mog_generic::set_diag_covs_unity() {
     if (!valid) { return; }
     set_diag_covs_unity_internal();
 }
 
-void MOG_generic::set_full_covs_unity() {
+void mog_generic::set_full_covs_unity() {
     if (!valid) { return; }
     set_full_covs_unity_internal();
 }
 
-void MOG_generic::set_weights_uniform() {
+void mog_generic::set_weights_uniform() {
     if (!valid) { return; }
     set_weights_uniform_internal();
 }
 
-void MOG_generic::load(const std::string& name_in) {
+void mog_generic::load(const std::string& name_in) {
     valid = false;
 
     it_assert(exist(name_in), "MOG_generic::load(): couldn't access file '" + name_in + "'");
@@ -410,18 +410,18 @@ void MOG_generic::load(const std::string& name_in) {
         "MOG_generic::load(): file '" + name_in + "' doesn't appear to be a model file"
     );
 
-    Array<vec> means_in;
+    array<vec> means_in;
     ff >> Name("means") >> means_in;
     vec weights_in;
     ff >> Name("weights") >> weights_in;
 
     if (ff.exists("full_covs")) {
-        Array<mat> full_covs_in;
+        array<mat> full_covs_in;
         ff >> Name("full_covs") >> full_covs_in;
         init(means_in, full_covs_in, weights_in);
     }
     else {
-        Array<vec> diag_covs_in;
+        array<vec> diag_covs_in;
         ff >> Name("diag_covs") >> diag_covs_in;
         init(means_in, diag_covs_in, weights_in);
     }
@@ -429,7 +429,7 @@ void MOG_generic::load(const std::string& name_in) {
     ff.close();
 }
 
-void MOG_generic::save(const std::string& name_in) const {
+void mog_generic::save(const std::string& name_in) const {
     if (!valid) { return; }
 
     it_file ff(name_in);
@@ -442,7 +442,7 @@ void MOG_generic::save(const std::string& name_in) const {
     ff.close();
 }
 
-void MOG_generic::join(const MOG_generic& B_in) {
+void mog_generic::join(const mog_generic& B_in) {
     if (!valid) { return; }
     if (!B_in.is_valid()) { return; }
 
@@ -450,32 +450,32 @@ void MOG_generic::join(const MOG_generic& B_in) {
         (full == B_in.is_full()),
         "MOG_generic::join(): given model must be of the same type"
     );
-    it_assert((B_in.get_D() == D), "MOG_generic::join(): given model has different dimensionality");
-    it_assert((B_in.get_K() > 0), "MOG_generic::join(): given model has no components");
+    it_assert((B_in.get_d() == D), "MOG_generic::join(): given model has different dimensionality");
+    it_assert((B_in.get_k() > 0), "MOG_generic::join(): given model has no components");
 
-    int new_K = K + B_in.get_K();
+    int new_K = K + B_in.get_k();
     vec new_weights(new_K);
     vec B_in_weights = B_in.get_weights();
 
     double alpha = double(K) / double(new_K);
-    double beta = double(B_in.get_K()) / double(new_K);
+    double beta = double(B_in.get_k()) / double(new_K);
 
     for (int k = 0; k < K; k++) { new_weights(k) = alpha * weights(k); }
     for (int k = K; k < new_K; k++) { new_weights(k) = beta * B_in_weights(k); }
 
-    Array<vec> new_means = concat(means, B_in.get_means());
+    array<vec> new_means = concat(means, B_in.get_means());
 
     if (full) {
-        Array<mat> new_full_covs = concat(full_covs, B_in.get_full_covs());
+        array<mat> new_full_covs = concat(full_covs, B_in.get_full_covs());
         init(new_means, new_full_covs, new_weights);
     }
     else {
-        Array<vec> new_diag_covs = concat(diag_covs, B_in.get_diag_covs());
+        array<vec> new_diag_covs = concat(diag_covs, B_in.get_diag_covs());
         init(new_means, new_diag_covs, new_weights);
     }
 }
 
-void MOG_generic::convert_to_diag_internal() {
+void mog_generic::convert_to_diag_internal() {
     if (!full) { return; }
 
     diag_covs.set_size(K);
@@ -486,12 +486,12 @@ void MOG_generic::convert_to_diag_internal() {
     setup_covs();
 }
 
-void MOG_generic::convert_to_diag() {
+void mog_generic::convert_to_diag() {
     if (!valid) { return; }
     convert_to_diag_internal();
 }
 
-void MOG_generic::convert_to_full_internal() {
+void mog_generic::convert_to_full_internal() {
     if (full) { return; }
 
     full_covs.set_size(K);
@@ -502,12 +502,12 @@ void MOG_generic::convert_to_full_internal() {
     setup_covs();
 }
 
-void MOG_generic::convert_to_full() {
+void mog_generic::convert_to_full() {
     if (!valid) { return; }
     convert_to_full_internal();
 }
 
-double MOG_generic::log_lhood_single_gaus_internal(const vec& x_in, const int k) {
+double mog_generic::log_lhood_single_gaus_internal(const vec& x_in, const int k) {
     const vec& mean = means(k);
 
     if (full) {
@@ -528,7 +528,7 @@ double MOG_generic::log_lhood_single_gaus_internal(const vec& x_in, const int k)
     }
 }
 
-double MOG_generic::log_lhood_single_gaus(const vec& x_in, const int k) {
+double mog_generic::log_lhood_single_gaus(const vec& x_in, const int k) {
     if (do_checks) {
         it_assert(valid, "MOG_generic::log_lhood_single_gaus(): model not valid");
         it_assert(
@@ -543,7 +543,7 @@ double MOG_generic::log_lhood_single_gaus(const vec& x_in, const int k) {
     return log_lhood_single_gaus_internal(x_in, k);
 }
 
-double MOG_generic::log_lhood_internal(const vec& x_in) {
+double mog_generic::log_lhood_internal(const vec& x_in) {
     bool danger = paranoid;
 
     for (int k = 0; k < K; k++) {
@@ -565,7 +565,7 @@ double MOG_generic::log_lhood_internal(const vec& x_in) {
     }
 }
 
-double MOG_generic::log_lhood(const vec& x_in) {
+double mog_generic::log_lhood(const vec& x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_generic::log_lhood(): model not valid");
         it_assert(check_size(x_in), "MOG_generic::log_lhood(): x has wrong dimensionality");
@@ -573,7 +573,7 @@ double MOG_generic::log_lhood(const vec& x_in) {
     return log_lhood_internal(x_in);
 }
 
-double MOG_generic::lhood_internal(const vec& x_in) {
+double mog_generic::lhood_internal(const vec& x_in) {
     bool danger = paranoid;
 
     for (int k = 0; k < K; k++) {
@@ -595,7 +595,7 @@ double MOG_generic::lhood_internal(const vec& x_in) {
     }
 }
 
-double MOG_generic::lhood(const vec& x_in) {
+double mog_generic::lhood(const vec& x_in) {
     if (do_checks) {
         it_assert(valid, "MOG_generic::lhood(): model not valid");
         it_assert(check_size(x_in), "MOG_generic::lhood(): x has wrong dimensionality");
@@ -603,7 +603,7 @@ double MOG_generic::lhood(const vec& x_in) {
     return lhood_internal(x_in);
 }
 
-double MOG_generic::avg_log_lhood(const Array<vec>& X_in) {
+double mog_generic::avg_log_lhood(const array<vec>& X_in) {
     if (do_checks) {
         it_assert(valid, "MOG_generic::avg_log_lhood(): model not valid");
         it_assert(

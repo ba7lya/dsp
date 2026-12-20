@@ -50,7 +50,7 @@ namespace ba7lya::dsp {
 /*
   The weight of the transition from given state with the input given
 */
-int Convolutional_Code::weight(const int state, const int input) {
+int convolutional_code::weight(const int state, const int input) {
     int i, j, temp, out, w = 0, shiftreg = state;
 
     shiftreg = shiftreg | (input << m);
@@ -71,7 +71,7 @@ int Convolutional_Code::weight(const int state, const int input) {
   The weight (of the reverse code) of the transition from given state with
   the input given
 */
-int Convolutional_Code::weight_reverse(const int state, const int input) {
+int convolutional_code::weight_reverse(const int state, const int input) {
     int i, j, temp, out, w = 0, shiftreg = state;
 
     shiftreg = shiftreg | (input << m);
@@ -91,7 +91,7 @@ int Convolutional_Code::weight_reverse(const int state, const int input) {
 /*
   The weight of the two paths (input 0 or 1) from given state
 */
-void Convolutional_Code::weight(const int state, int& w0, int& w1) {
+void convolutional_code::weight(const int state, int& w0, int& w1) {
     int i, j, temp, out, shiftreg = state;
     w0 = 0;
     w1 = 0;
@@ -114,7 +114,7 @@ void Convolutional_Code::weight(const int state, int& w0, int& w1) {
   The weight (of the reverse code) of the two paths (input 0 or 1) from
   given state
 */
-void Convolutional_Code::weight_reverse(const int state, int& w0, int& w1) {
+void convolutional_code::weight_reverse(const int state, int& w0, int& w1) {
     int i, j, temp, out, shiftreg = state;
     w0 = 0;
     w1 = 0;
@@ -136,7 +136,7 @@ void Convolutional_Code::weight_reverse(const int state, int& w0, int& w1) {
 /*
   Output on transition (backwards) with input from state
 */
-bvec Convolutional_Code::output_reverse(const int state, const int input) {
+bvec convolutional_code::output_reverse(const int state, const int input) {
     int j, temp, temp_state;
 
     bvec output(n);
@@ -153,7 +153,7 @@ bvec Convolutional_Code::output_reverse(const int state, const int input) {
 /*
   Output on transition (backwards) with input from state
 */
-void Convolutional_Code::output_reverse(const int state, bvec& zero_output, bvec& one_output) {
+void convolutional_code::output_reverse(const int state, bvec& zero_output, bvec& one_output) {
     int j, temp, temp_state;
     bin one_bit;
 
@@ -170,7 +170,7 @@ void Convolutional_Code::output_reverse(const int state, bvec& zero_output, bvec
 /*
   Output on transition (backwards) with input from state
 */
-void Convolutional_Code::output_reverse(const int state, int& zero_output, int& one_output) {
+void convolutional_code::output_reverse(const int state, int& zero_output, int& one_output) {
     int j, temp, temp_state;
     bin one_bit;
 
@@ -189,7 +189,7 @@ void Convolutional_Code::output_reverse(const int state, int& zero_output, int& 
 /*
   Output on transition (backwards) with input from state
 */
-void Convolutional_Code::calc_metric_reverse(
+void convolutional_code::calc_metric_reverse(
     int state,
     const vec& rx_codeword,
     double& zero_metric,
@@ -210,7 +210,7 @@ void Convolutional_Code::calc_metric_reverse(
 }
 
 // calculates metrics for all codewords (2^n of them) in natural order
-void Convolutional_Code::calc_metric(const vec& rx_codeword, vec& delta_metrics) {
+void convolutional_code::calc_metric(const vec& rx_codeword, vec& delta_metrics) {
     int no_outputs = pow2i(n), no_loop = pow2i(n - 1), mask = no_outputs - 1, temp;
     delta_metrics.set_size(no_outputs, false);
 
@@ -366,7 +366,7 @@ int Conv_Code_MFD_8[9][8] = {
 
 int maxK_Conv_Code_MFD[9] = { 0, 0, 14, 14, 14, 8, 8, 8, 8 };
 
-void get_MFD_gen_pol(int n, int K, ivec& gen) {
+void get_mfd_gen_pol(int n, int K, ivec& gen) {
     gen.set_size(n);
 
     switch (n) {
@@ -509,7 +509,7 @@ int Conv_Code_ODS_4[12][4] = {
 
 int maxK_Conv_Code_ODS[5] = { 0, 0, 16, 13, 11 };
 
-void get_ODS_gen_pol(int n, int K, ivec& gen) {
+void get_ods_gen_pol(int n, int K, ivec& gen) {
     gen.set_size(n);
 
     switch (n) {
@@ -549,15 +549,15 @@ void get_ODS_gen_pol(int n, int K, ivec& gen) {
 
 // --------------- Public functions -------------------------
 
-void Convolutional_Code::set_code(
-    const CONVOLUTIONAL_CODE_TYPE type_of_code,
+void convolutional_code::set_code(
+    const convolutional_code_type type_of_code,
     int inverse_rate,
     int constraint_length
 ) {
     ivec gen;
 
-    if (type_of_code == MFD) { get_MFD_gen_pol(inverse_rate, constraint_length, gen); }
-    else if (type_of_code == ODS) { get_ODS_gen_pol(inverse_rate, constraint_length, gen); }
+    if (type_of_code == MFD) { get_mfd_gen_pol(inverse_rate, constraint_length, gen); }
+    else if (type_of_code == ODS) { get_ods_gen_pol(inverse_rate, constraint_length, gen); }
     else { it_assert(false, "This convolutional code doesn't exist in the tables"); }
 
     set_generator_polynomials(gen, constraint_length);
@@ -566,7 +566,7 @@ void Convolutional_Code::set_code(
 /*
   Set generator polynomials. Given in Proakis integer form
 */
-void Convolutional_Code::set_generator_polynomials(const ivec& gen, int constraint_length) {
+void convolutional_code::set_generator_polynomials(const ivec& gen, int constraint_length) {
     it_error_if(
         constraint_length <= 0,
         "Convolutional_Code::set_generator_polynomials(): Constraint length out of range"
@@ -612,7 +612,7 @@ void Convolutional_Code::set_generator_polynomials(const ivec& gen, int constrai
 }
 
 // Reset encoder and decoder states
-void Convolutional_Code::reset() {
+void convolutional_code::reset() {
     init_encoder();
 
     visited_state = false;
@@ -627,7 +627,7 @@ void Convolutional_Code::reset() {
 /*
   Encode a binary vector of inputs using specified method
 */
-void Convolutional_Code::encode(const bvec& input, bvec& output) {
+void convolutional_code::encode(const bvec& input, bvec& output) {
     switch (cc_method) {
     case Trunc:    encode_trunc(input, output); break;
     case Tailbite: encode_tailbite(input, output); break;
@@ -640,7 +640,7 @@ void Convolutional_Code::encode(const bvec& input, bvec& output) {
   Encode a binary vector of inputs starting from state set by the
   set_state function
 */
-void Convolutional_Code::encode_trunc(const bvec& input, bvec& output) {
+void convolutional_code::encode_trunc(const bvec& input, bvec& output) {
     int temp;
     output.set_size(input.size() * n, false);
 
@@ -660,7 +660,7 @@ void Convolutional_Code::encode_trunc(const bvec& input, bvec& output) {
  * to force the encoder into the zero state. Well
   suited for packet transmission.
 */
-void Convolutional_Code::encode_tail(const bvec& input, bvec& output) {
+void convolutional_code::encode_tail(const bvec& input, bvec& output) {
     int temp;
     output.set_size((input.size() + m) * n, false);
 
@@ -689,7 +689,7 @@ void Convolutional_Code::encode_tail(const bvec& input, bvec& output) {
 /*
   Encode a binary vector of inputs starting using tail biting
 */
-void Convolutional_Code::encode_tailbite(const bvec& input, bvec& output) {
+void convolutional_code::encode_tailbite(const bvec& input, bvec& output) {
     int temp;
     output.set_size(input.size() * n, false);
 
@@ -716,7 +716,7 @@ void Convolutional_Code::encode_tailbite(const bvec& input, bvec& output) {
   To initialize the encoder state
  * use set_start_state() and init_encoder()
 */
-void Convolutional_Code::encode_bit(const bin& input, bvec& output) {
+void convolutional_code::encode_bit(const bin& input, bvec& output) {
     int temp;
     output.set_size(n, false);
 
@@ -730,11 +730,11 @@ void Convolutional_Code::encode_bit(const bin& input, bvec& output) {
 
 // --------------- Hard-decision decoding is not implemented -----------------
 
-void Convolutional_Code::decode(const bvec&, bvec&) {
+void convolutional_code::decode(const bvec&, bvec&) {
     it_error("Convolutional_Code::decode(): Hard-decision decoding not implemented");
 }
 
-bvec Convolutional_Code::decode(const bvec&) {
+bvec convolutional_code::decode(const bvec&) {
     it_error("Convolutional_Code::decode(): Hard-decision decoding not implemented");
     return bvec();
 }
@@ -742,7 +742,7 @@ bvec Convolutional_Code::decode(const bvec&) {
 /*
   Decode a block of encoded data using specified method
 */
-void Convolutional_Code::decode(const vec& received_signal, bvec& output) {
+void convolutional_code::decode(const vec& received_signal, bvec& output) {
     switch (cc_method) {
     case Trunc:    decode_trunc(received_signal, output); break;
     case Tailbite: decode_tailbite(received_signal, output); break;
@@ -757,7 +757,7 @@ void Convolutional_Code::decode(const vec& received_signal, bvec& output) {
  * start state of zero and that a tail of
   K-1 zeros has been added. No memory truncation.
 */
-void Convolutional_Code::decode_tail(const vec& received_signal, bvec& output) {
+void convolutional_code::decode_tail(const vec& received_signal, bvec& output) {
     int block_length = received_signal.size() / n; // no input symbols
     it_error_if(
         block_length - m <= 0,
@@ -765,7 +765,7 @@ void Convolutional_Code::decode_tail(const vec& received_signal, bvec& output) {
     );
     int S0, S1;
     vec temp_sum_metric(no_states), temp_rec(n), delta_metrics;
-    Array<bool> temp_visited_state(no_states);
+    array<bool> temp_visited_state(no_states);
     double temp_metric_zero, temp_metric_one;
 
     path_memory.set_size(no_states, block_length, false);
@@ -855,7 +855,7 @@ void Convolutional_Code::decode_tail(const vec& received_signal, bvec& output) {
 /*
   Decode a block of encoded data where encode_tailbite has been used.
 */
-void Convolutional_Code::decode_tailbite(const vec& received_signal, bvec& output) {
+void convolutional_code::decode_tailbite(const vec& received_signal, bvec& output) {
     int block_length = received_signal.size() / n; // no input symbols
     it_error_if(
         block_length <= 0,
@@ -863,7 +863,7 @@ void Convolutional_Code::decode_tailbite(const vec& received_signal, bvec& outpu
     );
     int S0, S1;
     vec temp_sum_metric(no_states), temp_rec(n), delta_metrics;
-    Array<bool> temp_visited_state(no_states);
+    array<bool> temp_visited_state(no_states);
     double temp_metric_zero, temp_metric_one;
     double best_metric = std::numeric_limits<double>::max();
     bvec best_output(block_length), temp_output(block_length);
@@ -932,12 +932,12 @@ void Convolutional_Code::decode_tailbite(const vec& received_signal, bvec& outpu
 /*
   Viterbi decoding using truncation of memory (default = 5*K)
 */
-void Convolutional_Code::decode_trunc(const vec& received_signal, bvec& output) {
+void convolutional_code::decode_trunc(const vec& received_signal, bvec& output) {
     int block_length = received_signal.size() / n; // no input symbols
     it_error_if(block_length <= 0, "Convolutional_Code::decode_trunc(): Input sequence to short");
     int S0, S1;
     vec temp_sum_metric(no_states), temp_rec(n), delta_metrics;
-    Array<bool> temp_visited_state(no_states);
+    array<bool> temp_visited_state(no_states);
     double temp_metric_zero, temp_metric_one;
 
     path_memory.set_size(no_states, trunc_length, false);
@@ -1012,7 +1012,7 @@ void Convolutional_Code::decode_trunc(const vec& received_signal, bvec& output) 
   not check
  * that the tail forces the encoder into the zeroth state.
 */
-bool Convolutional_Code::inverse_tail(const bvec coded_sequence, bvec& input) {
+bool convolutional_code::inverse_tail(const bvec coded_sequence, bvec& input) {
     int state = 0, zero_state, one_state, zero_temp, one_temp, i, j;
     bvec zero_output(n), one_output(n);
 
@@ -1046,7 +1046,7 @@ bool Convolutional_Code::inverse_tail(const bvec coded_sequence, bvec& input) {
 /*
   Check if catastrophic. Returns true if catastrophic
 */
-bool Convolutional_Code::catastrophic(void) {
+bool convolutional_code::catastrophic(void) {
     int start, S, W0, W1, S0, S1;
     bvec visited(1 << m);
 
@@ -1090,7 +1090,7 @@ node0:
 /*
   Calculate distance profile. If reverse = true calculate for the reverse code instead.
 */
-void Convolutional_Code::distance_profile(ivec& dist_prof, int dmax, bool reverse) {
+void convolutional_code::distance_profile(ivec& dist_prof, int dmax, bool reverse) {
     int max_stack_size = 50000;
     ivec S_stack(max_stack_size), W_stack(max_stack_size), t_stack(max_stack_size);
 
@@ -1170,7 +1170,7 @@ stack:
   no_terms = no_terms including the
  * dmax term that should be calculated
 */
-void Convolutional_Code::calculate_spectrum(Array<ivec>& spectrum, int dmax, int no_terms) {
+void convolutional_code::calculate_spectrum(array<ivec>& spectrum, int dmax, int no_terms) {
     imat Ad_states(no_states, dmax + no_terms), Cd_states(no_states, dmax + no_terms);
     imat Ad_temp(no_states, dmax + no_terms), Cd_temp(no_states, dmax + no_terms);
     ivec mindist(no_states), mindist_temp(1 << m);
@@ -1264,8 +1264,8 @@ void Convolutional_Code::calculate_spectrum(Array<ivec>& spectrum, int dmax, int
   \ar \c Cdfree is
  * the best value of information weight spectrum found so far
 */
-int Convolutional_Code::fast(
-    Array<ivec>& spectrum,
+int convolutional_code::fast(
+    array<ivec>& spectrum,
     const int dfree,
     const int no_terms,
     const int Cdfree,

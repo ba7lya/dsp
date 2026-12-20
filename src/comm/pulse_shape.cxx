@@ -46,16 +46,16 @@ namespace ba7lya::dsp {
 // Instantiations
 // ----------------------------------------------------------------------
 
-template class ITPP_EXPORT Pulse_Shape<double, double, double>;
-template class ITPP_EXPORT Pulse_Shape<std::complex<double>, double, std::complex<double>>;
+template class ITPP_EXPORT pulse_shape<double, double, double>;
+template class ITPP_EXPORT pulse_shape<std::complex<double>, double, std::complex<double>>;
 template class ITPP_EXPORT
-    Pulse_Shape<std::complex<double>, std::complex<double>, std::complex<double>>;
+    pulse_shape<std::complex<double>, std::complex<double>, std::complex<double>>;
 
-template class ITPP_EXPORT Root_Raised_Cosine<double>;
-template class ITPP_EXPORT Root_Raised_Cosine<std::complex<double>>;
+template class ITPP_EXPORT root_raised_cosine<double>;
+template class ITPP_EXPORT root_raised_cosine<std::complex<double>>;
 
-template class ITPP_EXPORT Raised_Cosine<double>;
-template class ITPP_EXPORT Raised_Cosine<std::complex<double>>;
+template class ITPP_EXPORT raised_cosine<double>;
+template class ITPP_EXPORT raised_cosine<std::complex<double>>;
 
 //! \endcond
 
