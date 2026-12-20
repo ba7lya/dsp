@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: MIT
 
-#include <array>
+#include <algorithm>
 #include <benchmark/benchmark.h>
+#include <complex>
+#include <cstddef>
 #include <memory_resource>
+#include <random>
+#include <utility>
 #include <vector>
 
 #include "common.hxx"
 #include "features.hxx"
-#include "random.hxx"
 
 namespace {
 
@@ -57,11 +60,21 @@ struct owning_input {
     }
 };
 
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters) - samplerate, count.
 owning_input make_random_input(float samplerate, size_t size) {
+    std::random_device device;
+    std::mt19937 engine { device() };
+    std::uniform_real_distribution<float> distribution(-1.0F, 1.0F);
+    std::vector<float> timedata(size);
+    std::vector<std::complex<float>> spectrum(size);
+    std::ranges::generate(timedata, [&] { return distribution(engine); });
+    std::ranges::generate(spectrum, [&] {
+        return std::complex<float> { distribution(engine), distribution(engine) };
+    });
     return owning_input {
         .samplerate_ = samplerate,
-        .timedata_ = make_random_vector<float>(size, -1.0, 1.0),
-        .spectrum_ = make_random_vector<std::complex<float>>(size, -1.0, 1.0),
+        .timedata_ = std::move(timedata),
+        .spectrum_ = std::move(spectrum),
     };
 }
 

@@ -1,18 +1,28 @@
 // SPDX-License-Identifier: MIT
 
+#include <algorithm>
 #include <benchmark/benchmark.h>
-#include <cmath>
+#include <cstddef>
+#include <functional>
 #include <numeric>
+#include <random>
 #include <vector>
 #define XXH_INLINE_ALL
 #include <xxhash.h>
 
-#include "random.hxx"
-
 namespace {
 
+std::vector<float> make_random_values(size_t size) {
+    std::random_device device;
+    std::mt19937 engine { device() };
+    std::uniform_real_distribution<float> distribution(-1.0F, 1.0F);
+    std::vector<float> values(size);
+    std::ranges::generate(values, [&] { return distribution(engine); });
+    return values;
+}
+
 void benchmark_sum(benchmark::State& state) {
-    const auto vec = make_random_vector<float>(state.range(), -1.0F, 1.0F);
+    const auto vec = make_random_values(static_cast<size_t>(state.range()));
     for ([[maybe_unused]]
          const auto _ : state) {
         auto sum = std::accumulate(vec.begin(), vec.end(), 0.0F);
@@ -22,7 +32,7 @@ void benchmark_sum(benchmark::State& state) {
 }
 
 void benchmark_std_hash(benchmark::State& state) {
-    const auto vec = make_random_vector<float>(state.range(), -1.0F, 1.0F);
+    const auto vec = make_random_values(static_cast<size_t>(state.range()));
     for ([[maybe_unused]]
          const auto _ : state) {
         size_t hash = vec.size();
@@ -34,7 +44,7 @@ void benchmark_std_hash(benchmark::State& state) {
 
 template<typename F>
 void benchmark_xxhash(benchmark::State& state, F hash_func) {
-    const auto vec = make_random_vector<float>(state.range(), -1.0F, 1.0F);
+    const auto vec = make_random_values(static_cast<size_t>(state.range()));
     for ([[maybe_unused]]
          const auto _ : state) {
         auto hash = hash_func(vec.data(), vec.size() * sizeof(float), 0 /* seed */);
