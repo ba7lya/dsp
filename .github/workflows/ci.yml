@@ -209,8 +209,12 @@ jobs:
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              arch_args=()
+              if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
+                arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
+              fi
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
-              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
               "./build/consumer/dsp_consumer$EXE"
 
@@ -613,8 +617,12 @@ jobs:
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              arch_args=()
+              if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
+                arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
+              fi
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
-              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
               "./build/consumer/dsp_consumer$EXE"
 
@@ -1013,8 +1021,12 @@ jobs:
               set -euo pipefail
               EXE=""
               if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              arch_args=()
+              if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.arch }}" = "x86" ]; then
+                arch_args+=("-DCMAKE_CXX_FLAGS=-m32" "-DCMAKE_EXE_LINKER_FLAGS=-m32")
+              fi
               cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
-              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}" "${arch_args[@]}"
               cmake --build build/consumer
               "./build/consumer/dsp_consumer$EXE"
 
