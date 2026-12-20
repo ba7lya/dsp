@@ -1,7 +1,7 @@
 # Third-party notices and legacy material
 
 The active `dsp` library (the feature module, its tests, benchmarks and build scripts) is
-licensed under GPL-3.0-or-later; see [`LICENSE`](LICENSE).
+licensed under the MIT License; see [`LICENSE`](LICENSE).
 
 The following material is retained in the tree as unbuilt legacy code. It keeps its own
 upstream terms; it is not part of the installed `dsp` target and is not relicensed by the
@@ -20,7 +20,7 @@ still use the old identifiers.
 
 The active feature module was historically configured under the name OpenAE
 (`openaeConfig.cmake.in` / `OPENAE_EXPORT`). That code is copyright BA7LYA and is licensed
-with the project under GPL-3.0-or-later; the historical name no longer appears in the
+with the project under the MIT License; the historical name no longer appears in the
 active build.
 
 No legacy material listed above is built by the current CMake target, tests, benchmarks or

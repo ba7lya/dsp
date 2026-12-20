@@ -1,7 +1,7 @@
 # ba7lya.dsp
 
 [![ci](https://github.com/ba7lya/dsp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ba7lya/dsp/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Digital signal processing library. The active module is signal-feature extraction with
 hash/cache support; legacy DSP sources remain in the tree but are not built, tested or
@@ -125,7 +125,7 @@ reports failures as an issue; the full preset matrix runs in `ci.yml`. See
 
 ## License
 
-GPL-3.0-or-later. See [`LICENSE`](LICENSE). Legacy third-party/derived files keep their own
+MIT. See [`LICENSE`](LICENSE). Legacy third-party/derived files keep their own
 upstream terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The active feature
 code was historically configured under the OpenAE name and is licensed with this project
-under GPL-3.0-or-later.
+under the MIT License.
