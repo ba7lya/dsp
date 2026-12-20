@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Setup vcpkg
+description: Resolve the vcpkg commit and clone/bootstrap vcpkg for manifest builds.
+inputs:
+  commit:
+    description: Pinned vcpkg commit for regular CI; ignored when rewrite-baseline is true.
+    required: true
+  rewrite-baseline:
+    description: Use vcpkg's current default branch and rewrite vcpkg.json's baseline.
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Resolve vcpkg commit and baseline
+      id: resolve
+      shell: bash
+      env:
+        PINNED_COMMIT: ${{ inputs.commit }}
+        REWRITE_BASELINE: ${{ inputs.rewrite-baseline }}
+      run: |
+        set -euo pipefail
+        if [ "$REWRITE_BASELINE" = "true" ]; then
+          commit=$(git ls-remote https://github.com/microsoft/vcpkg.git HEAD | awk 'NR == 1 { print $1 }')
+          if [ -z "$commit" ]; then
+            echo "could not resolve vcpkg HEAD" >&2
+            exit 1
+          fi
+          python3 - "$commit" <<'PY'
+        import json
+        import sys
+        from pathlib import Path
+
+        path = Path("vcpkg.json")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["builtin-baseline"] = sys.argv[1]
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        PY
+          echo "Using vcpkg default branch at $commit"
+        else
+          baseline=$(python3 -c 'import json; print(json.load(open("vcpkg.json", encoding="utf-8"))["builtin-baseline"])')
+          if [ "$baseline" != "$PINNED_COMMIT" ]; then
+            echo "VCPKG_COMMIT ($PINNED_COMMIT) does not match vcpkg.json baseline ($baseline)" >&2
+            exit 1
+          fi
+          commit="$PINNED_COMMIT"
+          echo "Using pinned vcpkg commit $commit"
+        fi
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
+    - name: Clone and bootstrap vcpkg
+      uses: lukka/run-vcpkg@c44e6faf1a63061f4191a7cca2814d3873963165 # v11
+      with:
+        vcpkgDirectory: ${{ github.workspace }}/thirdparty/vcpkg
+        vcpkgGitCommitId: ${{ steps.resolve.outputs.commit }}
+        runVcpkgInstall: false
+        vcpkgJsonGlob: 'vcpkg.json'

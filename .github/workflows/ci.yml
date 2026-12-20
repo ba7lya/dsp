@@ -1,0 +1,1118 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VCPKG_COMMIT: 9818f30a97c7d9a6e00fc86708cd065773d16ec8
+  VCPKG_DISABLE_METRICS: 1
+  VCPKG_BINARY_SOURCES: 'clear;default,readwrite'
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/build/vcpkg-binary-cache
+  dsp_CONFIGURE_FLAGS: -Ddsp_BUILD_TEST=ON -Ddsp_BUILD_BENCHMARK=ON -Ddsp_BUILD_EXAMPLE=ON
+
+jobs:
+  # The build jobs cover every visible preset; lint jobs cover the active module only
+  # until the legacy trees are cleaned up.
+  win-msvc:
+    name: ${{ matrix.preset }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: win-msvc-2022-x64
+            build_dbg: 'win-msvc-2022-x64-dbg'
+            build_rel: 'win-msvc-2022-x64-rel'
+            test: 'win-msvc-2022-x64-test'
+            san: ''
+            compiler: 'msvc'
+            version: '2022'
+            arch: 'x64'
+            runner: 'windows-2022'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2022'
+            toolset: '14.44'
+          - preset: win-msvc-2022-x64-asan
+            build_dbg: 'win-msvc-2022-x64-dbg-asan'
+            build_rel: 'win-msvc-2022-x64-rel-asan'
+            test: 'win-msvc-2022-x64-asan-test'
+            san: 'asan'
+            compiler: 'msvc'
+            version: '2022'
+            arch: 'x64'
+            runner: 'windows-2022'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2022'
+            toolset: '14.44'
+          - preset: win-msvc-2022-x86
+            build_dbg: 'win-msvc-2022-x86-dbg'
+            build_rel: 'win-msvc-2022-x86-rel'
+            test: 'win-msvc-2022-x86-test'
+            san: ''
+            compiler: 'msvc'
+            version: '2022'
+            arch: 'x86'
+            runner: 'windows-2022'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2022'
+            toolset: '14.44'
+          - preset: win-msvc-2022-x86-asan
+            build_dbg: 'win-msvc-2022-x86-dbg-asan'
+            build_rel: 'win-msvc-2022-x86-rel-asan'
+            test: 'win-msvc-2022-x86-asan-test'
+            san: 'asan'
+            compiler: 'msvc'
+            version: '2022'
+            arch: 'x86'
+            runner: 'windows-2022'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2022'
+            toolset: '14.44'
+          - preset: win-msvc-2026-x64
+            build_dbg: 'win-msvc-2026-x64-dbg'
+            build_rel: 'win-msvc-2026-x64-rel'
+            test: 'win-msvc-2026-x64-test'
+            san: ''
+            compiler: 'msvc'
+            version: '2026'
+            arch: 'x64'
+            runner: 'windows-2025-vs2026'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2026'
+            toolset: '14.51'
+          - preset: win-msvc-2026-x64-asan
+            build_dbg: 'win-msvc-2026-x64-dbg-asan'
+            build_rel: 'win-msvc-2026-x64-rel-asan'
+            test: 'win-msvc-2026-x64-asan-test'
+            san: 'asan'
+            compiler: 'msvc'
+            version: '2026'
+            arch: 'x64'
+            runner: 'windows-2025-vs2026'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2026'
+            toolset: '14.51'
+          - preset: win-msvc-2026-x86
+            build_dbg: 'win-msvc-2026-x86-dbg'
+            build_rel: 'win-msvc-2026-x86-rel'
+            test: 'win-msvc-2026-x86-test'
+            san: ''
+            compiler: 'msvc'
+            version: '2026'
+            arch: 'x86'
+            runner: 'windows-2025-vs2026'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2026'
+            toolset: '14.51'
+          - preset: win-msvc-2026-x86-asan
+            build_dbg: 'win-msvc-2026-x86-dbg-asan'
+            build_rel: 'win-msvc-2026-x86-rel-asan'
+            test: 'win-msvc-2026-x86-asan-test'
+            san: 'asan'
+            compiler: 'msvc'
+            version: '2026'
+            arch: 'x86'
+            runner: 'windows-2025-vs2026'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2026'
+            toolset: '14.51'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            with:
+              submodules: false
+              persist-credentials: false
+          - name: Enable MSVC developer environment
+            uses: rzlamrr/msvc-dev-cmd@70b9da25ce35e6470a3bd4be4b4a1a4929a61925 # v2
+            with:
+              arch: ${{ matrix.arch }}
+              toolset: ${{ matrix.toolset }}
+              vsversion: ${{ matrix.vsversion }}
+          - name: Cache vcpkg binary artifacts
+            uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+            with:
+              path: build/vcpkg-binary-cache
+              key: vcpkg-${{ runner.os }}-${{ matrix.preset }}-${{ hashFiles('vcpkg.json') }}
+              restore-keys: vcpkg-${{ runner.os }}-${{ matrix.preset }}-
+          - name: Set up vcpkg
+            uses: ./.github/actions/setup-vcpkg
+            with:
+              commit: ${{ env.VCPKG_COMMIT }}
+          - name: Configure
+            shell: bash
+            run: |
+              set -euo pipefail
+              cmake --preset "${{ matrix.preset }}" ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
+
+          - name: Build Debug
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_dbg }}"
+
+          - name: Build Release
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_rel }}"
+
+          - name: Test Debug
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+
+          - name: Test Release
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+
+          - name: Upload CTest reports
+            if: always()
+            uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+            with:
+              name: ctest-${{ matrix.preset }}
+              path: build/ctest-${{ matrix.preset }}-*.xml
+              if-no-files-found: warn
+
+          - name: Install and run consumer (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake --build build/consumer
+              "./build/consumer/dsp_consumer$EXE"
+
+          - name: Smoke-run example and benchmark (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+
+  linux-gcc:
+    name: ${{ matrix.preset }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: linux-gcc-14-x64
+            build_dbg: 'linux-gcc-14-x64-dbg'
+            build_rel: 'linux-gcc-14-x64-rel'
+            test: 'linux-gcc-14-x64-test'
+            san: ''
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x64-asan
+            build_dbg: 'linux-gcc-14-x64-dbg-asan'
+            build_rel: 'linux-gcc-14-x64-rel-asan'
+            test: 'linux-gcc-14-x64-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x64-tsan
+            build_dbg: 'linux-gcc-14-x64-dbg-tsan'
+            build_rel: 'linux-gcc-14-x64-rel-tsan'
+            test: 'linux-gcc-14-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x64-ubsan
+            build_dbg: 'linux-gcc-14-x64-dbg-ubsan'
+            build_rel: 'linux-gcc-14-x64-rel-ubsan'
+            test: 'linux-gcc-14-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x86
+            build_dbg: 'linux-gcc-14-x86-dbg'
+            build_rel: 'linux-gcc-14-x86-rel'
+            test: 'linux-gcc-14-x86-test'
+            san: ''
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x86-asan
+            build_dbg: 'linux-gcc-14-x86-dbg-asan'
+            build_rel: 'linux-gcc-14-x86-rel-asan'
+            test: 'linux-gcc-14-x86-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-14-x86-ubsan
+            build_dbg: 'linux-gcc-14-x86-dbg-ubsan'
+            build_rel: 'linux-gcc-14-x86-rel-ubsan'
+            test: 'linux-gcc-14-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '14'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-14'
+            cxx: 'gcc++-14'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x64
+            build_dbg: 'linux-gcc-15-x64-dbg'
+            build_rel: 'linux-gcc-15-x64-rel'
+            test: 'linux-gcc-15-x64-test'
+            san: ''
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x64-asan
+            build_dbg: 'linux-gcc-15-x64-dbg-asan'
+            build_rel: 'linux-gcc-15-x64-rel-asan'
+            test: 'linux-gcc-15-x64-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x64-tsan
+            build_dbg: 'linux-gcc-15-x64-dbg-tsan'
+            build_rel: 'linux-gcc-15-x64-rel-tsan'
+            test: 'linux-gcc-15-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x64-ubsan
+            build_dbg: 'linux-gcc-15-x64-dbg-ubsan'
+            build_rel: 'linux-gcc-15-x64-rel-ubsan'
+            test: 'linux-gcc-15-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x86
+            build_dbg: 'linux-gcc-15-x86-dbg'
+            build_rel: 'linux-gcc-15-x86-rel'
+            test: 'linux-gcc-15-x86-test'
+            san: ''
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x86-asan
+            build_dbg: 'linux-gcc-15-x86-dbg-asan'
+            build_rel: 'linux-gcc-15-x86-rel-asan'
+            test: 'linux-gcc-15-x86-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-15-x86-ubsan
+            build_dbg: 'linux-gcc-15-x86-dbg-ubsan'
+            build_rel: 'linux-gcc-15-x86-rel-ubsan'
+            test: 'linux-gcc-15-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '15'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-15'
+            cxx: 'gcc++-15'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x64
+            build_dbg: 'linux-gcc-16-x64-dbg'
+            build_rel: 'linux-gcc-16-x64-rel'
+            test: 'linux-gcc-16-x64-test'
+            san: ''
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x64-asan
+            build_dbg: 'linux-gcc-16-x64-dbg-asan'
+            build_rel: 'linux-gcc-16-x64-rel-asan'
+            test: 'linux-gcc-16-x64-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x64-tsan
+            build_dbg: 'linux-gcc-16-x64-dbg-tsan'
+            build_rel: 'linux-gcc-16-x64-rel-tsan'
+            test: 'linux-gcc-16-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x64-ubsan
+            build_dbg: 'linux-gcc-16-x64-dbg-ubsan'
+            build_rel: 'linux-gcc-16-x64-rel-ubsan'
+            test: 'linux-gcc-16-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x86
+            build_dbg: 'linux-gcc-16-x86-dbg'
+            build_rel: 'linux-gcc-16-x86-rel'
+            test: 'linux-gcc-16-x86-test'
+            san: ''
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x86-asan
+            build_dbg: 'linux-gcc-16-x86-dbg-asan'
+            build_rel: 'linux-gcc-16-x86-rel-asan'
+            test: 'linux-gcc-16-x86-asan-test'
+            san: 'asan'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-gcc-16-x86-ubsan
+            build_dbg: 'linux-gcc-16-x86-dbg-ubsan'
+            build_rel: 'linux-gcc-16-x86-rel-ubsan'
+            test: 'linux-gcc-16-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'gcc++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      ASAN_OPTIONS: ${{ matrix.san == 'asan' && 'detect_leaks=1' || '' }}
+      TSAN_OPTIONS: ${{ matrix.san == 'tsan' && 'halt_on_error=1 second_deadlock_stack=1' || '' }}
+      UBSAN_OPTIONS: ${{ matrix.san == 'ubsan' && 'print_stacktrace=1 halt_on_error=1' || '' }}
+    steps:
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            with:
+              submodules: false
+              persist-credentials: false
+          - name: Set up GCC
+            if: matrix.compiler == 'gcc'
+            uses: ./.github/actions/setup-gcc
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Set up LLVM
+            if: matrix.compiler == 'clang'
+            uses: ./.github/actions/setup-llvm
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Install 32-bit multilibs
+            if: matrix.arch == 'x86'
+            shell: bash
+            run: |
+              set -euo pipefail
+              sudo apt-get update
+              if [ "${{ matrix.compiler }}" = "gcc" ]; then
+                sudo apt-get install -y "gcc-${{ matrix.version }}-multilib" "g++-${{ matrix.version }}-multilib"
+              else
+                sudo apt-get install -y gcc-multilib g++-multilib
+              fi
+          - name: Cache vcpkg binary artifacts
+            uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+            with:
+              path: build/vcpkg-binary-cache
+              key: vcpkg-${{ runner.os }}-${{ matrix.preset }}-${{ hashFiles('vcpkg.json') }}
+              restore-keys: vcpkg-${{ runner.os }}-${{ matrix.preset }}-
+          - name: Set up vcpkg
+            uses: ./.github/actions/setup-vcpkg
+            with:
+              commit: ${{ env.VCPKG_COMMIT }}
+          - name: Configure
+            shell: bash
+            run: |
+              set -euo pipefail
+              cmake --preset "${{ matrix.preset }}" ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
+
+          - name: Build Debug
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_dbg }}"
+
+          - name: Build Release
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_rel }}"
+
+          - name: Test Debug
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+
+          - name: Test Release
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+
+          - name: Upload CTest reports
+            if: always()
+            uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+            with:
+              name: ctest-${{ matrix.preset }}
+              path: build/ctest-${{ matrix.preset }}-*.xml
+              if-no-files-found: warn
+
+          - name: Install and run consumer (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake --build build/consumer
+              "./build/consumer/dsp_consumer$EXE"
+
+          - name: Smoke-run example and benchmark (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+
+  linux-clang:
+    name: ${{ matrix.preset }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: linux-clang-21-x64
+            build_dbg: 'linux-clang-21-x64-dbg'
+            build_rel: 'linux-clang-21-x64-rel'
+            test: 'linux-clang-21-x64-test'
+            san: ''
+            compiler: 'clang'
+            version: '21'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x64-asan
+            build_dbg: 'linux-clang-21-x64-dbg-asan'
+            build_rel: 'linux-clang-21-x64-rel-asan'
+            test: 'linux-clang-21-x64-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '21'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x64-tsan
+            build_dbg: 'linux-clang-21-x64-dbg-tsan'
+            build_rel: 'linux-clang-21-x64-rel-tsan'
+            test: 'linux-clang-21-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'clang'
+            version: '21'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x64-ubsan
+            build_dbg: 'linux-clang-21-x64-dbg-ubsan'
+            build_rel: 'linux-clang-21-x64-rel-ubsan'
+            test: 'linux-clang-21-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '21'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x86
+            build_dbg: 'linux-clang-21-x86-dbg'
+            build_rel: 'linux-clang-21-x86-rel'
+            test: 'linux-clang-21-x86-test'
+            san: ''
+            compiler: 'clang'
+            version: '21'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x86-asan
+            build_dbg: 'linux-clang-21-x86-dbg-asan'
+            build_rel: 'linux-clang-21-x86-rel-asan'
+            test: 'linux-clang-21-x86-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '21'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-21-x86-ubsan
+            build_dbg: 'linux-clang-21-x86-dbg-ubsan'
+            build_rel: 'linux-clang-21-x86-rel-ubsan'
+            test: 'linux-clang-21-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '21'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-21'
+            cxx: 'clang++-21'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x64
+            build_dbg: 'linux-clang-22-x64-dbg'
+            build_rel: 'linux-clang-22-x64-rel'
+            test: 'linux-clang-22-x64-test'
+            san: ''
+            compiler: 'clang'
+            version: '22'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x64-asan
+            build_dbg: 'linux-clang-22-x64-dbg-asan'
+            build_rel: 'linux-clang-22-x64-rel-asan'
+            test: 'linux-clang-22-x64-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '22'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x64-tsan
+            build_dbg: 'linux-clang-22-x64-dbg-tsan'
+            build_rel: 'linux-clang-22-x64-rel-tsan'
+            test: 'linux-clang-22-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'clang'
+            version: '22'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x64-ubsan
+            build_dbg: 'linux-clang-22-x64-dbg-ubsan'
+            build_rel: 'linux-clang-22-x64-rel-ubsan'
+            test: 'linux-clang-22-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '22'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x86
+            build_dbg: 'linux-clang-22-x86-dbg'
+            build_rel: 'linux-clang-22-x86-rel'
+            test: 'linux-clang-22-x86-test'
+            san: ''
+            compiler: 'clang'
+            version: '22'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x86-asan
+            build_dbg: 'linux-clang-22-x86-dbg-asan'
+            build_rel: 'linux-clang-22-x86-rel-asan'
+            test: 'linux-clang-22-x86-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '22'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-22-x86-ubsan
+            build_dbg: 'linux-clang-22-x86-dbg-ubsan'
+            build_rel: 'linux-clang-22-x86-rel-ubsan'
+            test: 'linux-clang-22-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '22'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-22'
+            cxx: 'clang++-22'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x64
+            build_dbg: 'linux-clang-23-x64-dbg'
+            build_rel: 'linux-clang-23-x64-rel'
+            test: 'linux-clang-23-x64-test'
+            san: ''
+            compiler: 'clang'
+            version: '23'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x64-asan
+            build_dbg: 'linux-clang-23-x64-dbg-asan'
+            build_rel: 'linux-clang-23-x64-rel-asan'
+            test: 'linux-clang-23-x64-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x64-tsan
+            build_dbg: 'linux-clang-23-x64-dbg-tsan'
+            build_rel: 'linux-clang-23-x64-rel-tsan'
+            test: 'linux-clang-23-x64-tsan-test'
+            san: 'tsan'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x64-ubsan
+            build_dbg: 'linux-clang-23-x64-dbg-ubsan'
+            build_rel: 'linux-clang-23-x64-rel-ubsan'
+            test: 'linux-clang-23-x64-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x86
+            build_dbg: 'linux-clang-23-x86-dbg'
+            build_rel: 'linux-clang-23-x86-rel'
+            test: 'linux-clang-23-x86-test'
+            san: ''
+            compiler: 'clang'
+            version: '23'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x86-asan
+            build_dbg: 'linux-clang-23-x86-dbg-asan'
+            build_rel: 'linux-clang-23-x86-rel-asan'
+            test: 'linux-clang-23-x86-asan-test'
+            san: 'asan'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x86-ubsan
+            build_dbg: 'linux-clang-23-x86-dbg-ubsan'
+            build_rel: 'linux-clang-23-x86-rel-ubsan'
+            test: 'linux-clang-23-x86-ubsan-test'
+            san: 'ubsan'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x86'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      ASAN_OPTIONS: ${{ matrix.san == 'asan' && 'detect_leaks=1' || '' }}
+      TSAN_OPTIONS: ${{ matrix.san == 'tsan' && 'halt_on_error=1 second_deadlock_stack=1' || '' }}
+      UBSAN_OPTIONS: ${{ matrix.san == 'ubsan' && 'print_stacktrace=1 halt_on_error=1' || '' }}
+    steps:
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            with:
+              submodules: false
+              persist-credentials: false
+          - name: Set up GCC
+            if: matrix.compiler == 'gcc'
+            uses: ./.github/actions/setup-gcc
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Set up LLVM
+            if: matrix.compiler == 'clang'
+            uses: ./.github/actions/setup-llvm
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Install 32-bit multilibs
+            if: matrix.arch == 'x86'
+            shell: bash
+            run: |
+              set -euo pipefail
+              sudo apt-get update
+              sudo apt-get install -y gcc-multilib g++-multilib
+          - name: Cache vcpkg binary artifacts
+            uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+            with:
+              path: build/vcpkg-binary-cache
+              key: vcpkg-${{ runner.os }}-${{ matrix.preset }}-${{ hashFiles('vcpkg.json') }}
+              restore-keys: vcpkg-${{ runner.os }}-${{ matrix.preset }}-
+          - name: Set up vcpkg
+            uses: ./.github/actions/setup-vcpkg
+            with:
+              commit: ${{ env.VCPKG_COMMIT }}
+          - name: Configure
+            shell: bash
+            run: |
+              set -euo pipefail
+              cmake --preset "${{ matrix.preset }}" ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
+
+          - name: Build Debug
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_dbg }}"
+
+          - name: Build Release
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_rel }}"
+
+          - name: Test Debug
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Debug --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-debug.xml"
+
+          - name: Test Release
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-${{ matrix.preset }}-release.xml"
+
+          - name: Upload CTest reports
+            if: always()
+            uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+            with:
+              name: ctest-${{ matrix.preset }}
+              path: build/ctest-${{ matrix.preset }}-*.xml
+              if-no-files-found: warn
+
+          - name: Install and run consumer (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              cmake --install "build/${{ matrix.preset }}" --config Debug --prefix "${{ github.workspace }}/build/install"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake --build build/consumer
+              "./build/consumer/dsp_consumer$EXE"
+
+          - name: Smoke-run example and benchmark (uninstrumented)
+            if: matrix.san == ''
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+
+  clang-format:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: false
+          persist-credentials: false
+
+      - name: Set up LLVM tools
+        uses: ./.github/actions/setup-llvm
+        with:
+          version: '23'
+          make-default: false
+
+      - name: Check formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git ls-files 'include/*.hxx' 'src/common.cxx' 'src/features.cxx' 'src/cache.hxx' 'src/hash.hxx' 'tests/ut/*.cxx' 'tests/integration/*.cxx' 'examples/features/*.cxx' 'benchmarks/*.cxx' 'benchmarks/*.hxx' 'cmake/consumer/*.cxx')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "no active C++ files found" >&2
+            exit 1
+          fi
+          clang-format --dry-run --Werror "${files[@]}"
+
+  clang-tidy:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: false
+          persist-credentials: false
+
+      - name: Set up LLVM
+        uses: ./.github/actions/setup-llvm
+        with:
+          version: '23'
+          make-default: true
+
+      - name: Cache vcpkg binary artifacts
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/vcpkg-binary-cache
+          key: vcpkg-${{ runner.os }}-linux-clang-23-x64-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ runner.os }}-linux-clang-23-x64-
+
+      - name: Set up vcpkg
+        uses: ./.github/actions/setup-vcpkg
+        with:
+          commit: ${{ env.VCPKG_COMMIT }}
+
+      - name: Configure compile database
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --preset linux-clang-23-x64 ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
+          test -s build/linux-clang-23-x64/compile_commands.json
+
+      - name: Run clang-tidy (baseline report)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(python3 -c 'import json; print("\n".join(sorted({e["file"] for e in json.load(open("build/linux-clang-23-x64/compile_commands.json"))})))')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "compile database is empty" >&2
+            exit 1
+          fi
+          set +e
+          clang-tidy -p build/linux-clang-23-x64 --quiet "${files[@]}" 2>&1 | tee build/clang-tidy-report.txt
+          set -e
+          if grep -q 'error:' build/clang-tidy-report.txt; then
+            echo "clang-tidy reported a compiler error" >&2
+            exit 1
+          fi
+
+      - name: Upload clang-tidy report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: clang-tidy-report
+          path: build/clang-tidy-report.txt
+          if-no-files-found: warn

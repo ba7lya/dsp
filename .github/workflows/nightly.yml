@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VCPKG_DISABLE_METRICS: 1
+  VCPKG_BINARY_SOURCES: clear
+  dsp_CONFIGURE_FLAGS: -Ddsp_BUILD_TEST=ON -Ddsp_BUILD_BENCHMARK=ON -Ddsp_BUILD_EXAMPLE=ON
+
+jobs:
+  canary:
+    name: ${{ matrix.preset }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - preset: linux-gcc-16-x64
+            build_rel: 'linux-gcc-16-x64-rel'
+            test: 'linux-gcc-16-x64-test'
+            compiler: 'gcc'
+            version: '16'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'gcc-16'
+            cxx: 'g++-16'
+            setup: 'gcc'
+            vsversion: ''
+            toolset: ''
+          - preset: linux-clang-23-x64
+            build_rel: 'linux-clang-23-x64-rel'
+            test: 'linux-clang-23-x64-test'
+            compiler: 'clang'
+            version: '23'
+            arch: 'x64'
+            runner: 'ubuntu-24.04'
+            cc: 'clang-23'
+            cxx: 'clang++-23'
+            setup: 'llvm'
+            vsversion: ''
+            toolset: ''
+          - preset: win-msvc-2026-x64
+            build_rel: 'win-msvc-2026-x64-rel'
+            test: 'win-msvc-2026-x64-test'
+            compiler: 'msvc'
+            version: '2026'
+            arch: 'x64'
+            runner: 'windows-2025-vs2026'
+            cc: 'cl.exe'
+            cxx: 'cl.exe'
+            setup: ''
+            vsversion: '2026'
+            toolset: '14.51'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            with:
+              submodules: false
+              persist-credentials: false
+          - name: Set up GCC
+            if: matrix.compiler == 'gcc'
+            uses: ./.github/actions/setup-gcc
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Set up LLVM
+            if: matrix.compiler == 'clang'
+            uses: ./.github/actions/setup-llvm
+            with:
+              version: ${{ matrix.version }}
+              make-default: true
+
+          - name: Enable MSVC developer environment
+            if: matrix.compiler == 'msvc'
+            uses: rzlamrr/msvc-dev-cmd@70b9da25ce35e6470a3bd4be4b4a1a4929a61925 # v2
+            with:
+              arch: ${{ matrix.arch }}
+              toolset: ${{ matrix.toolset }}
+              vsversion: ${{ matrix.vsversion }}
+
+          - name: Set up vcpkg from default branch
+            uses: ./.github/actions/setup-vcpkg
+            with:
+              commit: ''
+              rewrite-baseline: true
+
+          - name: Configure
+            shell: bash
+            run: |
+              set -euo pipefail
+              cmake --preset "${{ matrix.preset }}" ${{ env.dsp_CONFIGURE_FLAGS }} "-DVCPKG_MANIFEST_FEATURES=test;benchmark"
+
+          - name: Build Release
+            shell: bash
+            run: cmake --build --preset "${{ matrix.build_rel }}"
+
+          - name: Test Release
+            shell: bash
+            run: |
+              set -euo pipefail
+              ctest --preset "${{ matrix.test }}" -C Release --output-on-failure --output-junit "${{ github.workspace }}/build/ctest-nightly-${{ matrix.preset }}.xml"
+
+          - name: Upload CTest report
+            if: always()
+            uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+            with:
+              name: ctest-nightly-${{ matrix.preset }}
+              path: build/ctest-nightly-${{ matrix.preset }}.xml
+              if-no-files-found: warn
+
+          - name: Install and run consumer
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              cmake --install "build/${{ matrix.preset }}" --config Release --prefix "${{ github.workspace }}/build/install"
+              cmake -S cmake/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install" -DCMAKE_CXX_COMPILER="${{ matrix.cxx }}"
+              cmake --build build/consumer
+              "./build/consumer/dsp_consumer$EXE"
+
+          - name: Smoke-run example and benchmark
+            shell: bash
+            run: |
+              set -euo pipefail
+              EXE=""
+              if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+              "./build/${{ matrix.preset }}/examples/Release/dsp_features_example$EXE"
+              "./build/${{ matrix.preset }}/benchmarks/Release/benchmark_features$EXE" --benchmark_min_time=0.01s
+  report:
+    permissions:
+      contents: read
+      issues: write
+    needs: [canary]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Report canary result
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          NIGHTLY_RESULT: ${{ needs.canary.result }}
+          NIGHTLY_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const result = process.env.NIGHTLY_RESULT;
+            const runUrl = process.env.NIGHTLY_RUN_URL;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const label = 'nightly-canary';
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: label });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: label,
+                color: 'd93f0b',
+                description: 'Nightly vcpkg default-branch canary',
+              });
+            }
+            const open = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: label,
+              per_page: 10,
+            });
+            if (result === 'success') {
+              for (const issue of open.data) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  body: `Nightly vcpkg canary passed: ${runUrl}`,
+                });
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  state: 'closed',
+                });
+              }
+              return;
+            }
+            if (open.data.length === 0) {
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title: 'Nightly vcpkg canary failed',
+                body: `The nightly canary against vcpkg's default branch failed (result: ${result}). Run: ${runUrl}`,
+                labels: [label],
+              });
+            }
