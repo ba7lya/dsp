@@ -48,22 +48,27 @@ runs:
           echo "Using pinned vcpkg commit $commit"
         fi
         echo "commit=$commit" >> "$GITHUB_OUTPUT"
-    - name: Remove uninitialized vcpkg submodule directory
+    - name: Clone vcpkg at the resolved commit
+      shell: bash
+      env:
+        VCPKG_COMMIT: ${{ steps.resolve.outputs.commit }}
+      run: |
+        set -euo pipefail
+        # The repository's vcpkg directory is a gitlink; with submodules:false it
+        # is empty. Clone explicitly so bootstrap and CMake toolchain paths exist.
+        rm -rf thirdparty/vcpkg
+        git clone --filter=blob:none --no-checkout https://github.com/microsoft/vcpkg.git thirdparty/vcpkg
+        git -C thirdparty/vcpkg checkout "$VCPKG_COMMIT"
+        test -f thirdparty/vcpkg/scripts/buildsystems/vcpkg.cmake
+    - name: Bootstrap vcpkg (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        & .\thirdparty\vcpkg\bootstrap-vcpkg.bat -disableMetrics
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    - name: Bootstrap vcpkg (Linux)
+      if: runner.os != 'Windows'
       shell: bash
       run: |
         set -euo pipefail
-        # checkout with submodules:false leaves an empty submodule directory.
-        # run-vcpkg treats an existing directory as an initialized checkout and
-        # skips cloning, so remove it only when no bootstrap script is present.
-        if [ -d thirdparty/vcpkg ] \
-          && [ ! -f thirdparty/vcpkg/bootstrap-vcpkg.sh ] \
-          && [ ! -f thirdparty/vcpkg/bootstrap-vcpkg.bat ]; then
-          rm -rf thirdparty/vcpkg
-        fi
-    - name: Clone and bootstrap vcpkg
-      uses: lukka/run-vcpkg@c44e6faf1a63061f4191a7cca2814d3873963165 # v11
-      with:
-        vcpkgDirectory: ${{ github.workspace }}/thirdparty/vcpkg
-        vcpkgGitCommitId: ${{ steps.resolve.outputs.commit }}
-        runVcpkgInstall: false
-        vcpkgJsonGlob: 'vcpkg.json'
+        ./thirdparty/vcpkg/bootstrap-vcpkg.sh -disableMetrics
